@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-05",
+  "items": {
+    "jellysite": {
+      "name": "Jellysite",
+      "url": "",
+      "status": "mentioned-not-verified",
+      "reason": "GitHub search returned only 0-star personal repos (JellySugar/Jellysite, DashedJelly/JellySite); clarify intended project.",
+      "canonical_id": "jellysite",
+      "first_seen": "2026-12-05",
+      "last_checked": "2026-12-05"
+    },
+    "github.com/umbertotancorre/youtube-mcp-cli": {
+      "name": "umbertotancorre/youtube-mcp-cli",
+      "url": "https://github.com/umbertotancorre/youtube-mcp-cli",
+      "status": "watch",
+      "reason": "YouTube transcript/search MCP + CLI; verify license and Windows support before testing.",
+      "canonical_id": "github.com/umbertotancorre/youtube-mcp-cli",
+      "first_seen": "2026-12-05",
+      "last_checked": "2026-12-05"
+    }
+  }
+}

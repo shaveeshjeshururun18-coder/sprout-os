@@ -1,0 +1,11 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "chikkom-mission-control",
+  "displayName": "Chikkom Mission Control",
+  "version": "1.0.0",
+  "description": "Interactive side-panel and full-page MCP App for monitoring d:/chikkom plugins, hooks, plan gate, custom models, and local telemetry.",
+  "suggestedPrompts": [
+    "Open Chikkom Mission Control dashboard",
+    "Check installed Antigravity plugins and hook status"
+  ]
+}

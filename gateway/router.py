@@ -1,0 +1,682 @@
+"""
+Unified failover router — 127.0.0.1:8090 (loopback ONLY).
+
+Backends (health-aware via gateway.health):
+  gemini : http://127.0.0.1:8001/v1   OpenAI format, keyless (cookie pool)
+  fcc    : http://127.0.0.1:8082/v1   Anthropic format, Bearer token from ~/.fcc/.env
+  kilo   : https://api.kilo.ai/api/gateway/v1  OpenAI format, keyless (200 req/hr/IP)
+  ollama : http://127.0.0.1:11434/v1  OpenAI format, local offline Ollama models
+
+Endpoints:
+  GET  /healthz             -> backend health/breaker/EMA snapshot
+  GET  /v1/models           -> merged catalog (owned_by tags the backend)
+  POST /v1/chat/completions -> OpenAI in/out, stream supported, auto-failover
+  POST /v1/messages         -> Anthropic in/out, stream supported, auto-failover
+
+Failover: owner backend first (by catalog), then the others with a remapped
+fallback model. Connection errors / 429 / 5xx / 401 / 403 / 404 trip the
+breaker and move to the next candidate; 400 is returned as-is. FCC currently
+has NO provider keys, so its generation calls fail fast and its breaker opens
+— Kilo carries the fallback until FCC keys are added in its admin UI.
+
+Stdlib only. Never binds anything but loopback. Never logs credentials.
+"""
+
+import argparse
+import json
+import logging
+import os
+import sys
+import threading
+import time
+import urllib.error
+import urllib.request
+import uuid
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from gateway.health import HealthRegistry  # noqa: E402
+
+try:
+    from chikkom_fix.telemetry import log_trace
+except Exception:  # router must run standalone
+    def log_trace(**kwargs):
+        return False
+
+LOG = logging.getLogger("router")
+
+FALLBACK_MODEL = {
+    "gemini": "mega-flash",
+    "fcc": "opencode_zen/nemotron-3.5-lightning-free",
+    "kilo": "nvidia/nemotron-3.5-lightning:free",
+    "ollama": "qwen3.5:0.8b",
+}
+ORDER = ("gemini", "kilo", "fcc", "ollama")
+
+
+# ----------------------------------------------------------------------
+# Backends
+# ----------------------------------------------------------------------
+class Backend:
+    def __init__(self, name, base_url, fmt, timeout=180.0,
+                 token_file=None, token_key=None):
+        self.name = name
+        self.base_url = base_url.rstrip("/")
+        self.fmt = fmt  # "openai" | "anthropic"
+        self.timeout = timeout
+        self.token_file = Path(token_file) if token_file else None
+        self.token_key = token_key
+        self._token = None
+        self._token_mtime = None
+        self.probe_headers = {}  # shared dict — health probe reads it live
+        self._refresh_token()
+
+    def _refresh_token(self):
+        if not self.token_file:
+            return
+        try:
+            mtime = self.token_file.stat().st_mtime
+            if mtime == self._token_mtime:
+                return
+            token = None
+            for line in self.token_file.read_text(encoding="utf-8").splitlines():
+                if line.startswith(self.token_key + "="):
+                    token = line.split("=", 1)[1].strip()
+            self._token = token
+            self._token_mtime = mtime
+            self.probe_headers.clear()
+            if token:
+                self.probe_headers["Authorization"] = "Bearer " + token
+        except OSError:
+            pass
+
+    def headers(self):
+        self._refresh_token()
+        h = {"Content-Type": "application/json"}
+        if self._token:
+            h["Authorization"] = "Bearer " + self._token
+            h["x-api-key"] = self._token
+        if self.fmt == "anthropic":
+            h["anthropic-version"] = "2023-06-01"
+        return h
+
+
+# ----------------------------------------------------------------------
+# Catalogs / routing
+# ----------------------------------------------------------------------
+class Catalogs:
+    def __init__(self, backends):
+        self.backends = backends
+        self.sets = {n: set() for n in backends}
+        self.lock = threading.Lock()
+        self.fetched_at = 0.0
+
+    def refresh(self):
+        for name, b in self.backends.items():
+            try:
+                req = urllib.request.Request(
+                    b.base_url + "/models",
+                    headers={"Accept": "application/json", **b.headers()},
+                )
+                with urllib.request.urlopen(req, timeout=15) as resp:
+                    data = json.loads(resp.read().decode("utf-8", "replace"))
+                ids = {m["id"] for m in data.get("data", []) if isinstance(m, dict) and m.get("id")}
+                with self.lock:
+                    self.sets[name] = ids
+                LOG.info("catalog %s: %d models", name, len(ids))
+            except Exception as e:
+                LOG.warning("catalog %s fetch failed: %s", name, type(e).__name__)
+        self.fetched_at = time.time()
+
+    def owner(self, model):
+        with self.lock:
+            for name in ORDER:
+                if name in self.sets and model in self.sets[name]:
+                    return name
+        return None
+
+    def has(self, name, model):
+        with self.lock:
+            return model in self.sets.get(name, set())
+
+    def merged(self):
+        out, seen = [], set()
+        with self.lock:
+            for name in ORDER:
+                for mid in sorted(self.sets.get(name, set())):
+                    if mid not in seen:
+                        seen.add(mid)
+                        out.append({"id": mid, "object": "model",
+                                    "created": 0, "owned_by": name})
+        return out
+
+
+def candidates(model, catalogs, enabled):
+    owner = catalogs.owner(model) or "gemini"
+    order = [owner] + [n for n in ORDER if n != owner]
+    out = []
+    for name in order:
+        if name not in enabled:
+            continue
+        mid = model if (name == owner or catalogs.has(name, model)) else FALLBACK_MODEL[name]
+        out.append((name, mid))
+    return out
+
+
+# ----------------------------------------------------------------------
+# OpenAI <-> Anthropic translation
+# ----------------------------------------------------------------------
+def _text_of(content):
+    if isinstance(content, str):
+        return content
+    if isinstance(content, list):
+        return "\n".join(p.get("text", "") for p in content
+                         if isinstance(p, dict) and p.get("type") == "text")
+    return ""
+
+
+def oai_to_anthropic(p):
+    sys_parts, msgs = [], []
+    for m in p.get("messages", []):
+        role, content = m.get("role"), m.get("content")
+        if role == "system":
+            sys_parts.append(_text_of(content))
+            continue
+        if role == "tool":
+            msgs.append({"role": "user", "content": [{
+                "type": "tool_result",
+                "tool_use_id": m.get("tool_call_id", ""),
+                "content": _text_of(content)}]})
+            continue
+        if role == "assistant" and m.get("tool_calls"):
+            blocks = []
+            if content:
+                blocks.append({"type": "text", "text": _text_of(content)})
+            for tc in m["tool_calls"]:
+                f = tc.get("function", {})
+                try:
+                    inp = json.loads(f.get("arguments") or "{}")
+                except ValueError:
+                    inp = {}
+                blocks.append({"type": "tool_use", "id": tc.get("id", ""),
+                               "name": f.get("name", ""), "input": inp})
+            msgs.append({"role": "assistant", "content": blocks})
+            continue
+        msgs.append({"role": role, "content": content})
+    # merge consecutive same-role messages (Anthropic requires alternation)
+    merged = []
+    for m in msgs:
+        if merged and merged[-1]["role"] == m["role"]:
+            prev = merged[-1]["content"]
+            cur = m["content"]
+            if isinstance(prev, str) and isinstance(cur, str):
+                merged[-1]["content"] = prev + "\n" + cur
+            else:
+                a = prev if isinstance(prev, list) else [{"type": "text", "text": prev}]
+                b = cur if isinstance(cur, list) else [{"type": "text", "text": cur}]
+                merged[-1]["content"] = a + b
+        else:
+            merged.append(m)
+    out = {"model": p.get("model", ""),
+           "max_tokens": p.get("max_tokens") or p.get("max_completion_tokens") or 8192,
+           "messages": merged}
+    if sys_parts:
+        out["system"] = "\n\n".join(sys_parts)
+    if p.get("stream"):
+        out["stream"] = True
+    for k in ("temperature", "top_p"):
+        if k in p:
+            out[k] = p[k]
+    if p.get("tools"):
+        out["tools"] = [{"name": t["function"]["name"],
+                         "description": t["function"].get("description", ""),
+                         "input_schema": t["function"].get("parameters", {"type": "object"})}
+                        for t in p["tools"] if t.get("type") == "function"]
+    tc = p.get("tool_choice")
+    if tc == "auto":
+        out["tool_choice"] = {"type": "auto"}
+    elif tc == "required":
+        out["tool_choice"] = {"type": "any"}
+    elif isinstance(tc, dict) and tc.get("function"):
+        out["tool_choice"] = {"type": "tool", "name": tc["function"]["name"]}
+    return out
+
+
+def anthropic_to_oai(resp, model):
+    texts, tool_calls = [], []
+    for b in resp.get("content", []):
+        if b.get("type") == "text":
+            texts.append(b.get("text", ""))
+        elif b.get("type") == "tool_use":
+            tool_calls.append({"id": b.get("id", ""), "type": "function",
+                               "function": {"name": b.get("name", ""),
+                                            "arguments": json.dumps(b.get("input", {}))}})
+    msg = {"role": "assistant", "content": "\n".join(texts) or None}
+    if tool_calls:
+        msg["tool_calls"] = tool_calls
+    finish = {"end_turn": "stop", "stop_sequence": "stop",
+              "tool_use": "tool_calls", "max_tokens": "length"}.get(resp.get("stop_reason"), "stop")
+    u = resp.get("usage", {})
+    return {"id": resp.get("id", "chatcmpl-router"), "object": "chat.completion",
+            "created": int(time.time()), "model": model,
+            "choices": [{"index": 0, "message": msg, "finish_reason": finish}],
+            "usage": {"prompt_tokens": u.get("input_tokens", 0),
+                      "completion_tokens": u.get("output_tokens", 0),
+                      "total_tokens": u.get("input_tokens", 0) + u.get("output_tokens", 0)}}
+
+
+def anthropic_sse_to_oai(resp, model):
+    """Yield OpenAI SSE strings from an Anthropic SSE upstream."""
+    cid = "chatcmpl-" + uuid.uuid4().hex[:24]
+    created = int(time.time())
+
+    def chunk(delta, finish=None):
+        return "data: " + json.dumps({
+            "id": cid, "object": "chat.completion.chunk", "created": created,
+            "model": model, "choices": [{"index": 0, "delta": delta, "finish_reason": finish}]
+        }) + "\n\n"
+
+    yield chunk({"role": "assistant"})
+    tools, finish = {}, "stop"
+    event, data = "", ""
+    for raw in resp:
+        line = raw.decode("utf-8", "replace").rstrip("\r\n")
+        if line.startswith("event:"):
+            event = line[6:].strip()
+            continue
+        if line.startswith("data:"):
+            data = line[5:].strip()
+            continue
+        if line != "" or not data:
+            continue
+        try:
+            d = json.loads(data)
+        except ValueError:
+            event, data = "", ""
+            continue
+        et = d.get("type", event)
+        if et == "content_block_start":
+            b = d.get("content_block", {})
+            if b.get("type") == "tool_use":
+                tools[d.get("index", 0)] = {"id": b.get("id", ""), "name": b.get("name", ""), "args": ""}
+        elif et == "content_block_delta":
+            dl = d.get("delta", {})
+            if dl.get("type") == "text_delta":
+                yield chunk({"content": dl.get("text", "")})
+            elif dl.get("type") == "input_json_delta":
+                idx = d.get("index", 0)
+                if idx in tools:
+                    tools[idx]["args"] += dl.get("partial_json", "")
+        elif et == "content_block_stop":
+            idx = d.get("index", 0)
+            if idx in tools:
+                t = tools.pop(idx)
+                yield chunk({"tool_calls": [{"index": idx, "id": t["id"], "type": "function",
+                                             "function": {"name": t["name"], "arguments": t["args"]}}]})
+        elif et == "message_delta":
+            finish = {"end_turn": "stop", "stop_sequence": "stop",
+                      "tool_use": "tool_calls", "max_tokens": "length"}.get(
+                          d.get("delta", {}).get("stop_reason"), "stop")
+        elif et == "message_stop":
+            yield chunk({}, finish)
+            yield "data: [DONE]\n\n"
+            return
+        event, data = "", ""
+    yield chunk({}, finish)
+    yield "data: [DONE]\n\n"
+
+
+def anthropic_to_oai_payload(p):
+    """Anthropic /v1/messages request -> OpenAI chat payload."""
+    msgs = []
+    if p.get("system"):
+        msgs.append({"role": "system", "content": _text_of(p["system"])})
+    for m in p.get("messages", []):
+        content = m.get("content")
+        if isinstance(content, str):
+            msgs.append({"role": m["role"], "content": content})
+            continue
+        texts, tool_calls, tool_results = [], [], []
+        for b in content or []:
+            t = b.get("type")
+            if t == "text":
+                texts.append(b.get("text", ""))
+            elif t == "tool_use":
+                tool_calls.append({"id": b.get("id", ""), "type": "function",
+                                   "function": {"name": b.get("name", ""),
+                                                "arguments": json.dumps(b.get("input", {}))}})
+            elif t == "tool_result":
+                tool_results.append({"role": "tool", "tool_call_id": b.get("tool_use_id", ""),
+                                     "content": _text_of(b.get("content"))})
+        if m["role"] == "assistant":
+            am = {"role": "assistant", "content": "\n".join(texts) or None}
+            if tool_calls:
+                am["tool_calls"] = tool_calls
+            msgs.append(am)
+        else:
+            if texts:
+                msgs.append({"role": "user", "content": "\n".join(texts)})
+            msgs.extend(tool_results)
+    out = {"model": p.get("model", ""), "messages": msgs,
+           "max_tokens": p.get("max_tokens", 8192)}
+    if p.get("stream"):
+        out["stream"] = True
+    for k in ("temperature", "top_p"):
+        if k in p:
+            out[k] = p[k]
+    if p.get("tools"):
+        out["tools"] = [{"type": "function", "function": {
+            "name": t.get("name", ""), "description": t.get("description", ""),
+            "parameters": t.get("input_schema", {"type": "object"})}} for t in p["tools"]]
+    return out
+
+
+def oai_to_anthropic_response(r):
+    msg = r["choices"][0]["message"]
+    blocks = []
+    if msg.get("content"):
+        blocks.append({"type": "text", "text": msg["content"]})
+    for tc in msg.get("tool_calls", []):
+        try:
+            inp = json.loads(tc["function"].get("arguments") or "{}")
+        except ValueError:
+            inp = {}
+        blocks.append({"type": "tool_use", "id": tc.get("id", ""),
+                       "name": tc["function"]["name"], "input": inp})
+    stop = {"stop": "end_turn", "tool_calls": "tool_use", "length": "max_tokens"}.get(
+        r["choices"][0].get("finish_reason"), "end_turn")
+    u = r.get("usage", {})
+    return {"id": r.get("id", "msg-router"), "type": "message", "role": "assistant",
+            "model": r.get("model", ""), "content": blocks, "stop_reason": stop,
+            "usage": {"input_tokens": u.get("prompt_tokens", 0),
+                      "output_tokens": u.get("completion_tokens", 0)}}
+
+
+def oai_sse_to_anthropic(resp, model):
+    """Yield Anthropic SSE strings from an OpenAI SSE upstream."""
+    mid = "msg_" + uuid.uuid4().hex[:24]
+    yield "event: message_start\ndata: " + json.dumps({
+        "type": "message_start", "message": {"id": mid, "type": "message", "role": "assistant",
+        "model": model, "content": [], "stop_reason": None,
+        "usage": {"input_tokens": 0, "output_tokens": 0}}}) + "\n\n"
+    text_open, tools, finish = False, {}, "end_turn"
+    for raw in resp:
+        line = raw.decode("utf-8", "replace").strip()
+        if not line.startswith("data:"):
+            continue
+        data = line[5:].strip()
+        if data == "[DONE]":
+            break
+        try:
+            d = json.loads(data)
+        except ValueError:
+            continue
+        ch = (d.get("choices") or [{}])[0]
+        delta = ch.get("delta", {})
+        if delta.get("content"):
+            if not text_open:
+                text_open = True
+                yield "event: content_block_start\ndata: " + json.dumps({
+                    "type": "content_block_start", "index": 0,
+                    "content_block": {"type": "text", "text": ""}}) + "\n\n"
+            yield "event: content_block_delta\ndata: " + json.dumps({
+                "type": "content_block_delta", "index": 0,
+                "delta": {"type": "text_delta", "text": delta["content"]}}) + "\n\n"
+        for tc in delta.get("tool_calls", []):
+            idx = tc.get("index", 0) + (1 if text_open else 0)
+            if idx not in tools:
+                tools[idx] = True
+                yield "event: content_block_start\ndata: " + json.dumps({
+                    "type": "content_block_start", "index": idx,
+                    "content_block": {"type": "tool_use", "id": tc.get("id", ""),
+                                      "name": tc.get("function", {}).get("name", ""), "input": {}}}) + "\n\n"
+            args = tc.get("function", {}).get("arguments")
+            if args:
+                yield "event: content_block_delta\ndata: " + json.dumps({
+                    "type": "content_block_delta", "index": idx,
+                    "delta": {"type": "input_json_delta", "partial_json": args}}) + "\n\n"
+        if ch.get("finish_reason"):
+            finish = {"stop": "end_turn", "tool_calls": "tool_use", "length": "max_tokens"}.get(
+                ch["finish_reason"], "end_turn")
+    if text_open:
+        yield "event: content_block_stop\ndata: " + json.dumps({"type": "content_block_stop", "index": 0}) + "\n\n"
+    for idx in tools:
+        yield "event: content_block_stop\ndata: " + json.dumps({"type": "content_block_stop", "index": idx}) + "\n\n"
+    yield "event: message_delta\ndata: " + json.dumps({
+        "type": "message_delta", "delta": {"stop_reason": finish},
+        "usage": {"output_tokens": 0}}) + "\n\n"
+    yield "event: message_stop\ndata: " + json.dumps({"type": "message_stop"}) + "\n\n"
+
+
+# ----------------------------------------------------------------------
+# Router core
+# ----------------------------------------------------------------------
+class Router:
+    def __init__(self, backends, reg, catalogs):
+        self.backends = backends
+        self.reg = reg
+        self.catalogs = catalogs
+
+    def open_upstream(self, name, payload, stream):
+        b = self.backends[name]
+        path = "/messages" if b.fmt == "anthropic" else "/chat/completions"
+        body = oai_to_anthropic(payload) if b.fmt == "anthropic" else payload
+        headers = b.headers()
+        headers["Accept"] = "text/event-stream" if stream else "application/json"
+        req = urllib.request.Request(b.base_url + path,
+                                     data=json.dumps(body).encode("utf-8"),
+                                     headers=headers, method="POST")
+        return urllib.request.urlopen(req, timeout=b.timeout)
+
+    def route(self, payload):
+        """Return (resp, backend_name, model_used, latency_ms) or raise RouteError."""
+        model = payload.get("model", "")
+        stream = bool(payload.get("stream"))
+        last = None
+        for name, mid in candidates(model, self.catalogs, self.backends):
+            bh = self.reg.get(name)
+            if not bh.allow_request():
+                continue
+            p = dict(payload)
+            p["model"] = mid
+            t0 = time.perf_counter()
+            try:
+                resp = self.open_upstream(name, p, stream)
+            except urllib.error.HTTPError as e:
+                self.reg.record_failure(name)
+                detail = e.read(2000).decode("utf-8", "replace")
+                last = (e.code, detail)
+                LOG.warning("backend %s HTTP %s (%s)", name, e.code, detail[:160])
+                log_trace(layer="router", model_id=mid, status_code=e.code,
+                          latency_ms=(time.perf_counter() - t0) * 1000)
+                if e.code == 400:
+                    raise RouteError(400, detail)
+                continue
+            except Exception as e:
+                self.reg.record_failure(name)
+                last = (0, f"{type(e).__name__}: {e}")
+                LOG.warning("backend %s unreachable: %s", name, type(e).__name__)
+                continue
+            latency = (time.perf_counter() - t0) * 1000
+            self.reg.record_success(name, latency)
+            return resp, name, mid, latency
+        raise RouteError(503, json.dumps({"error": "all backends failed", "last": last}))
+
+
+class RouteError(Exception):
+    def __init__(self, code, detail):
+        self.code = code
+        self.detail = detail
+
+
+# ----------------------------------------------------------------------
+# HTTP server
+# ----------------------------------------------------------------------
+ROUTER = None  # set in main
+
+
+class Handler(BaseHTTPRequestHandler):
+    protocol_version = "HTTP/1.1"
+
+    def log_message(self, fmt, *args):
+        LOG.info("%s %s", self.address_string(), fmt % args)
+
+    def _send(self, code, body, ctype="application/json", extra=None):
+        data = body if isinstance(body, bytes) else json.dumps(body).encode("utf-8")
+        self.send_response(code)
+        self.send_header("Content-Type", ctype)
+        self.send_header("Content-Length", str(len(data)))
+        for k, v in (extra or {}).items():
+            self.send_header(k, v)
+        self.end_headers()
+        self.wfile.write(data)
+
+    def do_GET(self):
+        if self.path == "/healthz":
+            snap = {n: ROUTER.reg.get(n).snapshot() for n in ROUTER.backends}
+            self._send(200, {"router": "up", "backends": snap})
+        elif self.path == "/v1/models":
+            self._send(200, {"object": "list", "data": ROUTER.catalogs.merged()})
+        elif self.path == "/":
+            self._send(200, {"service": "mega-failover-router", "endpoints":
+                             ["/healthz", "/v1/models", "/v1/chat/completions", "/v1/messages"]})
+        else:
+            self._send(404, {"error": "not found"})
+
+    def do_POST(self):
+        if self.path not in ("/v1/chat/completions", "/v1/messages"):
+            self._send(404, {"error": "not found"})
+            return
+        try:
+            length = int(self.headers.get("Content-Length", 0))
+            payload = json.loads(self.rfile.read(length).decode("utf-8"))
+        except (ValueError, OSError):
+            self._send(400, {"error": "invalid JSON body"})
+            return
+        anthropic_endpoint = self.path == "/v1/messages"
+        oai_payload = anthropic_to_oai_payload(payload) if anthropic_endpoint else payload
+        stream = bool(oai_payload.get("stream"))
+        t0 = time.perf_counter()
+        try:
+            resp, name, mid, latency = ROUTER.route(oai_payload)
+        except RouteError as e:
+            self._send(e.code, {"error": {"message": e.detail[:1500], "type": "router_error"}})
+            return
+        backend = ROUTER.backends[name]
+        extra = {"X-Router-Backend": name, "X-Router-Model": mid}
+        try:
+            if stream:
+                self.send_response(200)
+                self.send_header("Content-Type", "text/event-stream")
+                self.send_header("Cache-Control", "no-cache")
+                self.send_header("Connection", "close")
+                for k, v in extra.items():
+                    self.send_header(k, v)
+                self.end_headers()
+                if anthropic_endpoint:
+                    gen = oai_sse_to_anthropic(resp, mid) if backend.fmt == "openai" \
+                        else _raw_sse(resp)
+                else:
+                    gen = anthropic_sse_to_oai(resp, mid) if backend.fmt == "anthropic" \
+                        else _raw_sse(resp)
+                for piece in gen:
+                    self.wfile.write(piece.encode("utf-8") if isinstance(piece, str) else piece)
+                    self.wfile.flush()
+                self.close_connection = True
+            else:
+                body = json.loads(resp.read().decode("utf-8", "replace"))
+                if anthropic_endpoint:
+                    out = body if backend.fmt == "anthropic" else oai_to_anthropic_response(body)
+                else:
+                    out = anthropic_to_oai(body, mid) if backend.fmt == "anthropic" else body
+                self._send(200, out, extra=extra)
+            log_trace(layer="router", model_id=mid, status_code=200,
+                      latency_ms=(time.perf_counter() - t0) * 1000)
+        except Exception as e:
+            ROUTER.reg.record_failure(name)
+            LOG.warning("stream/response error on %s: %s", name, type(e).__name__)
+            try:
+                self.close_connection = True
+            except Exception:
+                pass
+
+
+def _raw_sse(resp):
+    for line in resp:
+        yield line
+
+
+# ----------------------------------------------------------------------
+# Main
+# ----------------------------------------------------------------------
+def main():
+    ap = argparse.ArgumentParser(description="Mega failover router (loopback only)")
+    ap.add_argument("--port", type=int, default=8090)
+    ap.add_argument("--host", default="127.0.0.1")
+    ap.add_argument("--gemini-url", default="http://127.0.0.1:8001/v1")
+    ap.add_argument("--fcc-url", default="http://127.0.0.1:8082/v1")
+    ap.add_argument("--kilo-url", default="https://api.kilo.ai/api/gateway/v1")
+    ap.add_argument("--ollama-url", default="http://127.0.0.1:11434/v1")
+    ap.add_argument("--ollama-model", default=FALLBACK_MODEL["ollama"])
+    ap.add_argument("--no-fcc", action="store_true")
+    ap.add_argument("--no-kilo", action="store_true")
+    ap.add_argument("--no-ollama", action="store_true")
+    args = ap.parse_args()
+
+    if args.ollama_model:
+        FALLBACK_MODEL["ollama"] = args.ollama_model
+
+    if args.host not in ("127.0.0.1", "localhost", "::1"):
+        print("REFUSED: router must bind loopback only", file=sys.stderr)
+        return 2
+
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s %(levelname)s %(message)s",
+        handlers=[logging.StreamHandler(sys.stdout),
+                  logging.FileHandler(Path(__file__).parent / "router.log", encoding="utf-8")],
+    )
+
+    backends = {"gemini": Backend("gemini", args.gemini_url, "openai", timeout=180)}
+    if not args.no_fcc:
+        backends["fcc"] = Backend("fcc", args.fcc_url, "anthropic", timeout=120,
+                                  token_file=Path(os.path.expanduser("~")) / ".fcc" / ".env",
+                                  token_key="ANTHROPIC_AUTH_TOKEN")
+    if not args.no_kilo:
+        backends["kilo"] = Backend("kilo", args.kilo_url, "openai", timeout=120)
+    if not args.no_ollama:
+        backends["ollama"] = Backend("ollama", args.ollama_url, "openai", timeout=180)
+
+    reg = HealthRegistry()
+    for name, b in backends.items():
+        reg.register(name, b.base_url, probe_headers=b.probe_headers)
+
+    catalogs = Catalogs(backends)
+    catalogs.refresh()
+
+    global ROUTER
+    ROUTER = Router(backends, reg, catalogs)
+
+    def refresher():
+        while True:
+            time.sleep(120)
+            try:
+                catalogs.refresh()
+            except Exception:
+                pass
+
+    threading.Thread(target=refresher, daemon=True).start()
+
+    srv = ThreadingHTTPServer((args.host, args.port), Handler)
+    srv.daemon_threads = True
+    LOG.info("router listening on %s:%d | backends: %s", args.host, args.port, ", ".join(backends))
+    try:
+        srv.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

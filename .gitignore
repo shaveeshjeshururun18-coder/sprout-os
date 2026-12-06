@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+*.log
+*.bak
+.env
+.env.*
+docs/discovery/receipts/backups/
+node_modules/
+.DS_Store

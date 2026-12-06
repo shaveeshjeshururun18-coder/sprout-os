@@ -1,0 +1,17 @@
+{
+  "receipt_id": "20261206T045820Z-mcp-21st",
+  "timestamp": "20261206T045820Z",
+  "receipt_path": "D:\\chikkom\\docs\\discovery\\receipts\\20261206T045820Z-mcp-21st.json",
+  "canonical_id": "mcp/21st",
+  "action": "enable_remote_mcp",
+  "source_url": "https://21st.dev/api/mcp",
+  "installed_paths": [],
+  "backups": {
+    "C:\\Users\\HP\\.gemini\\config\\mcp_config.json": "D:\\chikkom\\docs\\discovery\\receipts\\backups\\20261206T045820Z-mcp-21st\\0_mcp_config.json.bak"
+  },
+  "checks_passed": [
+    "https_remote_only",
+    "zero_stdio_ram"
+  ],
+  "status": "grafted"
+}
