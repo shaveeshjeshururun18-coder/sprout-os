@@ -1,0 +1,22 @@
+{
+  "receipt_id": "20261206T171608Z-jina-reader-markdown",
+  "timestamp": "20261206T171608Z",
+  "receipt_path": "docs/discovery/receipts/20261206T171608Z-jina-reader-markdown.json",
+  "canonical_id": "github.com/jina-ai/reader",
+  "action": "graft_skill",
+  "source_url": "https://github.com/jina-ai/reader",
+  "installed_paths": [
+    "docs/discovery/skills/jina-reader-markdown/SKILL.md",
+    "~/.gemini/config/skills/jina-reader-markdown"
+  ],
+  "backups": {},
+  "checks_passed": [
+    "validate_skill_tree",
+    "yaml_frontmatter",
+    "sprout_namespace_lock",
+    "prompt_injection_scan",
+    "pinned_commit:a9c8d46c1e4f"
+  ],
+  "pinned_commit_sha": "a9c8d46c1e4f8a2f4a4fe19e0f154c115d2aa974",
+  "status": "grafted"
+}

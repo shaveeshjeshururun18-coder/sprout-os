@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-sans: 'Public Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #f8fafc;
+    color: #0f172a;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes sproutDrawPath {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0.25;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes sproutLeafBloom {
+  0% {
+    transform: scale(0.35);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes sproutCanopyBreathe {
+  0%,
+  100% {
+    transform: rotate(-1.35deg);
+  }
+  50% {
+    transform: rotate(1.35deg);
+  }
+}
+
+@keyframes sproutSelectedRing {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 0.25;
+  }
+}
+
+.sprout-path-grow {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: sproutDrawPath 850ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.sprout-twig-grow {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: sproutDrawPath 620ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.sprout-leaf-bloom {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sproutLeafBloom 540ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.sprout-leaf-sway {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sproutCanopyBreathe 5.6s ease-in-out infinite;
+}
+
+.sprout-selected-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sproutSelectedRing 2.2s ease-in-out infinite;
+}
+
+.sprout-motion-paused .sprout-leaf-sway,
+.sprout-motion-paused .sprout-selected-pulse {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sprout-path-grow,
+  .sprout-twig-grow,
+  .sprout-leaf-bloom,
+  .sprout-leaf-sway,
+  .sprout-selected-pulse {
+    animation: none !important;
+  }
+}
+

@@ -1,0 +1,9 @@
+{
+  "intervalHours": 24,
+  "lastSyncedAt": "2026-12-06T17:36:40Z",
+  "nextSyncAt": "2026-12-07T17:36:40Z",
+  "lastTrigger": "manual",
+  "lastStatus": "ok",
+  "lastSummary": "Refreshed 18 repos, 20 web items, 8 AI models (5 saved).",
+  "inFlight": false
+}

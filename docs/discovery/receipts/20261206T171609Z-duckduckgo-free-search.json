@@ -1,0 +1,22 @@
+{
+  "receipt_id": "20261206T171609Z-duckduckgo-free-search",
+  "timestamp": "20261206T171609Z",
+  "receipt_path": "docs/discovery/receipts/20261206T171609Z-duckduckgo-free-search.json",
+  "canonical_id": "github.com/nickclyde/duckduckgo-mcp-server",
+  "action": "graft_skill",
+  "source_url": "https://github.com/nickclyde/duckduckgo-mcp-server",
+  "installed_paths": [
+    "docs/discovery/skills/duckduckgo-free-search/SKILL.md",
+    "~/.gemini/config/skills/duckduckgo-free-search"
+  ],
+  "backups": {},
+  "checks_passed": [
+    "validate_skill_tree",
+    "yaml_frontmatter",
+    "sprout_namespace_lock",
+    "prompt_injection_scan",
+    "pinned_commit:8182af3f2295"
+  ],
+  "pinned_commit_sha": "8182af3f2295017ca90527a924f48147fbf18d5b",
+  "status": "grafted"
+}

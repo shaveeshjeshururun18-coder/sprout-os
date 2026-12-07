@@ -1,0 +1,22 @@
+{
+  "receipt_id": "20261206T173640Z-ccg-workflow",
+  "timestamp": "20261206T173640Z",
+  "receipt_path": "docs/discovery/receipts/20261206T173640Z-ccg-workflow.json",
+  "canonical_id": "github.com/fengshao1227/ccg-workflow",
+  "action": "graft_skill",
+  "source_url": "https://github.com/fengshao1227/ccg-workflow",
+  "installed_paths": [
+    "docs/discovery/skills/ccg-workflow/SKILL.md",
+    "~/.gemini/config/skills/ccg-workflow"
+  ],
+  "backups": {},
+  "checks_passed": [
+    "validate_skill_tree",
+    "yaml_frontmatter",
+    "sprout_namespace_lock",
+    "prompt_injection_scan",
+    "pinned_commit:310c23c87896"
+  ],
+  "pinned_commit_sha": "310c23c878966a8f4ab6163d2a03883e1c0e0185",
+  "status": "grafted"
+}

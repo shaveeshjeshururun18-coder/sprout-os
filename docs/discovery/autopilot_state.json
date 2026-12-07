@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "enabled": false,
+  "phase": "INITIAL_BOOM",
+  "tickIntervalMinutes": 15,
+  "boomIntervalMinutes": 3,
+  "minFreeRamGb": 0.45,
+  "running": false,
+  "consecutiveFailures": 0,
+  "backoffUntil": null,
+  "lastTickAt": "2026-12-06T17:19:22Z",
+  "nextTickAt": "2026-12-06T17:22:22Z",
+  "boomCompletedAt": null,
+  "boomTotalJobs": 21,
+  "boomCompletedJobs": 2,
+  "initialBoomQueue": [
+    {
+      "id": "boom-yt-2",
+      "kind": "youtube_channel_batch",
+      "label": "Backfill YouTube Creator Radar batch 2 (4 channels)",
+      "params": {
+        "channelIds": [
+          "UC2WmuBuFq6gL08QYG-JjXKw",
+          "UC55ODQSvARtgSyc8ThfiepQ",
+          "UCawZsQWqfGSbCI5yjkdVkTA",
+          "UCrXSVX9a1mj8l0CMLwKgMVw"
+        ]
+      }
+    },
+    {
+      "id": "boom-yt-3",
+      "kind": "youtube_channel_batch",
+      "label": "Backfill YouTube Creator Radar batch 3 (4 channels)",
+      "params": {
+        "channelIds": [
+          "UCn8ujwUInbJkBhffxqAPBVQ",
+          "UCHaF9kM2wn8C3CLRwLkC2GQ",
+          "UCNJ1Ymd5yFuUPtn21xtRbbw",
+          "UCsBjURrPoezykLs9EqgamOA"
+        ]
+      }
+    },
+    {
+      "id": "boom-yt-4",
+      "kind": "youtube_channel_batch",
+      "label": "Backfill YouTube Creator Radar batch 4 (4 channels)",
+      "params": {
+        "channelIds": [
+          "UCr0177QLvGFFgiRDM5DmJLQ",
+          "UCFR0Wg4hXHHg-HnOoApNoIg",
+          "UCFbgoMcZtvdNAj_6QTlx6pw",
+          "UCUwRLyShEJPUclVmfzqb-Ug"
+        ]
+      }
+    },
+    {
+      "id": "boom-yt-5",
+      "kind": "youtube_channel_batch",
+      "label": "Backfill YouTube Creator Radar batch 5 (4 channels)",
+      "params": {
+        "channelIds": [
+          "UCeVDShTc5NjpZJjH9egKo_g",
+          "UCXscWHHuyZhwjR1yl5UpTjg",
+          "UCL3X1SYwnz24KhgN_-neaUQ",
+          "UC4edK_jN3TjxcR1JIKIVRMQ"
+        ]
+      }
+    },
+    {
+      "id": "boom-gem-low-ram-models",
+      "kind": "hidden_gem_pack",
+      "label": "Hunt Hidden-Gem pack: low-ram-models",
+      "params": {
+        "packId": "low-ram-models"
+      }
+    },
+    {
+      "id": "boom-gem-hidden-agent-mcps",
+      "kind": "hidden_gem_pack",
+      "label": "Hunt Hidden-Gem pack: hidden-agent-mcps",
+      "params": {
+        "packId": "hidden-agent-mcps"
+      }
+    },
+    {
+      "id": "boom-gem-free-apis-research",
+      "kind": "hidden_gem_pack",
+      "label": "Hunt Hidden-Gem pack: free-apis-research",
+      "params": {
+        "packId": "free-apis-research"
+      }
+    },
+    {
+      "id": "boom-gem-token-savers-context",
+      "kind": "hidden_gem_pack",
+      "label": "Hunt Hidden-Gem pack: token-savers-context",
+      "params": {
+        "packId": "token-savers-context"
+      }
+    },
+    {
+      "id": "boom-gem-browser-automation-workflows",
+      "kind": "hidden_gem_pack",
+      "label": "Hunt Hidden-Gem pack: browser-automation-workflows",
+      "params": {
+        "packId": "browser-automation-workflows"
+      }
+    },
+    {
+      "id": "boom-cat-0",
+      "kind": "reverify_existing_catalogue",
+      "label": "Re-verify pre-existing Catalogue repos (1-10) via ETag",
+      "params": {
+        "catalogueOffset": 0,
+        "catalogueLimit": 10
+      }
+    },
+    {
+      "id": "boom-cat-10",
+      "kind": "reverify_existing_catalogue",
+      "label": "Re-verify pre-existing Catalogue repos (11-20) via ETag",
+      "params": {
+        "catalogueOffset": 10,
+        "catalogueLimit": 10
+      }
+    },
+    {
+      "id": "boom-cat-20",
+      "kind": "reverify_existing_catalogue",
+      "label": "Re-verify pre-existing Catalogue repos (21-30) via ETag",
+      "params": {
+        "catalogueOffset": 20,
+        "catalogueLimit": 10
+      }
+    },
+    {
+      "id": "boom-cat-30",
+      "kind": "reverify_existing_catalogue",
+      "label": "Re-verify pre-existing Catalogue repos (31-40) via ETag",
+      "params": {
+        "catalogueOffset": 30,
+        "catalogueLimit": 10
+      }
+    },
+    {
+      "id": "boom-cat-40",
+      "kind": "reverify_existing_catalogue",
+      "label": "Re-verify pre-existing Catalogue repos (41-50) via ETag",
+      "params": {
+        "catalogueOffset": 40,
+        "catalogueLimit": 10
+      }
+    },
+    {
+      "id": "boom-cat-50",
+      "kind": "reverify_existing_catalogue",
+      "label": "Re-verify pre-existing Catalogue repos (51-60) via ETag",
+      "params": {
+        "catalogueOffset": 50,
+        "catalogueLimit": 10
+      }
+    },
+    {
+      "id": "boom-cat-60",
+      "kind": "reverify_existing_catalogue",
+      "label": "Re-verify pre-existing Catalogue repos (61-70) via ETag",
+      "params": {
+        "catalogueOffset": 60,
+        "catalogueLimit": 10
+      }
+    },
+    {
+      "id": "boom-cat-70",
+      "kind": "reverify_existing_catalogue",
+      "label": "Re-verify pre-existing Catalogue repos (71-80) via ETag",
+      "params": {
+        "catalogueOffset": 70,
+        "catalogueLimit": 10
+      }
+    },
+    {
+      "id": "boom-cat-80",
+      "kind": "reverify_existing_catalogue",
+      "label": "Re-verify pre-existing Catalogue repos (81-88) via ETag",
+      "params": {
+        "catalogueOffset": 80,
+        "catalogueLimit": 10
+      }
+    },
+    {
+      "id": "boom-web-models",
+      "kind": "web_models_registry",
+      "label": "Sweep Hacker News, Dev.to, Hugging Face Models & Official MCP Registry",
+      "params": {}
+    }
+  ],
+  "trickleCursor": 0,
+  "dynamicQueryCursor": 2,
+  "customHuntQueries": [],
+  "totals": {
+    "ticksRun": 2,
+    "reposSaved": 45,
+    "videosArchived": 34,
+    "watchlistAdded": 7,
+    "grafted": 17,
+    "etag304Hits": 1
+  },
+  "history": [
+    {
+      "tickId": "tick-1796577526862",
+      "startedAt": "2026-12-06T17:18:46Z",
+      "finishedAt": "2026-12-06T17:19:22Z",
+      "durationMs": 35328,
+      "phase": "INITIAL_BOOM",
+      "jobKind": "youtube_channel_batch",
+      "jobLabel": "Backfill YouTube Creator Radar batch 1 (4 channels)",
+      "status": "ok",
+      "summary": "Swept 4 YouTube channel(s): archived 34 quality videos/Shorts, saved 37 repos & 7 watchlist leads.",
+      "reposSaved": 37,
+      "videosArchived": 34,
+      "watchlistAdded": 7,
+      "grafted": 10,
+      "etag304Hits": 1
+    },
+    {
+      "tickId": "tick-1796577367423",
+      "startedAt": "2026-12-06T17:16:07Z",
+      "finishedAt": "2026-12-06T17:16:10Z",
+      "durationMs": 3208,
+      "phase": "INITIAL_BOOM",
+      "jobKind": "free_research_addons",
+      "jobLabel": "Install Free Research, YouTube & Free LLM API Addons Pack",
+      "status": "ok",
+      "summary": "Installed 8 zero-key Free Research/YouTube/Free-LLM addons; auto-grafted 7.",
+      "reposSaved": 8,
+      "videosArchived": 0,
+      "watchlistAdded": 0,
+      "grafted": 7,
+      "etag304Hits": 0
+    }
+  ]
+}

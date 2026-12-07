@@ -1,0 +1,29 @@
+{
+  "receipt_id": "20261206T171610Z-mcp-you-search-free",
+  "timestamp": "20261206T171610Z",
+  "receipt_path": "docs/discovery/receipts/20261206T171610Z-mcp-you-search-free.json",
+  "canonical_id": "github.com/youdotcom-oss/mcp",
+  "action": "enable_remote_mcp",
+  "source_url": "https://api.you.com/mcp?profile=free",
+  "installed_paths": [
+    "docs/discovery/mcp_config.json"
+  ],
+  "backups": {},
+  "checks_passed": [
+    "https_remote_only",
+    "zero_stdio_ram",
+    "mcp_2026_07_28_probe",
+    "tool_sha256_pinned"
+  ],
+  "tools_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "tool_hashes": {},
+  "mcp_probe": {
+    "protocol_version": "2026-07-28",
+    "ttl_ms": 300000,
+    "cache_scope": "tool-catalog",
+    "audited_at": "2026-12-06T17:16:09Z",
+    "lock_status": "probe_unverified",
+    "probe_note": "Reachable HTTPS endpoint; no public tools/list returned without auth."
+  },
+  "status": "grafted"
+}

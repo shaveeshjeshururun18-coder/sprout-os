@@ -1,0 +1,523 @@
+# Sprout-OS All-Time Usable Knowledge & Profitable Asset Vault (History → 2026)
+
+- **Updated**: 2026-12-06T17:32:09Z
+- **Total Extracted Usable Assets**: 252 (2 active in profitable project stack)
+- **Era Breakdown**: Foundations (≤2021): 10 · Modern Wave (2022–2024): 14 · Current (2025–Now): 228
+
+## Active Profitable Project Stack
+
+- **[DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via RL (PDF)](https://arxiv.org/abs/2501.12948)** ([PDF](https://arxiv.org/pdf/2501.12948.pdf)) — PDF / Paper · Zero-Cost Local AI · Score 92/100 · Commercial-Safe
+- **[Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (RAG PDF)](https://arxiv.org/abs/2005.11401)** ([PDF](https://arxiv.org/pdf/2005.11401.pdf)) — PDF / Paper · AI Agent & MCP Engine · Score 82/100 · Open-Access-Doc
+
+## Current Era (2025–Now) (228)
+
+- [DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via RL (PDF)](https://arxiv.org/abs/2501.12948) · [Direct PDF](https://arxiv.org/pdf/2501.12948.pdf) — `PDF / Paper` · **Zero-Cost Local AI** · Score `92` · MIT (2025)
+  - *Profitable Value*: MIT-licensed reasoning weights and distillation blueprint showing how tiny 1.5B–7B local models achieve strong reasoning.
+- [fastapi/fastapi (105,294★)](https://github.com/fastapi/fastapi) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `99` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source automation_workflows component ready for commercial projects.
+- [public-apis/public-apis (503,275★)](https://github.com/public-apis/public-apis) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `99` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source agent_harness component ready for commercial projects.
+- [hoppscotch/hoppscotch (81,054★)](https://github.com/hoppscotch/hoppscotch) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `99` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source automation_workflows component ready for commercial projects.
+- [nestjs/nest (77,334★)](https://github.com/nestjs/nest) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `99` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source agent_harness component ready for commercial projects.
+- [usememos/memos (64,918★)](https://github.com/usememos/memos) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `99` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source agent_harness component ready for commercial projects.
+- [jeecgboot/JeecgBoot (48,746★)](https://github.com/jeecgboot/JeecgBoot) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `99` · Apache-2.0 (2026)
+  - *Profitable Value*: Permissive Apache-2.0 open-source docs_web component ready for commercial projects.
+- [streamlit/streamlit (46,654★)](https://github.com/streamlit/streamlit) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `99` · Apache-2.0 (2026)
+  - *Profitable Value*: Permissive Apache-2.0 open-source agent_harness component ready for commercial projects.
+- [langchain-ai/langchain (150,447★)](https://github.com/langchain-ai/langchain) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `99` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source code_intel component ready for commercial projects.
+- [harry0703/MoneyPrinterTurbo (147,949★)](https://github.com/harry0703/MoneyPrinterTurbo) — `GitHub Repo` · **Workflow & Automation** · Score `99` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source docs_web component ready for commercial projects.
+- [1jehuang/jcode](https://github.com/1jehuang/jcode) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `96` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source agent_harness component ready for commercial projects.
+- [off-grid-ai/OGAM](https://github.com/off-grid-ai/OGAM) — `GitHub Repo` · **Zero-Cost Local AI** · Score `96` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source models_router component ready for commercial projects.
+- [opensetlabs/openset-llm](https://github.com/opensetlabs/openset-llm) — `GitHub Repo` · **Zero-Cost Local AI** · Score `96` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source models_router component ready for commercial projects.
+- [huggingface/transformers (169,692★)](https://github.com/huggingface/transformers) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `96` · Apache-2.0 (2026)
+  - *Profitable Value*: Permissive Apache-2.0 open-source models_router component ready for commercial projects.
+- [d2l-ai/d2l-zh (82,926★)](https://github.com/d2l-ai/d2l-zh) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `96` · Apache-2.0 (2026)
+  - *Profitable Value*: Permissive Apache-2.0 open-source agent_harness component ready for commercial projects.
+- [sharkdp/bat (61,823★)](https://github.com/sharkdp/bat) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `96` · Apache-2.0 (2026)
+  - *Profitable Value*: Permissive Apache-2.0 open-source automation_workflows component ready for commercial projects.
+- [ollama/ollama (189,361★)](https://github.com/ollama/ollama) — `GitHub Repo` · **Zero-Cost Local AI** · Score `94` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source models_router component ready for commercial projects.
+- [langflow-ai/langflow (157,126★)](https://github.com/langflow-ai/langflow) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `94` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source agent_harness component ready for commercial projects.
+- [HKUDS/CLI-Anything](https://github.com/HKUDS/CLI-Anything) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `92` · Apache-2.0 (2026)
+  - *Profitable Value*: Permissive Apache-2.0 open-source docs_web component ready for commercial projects.
+- [decolua/9router](https://github.com/decolua/9router) — `GitHub Repo` · **Zero-Cost Local AI** · Score `92` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source models_router component ready for commercial projects.
+- [PrefectHQ/fastmcp](https://github.com/PrefectHQ/fastmcp) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `92` · Apache-2.0 (2026)
+  - *Profitable Value*: Permissive Apache-2.0 open-source agent_harness component ready for commercial projects.
+- [microsoft/playwright-mcp](https://github.com/microsoft/playwright-mcp) — `GitHub Repo` · **Scraping & Lead Gen** · Score `92` · Apache-2.0 (2026)
+  - *Profitable Value*: Permissive Apache-2.0 open-source docs_web component ready for commercial projects.
+- [davidhdev/react-bits](https://github.com/davidhdev/react-bits) — `GitHub Repo` · **SaaS Core & Boilerplate** · Score `92` · MIT+CommonsClause (2026)
+  - *Profitable Value*: Permissive MIT+CommonsClause open-source ui_frontend component ready for commercial projects.
+- [kodelyx/free-gemini-api (:8001)](https://github.com/kodelyx/free-gemini-api) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `92` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source models_router component ready for commercial projects.
+- [agy-memory + context-dock + agent-dock + mission-control](https://github.com/gjellerup1857/antigravity-context-dock) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `92` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source code_intel component ready for commercial projects.
+- [context7 MCP (On-Demand Preset: ui-21st)](https://github.com/upstash/context7) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `92` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source code_intel component ready for commercial projects.
+- [RuFlow Swarm MCP (On-Demand Preset: swarm-ruflo)](https://github.com/ruvnet/claude-flow) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `92` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source cloud_swarm component ready for commercial projects.
+- [Serena Code Agent MCP (On-Demand)](https://github.com/oraios/serena) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `92` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source code_intel component ready for commercial projects.
+- [n8n-io/nod (Electron + WSL Personal Agent)](https://github.com/n8n-io/nod) — `GitHub Repo` · **Workflow & Automation** · Score `92` · Apache-2.0 (2026)
+  - *Profitable Value*: Permissive Apache-2.0 open-source automation_workflows component ready for commercial projects.
+- [affaan-m/ECC](https://github.com/affaan-m/ECC) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `92` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source docs_web component ready for commercial projects.
+- [kajisho5/ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `92` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source docs_web component ready for commercial projects.
+- [maximhq/bifrost](https://github.com/maximhq/bifrost) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `92` · Apache-2.0 (2026)
+  - *Profitable Value*: Permissive Apache-2.0 open-source docs_web component ready for commercial projects.
+- [hashgraph-online/hol-guard](https://github.com/hashgraph-online/hol-guard) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `92` · Apache-2.0 (2026)
+  - *Profitable Value*: Permissive Apache-2.0 open-source docs_web component ready for commercial projects.
+- [tadata-org/fastapi_mcp](https://github.com/tadata-org/fastapi_mcp) — `GitHub Repo` · **SaaS Core & Boilerplate** · Score `92` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source docs_web component ready for commercial projects.
+- [skyhook-io/radar](https://github.com/skyhook-io/radar) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `92` · Apache-2.0 (2026)
+  - *Profitable Value*: Permissive Apache-2.0 open-source docs_web component ready for commercial projects.
+- [modelcontextprotocol/python-sdk](https://github.com/modelcontextprotocol/python-sdk) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `92` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source docs_web component ready for commercial projects.
+- [ZSeven-W/openpencil](https://github.com/ZSeven-W/openpencil) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `92` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source docs_web component ready for commercial projects.
+- [microsoft/mcp-for-beginners](https://github.com/microsoft/mcp-for-beginners) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `92` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source docs_web component ready for commercial projects.
+- [aipoch/open-science](https://github.com/aipoch/open-science) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `92` · Apache-2.0 (2026)
+  - *Profitable Value*: Permissive Apache-2.0 open-source docs_web component ready for commercial projects.
+- [DidroAI/sap-ui-mcp](https://github.com/DidroAI/sap-ui-mcp) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `92` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source docs_web component ready for commercial projects.
+- [mimmo-the-root/UEFN-dream-bot-team](https://github.com/mimmo-the-root/UEFN-dream-bot-team) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `92` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source docs_web component ready for commercial projects.
+- [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `92` · Apache-2.0 (2026)
+  - *Profitable Value*: Permissive Apache-2.0 open-source docs_web component ready for commercial projects.
+- [hangwin/mcp-chrome](https://github.com/hangwin/mcp-chrome) — `GitHub Repo` · **Workflow & Automation** · Score `92` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source docs_web component ready for commercial projects.
+- [Cotal-AI/Cotal](https://github.com/Cotal-AI/Cotal) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `92` · Apache-2.0 (2026)
+  - *Profitable Value*: Permissive Apache-2.0 open-source docs_web component ready for commercial projects.
+- [nexu-io/openmotion](https://github.com/nexu-io/openmotion) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `92` · Apache-2.0 (2026)
+  - *Profitable Value*: Permissive Apache-2.0 open-source docs_web component ready for commercial projects.
+- [PrismorSec/prismor](https://github.com/PrismorSec/prismor) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `92` · Apache-2.0 (2026)
+  - *Profitable Value*: Permissive Apache-2.0 open-source docs_web component ready for commercial projects.
+- [kstevica/captain-claw](https://github.com/kstevica/captain-claw) — `GitHub Repo` · **Workflow & Automation** · Score `92` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source docs_web component ready for commercial projects.
+- [svetlovtech/capsa](https://github.com/svetlovtech/capsa) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `92` · Apache-2.0 (2026)
+  - *Profitable Value*: Permissive Apache-2.0 open-source docs_web component ready for commercial projects.
+- [allenjoseph05/pithio](https://github.com/allenjoseph05/pithio) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `92` · Apache-2.0 (2026)
+  - *Profitable Value*: Permissive Apache-2.0 open-source docs_web component ready for commercial projects.
+- [nexu-io/opengame](https://github.com/nexu-io/opengame) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `92` · Apache-2.0 (2026)
+  - *Profitable Value*: Permissive Apache-2.0 open-source docs_web component ready for commercial projects.
+- [use-agent-os/agent-os](https://github.com/use-agent-os/agent-os) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `92` · Apache-2.0 (2026)
+  - *Profitable Value*: Permissive Apache-2.0 open-source docs_web component ready for commercial projects.
+- [IHUI-INF-AI/IHUI-AI](https://github.com/IHUI-INF-AI/IHUI-AI) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `92` · Apache-2.0 (2026)
+  - *Profitable Value*: Permissive Apache-2.0 open-source docs_web component ready for commercial projects.
+- [joykirat18/Tmin](https://github.com/joykirat18/Tmin) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `92` · Apache-2.0 (2026)
+  - *Profitable Value*: Permissive Apache-2.0 open-source agent_harness component ready for commercial projects.
+- [mudler/LocalAI](https://github.com/mudler/LocalAI) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `92` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source docs_web component ready for commercial projects.
+- [blazickjp/arxiv-mcp-server](https://github.com/blazickjp/arxiv-mcp-server) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `92` · Apache-2.0 (2026)
+  - *Profitable Value*: Permissive Apache-2.0 open-source docs_web component ready for commercial projects.
+- [thetahealth/mirobody](https://github.com/thetahealth/mirobody) — `GitHub Repo` · **Zero-Cost Local AI** · Score `92` · Apache-2.0 (2026)
+  - *Profitable Value*: Permissive Apache-2.0 open-source docs_web component ready for commercial projects.
+- [zhitongblog/solomd](https://github.com/zhitongblog/solomd) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `92` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source docs_web component ready for commercial projects.
+- [Helldez/BigMoeOnEdge](https://github.com/Helldez/BigMoeOnEdge) — `GitHub Repo` · **Zero-Cost Local AI** · Score `92` · Apache-2.0 (2026)
+  - *Profitable Value*: Permissive Apache-2.0 open-source models_router component ready for commercial projects.
+- [open-free-llm-api/awesome-freellm-apis](https://github.com/open-free-llm-api/awesome-freellm-apis) — `Awesome List` · **AI Agent & MCP Engine** · Score `92` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source models_router component ready for commercial projects.
+- [nejib1/Free-LLM](https://github.com/nejib1/Free-LLM) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `92` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source models_router component ready for commercial projects.
+- [nickclyde/duckduckgo-mcp-server](https://github.com/nickclyde/duckduckgo-mcp-server) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `92` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source docs component ready for commercial projects.
+- [jkawamoto/mcp-youtube-transcript](https://github.com/jkawamoto/mcp-youtube-transcript) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `92` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source docs component ready for commercial projects.
+- [youdotcom-oss/mcp (Free Profile)](https://github.com/youdotcom-oss/mcp) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `92` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source docs component ready for commercial projects.
+- [Jakeschincariol/instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `92` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source code_intel component ready for commercial projects.
+- [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `92` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source automation_workflows component ready for commercial projects.
+- [finiteloop/truss](https://github.com/finiteloop/truss) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `92` · Apache-2.0 (2026)
+  - *Profitable Value*: Permissive Apache-2.0 open-source agent_harness component ready for commercial projects.
+- [actualbudget/actual](https://github.com/actualbudget/actual) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `92` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source agent_harness component ready for commercial projects.
+- [syncthing/syncthing](https://github.com/syncthing/syncthing) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `92` · MPL-2.0 (2026)
+  - *Profitable Value*: Permissive MPL-2.0 open-source agent_harness component ready for commercial projects.
+- [DannyMac180/skills](https://github.com/DannyMac180/skills) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `92` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source agent_harness component ready for commercial projects.
+- [coleam00/Archon](https://github.com/coleam00/Archon) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `92` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source automation_workflows component ready for commercial projects.
+- [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `92` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source agent_harness component ready for commercial projects.
+- [coleam00/skills](https://github.com/coleam00/skills) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `92` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source agent_harness component ready for commercial projects.
+- [disler/pi-durable-news-agent](https://github.com/disler/pi-durable-news-agent) — `GitHub Repo` · **Workflow & Automation** · Score `92` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source agent_harness component ready for commercial projects.
+- [disler/durable-pi](https://github.com/disler/durable-pi) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `92` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source agent_harness component ready for commercial projects.
+- [disler/ten-levels-of-jev](https://github.com/disler/ten-levels-of-jev) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `92` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source agent_harness component ready for commercial projects.
+- [disler/self-compact-pi-agent](https://github.com/disler/self-compact-pi-agent) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `92` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source agent_harness component ready for commercial projects.
+- [10 More GitHub Repos That Will Kill Your Monthly Subscriptions](https://www.youtube.com/watch?v=v2reMsnWyLk) — `YouTube Video` · **AI Agent & MCP Engine** · Score `90` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Practical video walkthrough linking 10 usable GitHub repo(s).
+- [A Chinese GPU Is Coming for Your Local AI (64GB)](https://www.youtube.com/watch?v=LrN0Hxq9M6U) — `YouTube Video` · **AI Agent & MCP Engine** · Score `90` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Practical video walkthrough linking 3 usable GitHub repo(s).
+- [](https://www.youtube.com/shorts/GLBs7uo85Dk) — `YouTube Short` · **Zero-Cost Local AI** · Score `90` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Practical Short walkthrough linking 7 usable GitHub repo(s).
+- [INK-Q/agy-fast](https://github.com/INK-Q/agy-fast) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `89` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source code_intel component ready for commercial projects.
+- [firecracker-microvm/firecracker](https://github.com/firecracker-microvm/firecracker) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `89` · Apache-2.0 (2026)
+  - *Profitable Value*: Permissive Apache-2.0 open-source agent_harness component ready for commercial projects.
+- [MiniMax M4 Just Cut AI's Memory Bill by 4x](https://www.youtube.com/watch?v=VnI0sz7v7QU) — `YouTube Video` · **AI Agent & MCP Engine** · Score `88` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Practical video walkthrough linking 2 usable GitHub repo(s).
+- [11 More Tiny Coding Agent Fixes With A Stupid Amount Of Payoff (Learn These Now)](https://www.youtube.com/watch?v=hMEQ4rdaOLw) — `YouTube Video` · **AI Agent & MCP Engine** · Score `88` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Practical video walkthrough linking 1 usable GitHub repo(s).
+- [API Anything (CLI)](https://github.com/api-anything) — `Official Doc / Guide` · **Foundational Blueprint & PDF** · Score `87` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source docs_web component ready for commercial projects.
+- [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `85` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source docs_web component ready for commercial projects.
+- [DayuanJiang/next-ai-draw-io](https://github.com/DayuanJiang/next-ai-draw-io) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `85` · Apache-2.0 (2026)
+  - *Profitable Value*: Permissive Apache-2.0 open-source ui_frontend component ready for commercial projects.
+- [WhiteBr1ck/agy-powertools](https://github.com/WhiteBr1ck/agy-powertools) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `85` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source ui_frontend component ready for commercial projects.
+- [Domush/antigravity-plugin-context-mode](https://github.com/Domush/antigravity-plugin-context-mode) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `85` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source code_intel component ready for commercial projects.
+- [safishamsi/graphify](https://github.com/safishamsi/graphify) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `85` · Apache-2.0 (2026)
+  - *Profitable Value*: Permissive Apache-2.0 open-source code_intel component ready for commercial projects.
+- [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `85` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source ui_frontend component ready for commercial projects.
+- [Google modern-web-guidance](https://github.com/nicholasgriffintn/modern-web-guidance) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `85` · Apache-2.0 (2026)
+  - *Profitable Value*: Permissive Apache-2.0 open-source ui_frontend component ready for commercial projects.
+- [orwa-mahmoud/nightshift](https://github.com/orwa-mahmoud/nightshift) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `85` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source agent_harness component ready for commercial projects.
+- [safelatch (agy-guard)](https://github.com/safelatch-dev/safelatch) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `85` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source agent_harness component ready for commercial projects.
+- [thesysdev/openui (Cloned GenUI Kit)](https://github.com/thesysdev/openui) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `85` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source ui_frontend component ready for commercial projects.
+- [Colibri Ternary-Bonsai-2-4B / 9B (E:\colibri-models)](https://github.com/JustVugg/colibri) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `85` · Apache-2.0 (2026)
+  - *Profitable Value*: Permissive Apache-2.0 open-source models_router component ready for commercial projects.
+- [RMvdesi/obsidian-prism](https://github.com/RMvdesi/obsidian-prism) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `85` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source ui_frontend component ready for commercial projects.
+- [phai-lab/ViewNext](https://github.com/phai-lab/ViewNext) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `85` · Apache-2.0 (2026)
+  - *Profitable Value*: Permissive Apache-2.0 open-source docs_web component ready for commercial projects.
+- [PrismML-Eng/Bonsai-demo](https://github.com/PrismML-Eng/Bonsai-demo) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `85` · Apache-2.0 (2026)
+  - *Profitable Value*: Permissive Apache-2.0 open-source agent_harness component ready for commercial projects.
+- [lyogavin/airllm](https://github.com/lyogavin/airllm) — `GitHub Repo` · **Zero-Cost Local AI** · Score `85` · Apache-2.0 (2026)
+  - *Profitable Value*: Permissive Apache-2.0 open-source models_router component ready for commercial projects.
+- [jundot/omlx](https://github.com/jundot/omlx) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `85` · Apache-2.0 (2026)
+  - *Profitable Value*: Permissive Apache-2.0 open-source models_router component ready for commercial projects.
+- [av/harbor](https://github.com/av/harbor) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `85` · Apache-2.0 (2026)
+  - *Profitable Value*: Permissive Apache-2.0 open-source docs_web component ready for commercial projects.
+- [Niko1221/Strata](https://github.com/Niko1221/Strata) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `85` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source models_router component ready for commercial projects.
+- [jina-ai/reader](https://github.com/jina-ai/reader) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `85` · Apache-2.0 (2026)
+  - *Profitable Value*: Permissive Apache-2.0 open-source docs component ready for commercial projects.
+- [luka0x12/Lyra](https://github.com/luka0x12/Lyra) — `GitHub Repo` · **Workflow & Automation** · Score `85` · Apache-2.0 (2026)
+  - *Profitable Value*: Permissive Apache-2.0 open-source models_router component ready for commercial projects.
+- [xberg-io/alef](https://github.com/xberg-io/alef) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `85` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source agent_harness component ready for commercial projects.
+- [louislam/uptime-kuma](https://github.com/louislam/uptime-kuma) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `85` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source agent_harness component ready for commercial projects.
+- [heydamir/unslop](https://github.com/heydamir/unslop) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `85` · CC-BY-4.0 (2026)
+  - *Profitable Value*: Permissive CC-BY-4.0 open-source agent_harness component ready for commercial projects.
+- [jitsi/jitsi-meet](https://github.com/jitsi/jitsi-meet) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `85` · Apache-2.0 (2026)
+  - *Profitable Value*: Permissive Apache-2.0 open-source docs_web component ready for commercial projects.
+- [chenglou/handwired](https://github.com/chenglou/handwired) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `85` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source agent_harness component ready for commercial projects.
+- [gvisor/gvisor](https://github.com/gvisor/gvisor) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `85` · Apache-2.0 (2026)
+  - *Profitable Value*: Permissive Apache-2.0 open-source agent_harness component ready for commercial projects.
+- [dynamous-community/archon-software-factory](https://github.com/dynamous-community/archon-software-factory) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `85` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source agent_harness component ready for commercial projects.
+- [coleam00/ai-software-factory](https://github.com/coleam00/ai-software-factory) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `85` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source agent_harness component ready for commercial projects.
+- [disler/fusion-harness](https://github.com/disler/fusion-harness) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `85` · MIT (2026)
+  - *Profitable Value*: Permissive MIT open-source agent_harness component ready for commercial projects.
+- [Don't Run Qwen 4 35B-A3B Until You Check These 8 Settings](https://www.youtube.com/watch?v=ix9ClwM4ryI) — `YouTube Video` · **Zero-Cost Local AI** · Score `84` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Practical video walkthrough linking 1 usable GitHub repo(s).
+- [Score your reel hooks before you film with 13 free Claude skills 🎣 Comment HOOKSCORE #ai  #claude](https://www.youtube.com/shorts/xA04MLA2hUA) — `YouTube Short` · **AI Agent & MCP Engine** · Score `84` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Practical Short walkthrough linking 1 usable GitHub repo(s).
+- [](https://www.youtube.com/shorts/4MqztdR27OU) — `YouTube Short` · **Zero-Cost Local AI** · Score `84` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Practical Short walkthrough linking 1 usable GitHub repo(s).
+- [](https://www.youtube.com/shorts/eO2X493_RA0) — `YouTube Short` · **AI Agent & MCP Engine** · Score `84` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Practical Short walkthrough linking 1 usable GitHub repo(s).
+- [](https://www.youtube.com/shorts/QiRB7u9py48) — `YouTube Short` · **AI Agent & MCP Engine** · Score `84` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Practical Short walkthrough linking 1 usable GitHub repo(s).
+- [](https://www.youtube.com/shorts/m805lr9K6yA) — `YouTube Short` · **AI Agent & MCP Engine** · Score `84` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Practical Short walkthrough linking 1 usable GitHub repo(s).
+- [Can a 1.7 MB Rust Engine Replace Headless Blender for AI Agents?](https://www.youtube.com/shorts/l4YYe3gtcxk) — `YouTube Short` · **Workflow & Automation** · Score `84` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Practical Short walkthrough linking 1 usable GitHub repo(s).
+- [](https://www.youtube.com/shorts/zc-9_mIyf9s) — `YouTube Short` · **AI Agent & MCP Engine** · Score `84` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Practical Short walkthrough linking 1 usable GitHub repo(s).
+- [](https://www.youtube.com/shorts/BPAogF0LCuA) — `YouTube Short` · **AI Agent & MCP Engine** · Score `84` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Practical Short walkthrough linking 1 usable GitHub repo(s).
+- [Your AI Prompts Should Feel a Little Delusional (Apparently)](https://www.youtube.com/watch?v=KNaiEGPfzhc) — `YouTube Video` · **AI Agent & MCP Engine** · Score `84` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Practical video walkthrough linking 1 usable GitHub repo(s).
+- [Strata: Run a server-size AI on your own PC, free 🖥️ Comment OFFGRID #ai #aiautomation #claude #llm](https://www.youtube.com/shorts/Hj3z-51yDxo) — `YouTube Short` · **AI Agent & MCP Engine** · Score `84` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Practical Short walkthrough linking 1 usable GitHub repo(s).
+- [Gemini 5 Preview HUGE Leak, MiniMax M4, NEW Claude Opus & Sonnet Next Checkpoint! AI NEWS](https://www.youtube.com/watch?v=LZspKhOyqCM) — `YouTube Video` · **AI Agent & MCP Engine** · Score `84` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Practical video walkthrough linking 1 usable GitHub repo(s).
+- [HTTP & REST APIs Explained for AI Automation Beginners](https://www.youtube.com/watch?v=waM9XAsxuo0) — `YouTube Video` · **Workflow & Automation** · Score `84` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Practical video walkthrough linking 1 usable GitHub repo(s).
+- [A ThinkPad With No GPU Just Ran a Qwen 3.6 35B AI Model](https://www.youtube.com/watch?v=ugCU8bcGsZk) — `YouTube Video` · **AI Agent & MCP Engine** · Score `84` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Practical video walkthrough linking 1 usable GitHub repo(s).
+- [Bonsai 2.5 27B IS INSANE! Opus Level BUT ONLY 6GB & That Runs on ONE GPU! (Fully Tested)](https://www.youtube.com/watch?v=jANWHIfoXFE) — `YouTube Video` · **AI Agent & MCP Engine** · Score `84` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Practical video walkthrough linking 1 usable GitHub repo(s).
+- [The Best Defense Against This Wave of AI Attacks: Hack Yourself First (Try This Now)](https://www.youtube.com/watch?v=f1gAilgILeI) — `YouTube Video` · **AI Agent & MCP Engine** · Score `84` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Practical video walkthrough linking 1 usable GitHub repo(s).
+- [Hackers Are Coming for Your AI Coding Agent (Lock It Down Now)](https://www.youtube.com/watch?v=0q0UbO4oqgQ) — `YouTube Video` · **AI Agent & MCP Engine** · Score `84` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Practical video walkthrough linking 1 usable GitHub repo(s).
+- [This Skill Turns Claude Code Into an Expert Video Editor (I'm Giving It Away)](https://www.youtube.com/watch?v=a90pZ1DSyls) — `YouTube Video` · **AI Agent & MCP Engine** · Score `84` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Practical video walkthrough linking 1 usable GitHub repo(s).
+- [Your Complete Guide to Fable 5.2 (When to Use It, Effort Levels, Prompting)](https://www.youtube.com/watch?v=fLjGgbW0Ki8) — `YouTube Video` · **AI Agent & MCP Engine** · Score `84` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Practical video walkthrough linking 1 usable GitHub repo(s).
+- [](https://www.youtube.com/shorts/tqpar1iyxiU) — `YouTube Short` · **AI Agent & MCP Engine** · Score `84` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Practical Short walkthrough linking 1 usable GitHub repo(s).
+- [My Jev Pi Durable Agent CURATES News: HYPE, FACT, or SIGNAL](https://www.youtube.com/watch?v=OLqP8jxJ0Wc) — `YouTube Video` · **AI Agent & MCP Engine** · Score `84` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Practical video walkthrough linking 1 usable GitHub repo(s).
+- [Pi Durable PROACTIVE Agents: Jev Triggers My ON-CALL Pi Agent](https://www.youtube.com/watch?v=DNDYYHsypZg) — `YouTube Video` · **AI Agent & MCP Engine** · Score `84` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Practical video walkthrough linking 1 usable GitHub repo(s).
+- [10 Levels of Jev For Agentic Engineers](https://www.youtube.com/watch?v=_U-O5lYhJ7Q) — `YouTube Video` · **Workflow & Automation** · Score `84` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Practical video walkthrough linking 1 usable GitHub repo(s).
+- [Self-Compact Pi Agent: ZERO HYPE Agentic Coding Devlog](https://www.youtube.com/watch?v=3b0U4_02bAE) — `YouTube Video` · **AI Agent & MCP Engine** · Score `84` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Practical video walkthrough linking 1 usable GitHub repo(s).
+- [Intelligence EXPLOSION: Harness Engineering with Pi Agent, Deepseek, and Gemini](https://www.youtube.com/watch?v=rqZHR-hRllI) — `YouTube Video` · **AI Agent & MCP Engine** · Score `84` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Practical video walkthrough linking 1 usable GitHub repo(s).
+- [](https://www.youtube.com/shorts/OfPw8f0tlw0) — `YouTube Short` · **AI Agent & MCP Engine** · Score `83` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Practical Short walkthrough linking 5 usable GitHub repo(s).
+- [How a Container Really Works (Built from Scratch)](https://www.youtube.com/watch?v=S8sXbOqVRqA) — `YouTube Video` · **AI Agent & MCP Engine** · Score `83` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Practical video walkthrough linking 3 usable GitHub repo(s).
+- [Securing the Agent: Vendor-Neutral, Multitenant Enterprise Retrieval and Tool Use](https://arxiv.org/abs/2605.05287) · [Direct PDF](https://arxiv.org/pdf/2605.05287v1) — `PDF / Paper` · **AI Agent & MCP Engine** · Score `83` · arXiv Open Access PDF (2026)
+  - *Profitable Value*: Direct open-access technical PDF blueprint usable for architecture, prompting, or product R&D.
+- [The Convergence of Schema-Guided Dialogue Systems and the Model Context Protocol](https://arxiv.org/abs/2602.18764) · [Direct PDF](https://arxiv.org/pdf/2602.18764v2) — `PDF / Paper` · **AI Agent & MCP Engine** · Score `83` · arXiv Open Access PDF (2026)
+  - *Profitable Value*: Direct open-access technical PDF blueprint usable for architecture, prompting, or product R&D.
+- [Video Generation Meets Agent Harness: Agentic Video Generation, Agentic World Modeling and Recursive Self-Improvement](https://arxiv.org/abs/2610.40191) · [Direct PDF](https://arxiv.org/pdf/2610.40191v1) — `PDF / Paper` · **AI Agent & MCP Engine** · Score `83` · arXiv Open Access PDF (2026)
+  - *Profitable Value*: Direct open-access technical PDF blueprint usable for architecture, prompting, or product R&D.
+- [A Practical Guide to Building Agents (OpenAI Engineering PDF)](https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf) · [Direct PDF](https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf) — `PDF / Paper` · **AI Agent & MCP Engine** · Score `83` · Open Access Technical Guide (2025)
+  - *Profitable Value*: Production blueprint for single-agent vs multi-agent orchestration, guardrails, handoffs, and human-in-the-loop ROI.
+- [Engineering the RAG Stack: A Comprehensive Review of the Architecture and Trust Frameworks for Retrieval-Augmented Generation Systems](https://arxiv.org/abs/2601.05264) · [Direct PDF](https://arxiv.org/pdf/2601.05264v1) — `PDF / Paper` · **AI Agent & MCP Engine** · Score `83` · arXiv Open Access PDF (2025)
+  - *Profitable Value*: Direct open-access technical PDF blueprint usable for architecture, prompting, or product R&D.
+- [Investigating Retrieval-Augmented Generation in Quranic Studies: A Study of 13 Open-Source Large Language Models](https://arxiv.org/abs/2503.16581) · [Direct PDF](https://arxiv.org/pdf/2503.16581v1) — `PDF / Paper` · **Foundational Blueprint & PDF** · Score `83` · arXiv Open Access PDF (2025)
+  - *Profitable Value*: Direct open-access technical PDF blueprint usable for architecture, prompting, or product R&D.
+- [MCP4EDA: LLM-Powered Model Context Protocol RTL-to-GDSII Automation with Backend Aware Synthesis Optimization](https://arxiv.org/abs/2507.19570) · [Direct PDF](https://arxiv.org/pdf/2507.19570v1) — `PDF / Paper` · **Workflow & Automation** · Score `83` · arXiv Open Access PDF (2025)
+  - *Profitable Value*: Direct open-access technical PDF blueprint usable for architecture, prompting, or product R&D.
+- [Multi-View Encoders for Performance Prediction in LLM-Based Agentic Workflows](https://arxiv.org/abs/2505.19764) · [Direct PDF](https://arxiv.org/pdf/2505.19764v2) — `PDF / Paper` · **AI Agent & MCP Engine** · Score `83` · arXiv Open Access PDF (2025)
+  - *Profitable Value*: Direct open-access technical PDF blueprint usable for architecture, prompting, or product R&D.
+- [21st.dev Magic Remote MCP](https://21st.dev/api/mcp) — `Official Doc / Guide` · **AI Agent & MCP Engine** · Score `82` · local (2026)
+  - *Profitable Value*: ui_frontend open-source capability (local) indexed in Sprout Catalogue.
+- [Jellysite (Commercial Website SaaS)](https://jellysite.bigredjelly.com/) — `Official Doc / Guide` · **SaaS Core & Boilerplate** · Score `82` · Commercial (2026)
+  - *Profitable Value*: ui_frontend open-source capability (Commercial) indexed in Sprout Catalogue.
+- [wrong-nebula/forma](https://github.com/wrong-nebula/forma) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `82` · GPL-3.0 (2026)
+  - *Profitable Value*: docs_web open-source capability (GPL-3.0) indexed in Sprout Catalogue.
+- [docmost/docmost](https://github.com/docmost/docmost) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `82` · AGPL-3.0 (2026)
+  - *Profitable Value*: agent_harness open-source capability (AGPL-3.0) indexed in Sprout Catalogue.
+- [gitroomhq/postiz-app](https://github.com/gitroomhq/postiz-app) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `82` · AGPL-3.0 (2026)
+  - *Profitable Value*: docs_web open-source capability (AGPL-3.0) indexed in Sprout Catalogue.
+- [MiniMax M4 is INSANE! Powerful, Fast & Cheap! (Fully Tested)](https://www.youtube.com/watch?v=dpp8RLwXdeU) — `YouTube Video` · **AI Agent & MCP Engine** · Score `81` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Practical video walkthrough linking 1 usable GitHub repo(s).
+- [Watch My AI Software Factory Ship Your Ideas LIVE](https://www.youtube.com/watch?v=IsWEWB-Ownk) — `YouTube Video` · **AI Agent & MCP Engine** · Score `81` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Practical video walkthrough linking 2 usable GitHub repo(s).
+- [Ollama qwen3.5:2b / qwen3.5:4b / nomic-embed-text (E:\ pull)](https://ollama.com/library/qwen3.5) — `Official Doc / Guide` · **Zero-Cost Local AI** · Score `80` · Apache-2.0 (2026)
+  - *Profitable Value*: Permissive Apache-2.0 open-source models_router component ready for commercial projects.
+- [Qwen 4 35B-A3B: The End of VRAM Bottlenecked LLMs (Part 2)](https://www.youtube.com/watch?v=zsCcT4DvwtE) — `YouTube Video` · **Zero-Cost Local AI** · Score `80` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Archived video workflow/tool breakdown by Cloud Codes.
+- [Delete Your Claude Skills That Fail This Test (Uber's Method)](https://www.youtube.com/watch?v=XwpBM39yzC0) — `YouTube Video` · **AI Agent & MCP Engine** · Score `80` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Archived video workflow/tool breakdown by Cloud Codes.
+- [Best platform for production RAG across documents, tables, and images](https://www.youtube.com/watch?v=JyM5PgNwF2o) — `YouTube Video` · **AI Agent & MCP Engine** · Score `80` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Archived video workflow/tool breakdown by Cole Medin.
+- [Qwen 4 35B IS THE BEST Local AI Model Yet! Basically Opus Locally! (Fully Tested)](https://www.youtube.com/watch?v=wN78r3uUcBk) — `YouTube Video` · **AI Agent & MCP Engine** · Score `80` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Archived video workflow/tool breakdown by WorldofAI.
+- [](https://www.youtube.com/shorts/yNtGBdlmY7g) — `YouTube Short` · **Workflow & Automation** · Score `80` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Archived Short workflow/tool breakdown by YouTube Creator.
+- [Claude Sonnet 6 Is Going To Be INSANE! AI Singularity, Grok 4.8, HUGE Gemini Updates & MORE! AI NEWS](https://www.youtube.com/watch?v=xku8pGsNpdA) — `YouTube Video` · **AI Agent & MCP Engine** · Score `80` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Archived video workflow/tool breakdown by WorldofAI.
+- [Claude Opus 5.6 Early Preview! Gemini 4 Helium, GLM-5.4, Quantum AI & Superintelligence! AI NEWS](https://www.youtube.com/watch?v=N6kzEOdzSus) — `YouTube Video` · **AI Agent & MCP Engine** · Score `80` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Archived video workflow/tool breakdown by WorldofAI.
+- [Inkling 2 Mini Is INSANE! NEW 26B Local AI Model BEATS Qwen 3.8 27B! (Fully Tested)](https://www.youtube.com/watch?v=cUuVObUqbn0) — `YouTube Video` · **AI Agent & MCP Engine** · Score `80` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Archived video workflow/tool breakdown by WorldofAI.
+- [The Most Dangerous AI Agent Is an Overly Helpful One (It's Not Why You Think)](https://www.youtube.com/watch?v=k87Iqft91j8) — `YouTube Video` · **AI Agent & MCP Engine** · Score `80` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Archived video workflow/tool breakdown by Cole Medin.
+- [Your Coding Agent Has a MASSIVE Blind Spot (You Need to Fix It)](https://www.youtube.com/shorts/rBUb_OA-73o) — `YouTube Short` · **AI Agent & MCP Engine** · Score `80` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Archived Short workflow/tool breakdown by Cole Medin.
+- [ELITE Agentic Engineers Are LEAVING THE LOOP... Here’s why](https://www.youtube.com/watch?v=52JX83rGPLc) — `YouTube Video` · **AI Agent & MCP Engine** · Score `80` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Archived video workflow/tool breakdown by IndyDevDan.
+- [YouTube Short (K91uQzo-slg)](https://www.youtube.com/shorts/K91uQzo-slg) — `YouTube Short` · **SaaS Core & Boilerplate** · Score `80` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Usable YouTube Short discovered for "evergreen open source SaaS architecture tutorial github".
+- [Is Open Source Dead? #opensource #software #saas](https://www.youtube.com/shorts/Bz6hi9vI1_o) — `YouTube Short` · **SaaS Core & Boilerplate** · Score `80` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Usable YouTube Short discovered for "evergreen open source SaaS architecture tutorial github".
+- [5 Open-Source SaaS Projects to Build Your Own Tools 🚀](https://www.youtube.com/shorts/CgrWBe_BkZU) — `YouTube Short` · **SaaS Core & Boilerplate** · Score `80` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Usable YouTube Short discovered for "evergreen open source SaaS architecture tutorial github".
+- [23 Fastest-Growing AI GitHub Repos in 2026 #AI #GitHub #Shorts #githubactions #repo #githubrepo](https://www.youtube.com/shorts/sZ9n_hFVZdQ) — `YouTube Short` · **SaaS Core & Boilerplate** · Score `80` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Usable YouTube Short discovered for "profitable open source AI SaaS github repos shorts".
+- [Free Open-Source SaaS Starter: Auth, Payments, Admin Dashboard and One-Command Deploy](https://www.youtube.com/shorts/mmCF-PF-Yc8) — `YouTube Short` · **Monetization & Infra** · Score `80` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Usable YouTube Short discovered for "evergreen open source SaaS architecture tutorial github".
+- [Windows Needs 40 GB to Boot — This Free AI Runs an OS in 24 KB](https://www.youtube.com/shorts/sAGHKqmMkok) — `YouTube Short` · **SaaS Core & Boilerplate** · Score `80` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Usable YouTube Short discovered for "profitable open source AI SaaS github repos shorts".
+- [3 Free GitHub AI Tools That Replace Paid SaaS Apps #shorts #tech](https://www.youtube.com/shorts/wl59Jo76Mkw) — `YouTube Short` · **SaaS Core & Boilerplate** · Score `80` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Usable YouTube Short discovered for "profitable open source AI SaaS github repos shorts".
+- [addyosmani_agent_skills: Why Elite Programmers Are Stashing This GitHub Repo ⚡ #shorts](https://www.youtube.com/shorts/kPSL6JBjWhE) — `YouTube Short` · **SaaS Core & Boilerplate** · Score `80` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Usable YouTube Short discovered for "profitable open source AI SaaS github repos shorts".
+- [LostRuins/koboldcpp](https://github.com/LostRuins/koboldcpp) — `GitHub Repo` · **Zero-Cost Local AI** · Score `79` · AGPL-3.0 (2026)
+  - *Profitable Value*: models_router open-source capability (AGPL-3.0) indexed in Sprout Catalogue.
+- [containers/crun](https://github.com/containers/crun) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `79` · GPL-2.0 (2026)
+  - *Profitable Value*: agent_harness open-source capability (GPL-2.0) indexed in Sprout Catalogue.
+- [](https://www.youtube.com/shorts/HF2cqs2WuQc) — `YouTube Short` · **AI Agent & MCP Engine** · Score `77` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Practical Short walkthrough linking 1 usable GitHub repo(s).
+- [](https://www.youtube.com/shorts/QIs6JHbhBdA) — `YouTube Short` · **AI Agent & MCP Engine** · Score `77` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Practical Short walkthrough linking 1 usable GitHub repo(s).
+- [](https://www.youtube.com/shorts/_PO2MfgTmCI) — `YouTube Short` · **AI Agent & MCP Engine** · Score `77` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Practical Short walkthrough linking 1 usable GitHub repo(s).
+- [A New Programming Language Assumes No Human Will Write It (Truss)](https://www.youtube.com/shorts/970xW8-2Rts) — `YouTube Short` · **AI Agent & MCP Engine** · Score `77` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Practical Short walkthrough linking 1 usable GitHub repo(s).
+- [Make your Claude-built site stop looking AI-made 🎨Comment REDLINE #chatgpt #aiautomation #claude #ai](https://www.youtube.com/shorts/5LRavvH8Fa0) — `YouTube Short` · **AI Agent & MCP Engine** · Score `77` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Practical Short walkthrough linking 1 usable GitHub repo(s).
+- [](https://www.youtube.com/shorts/FUX7ijwdh6Y) — `YouTube Short` · **AI Agent & MCP Engine** · Score `77` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Practical Short walkthrough linking 1 usable GitHub repo(s).
+- [Your Code Is Already a Neural Network](https://www.youtube.com/watch?v=vMqY_2CeIcU) — `YouTube Video` · **AI Agent & MCP Engine** · Score `77` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Practical video walkthrough linking 1 usable GitHub repo(s).
+- [Give Claude a memory you own: Obsidian is now a Claude plugin 🧠 Comment VAULT #ai #aiautomation #llm](https://www.youtube.com/shorts/xwINUb6010Q) — `YouTube Short` · **AI Agent & MCP Engine** · Score `77` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Practical Short walkthrough linking 1 usable GitHub repo(s).
+- [Claude 6 DELAYED?! Qwen 4 35B, Grok 4.8 Preview, Google’s AI Takeover & Opus 5.6 Nerf! AI NEWS](https://www.youtube.com/watch?v=ZlJ_oq47eXg) — `YouTube Video` · **AI Agent & MCP Engine** · Score `77` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Practical video walkthrough linking 1 usable GitHub repo(s).
+- [Claude Opus 5.6 (Next) Will Be the GREATEST AI Model EVER! & AI Models Are TOO POWERFUL to Release?](https://www.youtube.com/watch?v=IO9ce7ubAJ8) — `YouTube Video` · **AI Agent & MCP Engine** · Score `77` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Practical video walkthrough linking 1 usable GitHub repo(s).
+- [5 Types of AI Software Factories Clearly Explained](https://www.youtube.com/watch?v=r5iPi8RL7A8) — `YouTube Video` · **AI Agent & MCP Engine** · Score `77` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Practical video walkthrough linking 1 usable GitHub repo(s).
+- [czlonkowski/n8n-mcp](https://github.com/czlonkowski/n8n-mcp) — `GitHub Repo` · **Workflow & Automation** · Score `76` · unknown (2026)
+  - *Profitable Value*: automation_workflows open-source capability (unknown) indexed in Sprout Catalogue.
+- [activepieces/activepieces](https://github.com/activepieces/activepieces) — `GitHub Repo` · **Workflow & Automation** · Score `76` · no license identified (2026)
+  - *Profitable Value*: docs_web open-source capability (no license identified) indexed in Sprout Catalogue.
+- [modelcontextprotocol/typescript-sdk](https://github.com/modelcontextprotocol/typescript-sdk) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `76` · no license identified (2026)
+  - *Profitable Value*: docs_web open-source capability (no license identified) indexed in Sprout Catalogue.
+- [TykTechnologies/tyk](https://github.com/TykTechnologies/tyk) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `76` · no license identified (2026)
+  - *Profitable Value*: docs_web open-source capability (no license identified) indexed in Sprout Catalogue.
+- [modelcontextprotocol/modelcontextprotocol](https://github.com/modelcontextprotocol/modelcontextprotocol) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `76` · no license identified (2026)
+  - *Profitable Value*: docs_web open-source capability (no license identified) indexed in Sprout Catalogue.
+- [modelcontextprotocol/servers](https://github.com/modelcontextprotocol/servers) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `76` · no license identified (2026)
+  - *Profitable Value*: docs_web open-source capability (no license identified) indexed in Sprout Catalogue.
+- [github/copilot-cli](https://github.com/github/copilot-cli) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `76` · no license identified (2026)
+  - *Profitable Value*: automation_workflows open-source capability (no license identified) indexed in Sprout Catalogue.
+- [coPetence/speicher.md](https://github.com/coPetence/speicher.md) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `76` · no license identified (2026)
+  - *Profitable Value*: agent_harness open-source capability (no license identified) indexed in Sprout Catalogue.
+- [L3R-AI/l3r-mcp](https://github.com/L3R-AI/l3r-mcp) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `76` · no license identified (2026)
+  - *Profitable Value*: docs_web open-source capability (no license identified) indexed in Sprout Catalogue.
+- [sergioalmela/underrated-github-gems](https://github.com/sergioalmela/underrated-github-gems) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `76` · no license identified (2026)
+  - *Profitable Value*: agent_harness open-source capability (no license identified) indexed in Sprout Catalogue.
+- [Stirling-Tools/Stirling-PDF](https://github.com/Stirling-Tools/Stirling-PDF) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `76` · no license identified (2026)
+  - *Profitable Value*: docs_web open-source capability (no license identified) indexed in Sprout Catalogue.
+- [mattermost/mattermost](https://github.com/mattermost/mattermost) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `76` · no license identified (2026)
+  - *Profitable Value*: agent_harness open-source capability (no license identified) indexed in Sprout Catalogue.
+- [chatwoot/chatwoot](https://github.com/chatwoot/chatwoot) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `76` · no license identified (2026)
+  - *Profitable Value*: agent_harness open-source capability (no license identified) indexed in Sprout Catalogue.
+- [MM-VeriRec: Failure-Guided Fusion for Verifiable Agentic Multimodal Recommendation](https://arxiv.org/abs/2609.31718) · [Direct PDF](https://arxiv.org/pdf/2609.31718v1) — `PDF / Paper` · **AI Agent & MCP Engine** · Score `76` · arXiv Open Access PDF (2026)
+  - *Profitable Value*: Direct open-access technical PDF blueprint usable for architecture, prompting, or product R&D.
+- [REACT: Rolling Denoising and Dual Decoupling for Reactive Robot Control with VLA Models](https://arxiv.org/abs/2610.12007) · [Direct PDF](https://arxiv.org/pdf/2610.12007v1) — `PDF / Paper` · **AI Agent & MCP Engine** · Score `76` · arXiv Open Access PDF (2026)
+  - *Profitable Value*: Direct open-access technical PDF blueprint usable for architecture, prompting, or product R&D.
+- [GEM: Graph-Enhanced Mixture-of-Experts with ReAct Agents for Dialogue State Tracking](https://arxiv.org/abs/2605.04449) · [Direct PDF](https://arxiv.org/pdf/2605.04449v1) — `PDF / Paper` · **AI Agent & MCP Engine** · Score `76` · arXiv Open Access PDF (2026)
+  - *Profitable Value*: Direct open-access technical PDF blueprint usable for architecture, prompting, or product R&D.
+- [Riddle Me This! Stealthy Membership Inference for Retrieval-Augmented Generation](https://arxiv.org/abs/2502.00306) · [Direct PDF](https://arxiv.org/pdf/2502.00306v2) — `PDF / Paper` · **AI Agent & MCP Engine** · Score `76` · arXiv Open Access PDF (2025)
+  - *Profitable Value*: Direct open-access technical PDF blueprint usable for architecture, prompting, or product R&D.
+- [FAIR-RAG: Faithful Adaptive Iterative Refinement for Retrieval-Augmented Generation](https://arxiv.org/abs/2510.22344) · [Direct PDF](https://arxiv.org/pdf/2510.22344v1) — `PDF / Paper` · **AI Agent & MCP Engine** · Score `76` · arXiv Open Access PDF (2025)
+  - *Profitable Value*: Direct open-access technical PDF blueprint usable for architecture, prompting, or product R&D.
+- [Efficient Telecom Specific LLM: TSLAM-Mini with QLoRA and Digital Twin Data](https://arxiv.org/abs/2505.07877) · [Direct PDF](https://arxiv.org/pdf/2505.07877v1) — `PDF / Paper` · **Zero-Cost Local AI** · Score `76` · arXiv Open Access PDF (2025)
+  - *Profitable Value*: Direct open-access technical PDF blueprint usable for architecture, prompting, or product R&D.
+- [Boxes.dev (Commercial Devboxes)](https://boxes.dev/) — `Official Doc / Guide` · **Foundational Blueprint & PDF** · Score `75` · Commercial (2026)
+  - *Profitable Value*: cloud_swarm open-source capability (Commercial) indexed in Sprout Catalogue.
+- [Cloud Run ais-dev Pairing URL (Query Token Exposure)](https://ais-dev-y4k6ozjxrjehriihc2daos-98258964124.asia-southeast1.run.app/) — `Official Doc / Guide` · **Foundational Blueprint & PDF** · Score `75` · unknown (2026)
+  - *Profitable Value*: automation_workflows open-source capability (unknown) indexed in Sprout Catalogue.
+- [vayun-mathur/Modern-Apps](https://github.com/vayun-mathur/Modern-Apps) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `75` · GPL-3.0 (2026)
+  - *Profitable Value*: agent_harness open-source capability (GPL-3.0) indexed in Sprout Catalogue.
+- [CorentinTh/it-tools](https://github.com/CorentinTh/it-tools) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `75` · GPL-3.0 (2026)
+  - *Profitable Value*: automation_workflows open-source capability (GPL-3.0) indexed in Sprout Catalogue.
+- [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl) — `GitHub Repo` · **Scraping & Lead Gen** · Score `75` · AGPL-3.0 (2026)
+  - *Profitable Value*: agent_harness open-source capability (AGPL-3.0) indexed in Sprout Catalogue.
+- [dani-garcia/vaultwarden](https://github.com/dani-garcia/vaultwarden) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `75` · AGPL-3.0 (2026)
+  - *Profitable Value*: agent_harness open-source capability (AGPL-3.0) indexed in Sprout Catalogue.
+- [Anthropic Caught Red-Handed Nerfing Claude](https://www.youtube.com/watch?v=QgfRn2lHFAY) — `YouTube Video` · **AI Agent & MCP Engine** · Score `73` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Archived video workflow/tool breakdown by Cloud Codes.
+- [Claude 6.0 LEAKED?! AI Quantum Scares, HUGE Gemini Breakthrough, Gemini Bots & MORE! AI NEWS](https://www.youtube.com/watch?v=rsBYH09bR30) — `YouTube Video` · **AI Agent & MCP Engine** · Score `73` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Archived video workflow/tool breakdown by WorldofAI.
+- [GEMINI 5 LEAKED?! GLM 5.4 Is Out, OpenAI GPT-7 Bel, Nano Banana Pro 2 & MORE! AI NEWS](https://www.youtube.com/watch?v=7n3cZzR0tVE) — `YouTube Video` · **AI Agent & MCP Engine** · Score `73` · YouTube Educational / Demo (2026)
+  - *Profitable Value*: Archived video workflow/tool breakdown by WorldofAI.
+- [Deep Dive into LLMs like ChatGPT (Andrej Karpathy — Evergreen Masterclass)](https://www.youtube.com/watch?v=7xTGNNLPyMI) — `YouTube Video` · **Foundational Blueprint & PDF** · Score `73` · Open Educational Video (2025)
+  - *Profitable Value*: Gives crystal-clear mental models for tokenization, tool use, hallucination mitigation, and RL reasoning when designing AI products.
+- [nicolasugrinovic/ARC3D](https://github.com/nicolasugrinovic/ARC3D) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `69` · no license identified (2026)
+  - *Profitable Value*: agent_harness open-source capability (no license identified) indexed in Sprout Catalogue.
+- [MiniMax-AI/MiniMax-M4](https://github.com/MiniMax-AI/MiniMax-M4) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `69` · no license identified (2026)
+  - *Profitable Value*: agent_harness open-source capability (no license identified) indexed in Sprout Catalogue.
+- [deqwreew-oss/haruko-waits](https://github.com/deqwreew-oss/haruko-waits) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `69` · no license identified (2026)
+  - *Profitable Value*: ui_frontend open-source capability (no license identified) indexed in Sprout Catalogue.
+- [awesomeguy2323/keep-warm](https://github.com/awesomeguy2323/keep-warm) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `69` · no license identified (2026)
+  - *Profitable Value*: agent_harness open-source capability (no license identified) indexed in Sprout Catalogue.
+- [ChetasLua/noroi-iwai](https://github.com/ChetasLua/noroi-iwai) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `69` · no license identified (2026)
+  - *Profitable Value*: agent_harness open-source capability (no license identified) indexed in Sprout Catalogue.
+- [xigh/open-weight-models](https://github.com/xigh/open-weight-models) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `69` · no license identified (2026)
+  - *Profitable Value*: agent_harness open-source capability (no license identified) indexed in Sprout Catalogue.
+- [aveniridm/envion](https://github.com/aveniridm/envion) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `69` · no license identified (2026)
+  - *Profitable Value*: agent_harness open-source capability (no license identified) indexed in Sprout Catalogue.
+- [iracedeck/iracedeck](https://github.com/iracedeck/iracedeck) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `69` · no license identified (2026)
+  - *Profitable Value*: automation_workflows open-source capability (no license identified) indexed in Sprout Catalogue.
+- [JawDri/2.1.1-http-and-rest-apis](https://github.com/JawDri/2.1.1-http-and-rest-apis) — `GitHub Repo` · **Workflow & Automation** · Score `69` · no license identified (2026)
+  - *Profitable Value*: agent_harness open-source capability (no license identified) indexed in Sprout Catalogue.
+- [twentyhq/twenty](https://github.com/twentyhq/twenty) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `69` · no license identified (2026)
+  - *Profitable Value*: agent_harness open-source capability (no license identified) indexed in Sprout Catalogue.
+- [XiongjieDai/GPU-Benchmarks-on-LLM-Inference](https://github.com/XiongjieDai/GPU-Benchmarks-on-LLM-Inference) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `69` · no license identified (2026)
+  - *Profitable Value*: models_router open-source capability (no license identified) indexed in Sprout Catalogue.
+
+## Modern Wave (2022–2024) (14)
+
+- [microsoft/markitdown — Convert PDFs, Word, Excel, PowerPoint & Audio to LLM Markdown](https://github.com/microsoft/markitdown) — `GitHub Repo` · **Scraping & Lead Gen** · Score `99` · MIT (2024)
+  - *Profitable Value*: Instantly turns messy client PDFs, spreadsheets, decks, and YouTube links into clean Markdown for RAG & paid document SaaS.
+- [unclecode/crawl4ai — Open-Source LLM-Friendly Web Crawler & Data Extractor](https://github.com/unclecode/crawl4ai) — `GitHub Repo` · **Scraping & Lead Gen** · Score `99` · Apache-2.0 (2024)
+  - *Profitable Value*: Free Apache-2.0 replacement for paid scraping APIs—powers lead-gen pipelines, price monitors, and research agents.
+- [browser-use/browser-use — Make Websites Accessible for AI Agents](https://github.com/browser-use/browser-use) — `GitHub Repo` · **Workflow & Automation** · Score `99` · MIT (2024)
+  - *Profitable Value*: Automates repetitive browser workflows (form filling, research, bookings, outreach) that businesses pay high retainers for.
+- [ggml-org/llama.cpp — Local C/C++ LLM Inference Engine (CPU + Low-VRAM)](https://github.com/ggml-org/llama.cpp) — `GitHub Repo` · **Zero-Cost Local AI** · Score `99` · MIT (2023)
+  - *Profitable Value*: MIT-licensed engine enabling zero-API-cost local AI apps and GGUF quantized models on 8 GB RAM laptops.
+- [langgenius/dify — Production LLM App & Agentic Workflow Platform](https://github.com/langgenius/dify) — `GitHub Repo` · **AI Agent & MCP Engine** · Score `99` · Apache-2.0 (Modified) (2023)
+  - *Profitable Value*: Ship white-labeled client RAG chatbots, document analyzers, and API-backed AI apps in hours instead of months.
+- [pocketbase/pocketbase — Single-Binary Go Backend (SQLite + Auth + Realtime)](https://github.com/pocketbase/pocketbase) — `GitHub Repo` · **SaaS Core & Boilerplate** · Score `99` · MIT (2022)
+  - *Profitable Value*: Launch a profitable SaaS backend (auth, file storage, admin UI, realtime DB) in 1 single file on a $4 VPS or free tier.
+- [e2b-dev/awesome-ai-agents & punkpeye/awesome-mcp-servers — Master Curated Indexes](https://github.com/punkpeye/awesome-mcp-servers) — `Awesome List` · **AI Agent & MCP Engine** · Score `93` · MIT (2024)
+  - *Profitable Value*: Master directory of hundreds of ready-to-plug MCP servers for databases, browsers, finance, and productivity.
+- [QLoRA: Efficient Finetuning of Quantized LLMs (4-Bit Laptop Training PDF)](https://arxiv.org/abs/2305.14314) · [Direct PDF](https://arxiv.org/pdf/2305.14314.pdf) — `PDF / Paper` · **Zero-Cost Local AI** · Score `89` · MIT (2023)
+  - *Profitable Value*: Cuts fine-tuning memory dramatically using 4-bit NormalFloat quantization so small teams can train proprietary models cheaply.
+- [Model Context Protocol (MCP) Official Specification & Docs](https://modelcontextprotocol.io/introduction) — `Official Doc / Guide` · **AI Agent & MCP Engine** · Score `88` · MIT (2024)
+  - *Profitable Value*: Universal standard for wiring tools, databases, and SaaS APIs once and connecting to Claude, Cursor, Gemini, and local agents.
+- [ReAct: Synergizing Reasoning and Acting in Language Models (Agent Loop PDF)](https://arxiv.org/abs/2210.03629) · [Direct PDF](https://arxiv.org/pdf/2210.03629.pdf) — `PDF / Paper` · **AI Agent & MCP Engine** · Score `84` · arXiv Open Access PDF (2022)
+  - *Profitable Value*: Core Thought → Action → Observation loop powering modern autonomous tool-using agents and MCP workflows.
+- [Building Effective Agents (Anthropic Engineering Playbook)](https://www.anthropic.com/engineering/building-effective-agents) — `Official Doc / Guide` · **AI Agent & MCP Engine** · Score `83` · Open Access Doc (2024)
+  - *Profitable Value*: Teaches when to ship simple composable workflows (routing, evaluator-optimizer, orchestrator-workers) instead of bloated frameworks.
+- [A Collaborative Multi-Agent Approach to Retrieval-Augmented Generation Across Diverse Data](https://arxiv.org/abs/2412.05838) · [Direct PDF](https://arxiv.org/pdf/2412.05838v1) — `PDF / Paper` · **AI Agent & MCP Engine** · Score `80` · arXiv Open Access PDF (2024)
+  - *Profitable Value*: Direct open-access technical PDF blueprint usable for architecture, prompting, or product R&D.
+- [Let’s build GPT: from scratch, in code, spelled out (Andrej Karpathy — Classic)](https://www.youtube.com/watch?v=kCc8FmEb1nY) — `YouTube Video` · **Zero-Cost Local AI** · Score `79` · MIT (2023)
+  - *Profitable Value*: Demystifies transformer internals in clean PyTorch code so you can debug, quantize, and customize models with confidence.
+- [Automated Literature Review Using NLP Techniques and LLM-Based Retrieval-Augmented Generation](https://arxiv.org/abs/2411.18583) · [Direct PDF](https://arxiv.org/pdf/2411.18583v1) — `PDF / Paper` · **AI Agent & MCP Engine** · Score `73` · arXiv Open Access PDF (2024)
+  - *Profitable Value*: Direct open-access technical PDF blueprint usable for architecture, prompting, or product R&D.
+
+## Foundations (≤2021) (10)
+
+- [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (RAG PDF)](https://arxiv.org/abs/2005.11401) · [Direct PDF](https://arxiv.org/pdf/2005.11401.pdf) — `PDF / Paper` · **AI Agent & MCP Engine** · Score `82` · arXiv Open Access PDF (2020)
+  - *Profitable Value*: Blueprint for grounding commercial AI SaaS products on private docs, PDFs, and customer databases with zero hallucination.
+- [coollabsio/coolify — Open-Source Self-Hostable Heroku / Netlify / Vercel Alternative](https://github.com/coollabsio/coolify) — `GitHub Repo` · **Monetization & Infra** · Score `99` · Apache-2.0 (2020)
+  - *Profitable Value*: Host unlimited profitable SaaS apps, APIs, and n8n instances on one cheap VPS with auto-SSL and Git deploy.
+- [yt-dlp/yt-dlp — Universal Video, Shorts, Subtitle & Metadata Extractor](https://github.com/yt-dlp/yt-dlp) — `GitHub Repo` · **Scraping & Lead Gen** · Score `96` · Unlicense (2020)
+  - *Profitable Value*: Public-domain CLI for pulling transcripts, Shorts, video metadata, and channel archives across 1,000+ sites at zero API cost.
+- [LoRA: Low-Rank Adaptation of Large Language Models (PDF + Code)](https://arxiv.org/abs/2106.09685) · [Direct PDF](https://arxiv.org/pdf/2106.09685.pdf) — `PDF / Paper` · **Zero-Cost Local AI** · Score `91` · MIT (2021)
+  - *Profitable Value*: Enables low-cost domain fine-tuning of open models for niche vertical SaaS products on consumer GPUs.
+- [Playwright Official Docs (Headless Browser Automation & Scraping)](https://playwright.dev/docs/intro) — `Official Doc / Guide` · **Scraping & Lead Gen** · Score `90` · Apache-2.0 (2020)
+  - *Profitable Value*: Powers commercial web automation, lead extraction, QA bots, and agent browser tools with rock-solid reliability.
+- [FastAPI Official Docs (High-Performance Python AI & SaaS APIs)](https://fastapi.tiangolo.com/) — `Official Doc / Guide` · **SaaS Core & Boilerplate** · Score `90` · MIT (2019)
+  - *Profitable Value*: Fastest way to ship typed, auto-documented Python AI microservices and paid REST APIs with zero boilerplate.
+- [SQLite Official Documentation (Zero-Server Embedded Database + FTS5)](https://www.sqlite.org/docs.html) — `Official Doc / Guide` · **Monetization & Infra** · Score `86` · Public Domain (2000)
+  - *Profitable Value*: Eliminates $50-$200/mo cloud DB bills for micro-SaaS, local-first apps, and fast FTS5 knowledge search.
+- [Attention Is All You Need (Transformer Architecture PDF)](https://arxiv.org/abs/1706.03762) · [Direct PDF](https://arxiv.org/pdf/1706.03762.pdf) — `PDF / Paper` · **Foundational Blueprint & PDF** · Score `82` · arXiv Open Access PDF (2017)
+  - *Profitable Value*: The root architecture behind every modern LLM; essential reference for attention, context windows, and KV-cache optimization.
+- [n8n Official Docs & Free Workflow Automation Templates](https://docs.n8n.io/) — `Official Doc / Guide` · **Workflow & Automation** · Score `80` · Sustainable Use / Fair-Code (2019)
+  - *Profitable Value*: Build sellable client AI automation pipelines (lead enrichment, CRM sync, content ops) without paying Zapier per-task fees.
+- [On the road to percent accuracy IV: ReACT -- computing the non-linear power spectrum beyond $Λ$CDM](https://arxiv.org/abs/2005.12184) · [Direct PDF](https://arxiv.org/pdf/2005.12184v2) — `PDF / Paper` · **AI Agent & MCP Engine** · Score `75` · arXiv Open Access PDF (2020)
+  - *Profitable Value*: Direct open-access technical PDF blueprint usable for architecture, prompting, or product R&D.

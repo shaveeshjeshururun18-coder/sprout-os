@@ -1,0 +1,78 @@
+{
+  "activeProfile": "core",
+  "credentialBroker": "vault://",
+  "mcpServers": {
+    "21st": {
+      "serverUrl": "https://21st.dev/api/mcp"
+    },
+    "context7-remote": {
+      "serverUrl": "https://mcp.context7.com/mcp"
+    },
+    "you-search-free": {
+      "serverUrl": "https://api.you.com/mcp?profile=free"
+    }
+  },
+  "disabledMcpServers": {
+    "web-search": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-web-search"
+      ]
+    },
+    "api-anything": {
+      "command": "api-anything",
+      "args": [
+        "mcp"
+      ]
+    },
+    "ruflo": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "claude-flow",
+        "mcp"
+      ]
+    },
+    "serena": {
+      "command": "uvx",
+      "args": [
+        "serena-mcp"
+      ]
+    },
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp"
+      ]
+    },
+    "context7": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@upstash/context7-mcp"
+      ]
+    },
+    "github": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-github"
+      ]
+    },
+    "git": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-git"
+      ]
+    },
+    "firecrawl": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "firecrawl-mcp"
+      ]
+    }
+  }
+}

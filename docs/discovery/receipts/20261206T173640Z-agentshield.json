@@ -1,0 +1,22 @@
+{
+  "receipt_id": "20261206T173640Z-agentshield",
+  "timestamp": "20261206T173640Z",
+  "receipt_path": "docs/discovery/receipts/20261206T173640Z-agentshield.json",
+  "canonical_id": "github.com/affaan-m/agentshield",
+  "action": "graft_skill",
+  "source_url": "https://github.com/affaan-m/agentshield",
+  "installed_paths": [
+    "docs/discovery/skills/agentshield/SKILL.md",
+    "~/.gemini/config/skills/agentshield"
+  ],
+  "backups": {},
+  "checks_passed": [
+    "validate_skill_tree",
+    "yaml_frontmatter",
+    "sprout_namespace_lock",
+    "prompt_injection_scan",
+    "pinned_commit:b0891303bdcd"
+  ],
+  "pinned_commit_sha": "b0891303bdcd6037376a94263d45cfd2ff3dfb98",
+  "status": "grafted"
+}

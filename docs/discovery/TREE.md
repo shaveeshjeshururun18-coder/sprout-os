@@ -1,53 +1,178 @@
 # Antigravity + Mega Agent — Self-Growing Capability Tree
 
-- **Updated:** `2026-12-06T05:03:30Z`
-- **Host Budget:** `7.88 GB` RAM (`0.91 GB` free) | `MX130 2.0 GB` VRAM | `E:` `119.9 GB` free
-- **Counts:** Live `19` | Auto-Graft `0` | Staged `10` | Overlap `4` | Rejected `4`
+- **Updated:** `2026-12-06T17:36:40Z`
+- **Host Budget:** `4 GB` RAM (`3.32 GB` free) | `MX130 2 GB` VRAM | `E:` `119.9 GB` free
+- **Counts:** Live `49` | Swap `0` | Auto-Graft `0` | Staged `85` | Overlap `5` | Rejected `20`
 
 ## ALREADY_LIVE (Running Today)
 - **INK-Q/agy-fast** (`code_intel` · `plugin` · `40 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **hashgraph-online/hol-guard** (`docs_web` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **affaan-m/agentshield** (`docs_web` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **affaan-m/ECC** (`docs_web` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
 - **safelatch (agy-guard)** (`agent_harness` · `plugin` · `30 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
 - **safishamsi/graphify** (`code_intel` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
 - **agy-memory + context-dock + agent-dock + mission-control** (`code_intel` · `plugin` · `60 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
 - **Domush/antigravity-plugin-context-mode** (`code_intel` · `plugin` · `45 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
 - **Instabox Cloud Cluster (box1..box16 + cluster_swarm.py)** (`cloud_swarm` · `gateway` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
 - **Ollama -> Unified Router (:8090) + E:/OllamaModels** (`models_router` · `router_backend` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **upstash/context7 (Remote HTTPS MCP)** (`docs` · `remote_mcp` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **ZSeven-W/openpencil** (`docs_web` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
 - **1jehuang/jcode** (`agent_harness` · `plugin` · `75 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **jina-ai/reader** (`docs` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
 - **microsoft/markitdown (CLI)** (`docs_web` · `cli_wrapper` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
 - **Ollama Local Models (qwen3.5:0.8b, phi4-mini, gemma4:e2b)** (`models_router` · `local_model` · `2500 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
 - **WhiteBr1ck/agy-powertools** (`ui_frontend` · `plugin` · `65 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **coleam00/Archon** (`automation_workflows` · `cli_wrapper` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **fengshao1227/ccg-workflow** (`automation_workflows` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **hoppscotch/hoppscotch** (`automation_workflows` · `cli_wrapper` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
 - **nextlevelbuilder/ui-ux-pro-max-skill** (`ui_frontend` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
 - **Google modern-web-guidance** (`ui_frontend` · `plugin` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **jeecgboot/JeecgBoot** (`docs_web` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **nexu-io/openmotion** (`docs_web` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **nickclyde/duckduckgo-mcp-server** (`docs` · `cli_wrapper` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
 - **kodelyx/free-gemini-api (:8001)** (`models_router` · `gateway` · `45 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **open-free-llm-api/awesome-freellm-apis** (`models_router` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **agent-sh/agnix** (`docs_web` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
 - **API Anything (CLI)** (`docs_web` · `cli_wrapper` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **jkawamoto/mcp-youtube-transcript** (`docs` · `cli_wrapper` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
 - **orwa-mahmoud/nightshift** (`agent_harness` · `plugin` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
 - **mvanhorn/last30days-skill** (`docs_web` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **youdotcom-oss/mcp (Free Profile)** (`docs` · `remote_mcp` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
 - **21st.dev Magic Remote MCP** (`ui_frontend` · `remote_mcp` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **allenjoseph05/pithio** (`docs_web` · `cli_wrapper` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **disler/durable-pi** (`agent_harness` · `cli_wrapper` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **nejib1/Free-LLM** (`models_router` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
 - **davidhdev/react-bits** (`ui_frontend` · `cli_wrapper` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **obsidianmd/obsidian-skills** (`automation_workflows` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **coleam00/skills** (`agent_harness` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **disler/ten-levels-of-jev** (`agent_harness` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **nexu-io/opengame** (`docs_web` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **Stirling-Tools/Stirling-PDF** (`docs_web` · `cli_wrapper` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **cloudflare/security-audit-skill** (`agent_harness` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **DannyMac180/skills** (`agent_harness` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **Jakeschincariol/instagram-agent-skill** (`code_intel` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **dynamous-community/archon-software-factory** (`agent_harness` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **sharkdp/bat** (`automation_workflows` · `cli_wrapper` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **anthropics/skills** (`agent_harness` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+
+## REPLACE_CANDIDATE (Upgrade-Swap Eligible)
+- *(none)*
 
 ## AUTO_GRAFT (Zero-Bloat Auto-Integration Ready)
 - *(none)*
 
 ## STAGE_ON_DEMAND (Usable — Toggle On Demand)
-- **HKUDS/CLI-Anything** (`docs_web` · `workspace_repo` · `60 MB`) — Usable (workspace_repo, ~60 MB RAM) — staged to protect 7.88 GB RAM until toggled.
-- **PrefectHQ/fastmcp** (`agent_harness` · `workspace_repo` · `0 MB`) — Usable (workspace_repo, ~0 MB RAM) — staged to protect 7.88 GB RAM until toggled.
-- **Ollama qwen3.5:2b / qwen3.5:4b / nomic-embed-text (E:\ pull)** (`models_router` · `local_model` · `3400 MB`) — Usable (local_model, ~3400 MB RAM) — staged to protect 7.88 GB RAM until toggled.
-- **context7 MCP (On-Demand Preset: ui-21st)** (`code_intel` · `stdio_mcp` · `110 MB`) — Usable (stdio_mcp, ~110 MB RAM) — staged to protect 7.88 GB RAM until toggled.
-- **thesysdev/openui (Cloned GenUI Kit)** (`ui_frontend` · `workspace_repo` · `350 MB`) — Usable (workspace_repo, ~350 MB RAM) — staged to protect 7.88 GB RAM until toggled.
-- **RuFlow Swarm MCP (On-Demand Preset: swarm-ruflo)** (`cloud_swarm` · `stdio_mcp` · `160 MB`) — Usable (stdio_mcp, ~160 MB RAM) — staged to protect 7.88 GB RAM until toggled.
-- **Serena Code Agent MCP (On-Demand)** (`code_intel` · `stdio_mcp` · `180 MB`) — Usable (stdio_mcp, ~180 MB RAM) — staged to protect 7.88 GB RAM until toggled.
-- **Colibri Ternary-Bonsai-2-4B / 9B (E:\colibri-models)** (`models_router` · `local_model` · `3072 MB`) — Usable (local_model, ~3072 MB RAM) — staged to protect 7.88 GB RAM until toggled.
-- **czlonkowski/n8n-mcp** (`automation_workflows` · `stdio_mcp` · `140 MB`) — Usable (stdio_mcp, ~140 MB RAM) — staged to protect 7.88 GB RAM until toggled.
-- **DayuanJiang/next-ai-draw-io** (`ui_frontend` · `stdio_mcp` · `120 MB`) — Usable (stdio_mcp, ~120 MB RAM) — staged to protect 7.88 GB RAM until toggled.
+- **kajisho5/ffmpeg-skill** (`docs_web` · `stdio_mcp` · `90 MB`) — Usable (stdio_mcp, ~90 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **maximhq/bifrost** (`docs_web` · `stdio_mcp` · `90 MB`) — Usable (stdio_mcp, ~90 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **off-grid-ai/OGAM** (`models_router` · `stdio_mcp` · `90 MB`) — Usable (stdio_mcp, ~90 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **skyhook-io/radar** (`docs_web` · `stdio_mcp` · `90 MB`) — Usable (stdio_mcp, ~90 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **tadata-org/fastapi_mcp** (`docs_web` · `stdio_mcp` · `90 MB`) — Usable (stdio_mcp, ~90 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **blazickjp/arxiv-mcp-server** (`docs_web` · `workspace_repo` · `2200 MB`) — Usable (workspace_repo, ~2200 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **modelcontextprotocol/python-sdk** (`docs_web` · `stdio_mcp` · `90 MB`) — Usable (stdio_mcp, ~90 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **Cotal-AI/Cotal** (`docs_web` · `stdio_mcp` · `90 MB`) — Usable (stdio_mcp, ~90 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **HKUDS/CLI-Anything** (`docs_web` · `workspace_repo` · `60 MB`) — Usable (workspace_repo, ~60 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **huggingface/transformers** (`models_router` · `workspace_repo` · `80 MB`) — Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **thetahealth/mirobody** (`docs_web` · `stdio_mcp` · `90 MB`) — Usable (stdio_mcp, ~90 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **DidroAI/sap-ui-mcp** (`docs_web` · `stdio_mcp` · `90 MB`) — Usable (stdio_mcp, ~90 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **microsoft/mcp-for-beginners** (`docs_web` · `stdio_mcp` · `90 MB`) — Usable (stdio_mcp, ~90 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **PrefectHQ/fastmcp** (`agent_harness` · `workspace_repo` · `0 MB`) — Usable (workspace_repo, ~0 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **PrismorSec/prismor** (`docs_web` · `workspace_repo` · `80 MB`) — Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **unclecode/crawl4ai** (`docs_web` · `workspace_repo` · `2400 MB`) — Usable (workspace_repo, ~2400 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **activepieces/activepieces** (`docs_web` · `stdio_mcp` · `90 MB`) — Usable (stdio_mcp, ~90 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **gitroomhq/postiz-app** (`docs_web` · `workspace_repo` · `900 MB`) — Usable (workspace_repo, ~900 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **mimmo-the-root/UEFN-dream-bot-team** (`docs_web` · `stdio_mcp` · `90 MB`) — Usable (stdio_mcp, ~90 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **ollama/ollama** (`models_router` · `workspace_repo` · `80 MB`) — Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **google-labs-code/stitch-skills** (`docs_web` · `stdio_mcp` · `90 MB`) — Usable (stdio_mcp, ~90 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **Ollama qwen3.5:2b / qwen3.5:4b / nomic-embed-text (E:\ pull)** (`models_router` · `local_model` · `3400 MB`) — Usable (local_model, ~3400 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **context7 MCP (On-Demand Preset: ui-21st)** (`code_intel` · `stdio_mcp` · `110 MB`) — Usable (stdio_mcp, ~110 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **modelcontextprotocol/typescript-sdk** (`docs_web` · `stdio_mcp` · `90 MB`) — Usable (stdio_mcp, ~90 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **TykTechnologies/tyk** (`docs_web` · `stdio_mcp` · `90 MB`) — Usable (stdio_mcp, ~90 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **hangwin/mcp-chrome** (`docs_web` · `stdio_mcp` · `90 MB`) — Usable (stdio_mcp, ~90 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **harry0703/MoneyPrinterTurbo** (`docs_web` · `workspace_repo` · `80 MB`) — Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **kstevica/captain-claw** (`docs_web` · `workspace_repo` · `80 MB`) — Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **streamlit/streamlit** (`agent_harness` · `workspace_repo` · `80 MB`) — Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **svetlovtech/capsa** (`docs_web` · `stdio_mcp` · `90 MB`) — Usable (stdio_mcp, ~90 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **thesysdev/openui (Cloned GenUI Kit)** (`ui_frontend` · `workspace_repo` · `350 MB`) — Usable (workspace_repo, ~350 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **wrong-nebula/forma** (`docs_web` · `skill` · `0 MB`) — Usable (skill, ~0 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **langchain-ai/langchain** (`code_intel` · `workspace_repo` · `80 MB`) — Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **lyogavin/airllm** (`models_router` · `workspace_repo` · `2200 MB`) — Usable (workspace_repo, ~2200 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **RuFlow Swarm MCP (On-Demand Preset: swarm-ruflo)** (`cloud_swarm` · `stdio_mcp` · `160 MB`) — Usable (stdio_mcp, ~160 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **docmost/docmost** (`agent_harness` · `workspace_repo` · `80 MB`) — Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **fastapi/fastapi** (`automation_workflows` · `workspace_repo` · `80 MB`) — Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **Helldez/BigMoeOnEdge** (`models_router` · `local_model` · `2400 MB`) — Usable (local_model, ~2400 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **jitsi/jitsi-meet** (`docs_web` · `workspace_repo` · `2200 MB`) — Usable (workspace_repo, ~2200 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **louislam/uptime-kuma** (`agent_harness` · `workspace_repo` · `900 MB`) — Usable (workspace_repo, ~900 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **Serena Code Agent MCP (On-Demand)** (`code_intel` · `stdio_mcp` · `180 MB`) — Usable (stdio_mcp, ~180 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **modelcontextprotocol/modelcontextprotocol** (`docs_web` · `stdio_mcp` · `90 MB`) — Usable (stdio_mcp, ~90 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **nestjs/nest** (`agent_harness` · `workspace_repo` · `80 MB`) — Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **chenglou/handwired** (`agent_harness` · `workspace_repo` · `80 MB`) — Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **Colibri Ternary-Bonsai-2-4B / 9B (E:\colibri-models)** (`models_router` · `local_model` · `3072 MB`) — Usable (local_model, ~3072 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **CorentinTh/it-tools** (`automation_workflows` · `workspace_repo` · `280 MB`) — Usable (workspace_repo, ~280 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **usememos/memos** (`agent_harness` · `workspace_repo` · `80 MB`) — Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **czlonkowski/n8n-mcp** (`automation_workflows` · `stdio_mcp` · `140 MB`) — Usable (stdio_mcp, ~140 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **DayuanJiang/next-ai-draw-io** (`ui_frontend` · `stdio_mcp` · `120 MB`) — Usable (stdio_mcp, ~120 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **syncthing/syncthing** (`agent_harness` · `workspace_repo` · `80 MB`) — Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **twentyhq/twenty** (`agent_harness` · `stdio_mcp` · `90 MB`) — Usable (stdio_mcp, ~90 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **gvisor/gvisor** (`agent_harness` · `workspace_repo` · `80 MB`) — Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **iracedeck/iracedeck** (`automation_workflows` · `workspace_repo` · `80 MB`) — Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **modelcontextprotocol/servers** (`docs_web` · `stdio_mcp` · `90 MB`) — Usable (stdio_mcp, ~90 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **Niko1221/Strata** (`models_router` · `workspace_repo` · `80 MB`) — Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **phai-lab/ViewNext** (`docs_web` · `workspace_repo` · `80 MB`) — Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **xberg-io/alef** (`agent_harness` · `workspace_repo` · `80 MB`) — Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **dani-garcia/vaultwarden** (`agent_harness` · `workspace_repo` · `80 MB`) — Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **disler/pi-durable-news-agent** (`agent_harness` · `workspace_repo` · `280 MB`) — Usable (workspace_repo, ~280 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **disler/self-compact-pi-agent** (`agent_harness` · `workspace_repo` · `80 MB`) — Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **ggml-org/llama.cpp** (`models_router` · `workspace_repo` · `80 MB`) — Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **luka0x12/Lyra** (`models_router` · `workspace_repo` · `3072 MB`) — Usable (workspace_repo, ~3072 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **public-apis/public-apis** (`agent_harness` · `workspace_repo` · `80 MB`) — Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **actualbudget/actual** (`agent_harness` · `workspace_repo` · `280 MB`) — Usable (workspace_repo, ~280 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **chatwoot/chatwoot** (`agent_harness` · `workspace_repo` · `80 MB`) — Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **coleam00/ai-software-factory** (`agent_harness` · `workspace_repo` · `80 MB`) — Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **finiteloop/truss** (`agent_harness` · `workspace_repo` · `80 MB`) — Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **mattermost/mattermost** (`agent_harness` · `workspace_repo` · `80 MB`) — Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **github/copilot-cli** (`automation_workflows` · `cli_wrapper` · `0 MB`) — Usable (cli_wrapper, ~0 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **XiongjieDai/GPU-Benchmarks-on-LLM-Inference** (`models_router` · `workspace_repo` · `80 MB`) — Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **heydamir/unslop** (`agent_harness` · `workspace_repo` · `320 MB`) — Usable (workspace_repo, ~320 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **xigh/open-weight-models** (`agent_harness` · `workspace_repo` · `80 MB`) — Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **joykirat18/Tmin** (`agent_harness` · `cli_wrapper` · `0 MB`) — Usable (cli_wrapper, ~0 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **disler/fusion-harness** (`agent_harness` · `workspace_repo` · `80 MB`) — Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **vayun-mathur/Modern-Apps** (`agent_harness` · `workspace_repo` · `80 MB`) — Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **aveniridm/envion** (`agent_harness` · `workspace_repo` · `80 MB`) — Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **coPetence/speicher.md** (`agent_harness` · `workspace_repo` · `80 MB`) — Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **deqwreew-oss/haruko-waits** (`ui_frontend` · `workspace_repo` · `80 MB`) — Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **JawDri/2.1.1-http-and-rest-apis** (`agent_harness` · `workspace_repo` · `80 MB`) — Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **ChetasLua/noroi-iwai** (`agent_harness` · `workspace_repo` · `80 MB`) — Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **nicolasugrinovic/ARC3D** (`agent_harness` · `workspace_repo` · `80 MB`) — Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **awesomeguy2323/keep-warm** (`agent_harness` · `workspace_repo` · `80 MB`) — Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **L3R-AI/l3r-mcp** (`docs_web` · `workspace_repo` · `80 MB`) — Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **MiniMax-AI/MiniMax-M4** (`agent_harness` · `workspace_repo` · `80 MB`) — Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.
+- **sergioalmela/underrated-github-gems** (`agent_harness` · `workspace_repo` · `80 MB`) — Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.
 
 ## SKIP_OVERLAP (Covered by Existing Tooling)
 - **microsoft/playwright-mcp** (`docs_web` · `stdio_mcp` · `260 MB`) — Redundant with existing tool 'chrome-devtools-plugin + playwright disabled preset'.
+- **firecrawl/firecrawl** (`agent_harness` · `skill` · `0 MB`) — Redundant with existing tool 'nickclyde/duckduckgo-mcp-server (web-search)'.
 - **decolua/9router** (`models_router` · `gateway` · `0 MB`) — Redundant with existing tool 'gateway/router.py + free-gemini-api'.
 - **RMvdesi/obsidian-prism** (`ui_frontend` · `plugin` · `0 MB`) — Conflicts with active plugin 'agy-powertools'.
 - **Boxes.dev (Commercial Devboxes)** (`cloud_swarm` · `saas` · `0 MB`) — Redundant with existing tool 'instabox (box1..box16)'.
 
 ## REJECT_HW_OR_RISK (Exceeds Hardware / Security Gate)
+- **av/harbor** (`docs_web` · `workspace_repo` · `4800 MB`) — Requires 6 GB RAM > 4 GB host.
+- **aipoch/open-science** (`docs_web` · `desktop_app` · `450 MB`) — Heavy standalone desktop runtime competes with IDE RAM.
+- **langflow-ai/langflow** (`agent_harness` · `workspace_repo` · `80 MB`) — Security audit blocked: Plain http:// remote endpoint blocked (http://www.langflow.org)
+- **mudler/LocalAI** (`docs_web` · `workspace_repo` · `4800 MB`) — Security audit blocked: Remote pipe-to-shell install command (curl/wget | sh or irm | iex) detected
+- **zhitongblog/solomd** (`docs_web` · `desktop_app` · `450 MB`) — Heavy standalone desktop runtime competes with IDE RAM.
+- **jundot/omlx** (`models_router` · `workspace_repo` · `4800 MB`) — Requires 6 GB RAM > 4 GB host.
+- **LostRuins/koboldcpp** (`models_router` · `workspace_repo` · `6656 MB`) — Requires 6.5 GB RAM > 4 GB host.
+- **opensetlabs/openset-llm** (`models_router` · `local_model` · `2400 MB`) — Security audit blocked: Remote pipe-to-shell install command (curl/wget | sh or irm | iex) detected
+- **benmaster82/Pithos** (`models_router` · `workspace_repo` · `18944 MB`) — Requires 18.5 GB RAM > 4 GB host.
+- **IHUI-INF-AI/IHUI-AI** (`docs_web` · `desktop_app` · `450 MB`) — Heavy standalone desktop runtime competes with IDE RAM.
+- **use-agent-os/agent-os** (`docs_web` · `desktop_app` · `450 MB`) — Heavy standalone desktop runtime competes with IDE RAM.
+- **d2l-ai/d2l-zh** (`agent_harness` · `workspace_repo` · `80 MB`) — Security audit blocked: Plain http:// remote endpoint blocked (http://zh.d2l.ai)
+- **firecracker-microvm/firecracker** (`agent_harness` · `workspace_repo` · `80 MB`) — Security audit blocked: Plain http:// remote endpoint blocked (http://firecracker-microvm.io)
+- **JustVugg/colibri** (`models_router` · `workspace_repo` · `6656 MB`) — Requires 6.5 GB RAM > 4 GB host.
+- **PrismML-Eng/Bonsai-demo** (`agent_harness` · `workspace_repo` · `21299 MB`) — Requires 20.8 GB RAM > 4 GB host.
+- **containers/crun** (`agent_harness` · `workspace_repo` · `80 MB`) — Security audit blocked: Remote pipe-to-shell install command (curl/wget | sh or irm | iex) detected
 - **n8n-io/nod (Electron + WSL Personal Agent)** (`automation_workflows` · `desktop_app` · `1200 MB`) — Heavy standalone desktop runtime competes with IDE RAM.
-- **Colibri GLM-5.2 (744B) & 12B+ Dense LLMs** (`models_router` · `local_model` · `16384 MB`) — Requires ~16.0 GB RAM; exceeds safe headroom on 7.88 GB host.
+- **Colibri GLM-5.2 (744B) & 12B+ Dense LLMs** (`models_router` · `local_model` · `16384 MB`) — Requires ~16 GB RAM; exceeds safe headroom on 4 GB host.
 - **Jellysite (Commercial Website SaaS)** (`ui_frontend` · `saas` · `0 MB`) — Commercial/hosted SaaS without usable local repo.
 - **Cloud Run ais-dev Pairing URL (Query Token Exposure)** (`automation_workflows` · `saas` · `0 MB`) — Browser-cookie gated preview URL carrying raw pair_pin/token credentials in query string.

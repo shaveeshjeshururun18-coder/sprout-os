@@ -1,0 +1,1059 @@
+import type {
+  A2aAgentCardSummary,
+  CatalogueFile,
+  ClippedBatch,
+  CoverageCell,
+  GraftReceipt,
+  MacroRecipe,
+  McpServerConfig,
+  PipelineCheckpoint,
+  ProjectEntry,
+  ReportSummary,
+  SecretsAuditResult,
+  ShadowMcpAudit,
+  SweepDigest,
+  TaskComplexity,
+  TreeFile,
+  WatchlistFile,
+  WatchlistItem,
+  WorkspaceRuntimeState,
+} from './lib/types';
+import type { ApiKeyHygieneSummary } from './lib/apiKeyHygiene';
+import type {
+  RejectionReasonTag,
+  SecretRefAudit,
+  TasteProfile,
+  TelemetryStore,
+} from './lib/governance';
+import type { BackendName, HealthSnapshot } from './lib/routerEngine';
+import type { DuplicateCheckResult } from './lib/discoveryStore';
+import type {
+  DiscoveredGithubCandidate,
+  DiscoveryTrack,
+  ExtractedResource,
+  SecurityFinding,
+} from './lib/githubDiscovery';
+import type { AiModelDiscoveryItem, WebDiscoveryItem } from './lib/webDiscovery';
+import type { HostSyncPlan } from './lib/hostSync';
+import type { RuntimeOutputScanResult } from './lib/securityScanner';
+import type {
+  ArchivedYoutubeVideo,
+  TrackedYoutubeChannel,
+  YoutubeChannelsStore,
+} from './lib/youtubeChannels';
+import type { HiddenGemSearchPack } from './lib/hiddenGemHunter';
+import type { AutopilotState, AutopilotTickLog } from './lib/autopilot';
+import type {
+  HistoricalHarvestPack,
+  KnowledgeVaultStore,
+  VaultAssetItem,
+} from './lib/historicalVault';
+import type { DailySyncStatus } from './lib/syncScheduler';
+import type {
+  CapabilityGenomeEntry,
+  GlobalKnowledgeGraph,
+  GraphNodeKind,
+  KnowledgeGraphEdge,
+  KnowledgeGraphNode,
+} from './lib/knowledgeGraph';
+import type { RepoIntelligenceReport } from './lib/repoIntelligence';
+import type {
+  AutonomousUpgradeProposal,
+  DiscoveryMemoryStore,
+  TechnologyEvolutionShift,
+} from './lib/evolutionEngine';
+import type {
+  QuarantineQueueStore,
+  QuarantineRecord,
+  RamAndTokenServerRow,
+  ServerCardEntry,
+  UnifiedIntakeLockEntry,
+  UnifiedLockfileStore,
+} from './lib/safeIntake';
+
+export interface QuarantineOverviewResponse {
+  policy: {
+    neverExecuteOfflineScan: boolean;
+    autoGraftDisabled: boolean;
+    starsForksScorePoints: number;
+    originValidationActive: boolean;
+    controlTokenConfigured: boolean;
+    mcpProtocolVersion: string;
+    statelessRoutingHeaders: string[];
+    serverCardPath: string;
+  };
+  counts: {
+    quarantined: number;
+    blocked: number;
+    approved: number;
+    lockedTotal: number;
+    serverCards: number;
+    verifiedMcpSkills: number;
+  };
+  queue: QuarantineQueueStore;
+  lockfile: UnifiedLockfileStore;
+  serverCards: ServerCardEntry[];
+  ramTokenReport: {
+    totalActiveRamMb: number;
+    totalActivePromptTokens: number;
+    rows: RamAndTokenServerRow[];
+  };
+}
+
+export interface IntelligenceOverviewResponse {
+  generatedAt: string;
+  graph: {
+    stats: GlobalKnowledgeGraph['stats'];
+    genome: CapabilityGenomeEntry[];
+    sample: {
+      nodes: KnowledgeGraphNode[];
+      edges: KnowledgeGraphEdge[];
+    };
+  };
+  evolutions: TechnologyEvolutionShift[];
+  proposals: AutonomousUpgradeProposal[];
+  discoveryMemory: DiscoveryMemoryStore & { topQueries: string[] };
+  systemAudit: Array<{ pillar: string; status: 'live'; evidence: string }>;
+}
+
+export interface VaultHarvestResponse {
+  harvestedAt: string;
+  eraLabel: string;
+  addedToVault: number;
+  updatedInVault: number;
+  extractedPdfsCount: number;
+  extractedDocsCount: number;
+  extractedReposCount: number;
+  extractedVideosCount: number;
+  savedToCatalogueCount: number;
+  graftedCount: number;
+  warnings: string[];
+  vault: KnowledgeVaultStore;
+}
+
+export interface HiddenGemHuntResponse {
+  huntedAt: string;
+  packsUsed: string[];
+  customQuery: string | null;
+  youtubeQueriesRun: number;
+  videosInspected: number;
+  qualityVideosArchived: number;
+  newlyTrackedCreators: Array<{ channelId: string; name: string; handle: string }>;
+  followedMoves: Array<{ from: string; to: string }>;
+  reposFound: number;
+  savedToCatalogueCount: number;
+  savedToWatchlistCount: number;
+  graftedCount: number;
+  candidates: DiscoveredGithubCandidate[];
+  videos: ArchivedYoutubeVideo[];
+  warnings: string[];
+  youtubeChannels: YoutubeChannelsStore;
+  tree: TreeFile;
+  catalogue: CatalogueFile;
+  watchlist: WatchlistFile;
+  receipts: GraftReceipt[];
+  runtimeState: WorkspaceRuntimeState;
+}
+
+export interface FreeResearchAddonSummary {
+  id: string;
+  owner: string;
+  repo: string;
+  name: string;
+  url: string;
+  category: 'Web Research MCP' | 'YouTube Research MCP' | 'Free LLM API Keys' | 'Docs & Scraping';
+  branch: string;
+  integrationType: 'remote_mcp' | 'skill' | 'cli_wrapper' | 'mcp_stdio';
+  ramMb: number;
+  license: string;
+  keyRequirement: 'Zero API key' | 'Free tier (no card)';
+  summary: string;
+  hostedEndpoint?: string;
+  installedInCatalogue: boolean;
+}
+
+export interface YoutubeChannelsSweepResponse {
+  sweptAt: string;
+  channelsChecked: number;
+  totalFeedEntriesRead: number;
+  qualityVideosCaptured: number;
+  skippedLowSignal: number;
+  skippedAlreadySeen: number;
+  reposExtracted: number;
+  savedToCatalogueCount: number;
+  savedToWatchlistCount: number;
+  graftedCount: number;
+  candidates: DiscoveredGithubCandidate[];
+  videos: ArchivedYoutubeVideo[];
+  warnings: string[];
+  youtubeChannels: YoutubeChannelsStore;
+  tree: TreeFile;
+  catalogue: CatalogueFile;
+  watchlist: WatchlistFile;
+  receipts: GraftReceipt[];
+  runtimeState: WorkspaceRuntimeState;
+}
+
+export interface FreeWebResearchResponse {
+  query: string;
+  engine: string;
+  fetchedAt: string;
+  results: Array<{ title: string; url: string; snippet: string }>;
+  extractedRepos: Array<{ owner: string; repo: string; url: string }>;
+  extractedResources: ExtractedResource[];
+  savedCount: number;
+  warnings: string[];
+}
+
+export interface GithubRateLimitInfo {
+  limit: number | null;
+  remaining: number | null;
+  resetAt: string | null;
+  authenticated: boolean;
+  cached?: boolean;
+  etag304?: boolean;
+}
+
+export interface GithubRateLimitBucket {
+  limit: number;
+  remaining: number;
+  used: number;
+  resetAt: string;
+}
+
+export interface GithubLiveRateLimitResponse {
+  ok: boolean;
+  authenticated: boolean;
+  tokenConfigured: boolean;
+  tokenValid: boolean | null;
+  checkedAt: string;
+  search: GithubRateLimitBucket | null;
+  core: GithubRateLimitBucket | null;
+  etag304Hits?: number;
+  cacheStats?: { entries: number; backend: 'sqlite' | 'json' };
+  error?: string;
+}
+
+export interface GithubDiscoverResponse {
+  fetchedAt: string;
+  track: DiscoveryTrack;
+  category: string;
+  queriesUsed: Array<{ track: 'fresh' | 'evergreen'; q: string }>;
+  candidates: DiscoveredGithubCandidate[];
+  summary: {
+    total: number;
+    newCount: number;
+    inCatalogueCount: number;
+    inWatchlistCount: number;
+    freshCount: number;
+    evergreenCount: number;
+    preFilteredCount?: number;
+    etag304Count?: number;
+    securityBlockedCount?: number;
+    youtubeCount?: number;
+    webCount?: number;
+    modelCount?: number;
+    savedCount: number;
+    watchSavedCount?: number;
+    graftedCount?: number;
+  };
+  videoDiscoveries?: Array<{
+    videoId: string;
+    stream: 'YouTube Shorts' | 'YouTube Long-Form';
+    title: string;
+    creator: string;
+    uploadDate: string;
+    videoUrl: string;
+    accessLevel: 'Captions/transcript available' | 'Description only' | 'Metadata only';
+    matchStatus: 'Verified link' | 'Likely match' | 'No repository link found';
+    repoCount: number;
+  }>;
+  webNews?: WebDiscoveryItem[];
+  aiModels?: AiModelDiscoveryItem[];
+  extractedResources?: ExtractedResource[];
+  reportFilename?: string;
+  rateLimit: GithubRateLimitInfo;
+  warnings: string[];
+  catalogue?: CatalogueFile;
+  watchlist?: WatchlistFile;
+  tree?: TreeFile;
+  treeMd?: string;
+  grafted?: GraftReceipt[];
+  receipts?: GraftReceipt[];
+  reports?: ReportSummary[];
+  runtimeState?: WorkspaceRuntimeState;
+}
+
+export interface OverviewResponse {
+  tree: TreeFile;
+  treeMd: string;
+  catalogue: CatalogueFile;
+  watchlist: WatchlistFile;
+  receipts: GraftReceipt[];
+  reports: ReportSummary[];
+  runtimeState: WorkspaceRuntimeState;
+  mcpProfiles: Record<string, string[]>;
+  router: {
+    router: string;
+    order: BackendName[];
+    backends: Record<BackendName, HealthSnapshot>;
+    models: Array<{ id: string; object: string; owned_by: BackendName }>;
+  };
+  mcpStatus: {
+    timestamp: string;
+    system: {
+      platform: string;
+      nodeVersion: string;
+      totalMemGb: number;
+      freeMemGb: number;
+    };
+    pluginsCount: number;
+    plugins: Array<{
+      dir: string;
+      name: string;
+      version: string;
+      hasHooks: boolean;
+      hasMcp: boolean;
+      hasSidecar: boolean;
+    }>;
+  };
+  digest?: SweepDigest;
+  checkpoint?: PipelineCheckpoint | null;
+  tasteProfile?: TasteProfile;
+  telemetry?: TelemetryStore;
+  staleIds?: string[];
+  vaultRefs?: Array<string | SecretRefAudit>;
+  codeModeWrappers?: Array<{ server: string; transport: string; wrapperTs: string }>;
+  shadowMcpAudit?: ShadowMcpAudit;
+  coverageMap?: CoverageCell[];
+  recipes?: MacroRecipe[];
+  clipToken?: string;
+  lastClippedBatch?: ClippedBatch | null;
+  secretsAudit?: SecretsAuditResult;
+  sqliteCache?: { entries: number; backend: 'sqlite' | 'json' };
+  sessionEtag304Hits?: number;
+  youtubeChannels?: YoutubeChannelsStore;
+  freeResearchAddons?: FreeResearchAddonSummary[];
+  hiddenGemPacks?: readonly HiddenGemSearchPack[];
+  autopilot?: AutopilotState;
+  knowledgeVault?: KnowledgeVaultStore;
+  historicalEraPacks?: HistoricalHarvestPack[];
+  dailySync?: DailySyncStatus;
+  apiKeyAudit?: ApiKeyHygieneSummary;
+}
+
+async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
+  const res = await fetch(url, {
+    headers: { 'Content-Type': 'application/json', ...(init?.headers ?? {}) },
+    ...init,
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error((data as { error?: string }).error || `HTTP ${res.status}`);
+  }
+  return data as T;
+}
+
+export const api = {
+  getOverview: () => requestJson<OverviewResponse>('/api/overview'),
+
+  evaluateTree: () =>
+    requestJson<{ tree: TreeFile; treeMd: string }>('/api/tree/evaluate', {
+      method: 'POST',
+    }),
+
+  growTree: (opts: { dryRun?: boolean; onlyId?: string } = {}) =>
+    requestJson<{
+      planned: Array<{ canonical_id: string; name: string; kind: string }>;
+      grafted: GraftReceipt[];
+      skipped: Array<{ canonical_id: string; reason: string }>;
+      errors: Array<{ canonical_id: string; error: string }>;
+      tree: TreeFile;
+      treeMd: string;
+      receipts: GraftReceipt[];
+      runtimeState: WorkspaceRuntimeState;
+    }>('/api/tree/grow', {
+      method: 'POST',
+      body: JSON.stringify(opts),
+    }),
+
+  approveStaged: (canonicalId: string) =>
+    requestJson<{
+      receipt: GraftReceipt;
+      tree: TreeFile;
+      treeMd: string;
+      receipts: GraftReceipt[];
+      runtimeState: WorkspaceRuntimeState;
+    }>('/api/tree/approve', {
+      method: 'POST',
+      body: JSON.stringify({ canonicalId }),
+    }),
+
+  swapCandidate: (canonicalId: string) =>
+    requestJson<{
+      receipt: GraftReceipt;
+      tree: TreeFile;
+      treeMd: string;
+      receipts: GraftReceipt[];
+      runtimeState: WorkspaceRuntimeState;
+    }>('/api/tree/swap', {
+      method: 'POST',
+      body: JSON.stringify({ canonicalId }),
+    }),
+
+  rollbackReceipt: (receiptId: string) =>
+    requestJson<{
+      receipt: GraftReceipt;
+      tree: TreeFile;
+      treeMd: string;
+      receipts: GraftReceipt[];
+      runtimeState: WorkspaceRuntimeState;
+    }>(`/api/receipts/${encodeURIComponent(receiptId)}/rollback`, {
+      method: 'POST',
+    }),
+
+  previewHostSync: (targetDir?: string, targetIds?: string[]) =>
+    requestJson<HostSyncPlan>('/api/host-sync/preview', {
+      method: 'POST',
+      body: JSON.stringify({ targetDir, targetIds }),
+    }),
+
+  getHostSyncScript: (targetPath?: string, targetIds?: string[]) => {
+    const params = new URLSearchParams();
+    if (targetPath) params.set('targetPath', targetPath);
+    if (targetIds && targetIds.length > 0) params.set('targets', targetIds.join(','));
+    const qs = params.toString();
+    return requestJson<{
+      filename: string;
+      targetDir: string;
+      targets?: string[];
+      workspacePath: string;
+      script: string;
+    }>(`/api/host-sync/script${qs ? `?${qs}` : ''}`);
+  },
+
+  maskHostSecrets: () =>
+    requestJson<{
+      ok: boolean;
+      scrubbedCount: number;
+      secretsClean: boolean;
+      flaggedPaths: string[];
+    }>('/api/host-sync/mask-secrets', {
+      method: 'POST',
+    }),
+
+  verifyMcpDrift: () =>
+    requestJson<{
+      checkedAt: string;
+      results: Array<{
+        server: string;
+        status: 'verified' | 'drift_locked' | 'probe_unverified';
+        driftedTools: string[];
+        note: string;
+      }>;
+      runtimeState: WorkspaceRuntimeState;
+      receipts: GraftReceipt[];
+    }>('/api/mcp/verify-drift', {
+      method: 'POST',
+    }),
+
+  reapproveMcpDrift: (server: string) =>
+    requestJson<{
+      receipt: GraftReceipt;
+      runtimeState: WorkspaceRuntimeState;
+      receipts: GraftReceipt[];
+    }>('/api/mcp/reapprove-drift', {
+      method: 'POST',
+      body: JSON.stringify({ server }),
+    }),
+
+  hibernateMcps: (opts: { idleMinutes?: number; name?: string } = {}) =>
+    requestJson<{
+      hibernated: string[];
+      freedRamMb: number;
+      runtimeState: WorkspaceRuntimeState;
+      tree: TreeFile;
+      receipts: GraftReceipt[];
+    }>('/api/mcp/hibernate', {
+      method: 'POST',
+      body: JSON.stringify(opts),
+    }),
+
+  pruneUnneededKeyMcps: () =>
+    requestJson<{
+      pruned: string[];
+      freedRamMb: number;
+      runtimeState: WorkspaceRuntimeState;
+      tree: TreeFile;
+      apiKeyAudit: ApiKeyHygieneSummary;
+      receipts: GraftReceipt[];
+    }>('/api/mcp/prune-unneeded-keys', {
+      method: 'POST',
+    }),
+
+  triggerKillSwitch: () =>
+    requestJson<{
+      killed: string[];
+      freedRamMb: number;
+      runtimeState: WorkspaceRuntimeState;
+      tree: TreeFile;
+      receipts: GraftReceipt[];
+    }>('/api/mcp/kill-switch', {
+      method: 'POST',
+    }),
+
+  updatePlanGate: (patch: Partial<WorkspaceRuntimeState['planGate']>) =>
+    requestJson<{ planGate: WorkspaceRuntimeState['planGate']; runtimeState: WorkspaceRuntimeState }>(
+      '/api/plan-gate',
+      {
+        method: 'POST',
+        body: JSON.stringify(patch),
+      },
+    ),
+
+  switchMcpProfile: (profile: string) =>
+    requestJson<{
+      receipt: GraftReceipt;
+      tree: TreeFile;
+      receipts: GraftReceipt[];
+      runtimeState: WorkspaceRuntimeState;
+      switched: {
+        profile: string;
+        activeNames: string[];
+        stdioCount: number;
+        nextActive: Record<string, McpServerConfig>;
+      };
+    }>('/api/mcp-profile', {
+      method: 'POST',
+      body: JSON.stringify({ profile }),
+    }),
+
+  checkDuplicate: (url: string, name: string) =>
+    requestJson<DuplicateCheckResult>('/api/catalogue/check-duplicate', {
+      method: 'POST',
+      body: JSON.stringify({ url, name }),
+    }),
+
+  upsertCatalogueProject: (entry: Omit<ProjectEntry, 'canonical_id'> & { canonical_id?: string }) =>
+    requestJson<{
+      saved: ProjectEntry;
+      catalogue: CatalogueFile;
+      tree: TreeFile;
+      treeMd: string;
+      grafted?: GraftReceipt[];
+      receipts?: GraftReceipt[];
+      runtimeState?: WorkspaceRuntimeState;
+    }>('/api/catalogue', {
+      method: 'POST',
+      body: JSON.stringify(entry),
+    }),
+
+  bulkUpsertCatalogue: (entries: ProjectEntry[]) =>
+    requestJson<{
+      addedCount: number;
+      updatedCount: number;
+      savedIds: string[];
+      catalogue: CatalogueFile;
+      tree: TreeFile;
+      treeMd: string;
+      grafted?: GraftReceipt[];
+      receipts?: GraftReceipt[];
+      runtimeState?: WorkspaceRuntimeState;
+    }>('/api/catalogue/bulk', {
+      method: 'POST',
+      body: JSON.stringify({ entries }),
+    }),
+
+  discoverGithubRepos: (opts: {
+    category?: string;
+    track?: DiscoveryTrack;
+    query?: string;
+    perTrack?: number;
+    autoSave?: boolean;
+    forceRefresh?: boolean;
+  }) =>
+    requestJson<GithubDiscoverResponse>('/api/github/discover', {
+      method: 'POST',
+      body: JSON.stringify(opts),
+    }),
+
+  inspectGithubRepo: (repoOrUrl: string) =>
+    requestJson<{
+      candidate: DiscoveredGithubCandidate;
+      rateLimit: GithubRateLimitInfo;
+    }>('/api/github/inspect', {
+      method: 'POST',
+      body: JSON.stringify({ repoOrUrl }),
+    }),
+
+  crawlAwesomeLists: (opts: { category?: string; autoSave?: boolean }) =>
+    requestJson<GithubDiscoverResponse>('/api/github/awesome', {
+      method: 'POST',
+      body: JSON.stringify(opts),
+    }),
+
+  extractYoutubeRepos: (url: string, autoSave = false, forceRefresh = false) =>
+    requestJson<{
+      video: {
+        videoId: string;
+        stream: 'YouTube Shorts' | 'YouTube Long-Form' | 'Official Docs';
+        title: string;
+        creator: string;
+        creatorUrl: string | null;
+        uploadDate: string;
+        videoUrl: string;
+        accessLevel:
+          | 'Captions/transcript available'
+          | 'Description only'
+          | 'Metadata only'
+          | 'llms.txt / Markdown'
+          | 'Web page HTML';
+        matchStatus: 'Verified link' | 'Likely match' | 'No repository link found';
+        descriptionSnippet: string;
+        transcriptSnippet?: string;
+      };
+      extractedLinks: Array<{ owner: string; repo: string; url: string }>;
+      extractedResources?: ExtractedResource[];
+      securityFindings?: SecurityFinding[];
+      candidates: DiscoveredGithubCandidate[];
+      savedCount: number;
+      watchSavedCount?: number;
+      graftedCount?: number;
+      cached24h?: boolean;
+      warnings: string[];
+      rateLimit: GithubRateLimitInfo;
+      catalogue?: CatalogueFile;
+      watchlist?: WatchlistFile;
+      tree?: TreeFile;
+      treeMd?: string;
+      receipts?: GraftReceipt[];
+      runtimeState?: WorkspaceRuntimeState;
+    }>('/api/youtube/extract', {
+      method: 'POST',
+      body: JSON.stringify({ url, autoSave, forceRefresh }),
+    }),
+
+  runFullPipeline: (opts: {
+    category?: string;
+    query?: string;
+    includeYoutube?: boolean;
+    includeWeb?: boolean;
+    autoIntegrate?: boolean;
+    resume?: boolean;
+  }) =>
+    requestJson<GithubDiscoverResponse>('/api/pipeline/run', {
+      method: 'POST',
+      body: JSON.stringify(opts),
+    }),
+
+  discoverWebAndModels: (opts: {
+    category?: string;
+    query?: string;
+    autoSave?: boolean;
+  }) =>
+    requestJson<GithubDiscoverResponse>('/api/web/discover', {
+      method: 'POST',
+      body: JSON.stringify(opts),
+    }),
+
+  fetchMcpRegistry: (search?: string) =>
+    requestJson<{
+      fetchedAt: string;
+      query: string;
+      count: number;
+      items: WebDiscoveryItem[];
+    }>('/api/web/registry', {
+      method: 'POST',
+      body: JSON.stringify({ search }),
+    }),
+
+  probeA2a: (url: string, autoSave = false) =>
+    requestJson<{
+      card: A2aAgentCardSummary;
+      savedEntry?: ProjectEntry;
+    }>('/api/a2a/probe', {
+      method: 'POST',
+      body: JSON.stringify({ url, autoSave }),
+    }),
+
+  getGithubRateLimit: () =>
+    requestJson<GithubLiveRateLimitResponse>('/api/github/rate-limit'),
+
+  upsertWatchlistItem: (item: Omit<WatchlistItem, 'canonical_id'> & { canonical_id?: string }) =>
+    requestJson<{ saved: WatchlistItem; watchlist: WatchlistFile }>('/api/watchlist', {
+      method: 'POST',
+      body: JSON.stringify(item),
+    }),
+
+  deleteWatchlistItem: (id: string) =>
+    requestJson<{ watchlist: WatchlistFile }>(`/api/watchlist/${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+    }),
+
+  evaluateWatchlistTriggers: () =>
+    requestJson<{
+      promoted: Array<{ canonical_id: string; name: string; reason: string }>;
+      watchlist: WatchlistFile;
+    }>('/api/watchlist/evaluate-triggers', {
+      method: 'POST',
+    }),
+
+  rejectTasteCandidate: (body: {
+    canonicalId: string;
+    name: string;
+    reasonTag: RejectionReasonTag;
+    keywords?: string[];
+  }) =>
+    requestJson<{ tasteProfile: TasteProfile }>('/api/taste/reject', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
+
+  deleteTasteTerm: (term: string) =>
+    requestJson<{ tasteProfile: TasteProfile }>(
+      `/api/taste/term/${encodeURIComponent(term)}`,
+      {
+        method: 'DELETE',
+      },
+    ),
+
+  evalSkill: (slug: string) =>
+    requestJson<{
+      slug: string;
+      lint: {
+        valid: boolean;
+        frontmatterTokens: number;
+        bodyTokens: number;
+        shouldDowngradeToStaged: boolean;
+        warnings: string[];
+        errors: string[];
+      };
+      evalResult: {
+        passRateWithSkill: number;
+        passRateWithoutSkill: number;
+        deltaPct: number;
+        promptCount: number;
+        summary: string;
+      };
+      telemetry: TelemetryStore;
+    }>('/api/skills/eval', {
+      method: 'POST',
+      body: JSON.stringify({ slug }),
+    }),
+
+  pruneCapability: (id: string) =>
+    requestJson<{
+      receipt: GraftReceipt;
+      tree: TreeFile;
+      runtimeState: WorkspaceRuntimeState;
+      telemetry: TelemetryStore;
+      receipts: GraftReceipt[];
+    }>('/api/skills/prune', {
+      method: 'POST',
+      body: JSON.stringify({ id }),
+    }),
+
+  runCodeMode: (script: string) =>
+    requestJson<{
+      ok: boolean;
+      summary: string;
+      rawBytes: number;
+      summaryBytes: number;
+      estimatedTokensSaved: number;
+      durationMs: number;
+      error?: string;
+      wrappers: Array<{ server: string; transport: string; wrapperTs: string }>;
+    }>('/api/code-mode/run', {
+      method: 'POST',
+      body: JSON.stringify({ script }),
+    }),
+
+  runRecipe: (id: string, approvedGate = false) =>
+    requestJson<{
+      recipe: MacroRecipe;
+      pausedAtGate: string | null;
+      executedSteps: Array<{ label: string; status: 'completed' | 'paused_for_gate' }>;
+      recipes: MacroRecipe[];
+      receipts: GraftReceipt[];
+    }>(`/api/recipes/${encodeURIComponent(id)}/run`, {
+      method: 'POST',
+      body: JSON.stringify({ approvedGate }),
+    }),
+
+  getReport: (filename: string) =>
+    requestJson<{ filename: string; content: string }>(
+      `/api/reports/${encodeURIComponent(filename)}`,
+    ),
+
+  generateReport: (date?: string) =>
+    requestJson<{ filename: string; content: string; reports: ReportSummary[] }>(
+      '/api/reports/generate',
+      {
+        method: 'POST',
+        body: JSON.stringify({ date }),
+      },
+    ),
+
+  routerAction: (body: Record<string, unknown>) =>
+    requestJson<{
+      router?: OverviewResponse['router'];
+      translated?: Record<string, unknown>;
+      chain?: Array<[BackendName, string]>;
+      tiered?: {
+        complexity: TaskComplexity;
+        selectedBackend: BackendName | null;
+        selectedModel: string | null;
+        ollamaGatedByRam: boolean;
+        reason: string;
+        chain: Array<[BackendName, string]>;
+      };
+      freeRamGb?: number;
+      trace?: { traceparent: string; tracestate: string };
+    }>('/api/router/action', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
+
+  mcpRpc: (rpcPayload: Record<string, unknown>) =>
+    requestJson<Record<string, unknown>>('/api/mcp-rpc', {
+      method: 'POST',
+      body: JSON.stringify(rpcPayload),
+    }),
+
+  scanMcpOutput: (toolName: string, output: unknown) =>
+    requestJson<RuntimeOutputScanResult>('/api/mcp/scan-output', {
+      method: 'POST',
+      body: JSON.stringify({ toolName, output }),
+    }),
+
+  getYoutubeChannels: () =>
+    requestJson<YoutubeChannelsStore>('/api/youtube/channels'),
+
+  addYoutubeChannel: (channel: string, focus?: string) =>
+    requestJson<{
+      channel: TrackedYoutubeChannel;
+      youtubeChannels: YoutubeChannelsStore;
+      alreadyTracked: boolean;
+    }>('/api/youtube/channels', {
+      method: 'POST',
+      body: JSON.stringify({ channel, focus }),
+    }),
+
+  toggleYoutubeChannel: (channelId: string, enabled: boolean) =>
+    requestJson<{
+      channel: TrackedYoutubeChannel;
+      youtubeChannels: YoutubeChannelsStore;
+    }>(`/api/youtube/channels/${encodeURIComponent(channelId)}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ enabled }),
+    }),
+
+  deleteYoutubeChannel: (channelId: string) =>
+    requestJson<{ ok: boolean; youtubeChannels: YoutubeChannelsStore }>(
+      `/api/youtube/channels/${encodeURIComponent(channelId)}`,
+      {
+        method: 'DELETE',
+      },
+    ),
+
+  sweepYoutubeChannels: (opts: {
+    channelId?: string;
+    forceRescan?: boolean;
+    saveAllQuality?: boolean;
+    autoGraftSafe?: boolean;
+  } = {}) =>
+    requestJson<YoutubeChannelsSweepResponse>('/api/youtube/channels/sweep', {
+      method: 'POST',
+      body: JSON.stringify(opts),
+    }),
+
+  runFreeWebResearch: (query: string, autoSave = false) =>
+    requestJson<FreeWebResearchResponse>('/api/web/free-research', {
+      method: 'POST',
+      body: JSON.stringify({ query, autoSave }),
+    }),
+
+  installFreeResearchPack: (opts: { addonIds?: string[]; autoGraft?: boolean } = {}) =>
+    requestJson<{
+      installedCount: number;
+      savedIds: string[];
+      graftedCount: number;
+      grafted: GraftReceipt[];
+      tree: TreeFile;
+      catalogue: CatalogueFile;
+      receipts: GraftReceipt[];
+      runtimeState: WorkspaceRuntimeState;
+    }>('/api/addons/free-research-pack', {
+      method: 'POST',
+      body: JSON.stringify(opts),
+    }),
+
+  huntHiddenGems: (opts: {
+    packIds?: string[];
+    customQuery?: string;
+    unlimitedDynamic?: boolean;
+    saveAllQuality?: boolean;
+    autoTrackCreators?: boolean;
+    autoGraftSafe?: boolean;
+  } = {}) =>
+    requestJson<HiddenGemHuntResponse>('/api/discovery/hidden-gems', {
+      method: 'POST',
+      body: JSON.stringify(opts),
+    }),
+
+  getAutopilotStatus: () =>
+    requestJson<{ autopilot: AutopilotState; freeRamGb: number }>('/api/autopilot/status'),
+
+  updateAutopilotConfig: (patch: {
+    enabled?: boolean;
+    tickIntervalMinutes?: number;
+    boomIntervalMinutes?: number;
+    minFreeRamGb?: number;
+    addCustomQuery?: string;
+    removeCustomQuery?: string;
+  }) =>
+    requestJson<{ autopilot: AutopilotState }>('/api/autopilot/config', {
+      method: 'POST',
+      body: JSON.stringify(patch),
+    }),
+
+  startAutopilotBoom: (runNow = true) =>
+    requestJson<{ tick?: AutopilotTickLog; autopilot: AutopilotState }>('/api/autopilot/start-boom', {
+      method: 'POST',
+      body: JSON.stringify({ runNow }),
+    }),
+
+  runAutopilotTick: (manual = true) =>
+    requestJson<{ tick: AutopilotTickLog; autopilot: AutopilotState }>('/api/autopilot/tick', {
+      method: 'POST',
+      body: JSON.stringify({ manual }),
+    }),
+
+  getKnowledgeVault: () =>
+    requestJson<{ vault: KnowledgeVaultStore; eraPacks: HistoricalHarvestPack[] }>('/api/vault'),
+
+  harvestHistoricalVault: (opts: {
+    eraPackId?: string;
+    customTopic?: string;
+    saveReposToCatalogue?: boolean;
+  } = {}) =>
+    requestJson<VaultHarvestResponse>('/api/vault/harvest', {
+      method: 'POST',
+      body: JSON.stringify(opts),
+    }),
+
+  extractVaultUrl: (url: string, title?: string) =>
+    requestJson<{ item: VaultAssetItem; savedReposToCatalogue: number; vault: KnowledgeVaultStore }>(
+      '/api/vault/extract-url',
+      {
+        method: 'POST',
+        body: JSON.stringify({ url, title }),
+      },
+    ),
+
+  setVaultItemStatus: (id: string, usageStatus: VaultAssetItem['usageStatus']) =>
+    requestJson<{ vault: KnowledgeVaultStore }>('/api/vault/status', {
+      method: 'POST',
+      body: JSON.stringify({ id, usageStatus }),
+    }),
+
+  getDailySyncStatus: () =>
+    requestJson<{ dailySync: DailySyncStatus }>('/api/sync/status'),
+
+  runDailySyncNow: () =>
+    requestJson<{ dailySync: DailySyncStatus; skipped?: boolean; summary?: Record<string, unknown> }>(
+      '/api/sync/run',
+      { method: 'POST' },
+    ),
+
+  getIntelligenceOverview: () =>
+    requestJson<IntelligenceOverviewResponse>('/api/intelligence/overview'),
+
+  queryKnowledgeGraph: (opts: { query?: string; kind?: GraphNodeKind | 'all'; limit?: number }) =>
+    requestJson<{
+      stats: GlobalKnowledgeGraph['stats'];
+      nodes: KnowledgeGraphNode[];
+      edges: KnowledgeGraphEdge[];
+    }>('/api/intelligence/graph/query', {
+      method: 'POST',
+      body: JSON.stringify(opts),
+    }),
+
+  analyzeRepoLab: (repo: string) =>
+    requestJson<{ report: RepoIntelligenceReport }>('/api/intelligence/repo-lab', {
+      method: 'POST',
+      body: JSON.stringify({ repo }),
+    }),
+
+  decideUpgradeProposal: (
+    proposalId: string,
+    action: 'approve' | 'dismiss',
+    targetCanonicalId?: string,
+  ) =>
+    requestJson<{
+      proposalId: string;
+      status: 'approved' | 'dismissed';
+      receipt: GraftReceipt | null;
+      intelligence: IntelligenceOverviewResponse;
+    }>('/api/intelligence/proposals/decide', {
+      method: 'POST',
+      body: JSON.stringify({ proposalId, action, targetCanonicalId }),
+    }),
+
+  getQuarantineOverview: () =>
+    requestJson<QuarantineOverviewResponse>('/api/quarantine/overview'),
+
+  scanQuarantineIntake: (opts: {
+    input: string;
+    mode?: 'auto' | 'skill_paste';
+    name?: string;
+    kind?: 'skill' | 'remote_mcp' | 'stdio_mcp';
+  }) =>
+    requestJson<{
+      neverExecuted: boolean;
+      scannedCount: number;
+      records: QuarantineRecord[];
+      overview: QuarantineOverviewResponse;
+    }>('/api/quarantine/scan', {
+      method: 'POST',
+      body: JSON.stringify(opts),
+    }),
+
+  probeServerCard: (url: string) =>
+    requestJson<{
+      ok: boolean;
+      discovered: number;
+      cards: ServerCardEntry[];
+      overview: QuarantineOverviewResponse;
+    }>('/api/quarantine/server-card', {
+      method: 'POST',
+      body: JSON.stringify({ url }),
+    }),
+
+  decideQuarantineRecord: (id: string, action: 'approve' | 'reject') =>
+    requestJson<{
+      ok: boolean;
+      record: QuarantineRecord;
+      lockEntry: UnifiedIntakeLockEntry | null;
+      overview: QuarantineOverviewResponse;
+    }>('/api/quarantine/decide', {
+      method: 'POST',
+      body: JSON.stringify({ id, action }),
+    }),
+
+  callStatelessMcp: async (method: string, name?: string, body: Record<string, unknown> = {}) => {
+    const headers: Record<string, string> = {
+      'Content-Type': 'application/json',
+      'Mcp-Method': method,
+    };
+    if (name) headers['Mcp-Name'] = name;
+    const res = await fetch('/mcp', {
+      method: 'POST',
+      headers,
+      body: JSON.stringify(body),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data?.error || `HTTP ${res.status}`);
+    return data as Record<string, unknown>;
+  },
+};

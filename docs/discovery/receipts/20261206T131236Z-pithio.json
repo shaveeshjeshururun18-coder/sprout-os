@@ -1,0 +1,17 @@
+{
+  "receipt_id": "20261206T131236Z-pithio",
+  "timestamp": "20261206T131236Z",
+  "receipt_path": "docs/discovery/receipts/20261206T131236Z-pithio.json",
+  "canonical_id": "github.com/allenjoseph05/pithio",
+  "action": "graft_skill",
+  "source_url": "https://github.com/allenjoseph05/pithio",
+  "installed_paths": [
+    "~/.gemini/config/skills/pithio"
+  ],
+  "backups": {},
+  "checks_passed": [
+    "validate_skill_tree",
+    "yaml_frontmatter"
+  ],
+  "status": "grafted"
+}

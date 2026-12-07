@@ -1,0 +1,22 @@
+{
+  "receipt_id": "20261206T171609Z-youtube-transcript-free",
+  "timestamp": "20261206T171609Z",
+  "receipt_path": "docs/discovery/receipts/20261206T171609Z-youtube-transcript-free.json",
+  "canonical_id": "github.com/jkawamoto/mcp-youtube-transcript",
+  "action": "graft_skill",
+  "source_url": "https://github.com/jkawamoto/mcp-youtube-transcript",
+  "installed_paths": [
+    "docs/discovery/skills/youtube-transcript-free/SKILL.md",
+    "~/.gemini/config/skills/youtube-transcript-free"
+  ],
+  "backups": {},
+  "checks_passed": [
+    "validate_skill_tree",
+    "yaml_frontmatter",
+    "sprout_namespace_lock",
+    "prompt_injection_scan",
+    "pinned_commit:9c74eeb135d9"
+  ],
+  "pinned_commit_sha": "9c74eeb135d958ee4ee7d660af61a63d188b9e09",
+  "status": "grafted"
+}

@@ -1,0 +1,22 @@
+{
+  "receipt_id": "20261206T171851Z-obsidian-skills",
+  "timestamp": "20261206T171851Z",
+  "receipt_path": "docs/discovery/receipts/20261206T171851Z-obsidian-skills.json",
+  "canonical_id": "github.com/obsidianmd/obsidian-skills",
+  "action": "graft_skill",
+  "source_url": "https://github.com/obsidianmd/obsidian-skills",
+  "installed_paths": [
+    "docs/discovery/skills/obsidian-skills/SKILL.md",
+    "~/.gemini/config/skills/obsidian-skills"
+  ],
+  "backups": {},
+  "checks_passed": [
+    "validate_skill_tree",
+    "yaml_frontmatter",
+    "sprout_namespace_lock",
+    "prompt_injection_scan",
+    "pinned_commit:9c9560a870fd"
+  ],
+  "pinned_commit_sha": "9c9560a870fd490b0e1a847f2c8401a50e2d931d",
+  "status": "grafted"
+}

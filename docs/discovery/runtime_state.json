@@ -1,0 +1,188 @@
+{
+  "planGate": {
+    "active": false,
+    "approved": false,
+    "plan_file": "docs/superpowers/plans/2026-12-06-capability-tree.md"
+  },
+  "clipToken": "5621460e13ec40387cc84639",
+  "activeProfile": "core",
+  "mcpServers": {
+    "21st": {
+      "type": "remote",
+      "serverUrl": "https://21st.dev/api/mcp",
+      "ramEstimateMb": 0,
+      "lastUsedAt": "2026-12-06T17:10:29Z"
+    },
+    "context7-remote": {
+      "type": "remote",
+      "serverUrl": "https://mcp.context7.com/mcp",
+      "ramEstimateMb": 0,
+      "lastUsedAt": "2026-12-06T17:16:08Z",
+      "lockStatus": "probe_unverified",
+      "ttlMs": 300000,
+      "cacheScope": "tool-catalog"
+    },
+    "you-search-free": {
+      "type": "remote",
+      "serverUrl": "https://api.you.com/mcp?profile=free",
+      "ramEstimateMb": 0,
+      "lastUsedAt": "2026-12-06T17:16:10Z",
+      "lockStatus": "probe_unverified",
+      "ttlMs": 300000,
+      "cacheScope": "tool-catalog"
+    }
+  },
+  "mcpServersDisabled": {
+    "web-search": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-web-search"
+      ],
+      "ramEstimateMb": 70
+    },
+    "api-anything": {
+      "type": "stdio",
+      "command": "api-anything",
+      "args": [
+        "mcp"
+      ],
+      "ramEstimateMb": 60
+    },
+    "ruflo": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "claude-flow",
+        "mcp"
+      ],
+      "ramEstimateMb": 160
+    },
+    "serena": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "serena-mcp"
+      ],
+      "ramEstimateMb": 180
+    },
+    "playwright": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp"
+      ],
+      "ramEstimateMb": 260
+    },
+    "context7": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@upstash/context7-mcp"
+      ],
+      "ramEstimateMb": 110
+    },
+    "github": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-github"
+      ],
+      "ramEstimateMb": 90,
+      "lastUsedAt": "2026-12-06T17:10:29Z",
+      "hibernatedAt": "2026-12-06T17:32:04Z"
+    },
+    "git": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "mcp-server-git"
+      ],
+      "ramEstimateMb": 55,
+      "lastUsedAt": "2026-12-06T17:10:29Z",
+      "hibernatedAt": "2026-12-06T17:32:04Z"
+    },
+    "firecrawl": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "firecrawl-mcp"
+      ],
+      "ramEstimateMb": 85,
+      "lastUsedAt": "2026-12-06T17:10:29Z",
+      "hibernatedAt": "2026-12-06T17:32:04Z"
+    }
+  },
+  "graftedSkills": [
+    "graphify",
+    "markitdown-cli",
+    "ui-ux-pro-max",
+    "react-bits",
+    "api-anything-cli",
+    "last30days",
+    "ai-agent-discovery-engine",
+    "hol-guard",
+    "ecc",
+    "openpencil",
+    "openmotion",
+    "pithio",
+    "opengame",
+    "jina-reader-markdown",
+    "duckduckgo-free-search",
+    "free-llm-api-index",
+    "youtube-transcript-free",
+    "free-llm-quotas",
+    "obsidian-skills",
+    "instagram-agent-skill",
+    "stirling-pdf",
+    "archon",
+    "skills",
+    "security-audit-skill",
+    "archon-software-factory",
+    "durable-pi",
+    "ten-levels-of-jev",
+    "hoppscotch",
+    "jeecgboot",
+    "bat",
+    "agentshield",
+    "ccg-workflow",
+    "agnix"
+  ],
+  "approvedIds": [
+    "github.com/hashgraph-online/hol-guard",
+    "github.com/affaan-m/ecc",
+    "github.com/zseven-w/openpencil",
+    "github.com/nexu-io/openmotion",
+    "github.com/allenjoseph05/pithio",
+    "github.com/nexu-io/opengame",
+    "github.com/upstash/context7",
+    "github.com/jina-ai/reader",
+    "github.com/nickclyde/duckduckgo-mcp-server",
+    "github.com/open-free-llm-api/awesome-freellm-apis",
+    "github.com/jkawamoto/mcp-youtube-transcript",
+    "github.com/youdotcom-oss/mcp",
+    "github.com/nejib1/free-llm",
+    "github.com/obsidianmd/obsidian-skills",
+    "github.com/jakeschincariol/instagram-agent-skill",
+    "github.com/stirling-tools/stirling-pdf",
+    "github.com/coleam00/archon",
+    "github.com/coleam00/skills",
+    "github.com/cloudflare/security-audit-skill",
+    "github.com/dannymac180/skills",
+    "github.com/dynamous-community/archon-software-factory",
+    "github.com/disler/durable-pi",
+    "github.com/disler/ten-levels-of-jev",
+    "github.com/hoppscotch/hoppscotch",
+    "github.com/jeecgboot/jeecgboot",
+    "github.com/sharkdp/bat",
+    "github.com/affaan-m/agentshield",
+    "github.com/fengshao1227/ccg-workflow",
+    "github.com/agent-sh/agnix"
+  ]
+}

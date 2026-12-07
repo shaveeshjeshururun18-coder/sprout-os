@@ -1,0 +1,22 @@
+{
+  "receipt_id": "20261206T171916Z-skills",
+  "timestamp": "20261206T171916Z",
+  "receipt_path": "docs/discovery/receipts/20261206T171916Z-skills.json",
+  "canonical_id": "github.com/dannymac180/skills",
+  "action": "graft_skill",
+  "source_url": "https://github.com/DannyMac180/skills",
+  "installed_paths": [
+    "docs/discovery/skills/skills/SKILL.md",
+    "~/.gemini/config/skills/skills"
+  ],
+  "backups": {},
+  "checks_passed": [
+    "validate_skill_tree",
+    "yaml_frontmatter",
+    "sprout_namespace_lock",
+    "prompt_injection_scan",
+    "pinned_commit:4f66c0a2bc72"
+  ],
+  "pinned_commit_sha": "4f66c0a2bc72346b892dad464bfa994413d683e3",
+  "status": "grafted"
+}

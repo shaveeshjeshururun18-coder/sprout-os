@@ -1,0 +1,22 @@
+{
+  "receipt_id": "20261206T173140Z-hoppscotch",
+  "timestamp": "20261206T173140Z",
+  "receipt_path": "docs/discovery/receipts/20261206T173140Z-hoppscotch.json",
+  "canonical_id": "github.com/hoppscotch/hoppscotch",
+  "action": "graft_skill",
+  "source_url": "https://github.com/hoppscotch/hoppscotch",
+  "installed_paths": [
+    "docs/discovery/skills/hoppscotch/SKILL.md",
+    "~/.gemini/config/skills/hoppscotch"
+  ],
+  "backups": {},
+  "checks_passed": [
+    "validate_skill_tree",
+    "yaml_frontmatter",
+    "sprout_namespace_lock",
+    "prompt_injection_scan",
+    "pinned_commit:f690151d3f26"
+  ],
+  "pinned_commit_sha": "f690151d3f262c97305f87ddf141c6c39699b21e",
+  "status": "grafted"
+}

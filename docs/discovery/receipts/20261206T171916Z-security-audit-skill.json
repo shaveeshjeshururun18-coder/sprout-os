@@ -1,0 +1,22 @@
+{
+  "receipt_id": "20261206T171916Z-security-audit-skill",
+  "timestamp": "20261206T171916Z",
+  "receipt_path": "docs/discovery/receipts/20261206T171916Z-security-audit-skill.json",
+  "canonical_id": "github.com/cloudflare/security-audit-skill",
+  "action": "graft_skill",
+  "source_url": "https://github.com/cloudflare/security-audit-skill",
+  "installed_paths": [
+    "docs/discovery/skills/security-audit-skill/SKILL.md",
+    "~/.gemini/config/skills/security-audit-skill"
+  ],
+  "backups": {},
+  "checks_passed": [
+    "validate_skill_tree",
+    "yaml_frontmatter",
+    "sprout_namespace_lock",
+    "prompt_injection_scan",
+    "pinned_commit:c1c8a8c14710"
+  ],
+  "pinned_commit_sha": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8",
+  "status": "grafted"
+}

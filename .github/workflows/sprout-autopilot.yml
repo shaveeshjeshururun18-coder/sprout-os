@@ -1,0 +1,51 @@
+name: Sprout-OS Offline Autopilot
+
+on:
+  schedule:
+    # Runs every 6 hours in the cloud (0 MB local laptop RAM; works even with PC powered off)
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Run mode (trickle = gentle 3 ticks, boom = full initial boom burst)'
+        required: false
+        default: 'trickle'
+      ticks:
+        description: 'Number of autopilot ticks to execute'
+        required: false
+        default: '3'
+
+permissions:
+  contents: write
+
+jobs:
+  autopilot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run Sprout-OS Headless Autopilot (Initial Boom -> Slow Trickle)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SPROUT_HEADLESS: '1'
+        run: |
+          TICKS="${{ github.event.inputs.ticks || '3' }}"
+          MODE="${{ github.event.inputs.mode || 'trickle' }}"
+          npx tsx scripts/autopilot-cli.ts --mode="$MODE" --ticks="$TICKS"
+
+      - name: Commit updated discovery catalog, YouTube radar & TREE.md
+        run: |
+          git config --global user.name "Sprout-OS Autopilot"
+          git config --global user.email "actions@users.noreply.github.com"
+          git add docs/discovery/catalogue.json docs/discovery/watchlist.json docs/discovery/youtube_channels.json docs/discovery/autopilot_state.json docs/discovery/knowledge_vault.json docs/discovery/KNOWLEDGE_VAULT.md docs/discovery/TREE.md docs/discovery/tree.json
+          git diff --staged --quiet || (git commit -m "chore(autopilot): incremental discovery sync [skip ci]" && git push)
