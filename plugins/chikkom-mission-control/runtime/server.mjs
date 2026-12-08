@@ -14,6 +14,7 @@ const PANEL_HTML_PATH = path.join(__dirname, 'panel.html');
 
 const PROTOCOL_VERSION = '2026-07-28';
 const TRACEPARENT_RE = /^00-[0-9a-f]{32}-[0-9a-f]{16}-[0-9a-f]{2}$/;
+const DEFAULT_LIST_TTL_MS = 45_000;
 
 const taskStore = new Map();
 
@@ -276,14 +277,17 @@ function executeToolCall(name, args, options, traceparent) {
   if (name === 'search_tools') {
     const q = String(safeArgs.query || '').trim().toLowerCase();
     const includeSchemas = Boolean(safeArgs.includeSchemas);
-    const matches = TOOLS.filter((tool) => {
-      if (!q) return true;
-      return `${tool.name} ${tool.description}`.toLowerCase().includes(q);
-    }).map((tool) =>
-      includeSchemas
-        ? tool
-        : { name: tool.name, description: tool.description },
-    );
+    const matches = [...TOOLS]
+      .sort((a, b) => a.name.localeCompare(b.name))
+      .filter((tool) => {
+        if (!q) return true;
+        return `${tool.name} ${tool.description}`.toLowerCase().includes(q);
+      })
+      .map((tool) =>
+        includeSchemas
+          ? tool
+          : { name: tool.name, description: tool.description },
+      );
     return {
       content: [{ type: 'text', text: JSON.stringify({ query: q, matches }, null, 2) }],
       structuredContent: { query: q, matches },
@@ -396,19 +400,28 @@ export function handleRpcRequest(req = {}, options = {}) {
   }
 
   if (method === 'tools/list') {
+    const sortedTools = [...TOOLS].sort((a, b) => a.name.localeCompare(b.name));
+    const listMeta = {
+      ...meta,
+      cache: {
+        ttlMs: DEFAULT_LIST_TTL_MS,
+        deterministicOrder: true,
+      },
+    };
     if (params.mode === 'progressive') {
-      const searchTool = TOOLS.find((t) => t.name === 'search_tools');
+      const searchTool = sortedTools.find((t) => t.name === 'search_tools');
       return {
         jsonrpc: '2.0',
         id,
         result: {
           tools: searchTool ? [searchTool] : [],
+          ttlMs: DEFAULT_LIST_TTL_MS,
           progressiveDiscovery: {
             active: true,
-            totalTools: TOOLS.length,
+            totalTools: sortedTools.length,
             loadedTools: searchTool ? 1 : 0,
           },
-          _meta: meta,
+          _meta: listMeta,
         },
       };
     }
@@ -416,13 +429,14 @@ export function handleRpcRequest(req = {}, options = {}) {
       jsonrpc: '2.0',
       id,
       result: {
-        tools: TOOLS,
+        tools: sortedTools,
+        ttlMs: DEFAULT_LIST_TTL_MS,
         progressiveDiscovery: {
           active: false,
-          totalTools: TOOLS.length,
-          loadedTools: TOOLS.length,
+          totalTools: sortedTools.length,
+          loadedTools: sortedTools.length,
         },
-        _meta: meta,
+        _meta: listMeta,
       },
     };
   }
@@ -482,13 +496,20 @@ export function handleRpcRequest(req = {}, options = {}) {
         description: skill.description,
         mimeType: 'text/markdown',
       })),
-    ];
+    ].sort((a, b) => a.uri.localeCompare(b.uri));
     return {
       jsonrpc: '2.0',
       id,
       result: {
         resources,
-        _meta: meta,
+        ttlMs: DEFAULT_LIST_TTL_MS,
+        _meta: {
+          ...meta,
+          cache: {
+            ttlMs: DEFAULT_LIST_TTL_MS,
+            deterministicOrder: true,
+          },
+        },
       },
     };
   }
@@ -645,6 +666,7 @@ export function handleStatelessMcpHeaders(headers = {}, body = {}, options = {})
   if (method === 'skills/list') {
     const skills = loadSkillsIndex(options.skillsDir)
       .filter((s) => !s.blocked)
+      .sort((a, b) => a.slug.localeCompare(b.slug))
       .map((s) => ({
         slug: s.slug,
         name: s.name,
@@ -657,10 +679,15 @@ export function handleStatelessMcpHeaders(headers = {}, body = {}, options = {})
       result: {
         protocolVersion: PROTOCOL_VERSION,
         skills,
+        ttlMs: DEFAULT_LIST_TTL_MS,
         _meta: {
           traceparent,
           sessionIdRequired: false,
           routedViaHeader: Boolean(headerMethod),
+          cache: {
+            ttlMs: DEFAULT_LIST_TTL_MS,
+            deterministicOrder: true,
+          },
         },
       },
     };

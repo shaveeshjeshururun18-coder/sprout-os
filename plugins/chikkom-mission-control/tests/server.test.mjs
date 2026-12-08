@@ -13,7 +13,12 @@ test('initialize, tools/list (default & progressive), and ui:// resource read', 
 
   const tools = handleRpcRequest({ jsonrpc: '2.0', id: 2, method: 'tools/list' });
   assert.equal(tools.result.tools.length, 5);
-  assert.equal(tools.result.tools[0].name, 'open_mission_control');
+  const toolNames = tools.result.tools.map((t) => t.name);
+  assert.deepEqual(toolNames, [...toolNames].sort());
+  assert.equal(tools.result.tools[0].name, 'get_chikkom_status');
+  assert.equal(tools.result.ttlMs, 45_000);
+  assert.equal(tools.result._meta.cache.deterministicOrder, true);
+  assert.ok(tools.result.tools.some((t) => t.name === 'open_mission_control'));
   assert.ok(tools.result.tools.some((t) => t.name === 'skills_find_relevant'));
   assert.ok(tools.result.tools.some((t) => t.name === 'skills_get_body'));
 
@@ -25,6 +30,7 @@ test('initialize, tools/list (default & progressive), and ui:// resource read', 
   });
   assert.equal(lazy.result.tools.length, 1);
   assert.equal(lazy.result.tools[0].name, 'search_tools');
+  assert.equal(lazy.result.ttlMs, 45_000);
   assert.equal(lazy.result.progressiveDiscovery.active, true);
 
   const search = handleRpcRequest({

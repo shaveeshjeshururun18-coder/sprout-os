@@ -197,6 +197,48 @@ import {
   type ServerCardRegistryStore,
   type UnifiedLockfileStore,
 } from './src/lib/safeIntake.ts';
+import {
+  AdaptiveResponseCache,
+  computeEfficiencyReport,
+  computeSkillPruningSuggestions,
+  countSchemaTokens,
+  extractSpecListTtlMs,
+  normalizeDeterministicListOrder,
+  sampleRunningOsProcesses,
+} from './src/lib/efficiencyEngine.ts';
+import {
+  DECLARED_TOOL_TIERS,
+  PendingApprovalStore,
+  evaluateToolCallPolicy,
+  evaluateToolOutputPolicy,
+  verifySkillsAndLockfile,
+} from './src/lib/runtimePolicyEngine.ts';
+import {
+  appendSecurityEvent,
+  buildEmptyRevocationStore,
+  buildEmptySecurityEventStore,
+  buildServerSandboxProfiles,
+  buildSupplyChainReport,
+  isTargetRevoked,
+  queryOsvBatchForNpm,
+  restoreTrustTarget,
+  revokeTrustTarget,
+  scanPayloadForSecretLeaks,
+  type RevocationStore,
+  type RevocationTargetType,
+  type SecurityEventCategory,
+  type SecurityEventSeverity,
+  type SecurityEventStore,
+} from './src/lib/securityOpsEngine.ts';
+import {
+  McpRequestDeduplicator,
+  McpToolRateLimiter,
+  ResourceHistoryRing,
+  computeMcpServerHealthScores,
+  computeResourceIntelligence,
+  runArchitectureDoctor,
+  sampleLiveProcessTelemetry,
+} from './src/lib/resourceAndMcpInfra.ts';
 import type {
   CapabilityEnv,
   CatalogueFile,
@@ -252,13 +294,27 @@ const DISCOVERY_MEMORY_PATH = path.join(DISCOVERY_DIR, 'discovery_memory.json');
 const UPGRADE_PROPOSALS_PATH = path.join(DISCOVERY_DIR, 'upgrade_proposals.json');
 const QUARANTINE_QUEUE_PATH = path.join(DISCOVERY_DIR, 'quarantine_queue.json');
 const UNIFIED_LOCKFILE_PATH = path.join(DISCOVERY_DIR, 'intake_lockfile.json');
+const SECURITY_EVENTS_PATH = path.join(DISCOVERY_DIR, 'security_events.json');
+const REVOCATIONS_PATH = path.join(DISCOVERY_DIR, 'revocations.json');
 const SERVER_CARDS_PATH = path.join(DISCOVERY_DIR, 'server_cards.json');
 const SYNC_SCRIPT_PATH = path.join(__dirname, 'scripts', 'sync-host.ps1');
 
 const DEFAULT_MCP_SERVERS: Record<string, McpServerConfig> = {
-  github: { type: 'stdio', command: 'npx', args: ['-y', '@modelcontextprotocol/server-github'], ramEstimateMb: 90 },
+  github: {
+    type: 'stdio',
+    command: 'npx',
+    args: ['-y', '@modelcontextprotocol/server-github'],
+    env: { GITHUB_PERSONAL_ACCESS_TOKEN: 'vault://GITHUB_TOKEN' },
+    ramEstimateMb: 90,
+  },
   git: { type: 'stdio', command: 'uvx', args: ['mcp-server-git'], ramEstimateMb: 55 },
-  firecrawl: { type: 'stdio', command: 'npx', args: ['-y', 'firecrawl-mcp'], ramEstimateMb: 85 },
+  firecrawl: {
+    type: 'stdio',
+    command: 'npx',
+    args: ['-y', 'firecrawl-mcp'],
+    env: { FIRECRAWL_API_KEY: 'vault://FIRECRAWL_API_KEY' },
+    ramEstimateMb: 85,
+  },
   '21st': { type: 'remote', serverUrl: 'https://21st.dev/api/mcp', ramEstimateMb: 0 },
 };
 
@@ -376,15 +432,15 @@ function syncMcpConfigExport(state: WorkspaceRuntimeState): void {
   for (const [name, cfg] of Object.entries(active)) {
     mcpServers[name] =
       cfg.type === 'remote'
-        ? { serverUrl: cfg.serverUrl }
-        : { command: cfg.command, args: cfg.args ?? [] };
+        ? { serverUrl: cfg.serverUrl, ...(cfg.env ? { env: cfg.env } : {}) }
+        : { command: cfg.command, args: cfg.args ?? [], ...(cfg.env ? { env: cfg.env } : {}) };
   }
   const disabledMcpServers: Record<string, Record<string, unknown>> = {};
   for (const [name, cfg] of Object.entries(disabled)) {
     disabledMcpServers[name] =
       cfg.type === 'remote'
-        ? { serverUrl: cfg.serverUrl }
-        : { command: cfg.command, args: cfg.args ?? [] };
+        ? { serverUrl: cfg.serverUrl, ...(cfg.env ? { env: cfg.env } : {}) }
+        : { command: cfg.command, args: cfg.args ?? [], ...(cfg.env ? { env: cfg.env } : {}) };
   }
   const { clean } = scrubSecretsInObject({
     activeProfile: state.activeProfile,
@@ -395,9 +451,301 @@ function syncMcpConfigExport(state: WorkspaceRuntimeState): void {
   atomicWriteJson(MCP_CONFIG_EXPORT_PATH, clean);
 }
 
+const mcpSchemaCache = new AdaptiveResponseCache<unknown>(128);
+const hitlApprovals = new PendingApprovalStore(64);
+const mcpRateLimiter = new McpToolRateLimiter();
+const mcpDeduplicator = new McpRequestDeduplicator<unknown>(750);
+const resourceHistoryRing = new ResourceHistoryRing(30);
+
+function loadSecurityEvents(): SecurityEventStore {
+  return readJsonSafe<SecurityEventStore>(SECURITY_EVENTS_PATH, buildEmptySecurityEventStore());
+}
+
+function recordSecurityEvent(input: {
+  category: SecurityEventCategory;
+  severity: SecurityEventSeverity;
+  actor: string;
+  target: string;
+  summary: string;
+  metadata?: Record<string, string | number | boolean>;
+}): void {
+  try {
+    const current = loadSecurityEvents();
+    const { store } = appendSecurityEvent(current, input, 250);
+    atomicWriteJson(SECURITY_EVENTS_PATH, store);
+  } catch {
+    // Non-fatal audit write
+  }
+}
+
+function loadRevocations(): RevocationStore {
+  return readJsonSafe<RevocationStore>(REVOCATIONS_PATH, buildEmptyRevocationStore());
+}
+
+function saveRevocations(store: RevocationStore): void {
+  atomicWriteJson(REVOCATIONS_PATH, store);
+  mcpSchemaCache.invalidate();
+}
+
+function readInstalledPackageMeta(packageJson: {
+  dependencies?: Record<string, string>;
+  devDependencies?: Record<string, string>;
+}): Record<string, { version?: string; license?: string }> {
+  const out: Record<string, { version?: string; license?: string }> = {};
+  const names = [
+    ...Object.keys(packageJson.dependencies ?? {}),
+    ...Object.keys(packageJson.devDependencies ?? {}),
+  ];
+  for (const name of names) {
+    const pkgPath = path.join(__dirname, 'node_modules', ...name.split('/'), 'package.json');
+    const meta = readJsonSafe<{ version?: string; license?: string | { type?: string } } | null>(
+      pkgPath,
+      null,
+    );
+    if (meta) {
+      const lic =
+        typeof meta.license === 'string'
+          ? meta.license
+          : meta.license && typeof meta.license === 'object' && meta.license.type
+            ? meta.license.type
+            : 'Unknown';
+      out[name] = { version: meta.version, license: lic };
+    }
+  }
+  return out;
+}
+
+async function buildSecOpsOverview(opts: { liveOsv?: boolean } = {}) {
+  const runtimeState = loadRuntimeState();
+  const tree = readJsonSafe<TreeFile | null>(TREE_PATH, null) ?? evaluateAndPersistTree(runtimeState);
+  const lockfile = readJsonSafe<UnifiedLockfileStore>(UNIFIED_LOCKFILE_PATH, {
+    schema_version: 1,
+    updatedAt: '',
+    entries: {},
+  });
+  const revocations = loadRevocations();
+  const securityEvents = loadSecurityEvents();
+  const mcpStatus = collectChikkomStatus({ treePath: TREE_PATH });
+  const exportedMcpJson = readJsonSafe<unknown>(MCP_CONFIG_EXPORT_PATH, {});
+  const mcpAudit = auditSecretsInObject(exportedMcpJson, 'mcp_config.json');
+
+  const pkgJson = readJsonSafe<{
+    name?: string;
+    dependencies?: Record<string, string>;
+    devDependencies?: Record<string, string>;
+  }>(path.join(__dirname, 'package.json'), { name: 'sprout-os-mission-control' });
+  const installedMeta = readInstalledPackageMeta(pkgJson);
+
+  let osvMode: 'live' | 'offline_static' = 'offline_static';
+  let osvNote: string | undefined;
+  let osvFindingsByPkg: Record<string, Array<{ id: string; summary: string; severity: string }>> | undefined;
+
+  if (opts.liveOsv) {
+    const pkgList = Object.entries({
+      ...(pkgJson.dependencies ?? {}),
+      ...(pkgJson.devDependencies ?? {}),
+    }).map(([name, spec]) => ({
+      name,
+      version: installedMeta[name]?.version || String(spec).replace(/^[\^~>=<\s]+/, ''),
+    }));
+    const osvRes = await queryOsvBatchForNpm(pkgList);
+    osvMode = osvRes.mode;
+    osvNote = osvRes.note;
+    osvFindingsByPkg = osvRes.findingsByPkg;
+    recordSecurityEvent({
+      category: 'supply_chain_scan',
+      severity: Object.keys(osvFindingsByPkg).length > 0 ? 'high' : 'info',
+      actor: 'operator',
+      target: 'package.json',
+      summary: osvRes.note,
+      metadata: {
+        mode: osvRes.mode,
+        vulnerablePackages: Object.keys(osvFindingsByPkg).length,
+      },
+    });
+  }
+
+  const supplyChain = buildSupplyChainReport({
+    packageJson: pkgJson,
+    installedMeta,
+    lockfileEntries: lockfile.entries ?? {},
+    activeMcpServers: runtimeState.mcpServers,
+    osvFindingsByPkg,
+    osvMode,
+    osvNote,
+  });
+
+  const sandboxProfiles = buildServerSandboxProfiles(runtimeState.mcpServers);
+  const hostRssMb = Number((process.memoryUsage().rss / (1024 * 1024)).toFixed(1));
+  const freeRamGb = mcpStatus.system.freeMemGb;
+  const totalRamGb = mcpStatus.system.totalMemGb;
+  resourceHistoryRing.record(hostRssMb, freeRamGb);
+  const liveProcesses = sampleLiveProcessTelemetry();
+  const resourceIntelligence = computeResourceIntelligence({
+    freeRamGb,
+    totalRamGb,
+    hostRssMb,
+    processes: liveProcesses,
+    history: resourceHistoryRing.list(),
+    activeMcpServers: runtimeState.mcpServers,
+    disabledMcpServers: runtimeState.mcpServersDisabled,
+  });
+
+  const skillsOnDisk = readSkillsOnDiskWithMeta();
+  const lockCheck = verifySkillsAndLockfile(skillsOnDisk, lockfile.entries ?? {});
+  const pythonFailoverPolicyExists = fs.existsSync(
+    path.join(__dirname, 'gateway', 'failover_policy.py'),
+  );
+
+  const architectureDoctor = runArchitectureDoctor({
+    runtimeState,
+    tree,
+    secretsClean: mcpAudit.secretsClean,
+    pythonFailoverPolicyExists,
+    lockfileDriftedCount: lockCheck.driftedLocked,
+    flaggedSkillsCount: lockCheck.flaggedSkills,
+    revocations,
+    supplyChain,
+    freeRamGb,
+  });
+
+  const serverHealth = computeMcpServerHealthScores(runtimeState.mcpServers, revocations);
+
+  return {
+    generatedAt: new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'),
+    supplyChain,
+    revocations,
+    securityEvents: loadSecurityEvents(),
+    sandboxProfiles,
+    resourceIntelligence,
+    mcpInfra: {
+      rateLimiter: mcpRateLimiter.stats(),
+      deduplicator: mcpDeduplicator.stats(),
+      cacheStats: mcpSchemaCache.stats(),
+      serverHealth,
+      declaredToolsCount: Object.keys(DECLARED_TOOL_TIERS).length,
+      pendingApprovalsCount: hitlApprovals.list().filter((a) => a.status === 'pending').length,
+    },
+    architectureDoctor,
+  };
+}
+
+function readSkillsOnDiskWithMeta(): Array<{
+  slug: string;
+  content: string;
+  mtimeIso: string;
+  frontmatterTokens: number;
+  bodyTokens: number;
+}> {
+  const skills: Array<{
+    slug: string;
+    content: string;
+    mtimeIso: string;
+    frontmatterTokens: number;
+    bodyTokens: number;
+  }> = [];
+  if (!fs.existsSync(SKILLS_EXPORT_DIR)) return skills;
+  for (const entry of fs.readdirSync(SKILLS_EXPORT_DIR, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    const skillPath = path.join(SKILLS_EXPORT_DIR, entry.name, 'SKILL.md');
+    if (!fs.existsSync(skillPath)) continue;
+    try {
+      const content = fs.readFileSync(skillPath, 'utf8');
+      const stat = fs.statSync(skillPath);
+      const fmMatch = content.match(/^\s*---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
+      const frontmatterTokens = fmMatch
+        ? countSchemaTokens(fmMatch[1])
+        : Math.min(60, countSchemaTokens(content));
+      const bodyTokens = fmMatch
+        ? countSchemaTokens(fmMatch[2])
+        : Math.max(0, countSchemaTokens(content) - frontmatterTokens);
+      skills.push({
+        slug: entry.name,
+        content,
+        mtimeIso: stat.mtime.toISOString(),
+        frontmatterTokens,
+        bodyTokens,
+      });
+    } catch {
+      // Skip unreadable files
+    }
+  }
+  skills.sort((a, b) => a.slug.localeCompare(b.slug));
+  return skills;
+}
+
+function recordSkillUsage(slugRaw: string): void {
+  const slug = String(slugRaw || '').replace(/^sprout\//, '').trim();
+  if (!slug) return;
+  try {
+    const store = loadTelemetryStore();
+    const key = `skill:${slug}`;
+    const today = new Date().toISOString().slice(0, 10);
+    const prev = store.items[key] ?? {
+      id: key,
+      kind: 'skill' as const,
+      invocations: 0,
+      failures: 0,
+      last_used_at: today,
+      avg_latency_ms: 0,
+    };
+    store.items[key] = {
+      ...prev,
+      id: key,
+      kind: 'skill',
+      invocations: (prev.invocations || 0) + 1,
+      failures: prev.failures || 0,
+      last_used_at: today,
+      avg_latency_ms: prev.avg_latency_ms || 12,
+    };
+    store.updated_at = new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
+    atomicWriteJson(TELEMETRY_PATH, store);
+  } catch {
+    // Non-fatal telemetry update
+  }
+}
+
+function buildLiveEfficiencyReport(opts: {
+  runtimeState: WorkspaceRuntimeState;
+  tree: TreeFile;
+  lockedCount: number;
+  secretsClean: boolean;
+  routerOrder: BackendName[];
+  routerBackends: ReturnType<typeof getRouterSnapshot>['backends'];
+  freeRamGb: number;
+}) {
+  const skillsOnDisk = readSkillsOnDiskWithMeta();
+  let liveToolsListJson = '';
+  try {
+    const liveToolsRes = handleRpcRequest(
+      { jsonrpc: '2.0', id: 'measure-tools-list', method: 'tools/list' },
+      { skillsDir: SKILLS_EXPORT_DIR },
+    );
+    liveToolsListJson = JSON.stringify(liveToolsRes);
+  } catch {
+    liveToolsListJson = '';
+  }
+  const runningProcesses = sampleRunningOsProcesses();
+
+  return computeEfficiencyReport({
+    runtimeState: opts.runtimeState,
+    tree: opts.tree,
+    lockedCount: opts.lockedCount,
+    secretsClean: opts.secretsClean,
+    cacheStats: mcpSchemaCache.stats(),
+    routerOrder: opts.routerOrder,
+    routerBackends: opts.routerBackends,
+    freeRamGb: opts.freeRamGb,
+    skillsOnDisk,
+    liveToolsListJson,
+    runningProcesses,
+  });
+}
+
 function saveRuntimeState(state: WorkspaceRuntimeState): void {
   atomicWriteJson(RUNTIME_STATE_PATH, state);
   syncMcpConfigExport(state);
+  mcpSchemaCache.invalidate();
 }
 
 function ensureExportedArtifacts(state: WorkspaceRuntimeState): void {
@@ -665,12 +1013,7 @@ async function startServer() {
 
   // Sprout-OS Mission Control API
   app.get('/api/overview', (_req, res) => {
-    let runtimeState = loadRuntimeState();
-    const idleResult = hibernateIdleStdioMcps(runtimeState, Date.now(), 15);
-    if (idleResult.hibernated.length > 0) {
-      runtimeState = idleResult.nextState;
-      saveRuntimeState(runtimeState);
-    }
+    const runtimeState = loadRuntimeState();
     const catalogue = loadCatalogue();
     const watchlist = loadWatchlist();
     let tree = readJsonSafe<TreeFile | null>(TREE_PATH, null);
@@ -750,6 +1093,18 @@ async function startServer() {
       flaggedPaths: [...mcpAudit.flaggedPaths, ...receiptAudit.flaggedPaths],
     };
 
+    const routerSnapshot = getRouterSnapshot();
+    const lockfile = loadUnifiedLockfile();
+    const efficiencyReport = buildLiveEfficiencyReport({
+      runtimeState,
+      tree,
+      lockedCount: Object.keys(lockfile.entries ?? {}).length,
+      secretsClean: secretsAudit.secretsClean,
+      routerOrder: routerSnapshot.order,
+      routerBackends: routerSnapshot.backends,
+      freeRamGb: mcpStatus.system.freeMemGb,
+    });
+
     res.json({
       tree,
       treeMd,
@@ -759,8 +1114,9 @@ async function startServer() {
       reports,
       runtimeState,
       mcpProfiles: MCP_PROFILES,
-      router: getRouterSnapshot(),
+      router: routerSnapshot,
       mcpStatus,
+      efficiencyReport,
       digest,
       checkpoint: checkpoint && checkpoint.status !== 'completed' ? checkpoint : null,
       tasteProfile,
@@ -7043,6 +7399,244 @@ async function startServer() {
 
   app.post('/api/mcp-rpc', (req, res) => {
     const rpcReq = req.body ?? {};
+    const method = String(rpcReq.method || '');
+    const calledTool = String(rpcReq.params?.name || '');
+
+    // Trust Revocation Engine + Secret Leak Prevention + Per-Tool Rate Limit + Prismor/HOL-Guard firewall
+    const revocations = loadRevocations();
+
+    // Check skill revocation on skill read methods
+    const requestedSkillSlug =
+      method === 'tools/call' && calledTool === 'skills_get_body'
+        ? String(rpcReq.params?.arguments?.slug || '')
+        : method === 'resources/read' && String(rpcReq.params?.uri || '').startsWith('skill://sprout/')
+          ? String(rpcReq.params?.uri || '').slice('skill://sprout/'.length)
+          : method === 'skills/read'
+            ? String(rpcReq.params?.name || rpcReq.params?.slug || '')
+            : '';
+
+    if (requestedSkillSlug) {
+      const revokedSkill = isTargetRevoked(revocations, 'skill', requestedSkillSlug);
+      if (revokedSkill) {
+        recordSecurityEvent({
+          category: 'trust_revoked',
+          severity: 'critical',
+          actor: 'mcp-rpc',
+          target: `skill:${requestedSkillSlug}`,
+          summary: `Blocked access to revoked skill '${requestedSkillSlug}': ${revokedSkill.reason}`,
+        });
+        return res.json({
+          jsonrpc: '2.0',
+          id: rpcReq.id ?? null,
+          result: {
+            isError: true,
+            content: [
+              {
+                type: 'text',
+                text: `Blocked by Trust Revocation Engine: skill '${requestedSkillSlug}' is revoked (${revokedSkill.reason}).`,
+              },
+            ],
+            _meta: { revoked: true, revocation: revokedSkill },
+          },
+        });
+      }
+    }
+
+    if (method === 'tools/call') {
+      const runtimeState = loadRuntimeState();
+      const toolArgs = rpcReq.params?.arguments ?? {};
+
+      // 1) Trust Revocation check on tool name
+      const revokedTool = isTargetRevoked(revocations, 'tool', calledTool);
+      if (revokedTool) {
+        recordSecurityEvent({
+          category: 'trust_revoked',
+          severity: 'critical',
+          actor: 'mcp-rpc',
+          target: `tool:${calledTool}`,
+          summary: `Blocked revoked tool '${calledTool}': ${revokedTool.reason}`,
+        });
+        return res.json({
+          jsonrpc: '2.0',
+          id: rpcReq.id ?? null,
+          result: {
+            isError: true,
+            content: [
+              {
+                type: 'text',
+                text: `Blocked by Trust Revocation Engine: tool '${calledTool}' is revoked (${revokedTool.reason}).`,
+              },
+            ],
+            _meta: { revoked: true, revocation: revokedTool },
+          },
+        });
+      }
+
+      // 2) Secret Leak Prevention on tool arguments
+      const secretScan = scanPayloadForSecretLeaks(toolArgs, `tools/call:${calledTool}`);
+      if (secretScan.blocked) {
+        recordSecurityEvent({
+          category: 'secret_leak_blocked',
+          severity: 'critical',
+          actor: 'mcp-rpc',
+          target: `tool:${calledTool}`,
+          summary: `Blocked raw secret leak in tool arguments (${secretScan.findings.map((f) => f.code).join(', ')}).`,
+          metadata: { findingsCount: secretScan.findings.length },
+        });
+        return res.json({
+          jsonrpc: '2.0',
+          id: rpcReq.id ?? null,
+          result: {
+            isError: true,
+            content: [
+              {
+                type: 'text',
+                text: `Blocked by Secret Leak Prevention: raw secret material (${secretScan.findings.map((f) => f.label).join(', ')}) detected in arguments for '${calledTool}'. Use vault:// placeholders instead.`,
+              },
+            ],
+            _meta: { secretLeakBlocked: true, findings: secretScan.findings },
+          },
+        });
+      }
+
+      // 3) Prismor + HOL-Guard default-deny tool policy
+      const policy = evaluateToolCallPolicy(calledTool, toolArgs, {
+        planGateApproved: !runtimeState.planGate.active || runtimeState.planGate.approved,
+      });
+
+      // 4) Per-tool sliding-window rate limiter
+      const rateCheck = mcpRateLimiter.check(calledTool, policy.tier);
+      if (!rateCheck.allowed) {
+        recordSecurityEvent({
+          category: 'rate_limited',
+          severity: 'warn',
+          actor: 'mcp-rpc',
+          target: `tool:${calledTool}`,
+          summary: `Per-tool rate limit exceeded (${rateCheck.limitPerMinute}/min for tier ${rateCheck.tier}).`,
+          metadata: { retryAfterMs: rateCheck.retryAfterMs },
+        });
+        return res.json({
+          jsonrpc: '2.0',
+          id: rpcReq.id ?? null,
+          result: {
+            isError: true,
+            content: [
+              {
+                type: 'text',
+                text: `Rate limited: '${calledTool}' exceeded ${rateCheck.limitPerMinute}/min limit (${rateCheck.tier}). Retry after ${Math.ceil(rateCheck.retryAfterMs / 1000)}s.`,
+              },
+            ],
+            _meta: { rateLimited: true, rateLimit: rateCheck },
+          },
+        });
+      }
+
+      if (policy.decision === 'block') {
+        recordSecurityEvent({
+          category: 'firewall_block',
+          severity: 'critical',
+          actor: 'mcp-rpc',
+          target: `tool:${calledTool}`,
+          summary: `Firewall blocked '${calledTool}' (${policy.tier}): ${policy.matchedRules.join(', ')}`,
+          metadata: { riskScore: policy.riskScore },
+        });
+        return res.json({
+          jsonrpc: '2.0',
+          id: rpcReq.id ?? null,
+          result: {
+            isError: true,
+            content: [
+              {
+                type: 'text',
+                text: `Blocked by Sprout-OS Prismor/HOL-Guard firewall (${policy.tier}): ${policy.reasons.join(' ')}`,
+              },
+            ],
+            _meta: { sproutPolicyGuard: policy },
+          },
+        });
+      }
+      if (policy.decision === 'require_hitl') {
+        const approvalId = String(rpcReq.params?._meta?.approvalId || '').trim();
+        const approvedForExact = hitlApprovals.isApprovedForExactCall(
+          approvalId,
+          calledTool,
+          toolArgs,
+        );
+        if (!approvedForExact) {
+          const pending = hitlApprovals.enqueue(policy);
+          recordSecurityEvent({
+            category: 'hitl_required',
+            severity: 'warn',
+            actor: 'mcp-rpc',
+            target: `tool:${calledTool}`,
+            summary: `Paused '${calledTool}' (${policy.tier}${policy.declared ? '' : ', undeclared'}) for exact-call human approval ${pending.id}.`,
+            metadata: { approvalId: pending.id, declared: policy.declared },
+          });
+          return res.json({
+            jsonrpc: '2.0',
+            id: rpcReq.id ?? null,
+            result: {
+              isError: true,
+              content: [
+                {
+                  type: 'text',
+                  text: `Human approval required (${policy.tier}${policy.declared ? '' : ', undeclared default-deny'}) for exact tool call '${calledTool}'. Review exact arguments and approve ID ${pending.id} in Mission Control.`,
+                },
+              ],
+              _meta: {
+                sproutPolicyGuard: policy,
+                hitlRequired: true,
+                approvalId: pending.id,
+                exactCall: policy.exactCall,
+              },
+            },
+          });
+        }
+      }
+    }
+
+    // Spec-native MCP 2026-07-28 list cache honoring server ttlMs + deterministic list order + short-window deduplication
+    const cacheable =
+      method === 'tools/list' ||
+      method === 'resources/list' ||
+      method === 'prompts/list' ||
+      method === 'skills/list' ||
+      (method === 'tools/call' && calledTool === 'skills_find_relevant');
+    const cacheKey = cacheable ? `${method}:${JSON.stringify(rpcReq.params ?? {})}` : '';
+    if (cacheable) {
+      const dedupHit = mcpDeduplicator.get(cacheKey);
+      if (dedupHit && typeof dedupHit === 'object') {
+        return res.json({
+          ...(dedupHit as Record<string, unknown>),
+          id: rpcReq.id ?? null,
+          _dedup: { hit: true, stats: mcpDeduplicator.stats() },
+          _cache: {
+            hit: true,
+            ttlMs: mcpSchemaCache.stats().lastTtlMs ?? 45_000,
+            ttlSource: mcpSchemaCache.stats().lastTtlSource ?? 'server_spec',
+            deterministicOrder: true,
+            stats: mcpSchemaCache.stats(),
+          },
+        });
+      }
+      const cached = mcpSchemaCache.getWithMeta(cacheKey);
+      if (cached && cached.value && typeof cached.value === 'object') {
+        mcpDeduplicator.set(cacheKey, cached.value);
+        return res.json({
+          ...(cached.value as Record<string, unknown>),
+          id: rpcReq.id ?? null,
+          _cache: {
+            hit: true,
+            ttlMs: cached.ttlMs,
+            ttlSource: cached.ttlSource,
+            remainingMs: cached.remainingMs,
+            deterministicOrder: true,
+            stats: mcpSchemaCache.stats(),
+          },
+        });
+      }
+    }
+
     const trace = createW3cTraceContext('sprout=mission-control');
     const enrichedReq = {
       ...rpcReq,
@@ -7055,7 +7649,46 @@ async function startServer() {
         },
       },
     };
-    const rpcRes = handleRpcRequest(enrichedReq, { skillsDir: SKILLS_EXPORT_DIR });
+    const rawRpcRes = handleRpcRequest(enrichedReq, { skillsDir: SKILLS_EXPORT_DIR });
+    const rpcRes =
+      cacheable && rawRpcRes && typeof rawRpcRes === 'object'
+        ? normalizeDeterministicListOrder(rawRpcRes)
+        : rawRpcRes;
+
+    // Track real skill last-used telemetry for usage-based pruning
+    if (method === 'tools/call' && calledTool === 'skills_get_body') {
+      recordSkillUsage(String(rpcReq.params?.arguments?.slug || ''));
+    } else if (method === 'resources/read') {
+      const uri = String(rpcReq.params?.uri || '');
+      if (uri.startsWith('skill://sprout/')) {
+        recordSkillUsage(uri.slice('skill://sprout/'.length));
+      }
+    } else if (method === 'skills/read') {
+      recordSkillUsage(String(rpcReq.params?.name || rpcReq.params?.slug || ''));
+    }
+
+    let cacheMeta: Record<string, unknown> | undefined;
+    if (cacheable && rpcRes && typeof rpcRes === 'object' && 'result' in rpcRes) {
+      const ttlInfo = extractSpecListTtlMs(rpcRes, 30_000);
+      const measuredTokens = countSchemaTokens(JSON.stringify(rpcRes));
+      if (ttlInfo.cacheable) {
+        mcpSchemaCache.set(cacheKey, rpcRes, ttlInfo.ttlMs, {
+          estimatedCostMs: 18,
+          measuredTokens,
+          ttlSource: ttlInfo.source,
+        });
+      }
+      cacheMeta = {
+        hit: false,
+        ttlMs: ttlInfo.ttlMs,
+        ttlSource: ttlInfo.source,
+        cacheable: ttlInfo.cacheable,
+        measuredTokens,
+        deterministicOrder: true,
+        stats: mcpSchemaCache.stats(),
+      };
+    }
+
     if (
       rpcReq.method === 'tools/call' &&
       rpcRes &&
@@ -7064,25 +7697,35 @@ async function startServer() {
       rpcRes.result &&
       typeof rpcRes.result === 'object'
     ) {
-      const calledTool = String(rpcReq.params?.name || 'mcp_tool');
-      const guard = scanRuntimeToolOutput(rpcRes.result, calledTool);
+      const toolForOutput = String(rpcReq.params?.name || 'mcp_tool');
+      const guard = scanRuntimeToolOutput(rpcRes.result, toolForOutput);
+      const outputPolicy = evaluateToolOutputPolicy(toolForOutput, rpcRes.result);
       const resObj = rpcRes.result as Record<string, unknown>;
       const existingMeta =
         resObj._meta && typeof resObj._meta === 'object'
           ? (resObj._meta as Record<string, unknown>)
           : {};
-      if (guard.status === 'blocked') {
+      if (guard.status === 'blocked' || outputPolicy.decision === 'block') {
         return res.json({
           ...rpcRes,
           result: {
             isError: true,
-            content: [{ type: 'text', text: guard.sanitizedText }],
+            content: [
+              {
+                type: 'text',
+                text:
+                  guard.status === 'blocked'
+                    ? guard.sanitizedText
+                    : `[Sprout-OS Output Policy Guard] Blocked poisoned output from '${toolForOutput}': ${outputPolicy.reasons.join(' ')}`,
+              },
+            ],
             _meta: {
               ...existingMeta,
               sproutSecurityGuard: {
-                status: guard.status,
-                blockedReason: guard.blockedReason,
+                status: 'blocked',
+                blockedReason: guard.blockedReason ?? outputPolicy.reasons.join(' '),
                 findings: guard.findings,
+                matchedRules: outputPolicy.matchedRules,
               },
             },
           },
@@ -7090,6 +7733,7 @@ async function startServer() {
       }
       return res.json({
         ...rpcRes,
+        ...(cacheMeta ? { _cache: cacheMeta } : {}),
         result: {
           ...resObj,
           _meta: {
@@ -7102,7 +7746,11 @@ async function startServer() {
         },
       });
     }
-    res.json(rpcRes ?? { ok: true, _meta: trace });
+    res.json(
+      rpcRes && typeof rpcRes === 'object'
+        ? { ...(rpcRes as Record<string, unknown>), ...(cacheMeta ? { _cache: cacheMeta } : {}) }
+        : { ok: true, _meta: trace },
+    );
   });
 
   // ── MCP 2026-07-28 Server Card (/.well-known/ai-catalog.json) & Stateless Header Proxy (/mcp) ──
@@ -7598,11 +8246,7 @@ async function startServer() {
 
       let lockEntry = null;
       if (action === 'approve') {
-        const lockfile = loadUnifiedLockfile();
-        lockEntry = buildUnifiedLockEntry(rec, 'human-diff-review', nowIso);
-        lockfile.entries[rec.id] = lockEntry;
-        saveUnifiedLockfile(lockfile);
-
+        let writtenDiskSkillMd: string | null = null;
         // If it is a verified skill, export cleanly under docs/discovery/skills/<slug>/SKILL.md (confined path check)
         if (rec.kind === 'skill' && rec.proposedSkillMd) {
           const slug = safeSlug(rec.proposedSlug);
@@ -7613,6 +8257,7 @@ async function startServer() {
             return res.status(400).json({ error: 'Invalid skill export path.' });
           }
           atomicWriteText(path.join(targetDir, 'SKILL.md'), namespaced);
+          writtenDiskSkillMd = namespaced;
           const runtimeState = loadRuntimeState();
           if (!runtimeState.graftedSkills.includes(slug)) {
             runtimeState.graftedSkills.push(slug);
@@ -7629,9 +8274,15 @@ async function startServer() {
             pinned_commit_sha: rec.commitSha,
           });
         }
+
+        const lockfile = loadUnifiedLockfile();
+        lockEntry = buildUnifiedLockEntry(rec, 'human-diff-review', nowIso, writtenDiskSkillMd);
+        lockfile.entries[rec.id] = lockEntry;
+        saveUnifiedLockfile(lockfile);
       }
 
       saveQuarantineQueue(queue);
+      mcpSchemaCache.invalidate();
       res.json({
         ok: true,
         record: rec,
@@ -7641,6 +8292,294 @@ async function startServer() {
     } catch (err) {
       res.status(500).json({ error: err instanceof Error ? err.message : String(err) });
     }
+  });
+
+  // ── Efficiency & Runtime Policy Engine APIs (Bifrost + Prismor + Toolprint + srt) ──
+  app.get('/api/efficiency/report', (_req, res) => {
+    const runtimeState = loadRuntimeState();
+    const tree = readJsonSafe<TreeFile | null>(TREE_PATH, null) ?? evaluateAndPersistTree(runtimeState);
+    const lockfile = loadUnifiedLockfile();
+    const mcpStatus = collectChikkomStatus({ treePath: TREE_PATH });
+    const exportedMcpJson = readJsonSafe<unknown>(MCP_CONFIG_EXPORT_PATH, {});
+    const mcpAudit = auditSecretsInObject(exportedMcpJson, 'mcp_config.json');
+    const routerSnapshot = getRouterSnapshot();
+
+    const report = buildLiveEfficiencyReport({
+      runtimeState,
+      tree,
+      lockedCount: Object.keys(lockfile.entries ?? {}).length,
+      secretsClean: mcpAudit.secretsClean,
+      routerOrder: routerSnapshot.order,
+      routerBackends: routerSnapshot.backends,
+      freeRamGb: mcpStatus.system.freeMemGb,
+    });
+    res.json(report);
+  });
+
+  app.post('/api/efficiency/verify-lockfile', (req, res) => {
+    const lockfile = loadUnifiedLockfile();
+    const skillsOnDisk = readSkillsOnDiskWithMeta();
+    const rawObserved = req.body?.observedUpstreamShas;
+    const observedUpstreamShas: Record<string, string> = {};
+    if (rawObserved && typeof rawObserved === 'object' && !Array.isArray(rawObserved)) {
+      for (const [k, v] of Object.entries(rawObserved as Record<string, unknown>)) {
+        if (typeof v === 'string' && v.trim()) {
+          observedUpstreamShas[k] = v.trim();
+        }
+      }
+    }
+    const summary = verifySkillsAndLockfile(skillsOnDisk, lockfile.entries ?? {}, {
+      observedUpstreamShas,
+    });
+    res.json(summary);
+  });
+
+  app.post('/api/efficiency/evaluate-tool-call', (req, res) => {
+    const toolName = String(req.body?.toolName || '').trim();
+    if (!toolName) {
+      return res.status(400).json({ error: 'toolName is required' });
+    }
+    const runtimeState = loadRuntimeState();
+    const planGateApproved =
+      typeof req.body?.planGateApproved === 'boolean'
+        ? req.body.planGateApproved
+        : !runtimeState.planGate.active || runtimeState.planGate.approved;
+    const evaluation = evaluateToolCallPolicy(toolName, req.body?.args ?? {}, {
+      planGateApproved,
+    });
+    const shouldEnqueue = req.body?.enqueueIfHitl !== false && evaluation.decision === 'require_hitl';
+    const approvalRecord = shouldEnqueue ? hitlApprovals.enqueue(evaluation) : null;
+    res.json({ ...evaluation, approvalRecord });
+  });
+
+  app.get('/api/efficiency/approvals', (_req, res) => {
+    res.json({
+      declaredToolsCount: Object.keys(DECLARED_TOOL_TIERS).length,
+      approvals: hitlApprovals.list(),
+    });
+  });
+
+  app.post('/api/efficiency/approvals/:id/decide', (req, res) => {
+    const id = String(req.params.id || '').trim();
+    const action = req.body?.action === 'approve' ? 'approve' : req.body?.action === 'deny' ? 'deny' : null;
+    if (!id || !action) {
+      return res.status(400).json({ error: "id and action ('approve' | 'deny') are required" });
+    }
+    const record = hitlApprovals.decide(id, action);
+    if (!record) {
+      return res.status(404).json({ error: `Approval record not found: ${id}` });
+    }
+    recordSecurityEvent({
+      category: 'hitl_decision',
+      severity: action === 'deny' ? 'warn' : 'info',
+      actor: 'operator',
+      target: `tool:${record.toolName}`,
+      summary: `Operator ${action === 'approve' ? 'approved' : 'denied'} exact call ${record.id} (SHA-256 ${record.callDigestSha256.slice(0, 12)}).`,
+      metadata: { approvalId: record.id, action },
+    });
+    res.json({
+      record,
+      approvals: hitlApprovals.list(),
+    });
+  });
+
+  app.get('/api/efficiency/pruning', (req, res) => {
+    const rawDays = Number(req.query?.days ?? 30);
+    const inactiveDays = Number.isFinite(rawDays) && rawDays >= 1 ? Math.min(365, Math.round(rawDays)) : 30;
+    const runtimeState = loadRuntimeState();
+    const telemetry = loadTelemetryStore();
+    const diskSkills = readSkillsOnDiskWithMeta();
+    const skillDiskMeta: Record<string, { mtimeIso: string; frontmatterTokens: number; bodyTokens: number }> = {};
+    for (const sk of diskSkills) {
+      skillDiskMeta[sk.slug] = {
+        mtimeIso: sk.mtimeIso,
+        frontmatterTokens: sk.frontmatterTokens,
+        bodyTokens: sk.bodyTokens,
+      };
+    }
+    const pruning = computeSkillPruningSuggestions({
+      graftedSkills: runtimeState.graftedSkills,
+      telemetry,
+      skillDiskMeta,
+      inactiveDays,
+    });
+    res.json(pruning);
+  });
+
+  app.post('/api/efficiency/demote-skill', (req, res) => {
+    const rawSlug = String(req.body?.slug || '').trim();
+    if (!rawSlug) {
+      return res.status(400).json({ error: 'slug is required' });
+    }
+    let slug: string;
+    try {
+      slug = safeSlug(rawSlug);
+    } catch {
+      return res.status(400).json({ error: 'Invalid skill slug' });
+    }
+    const runtimeState = loadRuntimeState();
+    if (!runtimeState.graftedSkills.includes(slug)) {
+      return res.status(404).json({ error: `Active skill not found: ${slug}` });
+    }
+    // Demote from active grafted list ONLY — NEVER delete SKILL.md on disk!
+    runtimeState.graftedSkills = runtimeState.graftedSkills.filter((s) => s !== slug);
+    saveRuntimeState(runtimeState);
+
+    writeReceipt(`demote-${slug}`, {
+      canonical_id: `skill/${slug}`,
+      action: 'demote_unused_skill',
+      source_url: `local://skills/${slug}`,
+      installed_paths: [path.join(SKILLS_EXPORT_DIR, slug, 'SKILL.md')],
+      backups: {},
+      checks_passed: ['non_destructive_demote', 'skill_file_kept_on_disk'],
+      status: 'applied',
+    });
+
+    const rawDays = Number(req.body?.inactiveDays ?? 30);
+    const inactiveDays = Number.isFinite(rawDays) && rawDays >= 1 ? Math.min(365, Math.round(rawDays)) : 30;
+    const telemetry = loadTelemetryStore();
+    const diskSkills = readSkillsOnDiskWithMeta();
+    const skillDiskMeta: Record<string, { mtimeIso: string; frontmatterTokens: number; bodyTokens: number }> = {};
+    for (const sk of diskSkills) {
+      skillDiskMeta[sk.slug] = {
+        mtimeIso: sk.mtimeIso,
+        frontmatterTokens: sk.frontmatterTokens,
+        bodyTokens: sk.bodyTokens,
+      };
+    }
+    const pruning = computeSkillPruningSuggestions({
+      graftedSkills: runtimeState.graftedSkills,
+      telemetry,
+      skillDiskMeta,
+      inactiveDays,
+    });
+    const tree = evaluateAndPersistTree(runtimeState);
+    const lockfile = loadUnifiedLockfile();
+    const mcpStatus = collectChikkomStatus({ treePath: TREE_PATH });
+    const exportedMcpJson = readJsonSafe<unknown>(MCP_CONFIG_EXPORT_PATH, {});
+    const mcpAudit = auditSecretsInObject(exportedMcpJson, 'mcp_config.json');
+    const routerSnapshot = getRouterSnapshot();
+    const report = buildLiveEfficiencyReport({
+      runtimeState,
+      tree,
+      lockedCount: Object.keys(lockfile.entries ?? {}).length,
+      secretsClean: mcpAudit.secretsClean,
+      routerOrder: routerSnapshot.order,
+      routerBackends: routerSnapshot.backends,
+      freeRamGb: mcpStatus.system.freeMemGb,
+    });
+
+    recordSecurityEvent({
+      category: 'skill_demoted',
+      severity: 'info',
+      actor: 'operator',
+      target: `skill:${slug}`,
+      summary: `Demoted unused skill '${slug}' from active list (SKILL.md preserved on disk).`,
+    });
+
+    res.json({
+      ok: true,
+      demoted: slug,
+      keptOnDisk: true,
+      pruning,
+      report,
+    });
+  });
+
+  // ── Sprout-OS 2027 Security Operations, Supply Chain Guardian, Resource Intelligence & Architecture Doctor ──
+  app.get('/api/secops/overview', async (_req, res) => {
+    try {
+      const overview = await buildSecOpsOverview({ liveOsv: false });
+      res.json(overview);
+    } catch (err) {
+      res.status(500).json({ error: err instanceof Error ? err.message : String(err) });
+    }
+  });
+
+  app.post('/api/secops/supply-chain/scan', async (_req, res) => {
+    try {
+      const overview = await buildSecOpsOverview({ liveOsv: true });
+      res.json(overview);
+    } catch (err) {
+      res.status(500).json({ error: err instanceof Error ? err.message : String(err) });
+    }
+  });
+
+  app.post('/api/secops/revocations', async (req, res) => {
+    const rawType = String(req.body?.targetType || '').trim();
+    const targetType: RevocationTargetType | null =
+      rawType === 'skill' || rawType === 'tool' || rawType === 'mcp_server' ? rawType : null;
+    const targetId = String(req.body?.targetId || '').trim();
+    const reason = String(req.body?.reason || '').trim() || 'Revoked by operator';
+    if (!targetType || !targetId) {
+      return res
+        .status(400)
+        .json({ error: "targetType ('skill' | 'tool' | 'mcp_server') and targetId are required" });
+    }
+    const current = loadRevocations();
+    const { store, entry } = revokeTrustTarget(current, {
+      targetType,
+      targetId,
+      reason,
+      revokedBy: 'operator',
+    });
+    saveRevocations(store);
+    recordSecurityEvent({
+      category: 'trust_revoked',
+      severity: 'high',
+      actor: 'operator',
+      target: `${targetType}:${entry.targetId}`,
+      summary: `Revoked trust for ${targetType} '${entry.targetId}': ${entry.reason}`,
+      metadata: { revocationId: entry.id },
+    });
+    const overview = await buildSecOpsOverview({ liveOsv: false });
+    res.json({ ok: true, entry, overview });
+  });
+
+  app.post('/api/secops/revocations/:id/restore', async (req, res) => {
+    const id = String(req.params.id || '').trim();
+    if (!id) {
+      return res.status(400).json({ error: 'revocation id is required' });
+    }
+    const current = loadRevocations();
+    const { store, entry } = restoreTrustTarget(current, id);
+    if (!entry) {
+      return res.status(404).json({ error: `Revocation entry not found: ${id}` });
+    }
+    saveRevocations(store);
+    recordSecurityEvent({
+      category: 'trust_restored',
+      severity: 'info',
+      actor: 'operator',
+      target: `${entry.targetType}:${entry.targetId}`,
+      summary: `Restored trust for ${entry.targetType} '${entry.targetId}'.`,
+      metadata: { revocationId: entry.id },
+    });
+    const overview = await buildSecOpsOverview({ liveOsv: false });
+    res.json({ ok: true, entry, overview });
+  });
+
+  app.post('/api/secops/scan-secrets', (req, res) => {
+    const payload = req.body?.payload;
+    const location = String(req.body?.location || 'manual_probe').trim();
+    if (payload === undefined) {
+      return res.status(400).json({ error: 'payload is required' });
+    }
+    const result = scanPayloadForSecretLeaks(payload, location);
+    if (result.blocked) {
+      recordSecurityEvent({
+        category: 'secret_leak_blocked',
+        severity: 'critical',
+        actor: 'secret-scanner',
+        target: location,
+        summary: `Detected and blocked ${result.findings.length} raw secret pattern(s): ${result.findings.map((f) => f.code).join(', ')}.`,
+        metadata: { findingsCount: result.findings.length },
+      });
+    }
+    res.json({
+      result,
+      securityEvents: loadSecurityEvents(),
+    });
   });
 
   const isProd = process.env.NODE_ENV === 'production';

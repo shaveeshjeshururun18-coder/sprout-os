@@ -20,6 +20,82 @@ import type {
 } from './lib/types';
 import type { ApiKeyHygieneSummary } from './lib/apiKeyHygiene';
 import type {
+  EfficiencyReport,
+  RealMeasurementSummary,
+  ServerMeasurementRow,
+  SkillPruningCandidate,
+  SkillPruningReport,
+} from './lib/efficiencyEngine';
+import type {
+  LockfileVerificationSummary,
+  PendingApprovalRecord,
+  ToolCallPolicyEvaluation,
+} from './lib/runtimePolicyEngine';
+export type {
+  EfficiencyReport,
+  LockfileVerificationSummary,
+  PendingApprovalRecord,
+  RealMeasurementSummary,
+  ServerMeasurementRow,
+  SkillPruningCandidate,
+  SkillPruningReport,
+  ToolCallPolicyEvaluation,
+};
+import type {
+  RevocationEntry,
+  RevocationStore,
+  RevocationTargetType,
+  SecretLeakScanResult,
+  SecurityEventRecord,
+  SecurityEventStore,
+  ServerSandboxProfile,
+  SupplyChainReport,
+} from './lib/securityOpsEngine';
+import type {
+  ArchitectureDoctorReport,
+  McpServerHealthRow,
+  ResourceIntelligenceReport,
+} from './lib/resourceAndMcpInfra';
+export type {
+  ArchitectureDoctorReport,
+  McpServerHealthRow,
+  ResourceIntelligenceReport,
+  RevocationEntry,
+  RevocationStore,
+  RevocationTargetType,
+  SecretLeakScanResult,
+  SecurityEventRecord,
+  SecurityEventStore,
+  ServerSandboxProfile,
+  SupplyChainReport,
+};
+
+export interface SecOpsOverviewResponse {
+  generatedAt: string;
+  supplyChain: SupplyChainReport;
+  revocations: RevocationStore;
+  securityEvents: SecurityEventStore;
+  sandboxProfiles: ServerSandboxProfile[];
+  resourceIntelligence: ResourceIntelligenceReport;
+  mcpInfra: {
+    rateLimiter: {
+      activeTrackedTools: number;
+      totalThrottled: number;
+      tierLimits: Record<string, number>;
+    };
+    deduplicator: {
+      windowMs: number;
+      dedupedHits: number;
+      activeKeys: number;
+    };
+    cacheStats: EfficiencyReport['cacheStats'];
+    serverHealth: McpServerHealthRow[];
+    declaredToolsCount: number;
+    pendingApprovalsCount: number;
+  };
+  architectureDoctor: ArchitectureDoctorReport;
+}
+import type {
   RejectionReasonTag,
   SecretRefAudit,
   TasteProfile,
@@ -340,6 +416,7 @@ export interface OverviewResponse {
   historicalEraPacks?: HistoricalHarvestPack[];
   dailySync?: DailySyncStatus;
   apiKeyAudit?: ApiKeyHygieneSummary;
+  efficiencyReport?: EfficiencyReport;
 }
 
 async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
@@ -1056,4 +1133,92 @@ export const api = {
     if (!res.ok) throw new Error(data?.error || `HTTP ${res.status}`);
     return data as Record<string, unknown>;
   },
+
+  getEfficiencyReport: () => requestJson<EfficiencyReport>('/api/efficiency/report'),
+
+  verifySkillsAndLockfile: (observedUpstreamShas?: Record<string, string>) =>
+    requestJson<LockfileVerificationSummary>('/api/efficiency/verify-lockfile', {
+      method: 'POST',
+      body: JSON.stringify(observedUpstreamShas ? { observedUpstreamShas } : {}),
+    }),
+
+  evaluateToolCall: (opts: {
+    toolName: string;
+    args?: unknown;
+    planGateApproved?: boolean;
+    enqueueIfHitl?: boolean;
+  }) =>
+    requestJson<ToolCallPolicyEvaluation & { approvalRecord?: PendingApprovalRecord | null }>(
+      '/api/efficiency/evaluate-tool-call',
+      {
+        method: 'POST',
+        body: JSON.stringify(opts),
+      },
+    ),
+
+  getToolApprovals: () =>
+    requestJson<{ declaredToolsCount: number; approvals: PendingApprovalRecord[] }>(
+      '/api/efficiency/approvals',
+    ),
+
+  decideToolApproval: (id: string, action: 'approve' | 'deny') =>
+    requestJson<{ record: PendingApprovalRecord; approvals: PendingApprovalRecord[] }>(
+      `/api/efficiency/approvals/${encodeURIComponent(id)}/decide`,
+      {
+        method: 'POST',
+        body: JSON.stringify({ action }),
+      },
+    ),
+
+  getSkillPruning: (days = 30) =>
+    requestJson<SkillPruningReport>(`/api/efficiency/pruning?days=${encodeURIComponent(String(days))}`),
+
+  demoteUnusedSkill: (slug: string, inactiveDays = 30) =>
+    requestJson<{
+      ok: boolean;
+      demoted: string;
+      keptOnDisk: boolean;
+      pruning: SkillPruningReport;
+      report: EfficiencyReport;
+    }>('/api/efficiency/demote-skill', {
+      method: 'POST',
+      body: JSON.stringify({ slug, inactiveDays }),
+    }),
+
+  getSecOpsOverview: () => requestJson<SecOpsOverviewResponse>('/api/secops/overview'),
+
+  runOsvSupplyChainScan: () =>
+    requestJson<SecOpsOverviewResponse>('/api/secops/supply-chain/scan', {
+      method: 'POST',
+    }),
+
+  revokeTrustTarget: (opts: {
+    targetType: RevocationTargetType;
+    targetId: string;
+    reason: string;
+  }) =>
+    requestJson<{ ok: boolean; entry: RevocationEntry; overview: SecOpsOverviewResponse }>(
+      '/api/secops/revocations',
+      {
+        method: 'POST',
+        body: JSON.stringify(opts),
+      },
+    ),
+
+  restoreTrustTarget: (id: string) =>
+    requestJson<{ ok: boolean; entry: RevocationEntry; overview: SecOpsOverviewResponse }>(
+      `/api/secops/revocations/${encodeURIComponent(id)}/restore`,
+      {
+        method: 'POST',
+      },
+    ),
+
+  scanSecretLeaks: (payload: string, location = 'manual_probe') =>
+    requestJson<{ result: SecretLeakScanResult; securityEvents: SecurityEventStore }>(
+      '/api/secops/scan-secrets',
+      {
+        method: 'POST',
+        body: JSON.stringify({ payload, location }),
+      },
+    ),
 };

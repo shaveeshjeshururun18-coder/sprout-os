@@ -1,20 +1,20 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T17:36:40Z",
+  "updated_at": "2026-12-08T12:33:44Z",
   "env": {
     "total_ram_gb": 4,
-    "free_ram_gb": 3.32,
+    "free_ram_gb": 3.41,
     "vram_gb": 2,
     "disk_e_free_gb": 119.9,
     "active_mcps_count": 3,
     "installed_plugins_count": 22,
-    "installed_skills_count": 289
+    "installed_skills_count": 299
   },
   "counts": {
-    "ALREADY_LIVE": 49,
+    "ALREADY_LIVE": 59,
     "REPLACE_CANDIDATE": 0,
     "AUTO_GRAFT": 0,
-    "STAGE_ON_DEMAND": 85,
+    "STAGE_ON_DEMAND": 90,
     "SKIP_OVERLAP": 5,
     "REJECT_HW_OR_RISK": 20
   },
@@ -31,7 +31,9 @@
       "verdict": "ALREADY_LIVE",
       "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
       "action_hint": "Active",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
     },
     {
       "canonical_id": "github.com/hashgraph-online/hol-guard",
@@ -50,7 +52,25 @@
         "slug": "hol-guard",
         "repo_url": "https://github.com/hashgraph-online/hol-guard",
         "skill_md": "---\nname: hol-guard\ndescription: Guarded zero-RAM skill reference for hashgraph-online/hol-guard.\n---\n\n# hashgraph-online/hol-guard\n\nSource: https://github.com/hashgraph-online/hol-guard\nLicense: Apache-2.0\n"
-      }
+      },
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
+    },
+    {
+      "canonical_id": "github.com/maximhq/bifrost",
+      "name": "maximhq/bifrost",
+      "url": "https://github.com/maximhq/bifrost",
+      "branch": "docs_web",
+      "integration_type": "skill",
+      "ram_footprint_mb": 0,
+      "total_score": 98,
+      "license": "Apache-2.0",
+      "verdict": "ALREADY_LIVE",
+      "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
+      "action_hint": "Active",
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
     },
     {
       "canonical_id": "github.com/affaan-m/agentshield",
@@ -69,7 +89,41 @@
         "slug": "agentshield",
         "repo_url": "https://github.com/affaan-m/agentshield",
         "skill_md": "---\nname: sprout/agentshield\ndescription: Guarded zero-RAM skill reference for affaan-m/agentshield.\n---\n\n# affaan-m/agentshield\n\nSource: https://github.com/affaan-m/agentshield\nCommit: unpinned\nLicense: MIT\n"
-      }
+      },
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
+    },
+    {
+      "canonical_id": "github.com/anthropic-experimental/sandbox-runtime",
+      "name": "anthropic-experimental/sandbox-runtime",
+      "url": "https://github.com/anthropic-experimental/sandbox-runtime",
+      "branch": "agent_harness",
+      "integration_type": "skill",
+      "ram_footprint_mb": 0,
+      "total_score": 97,
+      "license": "Apache-2.0",
+      "verdict": "ALREADY_LIVE",
+      "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
+      "action_hint": "Active",
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
+    },
+    {
+      "canonical_id": "github.com/cisco-ai-defense/skill-scanner",
+      "name": "cisco-ai-defense/skill-scanner",
+      "url": "https://github.com/cisco-ai-defense/skill-scanner",
+      "branch": "docs_web",
+      "integration_type": "skill",
+      "ram_footprint_mb": 0,
+      "total_score": 97,
+      "license": "Apache-2.0",
+      "verdict": "ALREADY_LIVE",
+      "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
+      "action_hint": "Active",
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Explicitly runs locally or keyless with zero API keys required."
     },
     {
       "canonical_id": "github.com/affaan-m/ecc",
@@ -88,7 +142,25 @@
         "slug": "ecc",
         "repo_url": "https://github.com/affaan-m/ECC",
         "skill_md": "---\nname: ecc\ndescription: Guarded zero-RAM skill reference for affaan-m/ECC.\n---\n\n# affaan-m/ECC\n\nSource: https://github.com/affaan-m/ECC\nLicense: MIT\n"
-      }
+      },
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
+    },
+    {
+      "canonical_id": "github.com/jestatsio/toolprint",
+      "name": "jestatsio/toolprint",
+      "url": "https://github.com/jestatsio/toolprint",
+      "branch": "agent_harness",
+      "integration_type": "skill",
+      "ram_footprint_mb": 0,
+      "total_score": 96,
+      "license": "Apache-2.0",
+      "verdict": "ALREADY_LIVE",
+      "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
+      "action_hint": "Active",
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
     },
     {
       "canonical_id": "plugin/safelatch",
@@ -102,7 +174,9 @@
       "verdict": "ALREADY_LIVE",
       "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
       "action_hint": "Active",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
     },
     {
       "canonical_id": "github.com/safishamsi/graphify",
@@ -121,7 +195,9 @@
         "slug": "graphify",
         "repo_url": "https://github.com/safishamsi/graphify",
         "subpath": "skills/graphify"
-      }
+      },
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
     },
     {
       "canonical_id": "plugin/agy-memory",
@@ -135,7 +211,25 @@
       "verdict": "ALREADY_LIVE",
       "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
       "action_hint": "Active",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
+    },
+    {
+      "canonical_id": "github.com/blazickjp/arxiv-mcp-server",
+      "name": "blazickjp/arxiv-mcp-server",
+      "url": "https://github.com/blazickjp/arxiv-mcp-server",
+      "branch": "docs_web",
+      "integration_type": "skill",
+      "ram_footprint_mb": 0,
+      "total_score": 95,
+      "license": "Apache-2.0",
+      "verdict": "ALREADY_LIVE",
+      "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
+      "action_hint": "Active",
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
     },
     {
       "canonical_id": "github.com/domush/antigravity-plugin-context-mode",
@@ -149,7 +243,9 @@
       "verdict": "ALREADY_LIVE",
       "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
       "action_hint": "Active",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
     },
     {
       "canonical_id": "local/instabox-swarm",
@@ -163,7 +259,25 @@
       "verdict": "ALREADY_LIVE",
       "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
       "action_hint": "Active",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
+    },
+    {
+      "canonical_id": "github.com/modelcontextprotocol/python-sdk",
+      "name": "modelcontextprotocol/python-sdk",
+      "url": "https://github.com/modelcontextprotocol/python-sdk",
+      "branch": "docs_web",
+      "integration_type": "skill",
+      "ram_footprint_mb": 0,
+      "total_score": 95,
+      "license": "MIT",
+      "verdict": "ALREADY_LIVE",
+      "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
+      "action_hint": "Active",
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
     },
     {
       "canonical_id": "local/ollama-e-drive-and-router",
@@ -180,7 +294,25 @@
       "graft": {
         "kind": "ollama_dir",
         "path": "E:/OllamaModels"
-      }
+      },
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
+    },
+    {
+      "canonical_id": "github.com/smart-mcp-proxy/mcpproxy-go",
+      "name": "smart-mcp-proxy/mcpproxy-go",
+      "url": "https://github.com/smart-mcp-proxy/mcpproxy-go",
+      "branch": "models_router",
+      "integration_type": "skill",
+      "ram_footprint_mb": 0,
+      "total_score": 95,
+      "license": "MIT",
+      "verdict": "ALREADY_LIVE",
+      "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
+      "action_hint": "Active",
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
     },
     {
       "canonical_id": "github.com/upstash/context7",
@@ -200,7 +332,9 @@
         "server_entry": {
           "serverUrl": "https://mcp.context7.com/mcp"
         }
-      }
+      },
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/zseven-w/openpencil",
@@ -219,7 +353,9 @@
         "slug": "openpencil",
         "repo_url": "https://github.com/ZSeven-W/openpencil",
         "skill_md": "---\nname: openpencil\ndescription: Guarded zero-RAM skill reference for ZSeven-W/openpencil.\n---\n\n# ZSeven-W/openpencil\n\nSource: https://github.com/ZSeven-W/openpencil\nLicense: MIT\n"
-      }
+      },
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
     },
     {
       "canonical_id": "github.com/1jehuang/jcode",
@@ -233,7 +369,9 @@
       "verdict": "ALREADY_LIVE",
       "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
       "action_hint": "Active",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
     },
     {
       "canonical_id": "github.com/jina-ai/reader",
@@ -252,7 +390,9 @@
         "slug": "jina-reader-markdown",
         "repo_url": "https://github.com/jina-ai/reader",
         "skill_md": "---\nname: sprout/jina-reader-markdown\ndescription: Fetch JS-rendered web pages and documentation as clean Markdown using https://r.jina.ai/ with zero API key.\n---\n\n# Jina Reader (Zero-Key Markdown Extractor)\n\n- Prefix any public HTTPS URL with `https://r.jina.ai/` to receive clean LLM-ready Markdown without local browser RAM.\n- Repo: https://github.com/jina-ai/reader\n"
-      }
+      },
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Explicitly runs locally or keyless with zero API keys required."
     },
     {
       "canonical_id": "github.com/microsoft/markitdown",
@@ -270,7 +410,9 @@
         "kind": "cli_wrapper",
         "slug": "markitdown-cli",
         "skill_md": "---\nname: markitdown-cli\ndescription: Convert PDF, DOCX, PPTX, XLSX, HTML, audio, and local files to clean Markdown on demand with zero idle RAM using uvx markitdown.\n---\n\n# MarkItDown CLI (Zero Idle RAM)\n\nUse on demand instead of keeping a background MCP server running:\n\n```powershell\nuvx markitdown \"path/to/file.pdf\"\nuvx markitdown \"path/to/deck.pptx\" > output.md\n```\n"
-      }
+      },
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
     },
     {
       "canonical_id": "local/ollama-engine",
@@ -284,7 +426,9 @@
       "verdict": "ALREADY_LIVE",
       "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
       "action_hint": "Active",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
     },
     {
       "canonical_id": "github.com/whitebr1ck/agy-powertools",
@@ -298,7 +442,9 @@
       "verdict": "ALREADY_LIVE",
       "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
       "action_hint": "Active",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
     },
     {
       "canonical_id": "github.com/coleam00/archon",
@@ -317,7 +463,9 @@
         "slug": "archon",
         "repo_url": "https://github.com/coleam00/Archon",
         "skill_md": "---\nname: sprout/archon\ndescription: Guarded zero-RAM skill reference for coleam00/Archon.\n---\n\n# coleam00/Archon\n\nSource: https://github.com/coleam00/Archon\nCommit: unpinned\nLicense: MIT\n"
-      }
+      },
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
     },
     {
       "canonical_id": "github.com/fengshao1227/ccg-workflow",
@@ -336,7 +484,25 @@
         "slug": "ccg-workflow",
         "repo_url": "https://github.com/fengshao1227/ccg-workflow",
         "skill_md": "---\nname: sprout/ccg-workflow\ndescription: Guarded zero-RAM skill reference for fengshao1227/ccg-workflow.\n---\n\n# fengshao1227/ccg-workflow\n\nSource: https://github.com/fengshao1227/ccg-workflow\nCommit: unpinned\nLicense: MIT\n"
-      }
+      },
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
+    },
+    {
+      "canonical_id": "github.com/hkuds/cli-anything",
+      "name": "HKUDS/CLI-Anything",
+      "url": "https://github.com/HKUDS/CLI-Anything",
+      "branch": "docs_web",
+      "integration_type": "skill",
+      "ram_footprint_mb": 0,
+      "total_score": 93,
+      "license": "Apache-2.0",
+      "verdict": "ALREADY_LIVE",
+      "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
+      "action_hint": "Active",
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
     },
     {
       "canonical_id": "github.com/hoppscotch/hoppscotch",
@@ -355,7 +521,9 @@
         "slug": "hoppscotch",
         "repo_url": "https://github.com/hoppscotch/hoppscotch",
         "skill_md": "---\nname: sprout/hoppscotch\ndescription: Guarded zero-RAM skill reference for hoppscotch/hoppscotch.\n---\n\n# hoppscotch/hoppscotch\n\nSource: https://github.com/hoppscotch/hoppscotch\nCommit: unpinned\nLicense: MIT\n"
-      }
+      },
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Explicitly runs locally or keyless with zero API keys required."
     },
     {
       "canonical_id": "github.com/nextlevelbuilder/ui-ux-pro-max-skill",
@@ -374,7 +542,9 @@
         "slug": "ui-ux-pro-max",
         "repo_url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
         "subpath": ".claude/skills/ui-ux-pro-max"
-      }
+      },
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
     },
     {
       "canonical_id": "plugin/modern-web-guidance",
@@ -388,7 +558,9 @@
       "verdict": "ALREADY_LIVE",
       "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
       "action_hint": "Active",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
     },
     {
       "canonical_id": "github.com/jeecgboot/jeecgboot",
@@ -407,7 +579,9 @@
         "slug": "jeecgboot",
         "repo_url": "https://github.com/jeecgboot/JeecgBoot",
         "skill_md": "---\nname: sprout/jeecgboot\ndescription: Guarded zero-RAM skill reference for jeecgboot/JeecgBoot.\n---\n\n# jeecgboot/JeecgBoot\n\nSource: https://github.com/jeecgboot/JeecgBoot\nCommit: unpinned\nLicense: Apache-2.0\n"
-      }
+      },
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
     },
     {
       "canonical_id": "github.com/nexu-io/openmotion",
@@ -426,7 +600,9 @@
         "slug": "openmotion",
         "repo_url": "https://github.com/nexu-io/openmotion",
         "skill_md": "---\nname: openmotion\ndescription: Guarded zero-RAM skill reference for nexu-io/openmotion.\n---\n\n# nexu-io/openmotion\n\nSource: https://github.com/nexu-io/openmotion\nLicense: Apache-2.0\n"
-      }
+      },
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
     },
     {
       "canonical_id": "github.com/nickclyde/duckduckgo-mcp-server",
@@ -445,7 +621,41 @@
         "slug": "duckduckgo-free-search",
         "repo_url": "https://github.com/nickclyde/duckduckgo-mcp-server",
         "skill_md": "---\nname: sprout/duckduckgo-free-search\ndescription: Run zero-API-key web search and clean page fetches via DuckDuckGo MCP or Sprout-OS free research endpoint.\n---\n\n# DuckDuckGo Free Web Research\n\n- Repo: https://github.com/nickclyde/duckduckgo-mcp-server\n- On-demand command: `uvx duckduckgo-mcp-server`\n- Zero API keys required; stage as stdio only when actively researching to preserve 8 GB RAM.\n"
-      }
+      },
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Explicitly runs locally or keyless with zero API keys required."
+    },
+    {
+      "canonical_id": "github.com/prefecthq/fastmcp",
+      "name": "PrefectHQ/fastmcp",
+      "url": "https://github.com/PrefectHQ/fastmcp",
+      "branch": "agent_harness",
+      "integration_type": "skill",
+      "ram_footprint_mb": 0,
+      "total_score": 92,
+      "license": "Apache-2.0",
+      "verdict": "ALREADY_LIVE",
+      "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
+      "action_hint": "Active",
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
+    },
+    {
+      "canonical_id": "github.com/prismorsec/prismor",
+      "name": "PrismorSec/prismor",
+      "url": "https://github.com/PrismorSec/prismor",
+      "branch": "docs_web",
+      "integration_type": "skill",
+      "ram_footprint_mb": 0,
+      "total_score": 92,
+      "license": "Apache-2.0",
+      "verdict": "ALREADY_LIVE",
+      "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
+      "action_hint": "Active",
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
     },
     {
       "canonical_id": "github.com/kodelyx/free-gemini-api",
@@ -459,7 +669,9 @@
       "verdict": "ALREADY_LIVE",
       "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
       "action_hint": "Active",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/open-free-llm-api/awesome-freellm-apis",
@@ -478,7 +690,9 @@
         "slug": "free-llm-api-index",
         "repo_url": "https://github.com/open-free-llm-api/awesome-freellm-apis",
         "skill_md": "---\nname: sprout/free-llm-api-index\ndescription: Lookup verified free-tier LLM API providers, OpenAI-compatible base URLs, and rate limits for Sprout-OS Failover Router.\n---\n\n# Free LLM API Index\n\nUse this reference when adding zero-cost failover backends (Gemini, Groq, Cerebras, OpenRouter free models, NVIDIA NIM) without burning paid quota.\n\n- Source: https://github.com/open-free-llm-api/awesome-freellm-apis\n- Always store keys in Windows DPAPI via `vault://PROVIDER_API_KEY` placeholders.\n"
-      }
+      },
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
     },
     {
       "canonical_id": "github.com/agent-sh/agnix",
@@ -497,7 +711,9 @@
         "slug": "agnix",
         "repo_url": "https://github.com/agent-sh/agnix",
         "skill_md": "---\nname: sprout/agnix\ndescription: Guarded zero-RAM skill reference for agent-sh/agnix.\n---\n\n# agent-sh/agnix\n\nSource: https://github.com/agent-sh/agnix\nCommit: unpinned\nLicense: Apache-2.0\n"
-      }
+      },
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
     },
     {
       "canonical_id": "local/api-anything-cli",
@@ -515,7 +731,9 @@
         "kind": "cli_wrapper",
         "slug": "api-anything-cli",
         "skill_md": "---\nname: api-anything-cli\ndescription: Query structured site JSON endpoints via the installed api-anything CLI without keeping an always-on stdio MCP process in RAM.\n---\n\n# API Anything CLI (Zero Idle RAM)\n\nUse the already-installed `api-anything` CLI directly, or switch MCP profile with:\n`python d:/chikkom/docs/discovery/scripts/capability_tree.py mcp-profile web-research`\n\n```powershell\napi-anything --help\n```\n"
-      }
+      },
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
     },
     {
       "canonical_id": "github.com/jkawamoto/mcp-youtube-transcript",
@@ -534,7 +752,9 @@
         "slug": "youtube-transcript-free",
         "repo_url": "https://github.com/jkawamoto/mcp-youtube-transcript",
         "skill_md": "---\nname: sprout/youtube-transcript-free\ndescription: Extract transcripts from YouTube videos and Shorts without any YouTube Data API key.\n---\n\n# YouTube Transcript Research (Zero Key)\n\n- Repo: https://github.com/jkawamoto/mcp-youtube-transcript\n- On-demand command: `uvx --from git+https://github.com/jkawamoto/mcp-youtube-transcript mcp-youtube-transcript`\n- Pairs with Sprout-OS YouTube Creator Radar Atom RSS feeds.\n"
-      }
+      },
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Explicitly runs locally or keyless with zero API keys required."
     },
     {
       "canonical_id": "plugin/nightshift",
@@ -548,7 +768,9 @@
       "verdict": "ALREADY_LIVE",
       "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
       "action_hint": "Active",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
     },
     {
       "canonical_id": "github.com/mvanhorn/last30days-skill",
@@ -562,7 +784,9 @@
       "verdict": "ALREADY_LIVE",
       "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
       "action_hint": "Active",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
     },
     {
       "canonical_id": "github.com/youdotcom-oss/mcp",
@@ -582,7 +806,9 @@
         "server_entry": {
           "serverUrl": "https://api.you.com/mcp?profile=free"
         }
-      }
+      },
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Explicitly runs locally or keyless with zero API keys required."
     },
     {
       "canonical_id": "mcp/21st",
@@ -599,7 +825,10 @@
       "graft": {
         "kind": "remote_mcp",
         "mcp_name": "21st"
-      }
+      },
+      "api_key_policy": "necessary_key",
+      "api_key_reason": "Necessary when invoking the remote 21st.dev Magic UI generator endpoint (0 MB local RAM).",
+      "api_key_env": "TWENTYFIRST_API_KEY"
     },
     {
       "canonical_id": "github.com/allenjoseph05/pithio",
@@ -618,7 +847,9 @@
         "slug": "pithio",
         "repo_url": "https://github.com/allenjoseph05/pithio",
         "skill_md": "---\nname: pithio\ndescription: Guarded zero-RAM skill reference for allenjoseph05/pithio.\n---\n\n# allenjoseph05/pithio\n\nSource: https://github.com/allenjoseph05/pithio\nLicense: Apache-2.0\n"
-      }
+      },
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
     },
     {
       "canonical_id": "github.com/disler/durable-pi",
@@ -637,7 +868,9 @@
         "slug": "durable-pi",
         "repo_url": "https://github.com/disler/durable-pi",
         "skill_md": "---\nname: sprout/durable-pi\ndescription: Guarded zero-RAM skill reference for disler/durable-pi.\n---\n\n# disler/durable-pi\n\nSource: https://github.com/disler/durable-pi\nCommit: unpinned\nLicense: MIT\n"
-      }
+      },
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
     },
     {
       "canonical_id": "github.com/nejib1/free-llm",
@@ -656,7 +889,9 @@
         "slug": "free-llm-quotas",
         "repo_url": "https://github.com/nejib1/Free-LLM",
         "skill_md": "---\nname: sprout/free-llm-quotas\ndescription: Compare free-tier model rate limits and context windows across 78 no-card LLM providers.\n---\n\n# Free LLM Provider Matrix\n\n- Source: https://github.com/nejib1/Free-LLM\n- Prefer high-RPM free cloud providers for mechanical extraction before touching local Ollama on 8 GB RAM.\n"
-      }
+      },
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
     },
     {
       "canonical_id": "github.com/davidhdev/react-bits",
@@ -674,7 +909,9 @@
         "kind": "cli_wrapper",
         "slug": "react-bits",
         "skill_md": "---\nname: react-bits\ndescription: Add non-generic animated React components from reactbits.dev (davidhdev/react-bits) using shadcn/jsrepo CLIs with zero idle RAM.\n---\n\n# React Bits Component Workflow\n\nUse when building React dashboards or landing pages that need rich motion beyond static layouts.\nLicense note: MIT + Commons Clause (usable in apps; do not resell the component library itself).\n\n```powershell\nnpx shadcn@latest add @react-bits/BlurText-TS-TW\n```\n\nPair with `motionsites.ai` motion references and `21st` MCP when `ui-21st` profile is active.\n"
-      }
+      },
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
     },
     {
       "canonical_id": "github.com/obsidianmd/obsidian-skills",
@@ -693,7 +930,9 @@
         "slug": "obsidian-skills",
         "repo_url": "https://github.com/obsidianmd/obsidian-skills",
         "skill_md": "---\nname: sprout/obsidian-skills\ndescription: Guarded zero-RAM skill reference for obsidianmd/obsidian-skills.\n---\n\n# obsidianmd/obsidian-skills\n\nSource: https://github.com/obsidianmd/obsidian-skills\nCommit: unpinned\nLicense: MIT\n"
-      }
+      },
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
     },
     {
       "canonical_id": "github.com/coleam00/skills",
@@ -712,7 +951,9 @@
         "slug": "skills",
         "repo_url": "https://github.com/coleam00/skills",
         "skill_md": "---\nname: sprout/skills\ndescription: Guarded zero-RAM skill reference for coleam00/skills.\n---\n\n# coleam00/skills\n\nSource: https://github.com/coleam00/skills\nCommit: unpinned\nLicense: MIT\n"
-      }
+      },
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
     },
     {
       "canonical_id": "github.com/disler/ten-levels-of-jev",
@@ -731,7 +972,9 @@
         "slug": "ten-levels-of-jev",
         "repo_url": "https://github.com/disler/ten-levels-of-jev",
         "skill_md": "---\nname: sprout/ten-levels-of-jev\ndescription: Guarded zero-RAM skill reference for disler/ten-levels-of-jev.\n---\n\n# disler/ten-levels-of-jev\n\nSource: https://github.com/disler/ten-levels-of-jev\nCommit: unpinned\nLicense: MIT\n"
-      }
+      },
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
     },
     {
       "canonical_id": "github.com/nexu-io/opengame",
@@ -750,7 +993,9 @@
         "slug": "opengame",
         "repo_url": "https://github.com/nexu-io/opengame",
         "skill_md": "---\nname: opengame\ndescription: Guarded zero-RAM skill reference for nexu-io/opengame.\n---\n\n# nexu-io/opengame\n\nSource: https://github.com/nexu-io/opengame\nLicense: Apache-2.0\n"
-      }
+      },
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
     },
     {
       "canonical_id": "github.com/stirling-tools/stirling-pdf",
@@ -769,7 +1014,9 @@
         "slug": "stirling-pdf",
         "repo_url": "https://github.com/Stirling-Tools/Stirling-PDF",
         "skill_md": "---\nname: sprout/stirling-pdf\ndescription: Guarded zero-RAM skill reference for Stirling-Tools/Stirling-PDF.\n---\n\n# Stirling-Tools/Stirling-PDF\n\nSource: https://github.com/Stirling-Tools/Stirling-PDF\nCommit: unpinned\nLicense: no license identified\n"
-      }
+      },
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
     },
     {
       "canonical_id": "github.com/cloudflare/security-audit-skill",
@@ -788,7 +1035,9 @@
         "slug": "security-audit-skill",
         "repo_url": "https://github.com/cloudflare/security-audit-skill",
         "skill_md": "---\nname: sprout/security-audit-skill\ndescription: Guarded zero-RAM skill reference for cloudflare/security-audit-skill.\n---\n\n# cloudflare/security-audit-skill\n\nSource: https://github.com/cloudflare/security-audit-skill\nCommit: unpinned\nLicense: MIT\n"
-      }
+      },
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
     },
     {
       "canonical_id": "github.com/dannymac180/skills",
@@ -807,7 +1056,9 @@
         "slug": "skills",
         "repo_url": "https://github.com/DannyMac180/skills",
         "skill_md": "---\nname: sprout/skills\ndescription: Guarded zero-RAM skill reference for DannyMac180/skills.\n---\n\n# DannyMac180/skills\n\nSource: https://github.com/DannyMac180/skills\nCommit: unpinned\nLicense: MIT\n"
-      }
+      },
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
     },
     {
       "canonical_id": "github.com/jakeschincariol/instagram-agent-skill",
@@ -826,7 +1077,9 @@
         "slug": "instagram-agent-skill",
         "repo_url": "https://github.com/Jakeschincariol/instagram-agent-skill",
         "skill_md": "---\nname: sprout/instagram-agent-skill\ndescription: Guarded zero-RAM skill reference for Jakeschincariol/instagram-agent-skill.\n---\n\n# Jakeschincariol/instagram-agent-skill\n\nSource: https://github.com/Jakeschincariol/instagram-agent-skill\nCommit: unpinned\nLicense: MIT\n"
-      }
+      },
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
     },
     {
       "canonical_id": "github.com/dynamous-community/archon-software-factory",
@@ -845,7 +1098,9 @@
         "slug": "archon-software-factory",
         "repo_url": "https://github.com/dynamous-community/archon-software-factory",
         "skill_md": "---\nname: sprout/archon-software-factory\ndescription: Guarded zero-RAM skill reference for dynamous-community/archon-software-factory.\n---\n\n# dynamous-community/archon-software-factory\n\nSource: https://github.com/dynamous-community/archon-software-factory\nCommit: unpinned\nLicense: MIT\n"
-      }
+      },
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
     },
     {
       "canonical_id": "github.com/sharkdp/bat",
@@ -864,7 +1119,9 @@
         "slug": "bat",
         "repo_url": "https://github.com/sharkdp/bat",
         "skill_md": "---\nname: sprout/bat\ndescription: Guarded zero-RAM skill reference for sharkdp/bat.\n---\n\n# sharkdp/bat\n\nSource: https://github.com/sharkdp/bat\nCommit: unpinned\nLicense: Apache-2.0\n"
-      }
+      },
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
     },
     {
       "canonical_id": "github.com/anthropics/skills",
@@ -883,7 +1140,9 @@
         "slug": "skills",
         "repo_url": "https://github.com/anthropics/skills",
         "skill_md": "---\nname: sprout/skills\ndescription: Guarded zero-RAM skill reference for anthropics/skills.\n---\n\n# anthropics/skills\n\nSource: https://github.com/anthropics/skills\nCommit: unpinned\nLicense: no license identified\n"
-      }
+      },
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
     },
     {
       "canonical_id": "github.com/kajisho5/ffmpeg-skill",
@@ -895,23 +1154,11 @@
       "total_score": 98,
       "license": "MIT",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (stdio_mcp, ~90 MB RAM) — staged to protect 4 GB RAM until toggled.",
-      "action_hint": "Approve on demand: github.com/kajisho5/ffmpeg-skill",
-      "graft": null
-    },
-    {
-      "canonical_id": "github.com/maximhq/bifrost",
-      "name": "maximhq/bifrost",
-      "url": "https://github.com/maximhq/bifrost",
-      "branch": "docs_web",
-      "integration_type": "stdio_mcp",
-      "ram_footprint_mb": 90,
-      "total_score": 98,
-      "license": "Apache-2.0",
-      "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (stdio_mcp, ~90 MB RAM) — staged to protect 4 GB RAM until toggled.",
-      "action_hint": "Approve on demand: github.com/maximhq/bifrost",
-      "graft": null
+      "verdict_reason": "Stdio MCP quarantined (~90 MB RAM) — never auto-run from GitHub/YouTube; requires offline static scan, secret-free sandbox, and human diff approval.",
+      "action_hint": "Quarantine & review diff: github.com/kajisho5/ffmpeg-skill",
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Explicitly runs locally or keyless with zero API keys required."
     },
     {
       "canonical_id": "github.com/off-grid-ai/ogam",
@@ -923,9 +1170,11 @@
       "total_score": 97,
       "license": "MIT",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (stdio_mcp, ~90 MB RAM) — staged to protect 4 GB RAM until toggled.",
-      "action_hint": "Approve on demand: github.com/off-grid-ai/ogam",
-      "graft": null
+      "verdict_reason": "Stdio MCP quarantined (~90 MB RAM) — never auto-run from GitHub/YouTube; requires offline static scan, secret-free sandbox, and human diff approval.",
+      "action_hint": "Quarantine & review diff: github.com/off-grid-ai/ogam",
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Explicitly runs locally or keyless with zero API keys required."
     },
     {
       "canonical_id": "github.com/skyhook-io/radar",
@@ -937,9 +1186,11 @@
       "total_score": 97,
       "license": "Apache-2.0",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (stdio_mcp, ~90 MB RAM) — staged to protect 4 GB RAM until toggled.",
-      "action_hint": "Approve on demand: github.com/skyhook-io/radar",
-      "graft": null
+      "verdict_reason": "Stdio MCP quarantined (~90 MB RAM) — never auto-run from GitHub/YouTube; requires offline static scan, secret-free sandbox, and human diff approval.",
+      "action_hint": "Quarantine & review diff: github.com/skyhook-io/radar",
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/tadata-org/fastapi_mcp",
@@ -951,37 +1202,43 @@
       "total_score": 97,
       "license": "MIT",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (stdio_mcp, ~90 MB RAM) — staged to protect 4 GB RAM until toggled.",
-      "action_hint": "Approve on demand: github.com/tadata-org/fastapi_mcp",
-      "graft": null
+      "verdict_reason": "Stdio MCP quarantined (~90 MB RAM) — never auto-run from GitHub/YouTube; requires offline static scan, secret-free sandbox, and human diff approval.",
+      "action_hint": "Quarantine & review diff: github.com/tadata-org/fastapi_mcp",
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
-      "canonical_id": "github.com/blazickjp/arxiv-mcp-server",
-      "name": "blazickjp/arxiv-mcp-server",
-      "url": "https://github.com/blazickjp/arxiv-mcp-server",
-      "branch": "docs_web",
-      "integration_type": "workspace_repo",
-      "ram_footprint_mb": 2200,
-      "total_score": 95,
-      "license": "Apache-2.0",
-      "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (workspace_repo, ~2200 MB RAM) — staged to protect 4 GB RAM until toggled.",
-      "action_hint": "Approve on demand: github.com/blazickjp/arxiv-mcp-server",
-      "graft": null
-    },
-    {
-      "canonical_id": "github.com/modelcontextprotocol/python-sdk",
-      "name": "modelcontextprotocol/python-sdk",
-      "url": "https://github.com/modelcontextprotocol/python-sdk",
+      "canonical_id": "github.com/xerj-org/xerj",
+      "name": "xerj-org/xerj",
+      "url": "https://github.com/xerj-org/xerj",
       "branch": "docs_web",
       "integration_type": "stdio_mcp",
       "ram_footprint_mb": 90,
-      "total_score": 95,
-      "license": "MIT",
+      "total_score": 96,
+      "license": "Apache-2.0",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (stdio_mcp, ~90 MB RAM) — staged to protect 4 GB RAM until toggled.",
-      "action_hint": "Approve on demand: github.com/modelcontextprotocol/python-sdk",
-      "graft": null
+      "verdict_reason": "Stdio MCP quarantined (~90 MB RAM) — never auto-run from GitHub/YouTube; requires offline static scan, secret-free sandbox, and human diff approval.",
+      "action_hint": "Quarantine & review diff: github.com/xerj-org/xerj",
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
+    },
+    {
+      "canonical_id": "github.com/clickhouse/loom",
+      "name": "ClickHouse/loom",
+      "url": "https://github.com/ClickHouse/loom",
+      "branch": "docs_web",
+      "integration_type": "workspace_repo",
+      "ram_footprint_mb": 900,
+      "total_score": 93,
+      "license": "Apache-2.0",
+      "verdict": "STAGE_ON_DEMAND",
+      "verdict_reason": "Usable (workspace_repo, ~900 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
+      "action_hint": "Approve on demand: github.com/clickhouse/loom",
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/cotal-ai/cotal",
@@ -993,23 +1250,11 @@
       "total_score": 93,
       "license": "Apache-2.0",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (stdio_mcp, ~90 MB RAM) — staged to protect 4 GB RAM until toggled.",
-      "action_hint": "Approve on demand: github.com/cotal-ai/cotal",
-      "graft": null
-    },
-    {
-      "canonical_id": "github.com/hkuds/cli-anything",
-      "name": "HKUDS/CLI-Anything",
-      "url": "https://github.com/HKUDS/CLI-Anything",
-      "branch": "docs_web",
-      "integration_type": "workspace_repo",
-      "ram_footprint_mb": 60,
-      "total_score": 93,
-      "license": "Apache-2.0",
-      "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (workspace_repo, ~60 MB RAM) — staged to protect 4 GB RAM until toggled.",
-      "action_hint": "Approve on demand: github.com/hkuds/cli-anything",
-      "graft": null
+      "verdict_reason": "Stdio MCP quarantined (~90 MB RAM) — never auto-run from GitHub/YouTube; requires offline static scan, secret-free sandbox, and human diff approval.",
+      "action_hint": "Quarantine & review diff: github.com/cotal-ai/cotal",
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/huggingface/transformers",
@@ -1021,9 +1266,11 @@
       "total_score": 93,
       "license": "Apache-2.0",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.",
+      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
       "action_hint": "Approve on demand: github.com/huggingface/transformers",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/thetahealth/mirobody",
@@ -1035,9 +1282,11 @@
       "total_score": 93,
       "license": "Apache-2.0",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (stdio_mcp, ~90 MB RAM) — staged to protect 4 GB RAM until toggled.",
-      "action_hint": "Approve on demand: github.com/thetahealth/mirobody",
-      "graft": null
+      "verdict_reason": "Stdio MCP quarantined (~90 MB RAM) — never auto-run from GitHub/YouTube; requires offline static scan, secret-free sandbox, and human diff approval.",
+      "action_hint": "Quarantine & review diff: github.com/thetahealth/mirobody",
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/didroai/sap-ui-mcp",
@@ -1049,9 +1298,11 @@
       "total_score": 92,
       "license": "MIT",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (stdio_mcp, ~90 MB RAM) — staged to protect 4 GB RAM until toggled.",
-      "action_hint": "Approve on demand: github.com/didroai/sap-ui-mcp",
-      "graft": null
+      "verdict_reason": "Stdio MCP quarantined (~90 MB RAM) — never auto-run from GitHub/YouTube; requires offline static scan, secret-free sandbox, and human diff approval.",
+      "action_hint": "Quarantine & review diff: github.com/didroai/sap-ui-mcp",
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/microsoft/mcp-for-beginners",
@@ -1063,37 +1314,11 @@
       "total_score": 92,
       "license": "MIT",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (stdio_mcp, ~90 MB RAM) — staged to protect 4 GB RAM until toggled.",
-      "action_hint": "Approve on demand: github.com/microsoft/mcp-for-beginners",
-      "graft": null
-    },
-    {
-      "canonical_id": "github.com/prefecthq/fastmcp",
-      "name": "PrefectHQ/fastmcp",
-      "url": "https://github.com/PrefectHQ/fastmcp",
-      "branch": "agent_harness",
-      "integration_type": "workspace_repo",
-      "ram_footprint_mb": 0,
-      "total_score": 92,
-      "license": "Apache-2.0",
-      "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (workspace_repo, ~0 MB RAM) — staged to protect 4 GB RAM until toggled.",
-      "action_hint": "Approve on demand: github.com/prefecthq/fastmcp",
-      "graft": null
-    },
-    {
-      "canonical_id": "github.com/prismorsec/prismor",
-      "name": "PrismorSec/prismor",
-      "url": "https://github.com/PrismorSec/prismor",
-      "branch": "docs_web",
-      "integration_type": "workspace_repo",
-      "ram_footprint_mb": 80,
-      "total_score": 92,
-      "license": "Apache-2.0",
-      "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.",
-      "action_hint": "Approve on demand: github.com/prismorsec/prismor",
-      "graft": null
+      "verdict_reason": "Stdio MCP quarantined (~90 MB RAM) — never auto-run from GitHub/YouTube; requires offline static scan, secret-free sandbox, and human diff approval.",
+      "action_hint": "Quarantine & review diff: github.com/microsoft/mcp-for-beginners",
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/unclecode/crawl4ai",
@@ -1105,9 +1330,11 @@
       "total_score": 92,
       "license": "Apache-2.0",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (workspace_repo, ~2400 MB RAM) — staged to protect 4 GB RAM until toggled.",
+      "verdict_reason": "Usable (workspace_repo, ~2400 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
       "action_hint": "Approve on demand: github.com/unclecode/crawl4ai",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/activepieces/activepieces",
@@ -1119,9 +1346,11 @@
       "total_score": 91,
       "license": "no license identified",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (stdio_mcp, ~90 MB RAM) — staged to protect 4 GB RAM until toggled.",
-      "action_hint": "Approve on demand: github.com/activepieces/activepieces",
-      "graft": null
+      "verdict_reason": "Stdio MCP quarantined (~90 MB RAM) — never auto-run from GitHub/YouTube; requires offline static scan, secret-free sandbox, and human diff approval.",
+      "action_hint": "Quarantine & review diff: github.com/activepieces/activepieces",
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/gitroomhq/postiz-app",
@@ -1133,9 +1362,11 @@
       "total_score": 91,
       "license": "AGPL-3.0",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (workspace_repo, ~900 MB RAM) — staged to protect 4 GB RAM until toggled.",
+      "verdict_reason": "Usable (workspace_repo, ~900 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
       "action_hint": "Approve on demand: github.com/gitroomhq/postiz-app",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/mimmo-the-root/uefn-dream-bot-team",
@@ -1147,9 +1378,11 @@
       "total_score": 91,
       "license": "MIT",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (stdio_mcp, ~90 MB RAM) — staged to protect 4 GB RAM until toggled.",
-      "action_hint": "Approve on demand: github.com/mimmo-the-root/uefn-dream-bot-team",
-      "graft": null
+      "verdict_reason": "Stdio MCP quarantined (~90 MB RAM) — never auto-run from GitHub/YouTube; requires offline static scan, secret-free sandbox, and human diff approval.",
+      "action_hint": "Quarantine & review diff: github.com/mimmo-the-root/uefn-dream-bot-team",
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/ollama/ollama",
@@ -1161,9 +1394,11 @@
       "total_score": 91,
       "license": "MIT",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.",
+      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
       "action_hint": "Approve on demand: github.com/ollama/ollama",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/google-labs-code/stitch-skills",
@@ -1175,9 +1410,11 @@
       "total_score": 90,
       "license": "Apache-2.0",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (stdio_mcp, ~90 MB RAM) — staged to protect 4 GB RAM until toggled.",
-      "action_hint": "Approve on demand: github.com/google-labs-code/stitch-skills",
-      "graft": null
+      "verdict_reason": "Stdio MCP quarantined (~90 MB RAM) — never auto-run from GitHub/YouTube; requires offline static scan, secret-free sandbox, and human diff approval.",
+      "action_hint": "Quarantine & review diff: github.com/google-labs-code/stitch-skills",
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "ollama/qwen3.5:2b",
@@ -1189,9 +1426,11 @@
       "total_score": 90,
       "license": "Apache-2.0",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (local_model, ~3400 MB RAM) — staged to protect 4 GB RAM until toggled.",
+      "verdict_reason": "Usable (local_model, ~3400 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
       "action_hint": "Approve on demand: ollama/qwen3.5:2b",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
     },
     {
       "canonical_id": "mcp/context7",
@@ -1203,9 +1442,11 @@
       "total_score": 89,
       "license": "MIT",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (stdio_mcp, ~110 MB RAM) — staged to protect 4 GB RAM until toggled.",
-      "action_hint": "Approve on demand: mcp/context7",
-      "graft": null
+      "verdict_reason": "Stdio MCP quarantined (~110 MB RAM) — never auto-run from GitHub/YouTube; requires offline static scan, secret-free sandbox, and human diff approval.",
+      "action_hint": "Quarantine & review diff: mcp/context7",
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/modelcontextprotocol/typescript-sdk",
@@ -1217,9 +1458,11 @@
       "total_score": 89,
       "license": "no license identified",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (stdio_mcp, ~90 MB RAM) — staged to protect 4 GB RAM until toggled.",
-      "action_hint": "Approve on demand: github.com/modelcontextprotocol/typescript-sdk",
-      "graft": null
+      "verdict_reason": "Stdio MCP quarantined (~90 MB RAM) — never auto-run from GitHub/YouTube; requires offline static scan, secret-free sandbox, and human diff approval.",
+      "action_hint": "Quarantine & review diff: github.com/modelcontextprotocol/typescript-sdk",
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/tyktechnologies/tyk",
@@ -1231,9 +1474,27 @@
       "total_score": 89,
       "license": "no license identified",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (stdio_mcp, ~90 MB RAM) — staged to protect 4 GB RAM until toggled.",
-      "action_hint": "Approve on demand: github.com/tyktechnologies/tyk",
-      "graft": null
+      "verdict_reason": "Stdio MCP quarantined (~90 MB RAM) — never auto-run from GitHub/YouTube; requires offline static scan, secret-free sandbox, and human diff approval.",
+      "action_hint": "Quarantine & review diff: github.com/tyktechnologies/tyk",
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
+    },
+    {
+      "canonical_id": "github.com/e2b-dev/e2b",
+      "name": "e2b-dev/E2B",
+      "url": "https://github.com/e2b-dev/E2B",
+      "branch": "agent_harness",
+      "integration_type": "workspace_repo",
+      "ram_footprint_mb": 80,
+      "total_score": 88,
+      "license": "Apache-2.0",
+      "verdict": "STAGE_ON_DEMAND",
+      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
+      "action_hint": "Approve on demand: github.com/e2b-dev/e2b",
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/hangwin/mcp-chrome",
@@ -1245,9 +1506,11 @@
       "total_score": 88,
       "license": "MIT",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (stdio_mcp, ~90 MB RAM) — staged to protect 4 GB RAM until toggled.",
-      "action_hint": "Approve on demand: github.com/hangwin/mcp-chrome",
-      "graft": null
+      "verdict_reason": "Stdio MCP quarantined (~90 MB RAM) — never auto-run from GitHub/YouTube; requires offline static scan, secret-free sandbox, and human diff approval.",
+      "action_hint": "Quarantine & review diff: github.com/hangwin/mcp-chrome",
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/harry0703/moneyprinterturbo",
@@ -1259,9 +1522,11 @@
       "total_score": 88,
       "license": "MIT",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.",
+      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
       "action_hint": "Approve on demand: github.com/harry0703/moneyprinterturbo",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/kstevica/captain-claw",
@@ -1273,9 +1538,27 @@
       "total_score": 88,
       "license": "MIT",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.",
+      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
       "action_hint": "Approve on demand: github.com/kstevica/captain-claw",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Explicitly runs locally or keyless with zero API keys required."
+    },
+    {
+      "canonical_id": "github.com/panaversity/learn-mcp",
+      "name": "panaversity/learn-mcp",
+      "url": "https://github.com/panaversity/learn-mcp",
+      "branch": "docs_web",
+      "integration_type": "stdio_mcp",
+      "ram_footprint_mb": 90,
+      "total_score": 88,
+      "license": "MIT",
+      "verdict": "STAGE_ON_DEMAND",
+      "verdict_reason": "Stdio MCP quarantined (~90 MB RAM) — never auto-run from GitHub/YouTube; requires offline static scan, secret-free sandbox, and human diff approval.",
+      "action_hint": "Quarantine & review diff: github.com/panaversity/learn-mcp",
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/streamlit/streamlit",
@@ -1287,9 +1570,11 @@
       "total_score": 88,
       "license": "Apache-2.0",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.",
+      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
       "action_hint": "Approve on demand: github.com/streamlit/streamlit",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/svetlovtech/capsa",
@@ -1301,9 +1586,11 @@
       "total_score": 88,
       "license": "Apache-2.0",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (stdio_mcp, ~90 MB RAM) — staged to protect 4 GB RAM until toggled.",
-      "action_hint": "Approve on demand: github.com/svetlovtech/capsa",
-      "graft": null
+      "verdict_reason": "Stdio MCP quarantined (~90 MB RAM) — never auto-run from GitHub/YouTube; requires offline static scan, secret-free sandbox, and human diff approval.",
+      "action_hint": "Quarantine & review diff: github.com/svetlovtech/capsa",
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/thesysdev/openui",
@@ -1315,9 +1602,11 @@
       "total_score": 88,
       "license": "MIT",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (workspace_repo, ~350 MB RAM) — staged to protect 4 GB RAM until toggled.",
+      "verdict_reason": "Usable (workspace_repo, ~350 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
       "action_hint": "Approve on demand: github.com/thesysdev/openui",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/wrong-nebula/forma",
@@ -1329,14 +1618,16 @@
       "total_score": 88,
       "license": "GPL-3.0",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (skill, ~0 MB RAM) — staged to protect 4 GB RAM until toggled.",
+      "verdict_reason": "Usable (skill, ~0 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
       "action_hint": "Approve on demand: github.com/wrong-nebula/forma",
       "graft": {
         "kind": "cli_wrapper",
         "slug": "forma",
         "repo_url": "https://github.com/wrong-nebula/forma",
         "skill_md": "---\nname: sprout/forma\ndescription: Guarded zero-RAM skill reference for wrong-nebula/forma.\n---\n\n# wrong-nebula/forma\n\nSource: https://github.com/wrong-nebula/forma\nCommit: unpinned\nLicense: GPL-3.0\n"
-      }
+      },
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
     },
     {
       "canonical_id": "github.com/langchain-ai/langchain",
@@ -1348,9 +1639,11 @@
       "total_score": 87,
       "license": "MIT",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.",
+      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
       "action_hint": "Approve on demand: github.com/langchain-ai/langchain",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/lyogavin/airllm",
@@ -1362,9 +1655,11 @@
       "total_score": 87,
       "license": "Apache-2.0",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (workspace_repo, ~2200 MB RAM) — staged to protect 4 GB RAM until toggled.",
+      "verdict_reason": "Usable (workspace_repo, ~2200 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
       "action_hint": "Approve on demand: github.com/lyogavin/airllm",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "mcp/ruflo",
@@ -1376,9 +1671,11 @@
       "total_score": 87,
       "license": "MIT",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (stdio_mcp, ~160 MB RAM) — staged to protect 4 GB RAM until toggled.",
-      "action_hint": "Approve on demand: mcp/ruflo",
-      "graft": null
+      "verdict_reason": "Stdio MCP quarantined (~160 MB RAM) — never auto-run from GitHub/YouTube; requires offline static scan, secret-free sandbox, and human diff approval.",
+      "action_hint": "Quarantine & review diff: mcp/ruflo",
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/docmost/docmost",
@@ -1390,9 +1687,11 @@
       "total_score": 86,
       "license": "AGPL-3.0",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.",
+      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
       "action_hint": "Approve on demand: github.com/docmost/docmost",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/fastapi/fastapi",
@@ -1404,9 +1703,11 @@
       "total_score": 86,
       "license": "MIT",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.",
+      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
       "action_hint": "Approve on demand: github.com/fastapi/fastapi",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/helldez/bigmoeonedge",
@@ -1418,9 +1719,11 @@
       "total_score": 86,
       "license": "Apache-2.0",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (local_model, ~2400 MB RAM) — staged to protect 4 GB RAM until toggled.",
+      "verdict_reason": "Usable (local_model, ~2400 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
       "action_hint": "Approve on demand: github.com/helldez/bigmoeonedge",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
     },
     {
       "canonical_id": "github.com/jitsi/jitsi-meet",
@@ -1432,9 +1735,11 @@
       "total_score": 86,
       "license": "Apache-2.0",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (workspace_repo, ~2200 MB RAM) — staged to protect 4 GB RAM until toggled.",
+      "verdict_reason": "Usable (workspace_repo, ~2200 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
       "action_hint": "Approve on demand: github.com/jitsi/jitsi-meet",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/louislam/uptime-kuma",
@@ -1446,9 +1751,11 @@
       "total_score": 86,
       "license": "MIT",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (workspace_repo, ~900 MB RAM) — staged to protect 4 GB RAM until toggled.",
+      "verdict_reason": "Usable (workspace_repo, ~900 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
       "action_hint": "Approve on demand: github.com/louislam/uptime-kuma",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "mcp/serena",
@@ -1460,9 +1767,11 @@
       "total_score": 86,
       "license": "MIT",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (stdio_mcp, ~180 MB RAM) — staged to protect 4 GB RAM until toggled.",
-      "action_hint": "Approve on demand: mcp/serena",
-      "graft": null
+      "verdict_reason": "Stdio MCP quarantined (~180 MB RAM) — never auto-run from GitHub/YouTube; requires offline static scan, secret-free sandbox, and human diff approval.",
+      "action_hint": "Quarantine & review diff: mcp/serena",
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/modelcontextprotocol/modelcontextprotocol",
@@ -1474,9 +1783,11 @@
       "total_score": 85,
       "license": "no license identified",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (stdio_mcp, ~90 MB RAM) — staged to protect 4 GB RAM until toggled.",
-      "action_hint": "Approve on demand: github.com/modelcontextprotocol/modelcontextprotocol",
-      "graft": null
+      "verdict_reason": "Stdio MCP quarantined (~90 MB RAM) — never auto-run from GitHub/YouTube; requires offline static scan, secret-free sandbox, and human diff approval.",
+      "action_hint": "Quarantine & review diff: github.com/modelcontextprotocol/modelcontextprotocol",
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/nestjs/nest",
@@ -1488,9 +1799,11 @@
       "total_score": 85,
       "license": "MIT",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.",
+      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
       "action_hint": "Approve on demand: github.com/nestjs/nest",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/chenglou/handwired",
@@ -1502,9 +1815,11 @@
       "total_score": 84,
       "license": "MIT",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.",
+      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
       "action_hint": "Approve on demand: github.com/chenglou/handwired",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "colibri/bonsai-4b",
@@ -1516,9 +1831,11 @@
       "total_score": 84,
       "license": "Apache-2.0",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (local_model, ~3072 MB RAM) — staged to protect 4 GB RAM until toggled.",
+      "verdict_reason": "Usable (local_model, ~3072 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
       "action_hint": "Approve on demand: colibri/bonsai-4b",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
     },
     {
       "canonical_id": "github.com/corentinth/it-tools",
@@ -1530,9 +1847,11 @@
       "total_score": 84,
       "license": "GPL-3.0",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (workspace_repo, ~280 MB RAM) — staged to protect 4 GB RAM until toggled.",
+      "verdict_reason": "Usable (workspace_repo, ~280 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
       "action_hint": "Approve on demand: github.com/corentinth/it-tools",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/usememos/memos",
@@ -1544,9 +1863,11 @@
       "total_score": 84,
       "license": "MIT",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.",
+      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
       "action_hint": "Approve on demand: github.com/usememos/memos",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/czlonkowski/n8n-mcp",
@@ -1558,9 +1879,11 @@
       "total_score": 83,
       "license": "unknown",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (stdio_mcp, ~140 MB RAM) — staged to protect 4 GB RAM until toggled.",
-      "action_hint": "Approve on demand: github.com/czlonkowski/n8n-mcp",
-      "graft": null
+      "verdict_reason": "Stdio MCP quarantined (~140 MB RAM) — never auto-run from GitHub/YouTube; requires offline static scan, secret-free sandbox, and human diff approval.",
+      "action_hint": "Quarantine & review diff: github.com/czlonkowski/n8n-mcp",
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/dayuanjiang/next-ai-draw-io",
@@ -1572,9 +1895,27 @@
       "total_score": 83,
       "license": "Apache-2.0",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (stdio_mcp, ~120 MB RAM) — staged to protect 4 GB RAM until toggled.",
-      "action_hint": "Approve on demand: github.com/dayuanjiang/next-ai-draw-io",
-      "graft": null
+      "verdict_reason": "Stdio MCP quarantined (~120 MB RAM) — never auto-run from GitHub/YouTube; requires offline static scan, secret-free sandbox, and human diff approval.",
+      "action_hint": "Quarantine & review diff: github.com/dayuanjiang/next-ai-draw-io",
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
+    },
+    {
+      "canonical_id": "github.com/lamda-model-reuse/cost-aware-llm-routing",
+      "name": "LAMDA-Model-Reuse/Cost-Aware-LLM-Routing",
+      "url": "https://github.com/LAMDA-Model-Reuse/Cost-Aware-LLM-Routing",
+      "branch": "agent_harness",
+      "integration_type": "workspace_repo",
+      "ram_footprint_mb": 2400,
+      "total_score": 83,
+      "license": "MIT",
+      "verdict": "STAGE_ON_DEMAND",
+      "verdict_reason": "Usable (workspace_repo, ~2400 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
+      "action_hint": "Approve on demand: github.com/lamda-model-reuse/cost-aware-llm-routing",
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/syncthing/syncthing",
@@ -1586,9 +1927,11 @@
       "total_score": 82,
       "license": "MPL-2.0",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.",
+      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
       "action_hint": "Approve on demand: github.com/syncthing/syncthing",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/twentyhq/twenty",
@@ -1600,9 +1943,11 @@
       "total_score": 81,
       "license": "no license identified",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (stdio_mcp, ~90 MB RAM) — staged to protect 4 GB RAM until toggled.",
-      "action_hint": "Approve on demand: github.com/twentyhq/twenty",
-      "graft": null
+      "verdict_reason": "Stdio MCP quarantined (~90 MB RAM) — never auto-run from GitHub/YouTube; requires offline static scan, secret-free sandbox, and human diff approval.",
+      "action_hint": "Quarantine & review diff: github.com/twentyhq/twenty",
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/gvisor/gvisor",
@@ -1614,9 +1959,11 @@
       "total_score": 80,
       "license": "Apache-2.0",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.",
+      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
       "action_hint": "Approve on demand: github.com/gvisor/gvisor",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/iracedeck/iracedeck",
@@ -1628,9 +1975,11 @@
       "total_score": 80,
       "license": "no license identified",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.",
+      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
       "action_hint": "Approve on demand: github.com/iracedeck/iracedeck",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/modelcontextprotocol/servers",
@@ -1642,9 +1991,11 @@
       "total_score": 80,
       "license": "no license identified",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (stdio_mcp, ~90 MB RAM) — staged to protect 4 GB RAM until toggled.",
-      "action_hint": "Approve on demand: github.com/modelcontextprotocol/servers",
-      "graft": null
+      "verdict_reason": "Stdio MCP quarantined (~90 MB RAM) — never auto-run from GitHub/YouTube; requires offline static scan, secret-free sandbox, and human diff approval.",
+      "action_hint": "Quarantine & review diff: github.com/modelcontextprotocol/servers",
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/niko1221/strata",
@@ -1656,9 +2007,11 @@
       "total_score": 80,
       "license": "MIT",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.",
+      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
       "action_hint": "Approve on demand: github.com/niko1221/strata",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/phai-lab/viewnext",
@@ -1670,9 +2023,11 @@
       "total_score": 80,
       "license": "Apache-2.0",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.",
+      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
       "action_hint": "Approve on demand: github.com/phai-lab/viewnext",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/xberg-io/alef",
@@ -1684,9 +2039,11 @@
       "total_score": 80,
       "license": "MIT",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.",
+      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
       "action_hint": "Approve on demand: github.com/xberg-io/alef",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/dani-garcia/vaultwarden",
@@ -1698,9 +2055,11 @@
       "total_score": 79,
       "license": "AGPL-3.0",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.",
+      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
       "action_hint": "Approve on demand: github.com/dani-garcia/vaultwarden",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/disler/pi-durable-news-agent",
@@ -1712,9 +2071,11 @@
       "total_score": 79,
       "license": "MIT",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (workspace_repo, ~280 MB RAM) — staged to protect 4 GB RAM until toggled.",
+      "verdict_reason": "Usable (workspace_repo, ~280 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
       "action_hint": "Approve on demand: github.com/disler/pi-durable-news-agent",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/disler/self-compact-pi-agent",
@@ -1726,9 +2087,11 @@
       "total_score": 79,
       "license": "MIT",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.",
+      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
       "action_hint": "Approve on demand: github.com/disler/self-compact-pi-agent",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/ggml-org/llama.cpp",
@@ -1740,9 +2103,11 @@
       "total_score": 79,
       "license": "MIT",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.",
+      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
       "action_hint": "Approve on demand: github.com/ggml-org/llama.cpp",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/luka0x12/lyra",
@@ -1754,9 +2119,11 @@
       "total_score": 79,
       "license": "Apache-2.0",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (workspace_repo, ~3072 MB RAM) — staged to protect 4 GB RAM until toggled.",
+      "verdict_reason": "Usable (workspace_repo, ~3072 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
       "action_hint": "Approve on demand: github.com/luka0x12/lyra",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/public-apis/public-apis",
@@ -1768,9 +2135,11 @@
       "total_score": 79,
       "license": "MIT",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.",
+      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
       "action_hint": "Approve on demand: github.com/public-apis/public-apis",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/actualbudget/actual",
@@ -1782,9 +2151,11 @@
       "total_score": 78,
       "license": "MIT",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (workspace_repo, ~280 MB RAM) — staged to protect 4 GB RAM until toggled.",
+      "verdict_reason": "Usable (workspace_repo, ~280 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
       "action_hint": "Approve on demand: github.com/actualbudget/actual",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/chatwoot/chatwoot",
@@ -1796,9 +2167,11 @@
       "total_score": 78,
       "license": "no license identified",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.",
+      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
       "action_hint": "Approve on demand: github.com/chatwoot/chatwoot",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/coleam00/ai-software-factory",
@@ -1810,9 +2183,11 @@
       "total_score": 78,
       "license": "MIT",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.",
+      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
       "action_hint": "Approve on demand: github.com/coleam00/ai-software-factory",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/finiteloop/truss",
@@ -1824,9 +2199,11 @@
       "total_score": 78,
       "license": "Apache-2.0",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.",
+      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
       "action_hint": "Approve on demand: github.com/finiteloop/truss",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/mattermost/mattermost",
@@ -1838,9 +2215,11 @@
       "total_score": 78,
       "license": "no license identified",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.",
+      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
       "action_hint": "Approve on demand: github.com/mattermost/mattermost",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/github/copilot-cli",
@@ -1852,14 +2231,16 @@
       "total_score": 77,
       "license": "no license identified",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (cli_wrapper, ~0 MB RAM) — staged to protect 4 GB RAM until toggled.",
+      "verdict_reason": "Usable (cli_wrapper, ~0 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
       "action_hint": "Approve on demand: github.com/github/copilot-cli",
       "graft": {
         "kind": "cli_wrapper",
         "slug": "copilot-cli",
         "repo_url": "https://github.com/github/copilot-cli",
         "skill_md": "---\nname: copilot-cli\ndescription: Guarded zero-RAM skill reference for github/copilot-cli.\n---\n\n# github/copilot-cli\n\nSource: https://github.com/github/copilot-cli\nLicense: no license identified\n"
-      }
+      },
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
     },
     {
       "canonical_id": "github.com/xiongjiedai/gpu-benchmarks-on-llm-inference",
@@ -1871,9 +2252,27 @@
       "total_score": 77,
       "license": "no license identified",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.",
+      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
       "action_hint": "Approve on demand: github.com/xiongjiedai/gpu-benchmarks-on-llm-inference",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
+    },
+    {
+      "canonical_id": "github.com/e2b-dev/e2b-cookbook",
+      "name": "e2b-dev/e2b-cookbook",
+      "url": "https://github.com/e2b-dev/e2b-cookbook",
+      "branch": "automation_workflows",
+      "integration_type": "workspace_repo",
+      "ram_footprint_mb": 280,
+      "total_score": 76,
+      "license": "no license identified",
+      "verdict": "STAGE_ON_DEMAND",
+      "verdict_reason": "Usable (workspace_repo, ~280 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
+      "action_hint": "Approve on demand: github.com/e2b-dev/e2b-cookbook",
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/heydamir/unslop",
@@ -1885,9 +2284,11 @@
       "total_score": 76,
       "license": "CC-BY-4.0",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (workspace_repo, ~320 MB RAM) — staged to protect 4 GB RAM until toggled.",
+      "verdict_reason": "Usable (workspace_repo, ~320 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
       "action_hint": "Approve on demand: github.com/heydamir/unslop",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/xigh/open-weight-models",
@@ -1899,9 +2300,11 @@
       "total_score": 76,
       "license": "no license identified",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.",
+      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
       "action_hint": "Approve on demand: github.com/xigh/open-weight-models",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/joykirat18/tmin",
@@ -1913,14 +2316,69 @@
       "total_score": 74,
       "license": "Apache-2.0",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (cli_wrapper, ~0 MB RAM) — staged to protect 4 GB RAM until toggled.",
+      "verdict_reason": "Usable (cli_wrapper, ~0 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
       "action_hint": "Approve on demand: github.com/joykirat18/tmin",
       "graft": {
         "kind": "cli_wrapper",
         "slug": "tmin",
         "repo_url": "https://github.com/joykirat18/Tmin",
         "skill_md": "---\nname: tmin\ndescription: Guarded zero-RAM skill reference for joykirat18/Tmin.\n---\n\n# joykirat18/Tmin\n\nSource: https://github.com/joykirat18/Tmin\nLicense: Apache-2.0\n"
-      }
+      },
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
+    },
+    {
+      "canonical_id": "github.com/securagenai/mldsa44-fault-limits-lean",
+      "name": "securagenai/mldsa44-fault-limits-lean",
+      "url": "https://github.com/securagenai/mldsa44-fault-limits-lean",
+      "branch": "agent_harness",
+      "integration_type": "workspace_repo",
+      "ram_footprint_mb": 80,
+      "total_score": 73,
+      "license": "Apache-2.0",
+      "verdict": "STAGE_ON_DEMAND",
+      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
+      "action_hint": "Approve on demand: github.com/securagenai/mldsa44-fault-limits-lean",
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
+    },
+    {
+      "canonical_id": "github.com/e2b-dev/awesome-ai-sdks",
+      "name": "e2b-dev/awesome-ai-sdks",
+      "url": "https://github.com/e2b-dev/awesome-ai-sdks",
+      "branch": "automation_workflows",
+      "integration_type": "workspace_repo",
+      "ram_footprint_mb": 80,
+      "total_score": 72,
+      "license": "no license identified",
+      "verdict": "STAGE_ON_DEMAND",
+      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
+      "action_hint": "Approve on demand: github.com/e2b-dev/awesome-ai-sdks",
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
+    },
+    {
+      "canonical_id": "github.com/stefanozampieri/usb-terminal-mcp",
+      "name": "stefanozampieri/usb-terminal-mcp",
+      "url": "https://github.com/stefanozampieri/usb-terminal-mcp",
+      "branch": "docs_web",
+      "integration_type": "cli_wrapper",
+      "ram_footprint_mb": 0,
+      "total_score": 71,
+      "license": "MIT",
+      "verdict": "STAGE_ON_DEMAND",
+      "verdict_reason": "Usable (cli_wrapper, ~0 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
+      "action_hint": "Approve on demand: github.com/stefanozampieri/usb-terminal-mcp",
+      "graft": {
+        "kind": "cli_wrapper",
+        "slug": "usb-terminal-mcp",
+        "repo_url": "https://github.com/stefanozampieri/usb-terminal-mcp",
+        "skill_md": "---\nname: sprout/usb-terminal-mcp\ndescription: Guarded zero-RAM skill reference for stefanozampieri/usb-terminal-mcp.\n---\n\n# stefanozampieri/usb-terminal-mcp\n\nSource: https://github.com/stefanozampieri/usb-terminal-mcp\nCommit: unpinned\nLicense: MIT\n"
+      },
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
     },
     {
       "canonical_id": "github.com/disler/fusion-harness",
@@ -1932,9 +2390,11 @@
       "total_score": 70,
       "license": "MIT",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.",
+      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
       "action_hint": "Approve on demand: github.com/disler/fusion-harness",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/vayun-mathur/modern-apps",
@@ -1946,9 +2406,11 @@
       "total_score": 70,
       "license": "GPL-3.0",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.",
+      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
       "action_hint": "Approve on demand: github.com/vayun-mathur/modern-apps",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/aveniridm/envion",
@@ -1960,9 +2422,11 @@
       "total_score": 69,
       "license": "no license identified",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.",
+      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
       "action_hint": "Approve on demand: github.com/aveniridm/envion",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/copetence/speicher.md",
@@ -1974,9 +2438,11 @@
       "total_score": 69,
       "license": "no license identified",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.",
+      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
       "action_hint": "Approve on demand: github.com/copetence/speicher.md",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/deqwreew-oss/haruko-waits",
@@ -1988,9 +2454,11 @@
       "total_score": 69,
       "license": "no license identified",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.",
+      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
       "action_hint": "Approve on demand: github.com/deqwreew-oss/haruko-waits",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/jawdri/2.1.1-http-and-rest-apis",
@@ -2002,9 +2470,43 @@
       "total_score": 69,
       "license": "no license identified",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.",
+      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
       "action_hint": "Approve on demand: github.com/jawdri/2.1.1-http-and-rest-apis",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
+    },
+    {
+      "canonical_id": "github.com/nisarg1212/stackx",
+      "name": "nisarg1212/StackX",
+      "url": "https://github.com/nisarg1212/StackX",
+      "branch": "agent_harness",
+      "integration_type": "workspace_repo",
+      "ram_footprint_mb": 280,
+      "total_score": 69,
+      "license": "MIT",
+      "verdict": "STAGE_ON_DEMAND",
+      "verdict_reason": "Usable (workspace_repo, ~280 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
+      "action_hint": "Approve on demand: github.com/nisarg1212/stackx",
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
+    },
+    {
+      "canonical_id": "github.com/sllambias/asparagus",
+      "name": "Sllambias/asparagus",
+      "url": "https://github.com/Sllambias/asparagus",
+      "branch": "agent_harness",
+      "integration_type": "workspace_repo",
+      "ram_footprint_mb": 2400,
+      "total_score": 68,
+      "license": "Apache-2.0",
+      "verdict": "STAGE_ON_DEMAND",
+      "verdict_reason": "Usable (workspace_repo, ~2400 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
+      "action_hint": "Approve on demand: github.com/sllambias/asparagus",
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/chetaslua/noroi-iwai",
@@ -2016,9 +2518,11 @@
       "total_score": 67,
       "license": "no license identified",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.",
+      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
       "action_hint": "Approve on demand: github.com/chetaslua/noroi-iwai",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/nicolasugrinovic/arc3d",
@@ -2030,9 +2534,11 @@
       "total_score": 66,
       "license": "no license identified",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.",
+      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
       "action_hint": "Approve on demand: github.com/nicolasugrinovic/arc3d",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/awesomeguy2323/keep-warm",
@@ -2044,9 +2550,11 @@
       "total_score": 65,
       "license": "no license identified",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.",
+      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
       "action_hint": "Approve on demand: github.com/awesomeguy2323/keep-warm",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/l3r-ai/l3r-mcp",
@@ -2058,9 +2566,11 @@
       "total_score": 65,
       "license": "no license identified",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.",
+      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
       "action_hint": "Approve on demand: github.com/l3r-ai/l3r-mcp",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/minimax-ai/minimax-m4",
@@ -2072,9 +2582,11 @@
       "total_score": 63,
       "license": "no license identified",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.",
+      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
       "action_hint": "Approve on demand: github.com/minimax-ai/minimax-m4",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/sergioalmela/underrated-github-gems",
@@ -2086,9 +2598,11 @@
       "total_score": 62,
       "license": "no license identified",
       "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — staged to protect 4 GB RAM until toggled.",
+      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
       "action_hint": "Approve on demand: github.com/sergioalmela/underrated-github-gems",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Explicitly runs locally or keyless with zero API keys required."
     },
     {
       "canonical_id": "github.com/microsoft/playwright-mcp",
@@ -2102,7 +2616,9 @@
       "verdict": "SKIP_OVERLAP",
       "verdict_reason": "Redundant with existing tool 'chrome-devtools-plugin + playwright disabled preset'.",
       "action_hint": "Reuse existing stack",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/firecrawl/firecrawl",
@@ -2121,7 +2637,10 @@
         "slug": "firecrawl",
         "repo_url": "https://github.com/firecrawl/firecrawl",
         "skill_md": "---\nname: sprout/firecrawl\ndescription: Guarded zero-RAM skill reference for firecrawl/firecrawl.\n---\n\n# firecrawl/firecrawl\n\nSource: https://github.com/firecrawl/firecrawl\nCommit: unpinned\nLicense: AGPL-3.0\n"
-      }
+      },
+      "api_key_policy": "unnecessary_key",
+      "api_key_reason": "Depends on a paid/metered third-party API key that can be replaced by zero-key tools.",
+      "zero_key_alternative": "Use markitdown-cli, local Playwright/fetch, or local Ollama."
     },
     {
       "canonical_id": "github.com/decolua/9router",
@@ -2135,7 +2654,9 @@
       "verdict": "SKIP_OVERLAP",
       "verdict_reason": "Redundant with existing tool 'gateway/router.py + free-gemini-api'.",
       "action_hint": "Reuse existing stack",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/rmvdesi/obsidian-prism",
@@ -2149,7 +2670,9 @@
       "verdict": "SKIP_OVERLAP",
       "verdict_reason": "Conflicts with active plugin 'agy-powertools'.",
       "action_hint": "Skip duplicate UI/runtime",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
     },
     {
       "canonical_id": "saas/boxes.dev",
@@ -2163,7 +2686,10 @@
       "verdict": "SKIP_OVERLAP",
       "verdict_reason": "Redundant with existing tool 'instabox (box1..box16)'.",
       "action_hint": "Reuse existing stack",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "unnecessary_key",
+      "api_key_reason": "Commercial SaaS account/API key is unnecessary for local-first Sprout-OS workflows.",
+      "zero_key_alternative": "Prefer open-source local skills, CLI wrappers, or Ollama."
     },
     {
       "canonical_id": "github.com/av/harbor",
@@ -2177,7 +2703,9 @@
       "verdict": "REJECT_HW_OR_RISK",
       "verdict_reason": "Requires 6 GB RAM > 4 GB host.",
       "action_hint": "Incompatible",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/aipoch/open-science",
@@ -2191,7 +2719,9 @@
       "verdict": "REJECT_HW_OR_RISK",
       "verdict_reason": "Heavy standalone desktop runtime competes with IDE RAM.",
       "action_hint": "Run in cloud box if needed",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/langflow-ai/langflow",
@@ -2205,7 +2735,9 @@
       "verdict": "REJECT_HW_OR_RISK",
       "verdict_reason": "Security audit blocked: Plain http:// remote endpoint blocked (http://www.langflow.org)",
       "action_hint": "Quarantine",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/mudler/localai",
@@ -2219,7 +2751,9 @@
       "verdict": "REJECT_HW_OR_RISK",
       "verdict_reason": "Security audit blocked: Remote pipe-to-shell install command (curl/wget | sh or irm | iex) detected",
       "action_hint": "Quarantine",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/zhitongblog/solomd",
@@ -2233,7 +2767,9 @@
       "verdict": "REJECT_HW_OR_RISK",
       "verdict_reason": "Heavy standalone desktop runtime competes with IDE RAM.",
       "action_hint": "Run in cloud box if needed",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/jundot/omlx",
@@ -2247,7 +2783,9 @@
       "verdict": "REJECT_HW_OR_RISK",
       "verdict_reason": "Requires 6 GB RAM > 4 GB host.",
       "action_hint": "Incompatible",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/lostruins/koboldcpp",
@@ -2261,7 +2799,9 @@
       "verdict": "REJECT_HW_OR_RISK",
       "verdict_reason": "Requires 6.5 GB RAM > 4 GB host.",
       "action_hint": "Incompatible",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/opensetlabs/openset-llm",
@@ -2275,7 +2815,9 @@
       "verdict": "REJECT_HW_OR_RISK",
       "verdict_reason": "Security audit blocked: Remote pipe-to-shell install command (curl/wget | sh or irm | iex) detected",
       "action_hint": "Quarantine",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
     },
     {
       "canonical_id": "github.com/benmaster82/pithos",
@@ -2289,7 +2831,9 @@
       "verdict": "REJECT_HW_OR_RISK",
       "verdict_reason": "Requires 18.5 GB RAM > 4 GB host.",
       "action_hint": "Incompatible",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/ihui-inf-ai/ihui-ai",
@@ -2303,7 +2847,9 @@
       "verdict": "REJECT_HW_OR_RISK",
       "verdict_reason": "Heavy standalone desktop runtime competes with IDE RAM.",
       "action_hint": "Run in cloud box if needed",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/use-agent-os/agent-os",
@@ -2317,7 +2863,9 @@
       "verdict": "REJECT_HW_OR_RISK",
       "verdict_reason": "Heavy standalone desktop runtime competes with IDE RAM.",
       "action_hint": "Run in cloud box if needed",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/d2l-ai/d2l-zh",
@@ -2331,7 +2879,9 @@
       "verdict": "REJECT_HW_OR_RISK",
       "verdict_reason": "Security audit blocked: Plain http:// remote endpoint blocked (http://zh.d2l.ai)",
       "action_hint": "Quarantine",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/firecracker-microvm/firecracker",
@@ -2345,7 +2895,9 @@
       "verdict": "REJECT_HW_OR_RISK",
       "verdict_reason": "Security audit blocked: Plain http:// remote endpoint blocked (http://firecracker-microvm.io)",
       "action_hint": "Quarantine",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/justvugg/colibri",
@@ -2359,7 +2911,9 @@
       "verdict": "REJECT_HW_OR_RISK",
       "verdict_reason": "Requires 6.5 GB RAM > 4 GB host.",
       "action_hint": "Incompatible",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/prismml-eng/bonsai-demo",
@@ -2373,7 +2927,9 @@
       "verdict": "REJECT_HW_OR_RISK",
       "verdict_reason": "Requires 20.8 GB RAM > 4 GB host.",
       "action_hint": "Incompatible",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/containers/crun",
@@ -2387,7 +2943,9 @@
       "verdict": "REJECT_HW_OR_RISK",
       "verdict_reason": "Security audit blocked: Remote pipe-to-shell install command (curl/wget | sh or irm | iex) detected",
       "action_hint": "Quarantine",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/n8n-io/nod",
@@ -2401,7 +2959,9 @@
       "verdict": "REJECT_HW_OR_RISK",
       "verdict_reason": "Heavy standalone desktop runtime competes with IDE RAM.",
       "action_hint": "Run in cloud box if needed",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "colibri/glm-5.2",
@@ -2415,7 +2975,9 @@
       "verdict": "REJECT_HW_OR_RISK",
       "verdict_reason": "Requires ~16 GB RAM; exceeds safe headroom on 4 GB host.",
       "action_hint": "Route to cloud swarm instead",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
     },
     {
       "canonical_id": "saas/jellysite",
@@ -2429,7 +2991,10 @@
       "verdict": "REJECT_HW_OR_RISK",
       "verdict_reason": "Commercial/hosted SaaS without usable local repo.",
       "action_hint": "Skip SaaS",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "unnecessary_key",
+      "api_key_reason": "Commercial SaaS account/API key is unnecessary for local-first Sprout-OS workflows.",
+      "zero_key_alternative": "Prefer open-source local skills, CLI wrappers, or Ollama."
     },
     {
       "canonical_id": "risk/ais-dev-token-url",
@@ -2443,7 +3008,10 @@
       "verdict": "REJECT_HW_OR_RISK",
       "verdict_reason": "Browser-cookie gated preview URL carrying raw pair_pin/token credentials in query string.",
       "action_hint": "Quarantine",
-      "graft": null
+      "graft": null,
+      "api_key_policy": "unnecessary_key",
+      "api_key_reason": "Commercial SaaS account/API key is unnecessary for local-first Sprout-OS workflows.",
+      "zero_key_alternative": "Prefer open-source local skills, CLI wrappers, or Ollama."
     }
   ]
 }

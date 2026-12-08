@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-08T13:52:55Z",
+  "events": [
+    {
+      "id": "sec-33f1dc8877",
+      "timestamp": "2026-12-08T13:52:55Z",
+      "category": "secret_leak_blocked",
+      "severity": "critical",
+      "actor": "secret-scanner",
+      "target": "secops_console_probe",
+      "summary": "Detected and blocked 1 raw secret pattern(s): github_pat.",
+      "metadata": {
+        "findingsCount": 1
+      }
+    },
+    {
+      "id": "sec-e13be5d796",
+      "timestamp": "2026-12-08T13:52:41Z",
+      "category": "secret_leak_blocked",
+      "severity": "critical",
+      "actor": "mcp-rpc",
+      "target": "tool:skills_find_relevant",
+      "summary": "Blocked raw secret leak in tool arguments (github_pat).",
+      "metadata": {
+        "findingsCount": 1
+      }
+    },
+    {
+      "id": "sec-f561f02619",
+      "timestamp": "2026-12-08T13:52:41Z",
+      "category": "trust_restored",
+      "severity": "info",
+      "actor": "operator",
+      "target": "tool:search_tools",
+      "summary": "Restored trust for tool 'search_tools'.",
+      "metadata": {
+        "revocationId": "rev-f1324eff27"
+      }
+    },
+    {
+      "id": "sec-763bbefb07",
+      "timestamp": "2026-12-08T13:52:41Z",
+      "category": "trust_revoked",
+      "severity": "critical",
+      "actor": "mcp-rpc",
+      "target": "tool:search_tools",
+      "summary": "Blocked revoked tool 'search_tools': Smoke test revocation"
+    },
+    {
+      "id": "sec-16befee7ac",
+      "timestamp": "2026-12-08T13:52:41Z",
+      "category": "trust_revoked",
+      "severity": "high",
+      "actor": "operator",
+      "target": "tool:search_tools",
+      "summary": "Revoked trust for tool 'search_tools': Smoke test revocation",
+      "metadata": {
+        "revocationId": "rev-f1324eff27"
+      }
+    }
+  ]
+}

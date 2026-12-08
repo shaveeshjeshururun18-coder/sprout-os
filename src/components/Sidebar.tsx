@@ -7,6 +7,7 @@ import {
   Network,
   PlusCircle,
   RefreshCw,
+  ShieldAlert,
   ShieldCheck,
   X,
 } from 'lucide-react';
@@ -15,6 +16,7 @@ import { formatLastSyncedLabel, type DailySyncStatus } from '../lib/syncSchedule
 
 export type NavTab =
   | 'overview'
+  | 'secops'
   | 'quarantine'
   | 'tree'
   | 'intake'
@@ -41,6 +43,7 @@ const NAV_ITEMS: Array<{
   icon: typeof LayoutDashboard;
 }> = [
   { id: 'overview', label: 'Mission Control', icon: LayoutDashboard },
+  { id: 'secops', label: 'Security Ops', icon: ShieldAlert },
   { id: 'quarantine', label: 'Safe Intake Gate', icon: ShieldCheck },
   { id: 'tree', label: 'Capability Tree', icon: GitBranch },
   { id: 'intake', label: 'Discovery Intake', icon: PlusCircle },

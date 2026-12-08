@@ -8,6 +8,7 @@ import { IntelligenceCoreView } from './components/IntelligenceCoreView';
 import { MissionControlView } from './components/MissionControlView';
 import { ReportsWatchlistView } from './components/ReportsWatchlistView';
 import { SafeIntakeGateView } from './components/SafeIntakeGateView';
+import { SecurityOpsView } from './components/SecurityOpsView';
 import { Sidebar, type NavTab } from './components/Sidebar';
 import type { DiscoveryTrack } from './lib/githubDiscovery';
 import type { RejectionReasonTag } from './lib/governance';
@@ -15,6 +16,7 @@ import type { ProjectEntry, WatchlistItem } from './lib/types';
 
 const TAB_TITLES: Record<NavTab, string> = {
   overview: 'Mission Control',
+  secops: 'Security Ops',
   quarantine: 'Safe Intake Gate',
   tree: 'Capability Tree',
   intake: 'Discovery Intake',
@@ -777,6 +779,8 @@ export default function App() {
               onDeleteTasteTerm={handleDeleteTasteTerm}
             />
           )}
+
+          {activeTab === 'secops' && <SecurityOpsView />}
 
           {activeTab === 'quarantine' && (
             <SafeIntakeGateView onRefreshOverview={loadOverview} />

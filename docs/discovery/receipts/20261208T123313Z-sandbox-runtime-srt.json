@@ -1,0 +1,19 @@
+{
+  "receipt_id": "20261208T123313Z-sandbox-runtime-srt",
+  "timestamp": "20261208T123313Z",
+  "receipt_path": "docs/discovery/receipts/20261208T123313Z-sandbox-runtime-srt.json",
+  "canonical_id": "q:sandbox-runtime-srt:d5f997f60d",
+  "action": "human_approved_quarantine_skill",
+  "source_url": "local://manual-paste",
+  "installed_paths": [
+    "/app/applet/docs/discovery/skills/sandbox-runtime-srt/SKILL.md"
+  ],
+  "backups": {},
+  "checks_passed": [
+    "offline_never_execute_static_scan",
+    "human_diff_approved",
+    "unified_lockfile_written"
+  ],
+  "status": "applied",
+  "pinned_commit_sha": "LOCAL_PASTE_PINNED"
+}

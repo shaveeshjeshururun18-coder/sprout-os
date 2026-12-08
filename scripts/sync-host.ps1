@@ -13,6 +13,7 @@ param(
   [switch]$AutoDetect,
   [switch]$DryRun,
   [switch]$ResolveVault,
+  [switch]$Doctor,
   [string]$Rollback = ""
 )
 
@@ -101,6 +102,37 @@ foreach ($slug in $ApprovedSkills) {
   if (Test-Path $sf) { $Planned += "skills\$slug\SKILL.md" }
 }
 
+$ServerTokenScopes = @(
+  @{ Server = "github";          VaultKey = "GITHUB_TOKEN";      Scope = "Fine-grained PAT (selected repos only): Contents=Read-only, Metadata=Read-only (NO Admin/Workflows/write)"; Expiry = "30 days" }
+  @{ Server = "firecrawl";       VaultKey = "FIRECRAWL_API_KEY"; Scope = "Free-tier / project-scoped key with hard credit cap (no billing card)"; Expiry = "30-90 days" }
+  @{ Server = "git";             VaultKey = "(none)";            Scope = "Zero-key local working tree only (no remote push creds)"; Expiry = "N/A" }
+  @{ Server = "21st";            VaultKey = "(none)";            Scope = "Zero-key remote HTTPS MCP"; Expiry = "N/A" }
+  @{ Server = "context7-remote"; VaultKey = "(none)";            Scope = "Zero-key remote HTTPS MCP (read-only docs)"; Expiry = "N/A" }
+  @{ Server = "you-search-free"; VaultKey = "(none)";            Scope = "Zero-key remote HTTPS MCP (free search profile)"; Expiry = "N/A" }
+)
+
+function Write-TokenScopePolicy {
+  Write-Host ""
+  Write-Host "=== Sprout-OS Minimum Token Scope Policy (see docs/discovery/SECRET_SCOPES.md) ===" -ForegroundColor Cyan
+  Write-Host "NOTE: Windows DPAPI protects secrets from OTHER Windows users, NOT other programs running as you." -ForegroundColor Yellow
+  Write-Host "      Always issue minimal-scope, expiring tokens per MCP server instead of broad PATs." -ForegroundColor Yellow
+  foreach ($row in $ServerTokenScopes) {
+    Write-Host ("  - {0,-16} | Key: {1,-18} | Expiry: {2,-10} | Scope: {3}" -f $row.Server, $row.VaultKey, $row.Expiry, $row.Scope)
+  }
+  Write-Host ""
+}
+
+Write-TokenScopePolicy
+
+if ($Doctor) {
+  $DoctorScript = Join-Path $PSScriptRoot "doctor-host.ps1"
+  if (Test-Path $DoctorScript) {
+    & $DoctorScript -WorkspaceDir $WorkspaceDir -TargetDir $TargetDir -Targets $Targets
+  } else {
+    Write-Host "[WARN] doctor-host.ps1 not found at $DoctorScript" -ForegroundColor Yellow
+  }
+}
+
 if ($DryRun) {
   foreach ($T in $ActiveTargets) {
     $BackupDir = Join-Path (Join-Path $T.Dir "_backups") $Stamp
@@ -130,7 +162,11 @@ if (Test-Path $SrcMcp) {
         try { $ResolvedVal = [System.Runtime.InteropServices.Marshal]::PtrToStringAuto($Bstr) } finally { [System.Runtime.InteropServices.Marshal]::ZeroFreeBSTR($Bstr) }
       }
       if (-not $ResolvedVal) {
-        $Sec = Read-Host -Prompt "Enter secret for vault://$KeyName" -AsSecureString
+        $ScopeHint = $ServerTokenScopes | Where-Object { $_.VaultKey -eq $KeyName } | Select-Object -First 1
+        if ($ScopeHint) {
+          Write-Host "  [Minimum Scope for vault://$KeyName] $($ScopeHint.Scope) (Expiry: $($ScopeHint.Expiry))" -ForegroundColor Yellow
+        }
+        $Sec = Read-Host -Prompt "Enter least-privilege expiring secret for vault://$KeyName" -AsSecureString
         if ($Sec.Length -gt 0) {
           if (!(Test-Path $VaultDir)) { New-Item -ItemType Directory -Force -Path $VaultDir | Out-Null }
           $VaultMap[$KeyName] = $Sec
@@ -182,6 +218,8 @@ foreach ($T in $ActiveTargets) {
   $SyncedTargets += @{ id = $T.Id; label = $T.Label; targetDir = $T.Dir; backupDir = $BackupDir }
   Write-Host "Synced $($Planned.Count) approved file(s) to $($T.Label) at $($T.Dir) (backup: $BackupDir)"
 }
+
+Write-Host "Rollback anytime with: .\scripts\doctor-host.ps1 -Rollback latest" -ForegroundColor Cyan
 
 $SyncManifest = @{
   syncedAt = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")

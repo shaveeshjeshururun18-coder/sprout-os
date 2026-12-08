@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { api, type OverviewResponse } from '../api';
 import { VERDICT_ORDER } from '../lib/capabilityTree';
+import { EfficiencyUpgradePanel } from './EfficiencyUpgradePanel';
 import { HostSyncModal } from './HostSyncModal';
 import { MiniLiveTreeSvg } from './LiveCapabilityTreeSvg';
 import type { NavTab } from './Sidebar';
@@ -367,6 +368,9 @@ export function MissionControlView({
           </div>
         </div>
       </section>
+
+      {/* Sprout-OS 2.0 Efficiency & Runtime Guard Engines */}
+      {data.efficiencyReport && <EfficiencyUpgradePanel report={data.efficiencyReport} />}
 
       {/* Two-column operational grid */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">

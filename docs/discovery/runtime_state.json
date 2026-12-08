@@ -7,6 +7,41 @@
   "clipToken": "5621460e13ec40387cc84639",
   "activeProfile": "core",
   "mcpServers": {
+    "github": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-github"
+      ],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "vault://GITHUB_TOKEN"
+      },
+      "ramEstimateMb": 90,
+      "lastUsedAt": "2026-12-08T12:34:45Z"
+    },
+    "git": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": [
+        "mcp-server-git"
+      ],
+      "ramEstimateMb": 55,
+      "lastUsedAt": "2026-12-08T12:34:45Z"
+    },
+    "firecrawl": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "firecrawl-mcp"
+      ],
+      "env": {
+        "FIRECRAWL_API_KEY": "vault://FIRECRAWL_API_KEY"
+      },
+      "ramEstimateMb": 85,
+      "lastUsedAt": "2026-12-08T12:34:45Z"
+    },
     "21st": {
       "type": "remote",
       "serverUrl": "https://21st.dev/api/mcp",
@@ -85,38 +120,6 @@
         "@upstash/context7-mcp"
       ],
       "ramEstimateMb": 110
-    },
-    "github": {
-      "type": "stdio",
-      "command": "npx",
-      "args": [
-        "-y",
-        "@modelcontextprotocol/server-github"
-      ],
-      "ramEstimateMb": 90,
-      "lastUsedAt": "2026-12-06T17:10:29Z",
-      "hibernatedAt": "2026-12-06T17:32:04Z"
-    },
-    "git": {
-      "type": "stdio",
-      "command": "uvx",
-      "args": [
-        "mcp-server-git"
-      ],
-      "ramEstimateMb": 55,
-      "lastUsedAt": "2026-12-06T17:10:29Z",
-      "hibernatedAt": "2026-12-06T17:32:04Z"
-    },
-    "firecrawl": {
-      "type": "stdio",
-      "command": "npx",
-      "args": [
-        "-y",
-        "firecrawl-mcp"
-      ],
-      "ramEstimateMb": 85,
-      "lastUsedAt": "2026-12-06T17:10:29Z",
-      "hibernatedAt": "2026-12-06T17:32:04Z"
     }
   },
   "graftedSkills": [
@@ -152,7 +155,17 @@
     "bat",
     "agentshield",
     "ccg-workflow",
-    "agnix"
+    "agnix",
+    "cisco-ai-defense-skill-scanner",
+    "smart-mcp-proxy-mcpproxy-go",
+    "maximhq-bifrost",
+    "modelcontextprotocol-python-sdk",
+    "prefecthq-fastmcp",
+    "blazickjp-arxiv-mcp-server",
+    "sandbox-runtime-srt",
+    "toolprint-drift-lock",
+    "prismor-hitl-guard",
+    "cli-anything-wrapper"
   ],
   "approvedIds": [
     "github.com/hashgraph-online/hol-guard",
@@ -183,6 +196,16 @@
     "github.com/sharkdp/bat",
     "github.com/affaan-m/agentshield",
     "github.com/fengshao1227/ccg-workflow",
-    "github.com/agent-sh/agnix"
+    "github.com/agent-sh/agnix",
+    "github.com/anthropic-experimental/sandbox-runtime",
+    "github.com/cisco-ai-defense/skill-scanner",
+    "github.com/jestatsio/toolprint",
+    "github.com/smart-mcp-proxy/mcpproxy-go",
+    "github.com/prismorsec/prismor",
+    "github.com/maximhq/bifrost",
+    "github.com/modelcontextprotocol/python-sdk",
+    "github.com/prefecthq/fastmcp",
+    "github.com/hkuds/cli-anything",
+    "github.com/blazickjp/arxiv-mcp-server"
   ]
 }

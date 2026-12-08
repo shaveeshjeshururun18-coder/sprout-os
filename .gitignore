@@ -5,5 +5,10 @@ __pycache__/
 .env
 .env.*
 docs/discovery/receipts/backups/
+_backups/
+*.db
+*.db-shm
+*.db-wal
+docs/discovery/cache.db*
 node_modules/
 .DS_Store

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-08T13:52:41Z",
+  "entries": [
+    {
+      "id": "rev-f1324eff27",
+      "targetType": "tool",
+      "targetId": "search_tools",
+      "reason": "Smoke test revocation",
+      "revokedAt": "2026-12-08T13:52:41Z",
+      "revokedBy": "operator",
+      "active": false,
+      "restoredAt": "2026-12-08T13:52:41Z"
+    }
+  ]
+}

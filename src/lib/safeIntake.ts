@@ -32,9 +32,12 @@ export interface UnifiedIntakeLockEntry {
   sourceUrl: string;
   sourceTier: IntakeSourceTier;
   kind: 'skill' | 'remote_mcp' | 'stdio_mcp' | 'server_card';
+  upstreamRepo: string | null;
+  upstreamCommitSha: string;
   commitSha: string;
   skillSha256: string | null;
   mcpToolsSha256: string | null;
+  requiresRescanOnUpstreamChange: boolean;
   neverExecutedVerified: true;
   sandboxSecretsInjected: 0;
   approvedAt: string;
@@ -411,20 +414,57 @@ export function scanUntrustedIntakeStatic(input: StaticIntakeScanInput): Quarant
   };
 }
 
+export function extractUpstreamRepo(sourceUrl?: string | null, skillMd?: string | null): string | null {
+  const tryUrl = (raw?: string | null): string | null => {
+    if (!raw) return null;
+    const m = raw.match(/https?:\/\/github\.com\/([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+?)(?:\.git)?(?:[/?#]|$)/i);
+    return m ? m[1] : null;
+  };
+  const fromSource = tryUrl(sourceUrl);
+  if (fromSource) return fromSource;
+  if (skillMd) {
+    const fmSource = skillMd.match(/^source\s*:\s*([^\r\n]+)/im);
+    if (fmSource) {
+      const fromFm = tryUrl(fmSource[1].trim());
+      if (fromFm) return fromFm;
+    }
+  }
+  return null;
+}
+
+export function normalizeUpstreamCommitSha(commitSha?: string | null): string {
+  const raw = String(commitSha || '').trim();
+  if (!raw) return 'UNPINNED_REQUIRE_SHA';
+  const atIdx = raw.lastIndexOf('@');
+  if (atIdx !== -1 && atIdx < raw.length - 1) {
+    return raw.slice(atIdx + 1).trim();
+  }
+  return raw;
+}
+
 export function buildUnifiedLockEntry(
   record: QuarantineRecord,
   approvedBy = 'human-diff-review',
   nowIso?: string,
+  writtenDiskSkillMd?: string | null,
 ): UnifiedIntakeLockEntry {
+  const upstreamRepo = extractUpstreamRepo(record.sourceUrl, writtenDiskSkillMd ?? record.proposedSkillMd);
+  const upstreamCommitSha = normalizeUpstreamCommitSha(record.commitSha);
+  const pinnedSkillSha = writtenDiskSkillMd
+    ? sha256Hex(writtenDiskSkillMd)
+    : record.skillSha256;
   return {
     id: record.id,
     name: record.name,
     sourceUrl: record.sourceUrl,
     sourceTier: record.sourceTier,
     kind: record.kind,
+    upstreamRepo,
+    upstreamCommitSha,
     commitSha: record.commitSha,
-    skillSha256: record.skillSha256,
+    skillSha256: pinnedSkillSha,
     mcpToolsSha256: record.mcpToolsSha256,
+    requiresRescanOnUpstreamChange: true,
     neverExecutedVerified: true,
     sandboxSecretsInjected: 0,
     approvedAt: nowIso ?? new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'),
@@ -438,27 +478,42 @@ export function verifyUnifiedLockEntry(
   lock: UnifiedIntakeLockEntry,
   current: {
     commitSha?: string;
+    upstreamCommitSha?: string;
     skillMd?: string | null;
     tools?: Array<{ name?: string; description?: string; inputSchema?: unknown }>;
   },
-): { ok: boolean; driftReasons: string[] } {
+): { ok: boolean; requiresRescanAndApproval: boolean; driftReasons: string[] } {
   const driftReasons: string[] = [];
-  if (current.commitSha && lock.commitSha && current.commitSha !== lock.commitSha) {
-    driftReasons.push(`commit_sha_drift (${lock.commitSha.slice(0, 8)} → ${current.commitSha.slice(0, 8)})`);
+  const lockedUpstreamSha = normalizeUpstreamCommitSha(lock.upstreamCommitSha || lock.commitSha);
+  const currentUpstreamSha = current.upstreamCommitSha
+    ? normalizeUpstreamCommitSha(current.upstreamCommitSha)
+    : current.commitSha
+      ? normalizeUpstreamCommitSha(current.commitSha)
+      : null;
+
+  if (currentUpstreamSha && lockedUpstreamSha && currentUpstreamSha !== lockedUpstreamSha) {
+    driftReasons.push(
+      `upstream_commit_drift (${lockedUpstreamSha.slice(0, 8)} → ${currentUpstreamSha.slice(0, 8)}; re-scan and human re-approval required)`,
+    );
   }
   if (lock.skillSha256 && typeof current.skillMd === 'string') {
-    const actual = sha256Hex(current.skillMd.trim());
-    if (actual !== lock.skillSha256) {
-      driftReasons.push('skill_text_drift (SKILL.md SHA-256 mismatch)');
+    const exactActual = sha256Hex(current.skillMd);
+    const trimmedActual = sha256Hex(current.skillMd.trim());
+    if (exactActual !== lock.skillSha256 && trimmedActual !== lock.skillSha256) {
+      driftReasons.push('skill_text_drift (SKILL.md SHA-256 mismatch; re-scan and human re-approval required)');
     }
   }
   if (lock.mcpToolsSha256 && Array.isArray(current.tools)) {
     const actual = computeCanonicalToolsHash(current.tools);
     if (actual !== lock.mcpToolsSha256) {
-      driftReasons.push('mcp_tools_drift (tool definition SHA-256 mismatch)');
+      driftReasons.push('mcp_tools_drift (tool definition SHA-256 mismatch; re-scan and human re-approval required)');
     }
   }
-  return { ok: driftReasons.length === 0, driftReasons };
+  return {
+    ok: driftReasons.length === 0,
+    requiresRescanAndApproval: driftReasons.length > 0,
+    driftReasons,
+  };
 }
 
 /**

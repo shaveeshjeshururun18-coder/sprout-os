@@ -1,5 +1,49 @@
+import { execFileSync } from 'node:child_process';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
 export type BackendName = 'gemini' | 'kilo' | 'fcc' | 'ollama';
 export type CircuitState = 'CLOSED' | 'OPEN' | 'HALF_OPEN';
+
+const MODULE_DIR = path.dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = path.resolve(MODULE_DIR, '..', '..');
+
+let cachedPythonBin: string | null = null;
+
+function resolvePythonBin(): string {
+  if (cachedPythonBin) return cachedPythonBin;
+  const candidates = [
+    process.env.SPROUT_PYTHON,
+    process.platform === 'win32' ? 'python' : 'python3',
+    'python',
+    'python3',
+  ].filter((v): v is string => Boolean(v && v.trim()));
+  for (const bin of candidates) {
+    try {
+      execFileSync(bin, ['--version'], { stdio: 'ignore', timeout: 2000 });
+      cachedPythonBin = bin;
+      return bin;
+    } catch {
+      // Try next binary
+    }
+  }
+  throw new Error('Python interpreter not found for gateway.failover_policy single source of truth.');
+}
+
+/**
+ * Calls the single canonical Python failover/ranking implementation (`gateway/failover_policy.py`)
+ * via stdin/stdout JSON (no shell interpolation).
+ */
+export function invokePythonFailoverPolicy<T>(payload: Record<string, unknown>): T {
+  const pythonBin = resolvePythonBin();
+  const stdout = execFileSync(pythonBin, ['-m', 'gateway.failover_policy'], {
+    cwd: REPO_ROOT,
+    input: JSON.stringify(payload),
+    encoding: 'utf8',
+    timeout: 5000,
+  });
+  return JSON.parse(stdout) as T;
+}
 
 export const FALLBACK_MODEL: Record<BackendName, string> = {
   gemini: 'mega-flash',
@@ -182,25 +226,23 @@ export function selectCandidates(
   healthMap?: Partial<Record<BackendName, BackendHealth>>,
   nowMs = Date.now(),
 ): Array<[BackendName, string]> {
-  let owner: BackendName | null = null;
-  for (const name of ORDER) {
-    if (catalogs[name]?.has(model)) {
-      owner = name;
-      break;
+  const serializedCatalogs: Record<string, string[]> = {};
+  for (const [k, set] of Object.entries(catalogs)) {
+    serializedCatalogs[k] = [...set];
+  }
+  const allowMap: Record<string, boolean> = {};
+  if (healthMap) {
+    for (const [k, bh] of Object.entries(healthMap)) {
+      if (bh) allowMap[k] = bh.allowRequest(nowMs);
     }
   }
-  const resolvedOwner: BackendName = owner ?? 'gemini';
-  const ordered: BackendName[] = [resolvedOwner, ...ORDER.filter((n) => n !== resolvedOwner)];
-
-  const result: Array<[BackendName, string]> = [];
-  for (const name of ordered) {
-    if (!enabled.has(name)) continue;
-    if (healthMap?.[name] && !healthMap[name]!.allowRequest(nowMs)) continue;
-    const mid =
-      name === resolvedOwner || catalogs[name]?.has(model) ? model : FALLBACK_MODEL[name];
-    result.push([name, mid]);
-  }
-  return result;
+  return invokePythonFailoverPolicy<Array<[BackendName, string]>>({
+    op: 'select_candidates',
+    model,
+    catalogs: serializedCatalogs,
+    enabled: [...enabled],
+    allowMap: healthMap ? allowMap : null,
+  });
 }
 
 export interface TieredRouteResult {
@@ -221,44 +263,24 @@ export function selectTieredRoute(opts: {
   nowMs?: number;
 }): TieredRouteResult {
   const { complexity, freeRamGb, catalogs, enabled, healthMap, nowMs = Date.now() } = opts;
-  const ollamaGatedByRam = freeRamGb < 2.0;
-
-  const filteredEnabled = new Set<BackendName>(enabled);
-  if (ollamaGatedByRam) {
-    filteredEnabled.delete('ollama');
+  const serializedCatalogs: Record<string, string[]> = {};
+  for (const [k, set] of Object.entries(catalogs)) {
+    serializedCatalogs[k] = [...set];
   }
-
-  // Mechanical extraction/tagging favors cheap fast cloud tiers first; only touches Ollama when freeRamGb >= 2.0
-  const preferredOrder: BackendName[] =
-    complexity === 'mechanical'
-      ? ['kilo', 'gemini', 'fcc', 'ollama']
-      : ['gemini', 'kilo', 'fcc', 'ollama'];
-
-  const chain: Array<[BackendName, string]> = [];
-  for (const name of preferredOrder) {
-    if (!filteredEnabled.has(name)) continue;
-    if (healthMap?.[name] && !healthMap[name]!.allowRequest(nowMs)) continue;
-    const firstModel = [...(catalogs[name] ?? [])][0] || FALLBACK_MODEL[name];
-    chain.push([name, complexity === 'mechanical' && name === 'gemini' ? 'gemini-2.5-flash' : firstModel]);
+  const allowMap: Record<string, boolean> = {};
+  if (healthMap) {
+    for (const [k, bh] of Object.entries(healthMap)) {
+      if (bh) allowMap[k] = bh.allowRequest(nowMs);
+    }
   }
-
-  const first = chain[0];
-  let reason =
-    complexity === 'mechanical'
-      ? `Mechanical tier prefers lightweight cloud workers (${chain.map(([b]) => b).join(' -> ') || 'none'}).`
-      : `${complexity === 'deep' ? 'Deep reasoning' : 'Standard'} tier prefers frontier cloud backends first.`;
-  if (ollamaGatedByRam) {
-    reason += ` Local Ollama blocked by live RAM guard (${freeRamGb.toFixed(2)} GB free < 2.00 GB).`;
-  }
-
-  return {
+  return invokePythonFailoverPolicy<TieredRouteResult>({
+    op: 'select_tiered_route',
     complexity,
-    selectedBackend: first?.[0] ?? null,
-    selectedModel: first?.[1] ?? null,
-    ollamaGatedByRam,
-    reason,
-    chain,
-  };
+    freeRamGb,
+    catalogs: serializedCatalogs,
+    enabled: [...enabled],
+    allowMap: healthMap ? allowMap : null,
+  });
 }
 
 function textOf(content: unknown): string {

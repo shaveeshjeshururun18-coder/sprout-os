@@ -1,0 +1,19 @@
+{
+  "receipt_id": "20261208T123313Z-smart-mcp-proxy-mcpproxy-go",
+  "timestamp": "20261208T123313Z",
+  "receipt_path": "docs/discovery/receipts/20261208T123313Z-smart-mcp-proxy-mcpproxy-go.json",
+  "canonical_id": "q:smart-mcp-proxy-mcpproxy-go:95df486889",
+  "action": "human_approved_quarantine_skill",
+  "source_url": "https://github.com/smart-mcp-proxy/mcpproxy-go",
+  "installed_paths": [
+    "/app/applet/docs/discovery/skills/smart-mcp-proxy-mcpproxy-go/SKILL.md"
+  ],
+  "backups": {},
+  "checks_passed": [
+    "offline_never_execute_static_scan",
+    "human_diff_approved",
+    "unified_lockfile_written"
+  ],
+  "status": "applied",
+  "pinned_commit_sha": "main@964fe194b4c377789bff04a29aac82a5963f0ff7"
+}

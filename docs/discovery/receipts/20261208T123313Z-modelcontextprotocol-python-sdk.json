@@ -1,0 +1,19 @@
+{
+  "receipt_id": "20261208T123313Z-modelcontextprotocol-python-sdk",
+  "timestamp": "20261208T123313Z",
+  "receipt_path": "docs/discovery/receipts/20261208T123313Z-modelcontextprotocol-python-sdk.json",
+  "canonical_id": "q:modelcontextprotocol-python-sdk:ad776b37ee",
+  "action": "human_approved_quarantine_skill",
+  "source_url": "https://github.com/modelcontextprotocol/python-sdk",
+  "installed_paths": [
+    "/app/applet/docs/discovery/skills/modelcontextprotocol-python-sdk/SKILL.md"
+  ],
+  "backups": {},
+  "checks_passed": [
+    "offline_never_execute_static_scan",
+    "human_diff_approved",
+    "unified_lockfile_written"
+  ],
+  "status": "applied",
+  "pinned_commit_sha": "main@77001c96f9507be0f4d009b83210a384a5e08bda"
+}

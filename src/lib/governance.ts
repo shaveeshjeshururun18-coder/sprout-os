@@ -209,11 +209,17 @@ export function sanitizeMcpConfigSecrets(
   const scrubMap = (src: Record<string, McpServerConfig>) => {
     const out: Record<string, McpServerConfig> = {};
     for (const [name, cfg] of Object.entries(src)) {
+      const scrubbedEnv = cfg.env
+        ? Object.fromEntries(
+            Object.entries(cfg.env).map(([k, v]) => [k, scrubString(v, name, k)]),
+          )
+        : undefined;
       out[name] = {
         ...cfg,
         command: cfg.command ? scrubString(cfg.command, name) : undefined,
         serverUrl: cfg.serverUrl ? scrubString(cfg.serverUrl, name) : undefined,
         args: cfg.args ? cfg.args.map((a) => scrubString(a, name)) : undefined,
+        env: scrubbedEnv,
       };
     }
     return out;

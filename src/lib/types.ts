@@ -255,6 +255,7 @@ export interface ReportSummary {
 export interface McpServerConfig {
   command?: string;
   args?: string[];
+  env?: Record<string, string>;
   serverUrl?: string;
   type: 'stdio' | 'remote';
   ramEstimateMb: number;

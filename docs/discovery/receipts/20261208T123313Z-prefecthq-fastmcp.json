@@ -1,0 +1,19 @@
+{
+  "receipt_id": "20261208T123313Z-prefecthq-fastmcp",
+  "timestamp": "20261208T123313Z",
+  "receipt_path": "docs/discovery/receipts/20261208T123313Z-prefecthq-fastmcp.json",
+  "canonical_id": "q:prefecthq-fastmcp:b49553e1b6",
+  "action": "human_approved_quarantine_skill",
+  "source_url": "https://github.com/prefecthq/fastmcp",
+  "installed_paths": [
+    "/app/applet/docs/discovery/skills/prefecthq-fastmcp/SKILL.md"
+  ],
+  "backups": {},
+  "checks_passed": [
+    "offline_never_execute_static_scan",
+    "human_diff_approved",
+    "unified_lockfile_written"
+  ],
+  "status": "applied",
+  "pinned_commit_sha": "main@789e5b88daa368c92b588b12b8d80b724aa9705d"
+}
