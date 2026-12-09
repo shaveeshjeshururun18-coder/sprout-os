@@ -1,0 +1,61 @@
+name: Sprout-OS Verification CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository (read-only)
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+
+      - name: Install dependencies (frozen lockfile)
+        run: bun install --frozen-lockfile
+
+      - name: TypeScript typecheck (lint)
+        run: npm run lint
+
+      - name: Run complete test suite (TypeScript + Sidecar + Python)
+        run: npm test
+
+      - name: Build production frontend bundle
+        run: npm run build
+
+      - name: Verify documented repository paths exist
+        run: |
+          for p in \
+            README.md \
+            server.ts \
+            docs/discovery/scripts/capability_tree.py \
+            docs/discovery/intake_lockfile.json \
+            docs/discovery/SECRET_SCOPES.md \
+            gateway/router.py \
+            gateway/health.py \
+            gateway/failover_policy.py \
+            plugins/chikkom-mission-control/runtime/server.mjs \
+            scripts/doctor-host.ps1 \
+            scripts/sync-host.ps1; do
+            if [ ! -f "$p" ]; then
+              echo "Missing documented path: $p" >&2
+              exit 1
+            fi
+          done

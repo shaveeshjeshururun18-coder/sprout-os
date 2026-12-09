@@ -13,7 +13,9 @@ export type SecurityEventCategory =
   | 'rate_limited'
   | 'runtime_anomaly'
   | 'supply_chain_scan'
-  | 'skill_demoted';
+  | 'skill_demoted'
+  | 'self_healing_diagnostic'
+  | 'self_healing_repair';
 
 export type SecurityEventSeverity = 'info' | 'warn' | 'high' | 'critical';
 

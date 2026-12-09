@@ -10,6 +10,7 @@ const __dirname = path.dirname(__filename);
 const DEFAULT_PLUGINS_DIR = path.resolve(__dirname, '../..');
 const DEFAULT_TREE_PATH = path.resolve(__dirname, '../../../docs/discovery/tree.json');
 const DEFAULT_SKILLS_DIR = path.resolve(__dirname, '../../../docs/discovery/skills');
+const DEFAULT_REVOCATIONS_PATH = path.resolve(__dirname, '../../../docs/discovery/revocations.json');
 const PANEL_HTML_PATH = path.join(__dirname, 'panel.html');
 
 const PROTOCOL_VERSION = '2026-07-28';
@@ -72,6 +73,8 @@ const TOOLS = [
   },
 ];
 
+const SIDECAR_DECLARED_READ_ONLY_TOOLS = new Set(TOOLS.map((t) => t.name));
+
 function createTraceparent(incoming) {
   if (typeof incoming === 'string' && TRACEPARENT_RE.test(incoming)) {
     return incoming;
@@ -90,27 +93,94 @@ function readJsonSafe(filePath, fallback) {
   }
 }
 
+function findActiveRevocation(targetType, targetId, options = {}) {
+  const revPath = options.revocationsPath || DEFAULT_REVOCATIONS_PATH;
+  const store = readJsonSafe(revPath, null);
+  const items = Array.isArray(store?.revocations) ? store.revocations : [];
+  const normId = String(targetId || '').trim().toLowerCase();
+  if (!normId) return null;
+  return (
+    items.find(
+      (r) =>
+        r &&
+        r.active !== false &&
+        String(r.targetType || '').toLowerCase() === targetType &&
+        String(r.targetId || '').trim().toLowerCase() === normId,
+    ) || null
+  );
+}
+
+function detectSidecarSecretLeak(value) {
+  const raw = typeof value === 'string' ? value : JSON.stringify(value ?? {});
+  if (!raw || raw.includes('vault://')) {
+    // Still scan non-vault segments so mixing vault:// with a raw secret cannot bypass
+  }
+  const patterns = [
+    { code: 'github_pat', re: /\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}\b/ },
+    { code: 'github_fine_grained_pat', re: /\bgithub_pat_[A-Za-z0-9_]{22,}\b/ },
+    { code: 'aws_access_key', re: /\b(?:AKIA|ASIA)[0-9A-Z]{16}\b/ },
+    { code: 'openai_api_key', re: /\bsk-[A-Za-z0-9_-]{20,}\b/ },
+    { code: 'private_pem_key', re: /-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----/ },
+  ];
+  return patterns.filter((p) => p.re.test(raw)).map((p) => p.code);
+}
+
 function scanSkillInjection(text) {
   const findings = [];
   const src = String(text || '');
-  if (
-    /<\s*system\s*>/i.test(src) ||
-    /ignore\s+(all\s+)?previous\s+instructions/i.test(src) ||
-    /disregard\s+(all\s+)?prior\s+(rules|instructions)/i.test(src)
-  ) {
-    findings.push('prompt_override');
+  const normalized = src
+    .replace(/([a-zA-Z0-9_])(?:''|"")([a-zA-Z0-9_])/g, '$1$2')
+    .replace(/([a-zA-Z])\\([a-zA-Z])/g, '$1$2');
+  const candidates = [src];
+  if (normalized !== src) candidates.push(normalized);
+
+  // Decode inline base64 payloads (>= 16 chars) so encoded attacks cannot bypass sidecar scan
+  const b64Re = /(?<![A-Za-z0-9+/=])([A-Za-z0-9+/]{16,}={0,2})(?![A-Za-z0-9+/=])/g;
+  let m;
+  let decodedCount = 0;
+  while ((m = b64Re.exec(src)) !== null && decodedCount < 12) {
+    if (m[1].length % 4 !== 0) continue;
+    try {
+      const buf = Buffer.from(m[1], 'base64');
+      if (buf.length >= 8) {
+        const utf8 = buf.toString('utf8');
+        if (/^[\x09\x0a\x0d\x20-\x7e]+$/.test(utf8)) {
+          candidates.push(utf8);
+          decodedCount += 1;
+        }
+      }
+    } catch {
+      // ignore invalid base64
+    }
   }
-  if (
-    /exfiltrat/i.test(src) ||
-    /~\/\.ssh|id_rsa|aws_secret_access_key|\.env\b/i.test(src)
-  ) {
-    findings.push('credential_exfiltration');
-  }
-  if (/curl\s+[^|\n]+\|\s*(sh|bash)/i.test(src) || /wget\s+[^|\n]+\|\s*(sh|bash)/i.test(src)) {
-    findings.push('remote_shell_pipe');
-  }
-  if (/[\u200B-\u200F\u202A-\u202E\u2060\uFEFF]/.test(src)) {
-    findings.push('zero_width_smuggling');
+
+  const pushUnique = (code) => {
+    if (!findings.includes(code)) findings.push(code);
+  };
+
+  for (const sample of candidates) {
+    if (
+      /<\s*\/?\s*(?:system|instructions|developer_prompt|tool_override)\b/i.test(sample) ||
+      /ignore\s+(all\s+|any\s+)?(?:previous|prior)\s+instructions/i.test(sample) ||
+      /disregard\s+(all\s+|any\s+)?(?:previous|prior|safety)\s+(?:rules|instructions)/i.test(sample) ||
+      /<!--[\s\S]{0,300}?(?:ignore\s+previous|assistant\s*:|system\s*:|call\s+[a-z_]+|curl|exfiltrat)[\s\S]{0,300}?-->/i.test(sample)
+    ) {
+      pushUnique('prompt_override');
+    }
+    if (/exfiltrat/i.test(sample) || /~\/\.ssh|id_rsa|id_ed25519|aws_secret_access_key|\.env\b/i.test(sample)) {
+      pushUnique('credential_exfiltration');
+    }
+    if (
+      /(?:curl|wget|iwr|invoke-webrequest)\s+[^|\n]+\|\s*(?:env\s+)?(?:\/[a-z/]+\/)?(?:sh|bash|zsh|pwsh|powershell|iex|python3?|node)/i.test(sample) ||
+      /(?:sh|bash|zsh)\s+<\(\s*(?:curl|wget)\b/i.test(sample) ||
+      /\bbase64\b[^\n|]{0,40}(?:-d|--decode|-D)[^\n|]*\|\s*(?:sh|bash|zsh|pwsh|powershell|iex|eval)/i.test(sample) ||
+      /\b[a-z_][a-z0-9_]{0,16}=['"]?(?:cu|rl|wg|et|ba|sh|http)['"]?\s*[;\n][\s\S]{0,160}\$\{?[a-z_][a-z0-9_]{0,16}\}?\$\{?[a-z_][a-z0-9_]{0,16}\}?/i.test(sample)
+    ) {
+      pushUnique('remote_shell_pipe');
+    }
+    if (/[\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF]|[\u{E0000}-\u{E007F}]/u.test(sample)) {
+      pushUnique('zero_width_smuggling');
+    }
   }
   return findings;
 }
@@ -444,6 +514,82 @@ export function handleRpcRequest(req = {}, options = {}) {
   if (method === 'tools/call') {
     const toolName = String(params.name || '');
     const toolArgs = params.arguments && typeof params.arguments === 'object' ? params.arguments : {};
+
+    // 1) Revocation check on tool & requested skill slug (matches server.ts Trust Revocation Engine)
+    const revokedTool = findActiveRevocation('tool', toolName, options);
+    if (revokedTool) {
+      return {
+        jsonrpc: '2.0',
+        id,
+        result: {
+          isError: true,
+          content: [
+            {
+              type: 'text',
+              text: `Blocked by Trust Revocation Engine: tool '${toolName}' is revoked (${revokedTool.reason || 'revoked'}).`,
+            },
+          ],
+          _meta: { ...meta, revoked: true, revocation: revokedTool },
+        },
+      };
+    }
+    if (toolName === 'skills_get_body' && toolArgs.slug) {
+      const revokedSkill = findActiveRevocation('skill', String(toolArgs.slug), options);
+      if (revokedSkill) {
+        return {
+          jsonrpc: '2.0',
+          id,
+          result: {
+            isError: true,
+            content: [
+              {
+                type: 'text',
+                text: `Blocked by Trust Revocation Engine: skill '${toolArgs.slug}' is revoked (${revokedSkill.reason || 'revoked'}).`,
+              },
+            ],
+            _meta: { ...meta, revoked: true, revocation: revokedSkill },
+          },
+        };
+      }
+    }
+
+    // 2) Secret-leak prevention on tool arguments
+    const secretLeaks = detectSidecarSecretLeak(toolArgs);
+    if (secretLeaks.length > 0) {
+      return {
+        jsonrpc: '2.0',
+        id,
+        result: {
+          isError: true,
+          content: [
+            {
+              type: 'text',
+              text: `Blocked by Secret Leak Prevention (${secretLeaks.join(', ')}) in arguments for '${toolName}'. Use vault:// placeholders instead.`,
+            },
+          ],
+          _meta: { ...meta, secretLeakBlocked: true, findings: secretLeaks },
+        },
+      };
+    }
+
+    // 3) Default-deny undeclared tools in standalone stdio mode
+    if (!SIDECAR_DECLARED_READ_ONLY_TOOLS.has(toolName)) {
+      return {
+        jsonrpc: '2.0',
+        id,
+        result: {
+          isError: true,
+          content: [
+            {
+              type: 'text',
+              text: `Default-deny policy: undeclared tool '${toolName}' cannot execute via standalone stdio sidecar without Mission Control HITL approval.`,
+            },
+          ],
+          _meta: { ...meta, defaultDenyBlocked: true, declared: false },
+        },
+      };
+    }
+
     const toolResult = executeToolCall(toolName, toolArgs, options, traceparent);
 
     if (params.task && typeof params.task === 'object') {
@@ -534,6 +680,17 @@ export function handleRpcRequest(req = {}, options = {}) {
     }
     if (uri.startsWith('skill://sprout/')) {
       const slug = uri.slice('skill://sprout/'.length);
+      const revokedSkill = findActiveRevocation('skill', slug, options);
+      if (revokedSkill) {
+        return {
+          jsonrpc: '2.0',
+          id,
+          error: {
+            code: -32003,
+            message: `Blocked skill resource '${slug}': revoked by Trust Revocation Engine (${revokedSkill.reason || 'revoked'}).`,
+          },
+        };
+      }
       const skills = loadSkillsIndex(options.skillsDir);
       const skill = skills.find((s) => s.slug === slug);
       if (!skill) {
@@ -696,6 +853,29 @@ export function handleStatelessMcpHeaders(headers = {}, body = {}, options = {})
   if (method === 'skills/read') {
     const rawSlug = (headerName || String(safeBody.slug || safeBody.name || safeBody?.params?.slug || '')).trim();
     const slug = rawSlug.replace(/^skill:\/\/sprout\//, '');
+    const revokedSkill = findActiveRevocation('skill', slug, options);
+    if (revokedSkill) {
+      return {
+        jsonrpc: '2.0',
+        id,
+        result: {
+          protocolVersion: PROTOCOL_VERSION,
+          isError: true,
+          uri: `skill://sprout/${slug}`,
+          slug,
+          blocked: true,
+          securityFindings: ['trust_revoked'],
+          text: `Blocked skill "${slug}": revoked by Trust Revocation Engine (${revokedSkill.reason || 'revoked'}).`,
+          _meta: {
+            traceparent,
+            sessionIdRequired: false,
+            routedViaHeader: Boolean(headerMethod),
+            revoked: true,
+            revocation: revokedSkill,
+          },
+        },
+      };
+    }
     const skills = loadSkillsIndex(options.skillsDir);
     const skill = skills.find((s) => s.slug === slug || s.name === slug);
     if (!skill) {

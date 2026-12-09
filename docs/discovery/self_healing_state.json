@@ -1,0 +1,399 @@
+{
+  "schema_version": 1,
+  "updatedAt": "2026-12-09T11:50:20Z",
+  "runs": [
+    {
+      "id": "diag-1796817020856",
+      "routine": "full_sweep",
+      "routineLabel": "Full Self-Healing Sweep",
+      "startedAt": "2026-12-09T11:50:20Z",
+      "durationMs": 30,
+      "passCount": 8,
+      "warnCount": 1,
+      "failCount": 0,
+      "incidentsDetected": 2,
+      "simulatedDrill": true,
+      "summary": "Fault drill completed (2 incident(s) detected for safe repair diff preview).",
+      "checks": [
+        {
+          "id": "diag_simulated_fault_drill",
+          "routine": "full_sweep",
+          "name": "Synthetic Fault Drill (Non-Destructive)",
+          "status": "warn",
+          "detail": "Injected 2 synthetic broken-tool findings (missing command + raw env secret) to test proposal diffs without touching live files.",
+          "evidenceSource": "measured",
+          "durationMs": 1
+        },
+        {
+          "id": "diag_mcp_transport",
+          "routine": "mcp_config_probe",
+          "name": "MCP Transport & Tool Lock Check",
+          "status": "pass",
+          "detail": "6 active MCP servers checked · 0 broken/drift-locked · 0 revoked-active.",
+          "evidenceSource": "measured",
+          "durationMs": 4
+        },
+        {
+          "id": "diag_vault_hygiene",
+          "routine": "mcp_config_probe",
+          "name": "Vault Placeholder Secret Hygiene",
+          "status": "pass",
+          "detail": "All MCP environment variables use vault:// references or remain empty.",
+          "evidenceSource": "measured",
+          "durationMs": 2
+        },
+        {
+          "id": "diag_stdio_cap",
+          "routine": "mcp_config_probe",
+          "name": "5-Server Stdio Concurrency Budget",
+          "status": "pass",
+          "detail": "3/5 active stdio servers configured.",
+          "evidenceSource": "measured",
+          "durationMs": 1
+        },
+        {
+          "id": "diag_lockfile_integrity",
+          "routine": "skill_lockfile_probe",
+          "name": "SKILL.md SHA-256 & Upstream Pin Integrity",
+          "status": "pass",
+          "detail": "0 drifted · 0 flagged on disk.",
+          "evidenceSource": "measured",
+          "durationMs": 6
+        },
+        {
+          "id": "diag_supply_chain_pins",
+          "routine": "skill_lockfile_probe",
+          "name": "Dependency Version Pinning & OSV Health",
+          "status": "pass",
+          "detail": "22/22 exact-pinned · 0 OSV advisories.",
+          "evidenceSource": "measured",
+          "durationMs": 3
+        },
+        {
+          "id": "diag_runtime_memory",
+          "routine": "runtime_health_probe",
+          "name": "Host Free RAM & Process Behavior Monitor",
+          "status": "pass",
+          "detail": "2.25 GB free RAM · 437.6 MB host RSS · 0 active runtime anomalies.",
+          "evidenceSource": "measured",
+          "durationMs": 5
+        },
+        {
+          "id": "diag_tool_observations",
+          "routine": "runtime_health_probe",
+          "name": "Recorded Tool Error-Rate & Latency Watch",
+          "status": "pass",
+          "detail": "No degraded tools flagged in runtime observations.",
+          "evidenceSource": "measured",
+          "durationMs": 2
+        },
+        {
+          "id": "diag_failover_truth",
+          "routine": "failover_router_probe",
+          "name": "Canonical Failover Policy & Router Integrity",
+          "status": "pass",
+          "detail": "gateway/failover_policy.py verified as single failover authority.",
+          "evidenceSource": "measured",
+          "durationMs": 2
+        }
+      ]
+    },
+    {
+      "id": "diag-1796748837078",
+      "routine": "full_sweep",
+      "routineLabel": "Full Self-Healing Sweep",
+      "startedAt": "2026-12-08T16:53:57Z",
+      "durationMs": 46,
+      "passCount": 7,
+      "warnCount": 2,
+      "failCount": 0,
+      "incidentsDetected": 3,
+      "simulatedDrill": true,
+      "summary": "Fault drill completed (3 incident(s) detected for safe repair diff preview).",
+      "checks": [
+        {
+          "id": "diag_simulated_fault_drill",
+          "routine": "full_sweep",
+          "name": "Synthetic Fault Drill (Non-Destructive)",
+          "status": "warn",
+          "detail": "Injected 2 synthetic broken-tool findings (missing command + raw env secret) to test proposal diffs without touching live files.",
+          "evidenceSource": "measured",
+          "durationMs": 1
+        },
+        {
+          "id": "diag_mcp_transport",
+          "routine": "mcp_config_probe",
+          "name": "MCP Transport & Tool Lock Check",
+          "status": "pass",
+          "detail": "6 active MCP servers checked · 0 broken/drift-locked · 0 revoked-active.",
+          "evidenceSource": "measured",
+          "durationMs": 4
+        },
+        {
+          "id": "diag_vault_hygiene",
+          "routine": "mcp_config_probe",
+          "name": "Vault Placeholder Secret Hygiene",
+          "status": "pass",
+          "detail": "All MCP environment variables use vault:// references or remain empty.",
+          "evidenceSource": "measured",
+          "durationMs": 2
+        },
+        {
+          "id": "diag_stdio_cap",
+          "routine": "mcp_config_probe",
+          "name": "5-Server Stdio Concurrency Budget",
+          "status": "pass",
+          "detail": "3/5 active stdio servers configured.",
+          "evidenceSource": "measured",
+          "durationMs": 1
+        },
+        {
+          "id": "diag_lockfile_integrity",
+          "routine": "skill_lockfile_probe",
+          "name": "SKILL.md SHA-256 & Upstream Pin Integrity",
+          "status": "pass",
+          "detail": "0 drifted · 0 flagged on disk.",
+          "evidenceSource": "measured",
+          "durationMs": 6
+        },
+        {
+          "id": "diag_supply_chain_pins",
+          "routine": "skill_lockfile_probe",
+          "name": "Dependency Version Pinning & OSV Health",
+          "status": "warn",
+          "detail": "4/21 exact-pinned · 0 OSV advisories.",
+          "evidenceSource": "measured",
+          "durationMs": 3
+        },
+        {
+          "id": "diag_runtime_memory",
+          "routine": "runtime_health_probe",
+          "name": "Host Free RAM & Process Behavior Monitor",
+          "status": "pass",
+          "detail": "2.70 GB free RAM · 366.2 MB host RSS · 0 active runtime anomalies.",
+          "evidenceSource": "measured",
+          "durationMs": 5
+        },
+        {
+          "id": "diag_tool_observations",
+          "routine": "runtime_health_probe",
+          "name": "Recorded Tool Error-Rate & Latency Watch",
+          "status": "pass",
+          "detail": "No degraded tools flagged in runtime observations.",
+          "evidenceSource": "measured",
+          "durationMs": 2
+        },
+        {
+          "id": "diag_failover_truth",
+          "routine": "failover_router_probe",
+          "name": "Canonical Failover Policy & Router Integrity",
+          "status": "pass",
+          "detail": "gateway/failover_policy.py verified as single failover authority.",
+          "evidenceSource": "measured",
+          "durationMs": 2
+        }
+      ]
+    },
+    {
+      "id": "diag-1796748836929",
+      "routine": "full_sweep",
+      "routineLabel": "Full Self-Healing Sweep",
+      "startedAt": "2026-12-08T16:53:56Z",
+      "durationMs": 35,
+      "passCount": 7,
+      "warnCount": 1,
+      "failCount": 0,
+      "incidentsDetected": 1,
+      "simulatedDrill": false,
+      "summary": "7 pass · 1 warn · 0 fail (1 incident(s)).",
+      "checks": [
+        {
+          "id": "diag_mcp_transport",
+          "routine": "mcp_config_probe",
+          "name": "MCP Transport & Tool Lock Check",
+          "status": "pass",
+          "detail": "6 active MCP servers checked · 0 broken/drift-locked · 0 revoked-active.",
+          "evidenceSource": "measured",
+          "durationMs": 4
+        },
+        {
+          "id": "diag_vault_hygiene",
+          "routine": "mcp_config_probe",
+          "name": "Vault Placeholder Secret Hygiene",
+          "status": "pass",
+          "detail": "All MCP environment variables use vault:// references or remain empty.",
+          "evidenceSource": "measured",
+          "durationMs": 2
+        },
+        {
+          "id": "diag_stdio_cap",
+          "routine": "mcp_config_probe",
+          "name": "5-Server Stdio Concurrency Budget",
+          "status": "pass",
+          "detail": "3/5 active stdio servers configured.",
+          "evidenceSource": "measured",
+          "durationMs": 1
+        },
+        {
+          "id": "diag_lockfile_integrity",
+          "routine": "skill_lockfile_probe",
+          "name": "SKILL.md SHA-256 & Upstream Pin Integrity",
+          "status": "pass",
+          "detail": "0 drifted · 0 flagged on disk.",
+          "evidenceSource": "measured",
+          "durationMs": 6
+        },
+        {
+          "id": "diag_supply_chain_pins",
+          "routine": "skill_lockfile_probe",
+          "name": "Dependency Version Pinning & OSV Health",
+          "status": "warn",
+          "detail": "4/21 exact-pinned · 0 OSV advisories.",
+          "evidenceSource": "measured",
+          "durationMs": 3
+        },
+        {
+          "id": "diag_runtime_memory",
+          "routine": "runtime_health_probe",
+          "name": "Host Free RAM & Process Behavior Monitor",
+          "status": "pass",
+          "detail": "2.71 GB free RAM · 365.1 MB host RSS · 0 active runtime anomalies.",
+          "evidenceSource": "measured",
+          "durationMs": 5
+        },
+        {
+          "id": "diag_tool_observations",
+          "routine": "runtime_health_probe",
+          "name": "Recorded Tool Error-Rate & Latency Watch",
+          "status": "pass",
+          "detail": "No degraded tools flagged in runtime observations.",
+          "evidenceSource": "measured",
+          "durationMs": 2
+        },
+        {
+          "id": "diag_failover_truth",
+          "routine": "failover_router_probe",
+          "name": "Canonical Failover Policy & Router Integrity",
+          "status": "pass",
+          "detail": "gateway/failover_policy.py verified as single failover authority.",
+          "evidenceSource": "measured",
+          "durationMs": 2
+        }
+      ]
+    }
+  ],
+  "proposals": [
+    {
+      "id": "heal-280ea3dd9567",
+      "incidentId": "supply-chain-floating-ranges",
+      "proposalDigest": "280ea3dd956779f40eb12007ddaae3ff64aabf166d4ff81055a56344abdf90d4",
+      "title": "Pin 17 floating dependency range(s) to exact installed versions",
+      "severity": "warn",
+      "targetFile": "package.json",
+      "target": "package.json",
+      "repairActionCode": "repin_package_versions",
+      "summary": "Replaces caret (^) / tilde (~) specifiers with exact verified installed versions to prevent silent supply-chain drift.",
+      "rationale": "17 package(s) use caret/tilde ranges instead of exact pinned versions. Pinning eliminates silent supply-chain drift.",
+      "beforeSnippet": "{\n  \"dependencies\": {\n    \"@types/d3\": \"^7.4.3\",\n    \"d3\": \"^7.9.2\",\n    \"express\": \"^5.1.0\",\n    \"gpt-tokenizer\": \"^4.1.2\",\n    \"lucide-react\": \"^0.511.0\",\n    \"react\": \"^19.1.0\",\n    \"react-dom\": \"^19.1.0\",\n    \"@tailwindcss/vite\": \"^4.1.4\"\n  }\n}",
+      "afterSnippet": "{\n  \"dependencies\": {\n    \"@types/d3\": \"7.4.3\",\n    \"d3\": \"7.9.2\",\n    \"express\": \"5.3.0\",\n    \"gpt-tokenizer\": \"4.1.2\",\n    \"lucide-react\": \"0.511.0\",\n    \"react\": \"19.3.1\",\n    \"react-dom\": \"19.3.1\",\n    \"@tailwindcss/vite\": \"4.3.5\"\n  }\n}",
+      "riskTier": "guarded_state_change",
+      "safeDirectApply": false,
+      "requiresHumanApproval": true,
+      "preservesGuardrails": {
+        "stdioCapPreserved": true,
+        "vaultPlaceholdersPreserved": true,
+        "zeroPaidKeysPreserved": true,
+        "backupBeforeApply": true
+      },
+      "validationSteps": [
+        "Run npm test and tsc --noEmit after applying exact pins.",
+        "Re-run Live OSV Scan in Supply Chain tab to confirm 0 advisories."
+      ],
+      "rollbackPlan": "Restore package.json from git or pre-patch backup and run npm install.",
+      "status": "approved_staged",
+      "createdAt": "2026-12-08T16:53:57Z",
+      "updatedAt": "2026-12-08T16:53:57Z",
+      "statusNote": "Approved and staged (digest 280ea3dd9567). Apply manually or via PR review."
+    },
+    {
+      "id": "heal-7eb04cfa4317",
+      "incidentId": "drill:raw-secret:drill-broken-mcp",
+      "proposalDigest": "7eb04cfa4317d2373c20441eef7497d232af9864a051dfb98d24543d86d668e7",
+      "title": "Replace raw env values on 'drill-broken-mcp' with vault:// placeholders",
+      "severity": "critical",
+      "targetFile": "mcp_config.json",
+      "target": "drill-broken-mcp",
+      "repairActionCode": "mask_vault_env",
+      "summary": "Masks all non-vault environment literals using Sprout-OS vault:// references.",
+      "rationale": "Environment key API_TOKEN holds a raw literal instead of a vault:// placeholder reference.",
+      "beforeSnippet": "{\n  \"mcpServers\": {\n    \"drill-broken-mcp\": {\n      \"env\": {\n        \"API_TOKEN\": \"raw_unmasked_drill_token_value\"\n      }\n    }\n  }\n}",
+      "afterSnippet": "{\n  \"mcpServers\": {\n    \"drill-broken-mcp\": {\n      \"env\": {\n        \"API_TOKEN\": \"vault://DRILL_BROKEN_MCP_API_TOKEN\"\n      }\n    }\n  }\n}",
+      "riskTier": "low_safe_config",
+      "safeDirectApply": false,
+      "requiresHumanApproval": true,
+      "preservesGuardrails": {
+        "stdioCapPreserved": true,
+        "vaultPlaceholdersPreserved": true,
+        "zeroPaidKeysPreserved": true,
+        "backupBeforeApply": true
+      },
+      "validationSteps": [
+        "Run Secret Leak Prevention scanner against mcp_config.json (expect 0 findings).",
+        "Verify sync-host.ps1 prints minimum token scopes and resolves vault:// references at host sync time."
+      ],
+      "rollbackPlan": "Restore timestamped backup snapshot from docs/discovery/backups/ or revert config patch.",
+      "simulated": true,
+      "status": "proposed",
+      "createdAt": "2026-12-08T16:53:57Z",
+      "updatedAt": "2026-12-08T16:53:57Z"
+    },
+    {
+      "id": "heal-ac881aabffd7",
+      "incidentId": "drill:broken-transport:drill-broken-mcp",
+      "proposalDigest": "ac881aabffd74f2d01571573d3b270bd0eeab56b9828d9c2f74b9b30e05cdfcc",
+      "title": "Quarantine & repair broken MCP server 'drill-broken-mcp'",
+      "severity": "critical",
+      "targetFile": "mcp_config.json",
+      "target": "drill-broken-mcp",
+      "repairActionCode": "repair_mcp_transport",
+      "summary": "Restores valid transport command/HTTPS URL, clears broken state via staged disabled profile, and requires fresh schema hash pin.",
+      "rationale": "Stdio server is missing an executable command and is drift-locked after unexpected schema mutation.",
+      "beforeSnippet": "{\n  \"mcpServers\": {\n    \"drill-broken-mcp\": {\n      \"type\": \"stdio\",\n      \"command\": \"\",\n      \"args\": [\n        \"-y\",\n        \"@example/broken-mcp-server\"\n      ],\n      \"env\": {\n        \"API_TOKEN\": \"raw_unmasked_drill_token_value\"\n      },\n      \"ramEstimateMb\": 280,\n      \"lockStatus\": \"drift_locked\"\n    }\n  }\n}",
+      "afterSnippet": "{\n  \"mcpServersDisabled\": {\n    \"drill-broken-mcp\": {\n      \"type\": \"stdio\",\n      \"command\": \"npx\",\n      \"args\": [\n        \"-y\",\n        \"@example/broken-mcp-server\"\n      ],\n      \"env\": {\n        \"API_TOKEN\": \"raw_unmasked_drill_token_value\"\n      },\n      \"ramEstimateMb\": 280,\n      \"lockStatus\": \"verified\",\n      \"quarantineNote\": \"Repaired config staged in disabled pool until operator verifies tools/list hash.\"\n    }\n  }\n}",
+      "riskTier": "guarded_state_change",
+      "safeDirectApply": false,
+      "requiresHumanApproval": true,
+      "preservesGuardrails": {
+        "stdioCapPreserved": true,
+        "vaultPlaceholdersPreserved": true,
+        "zeroPaidKeysPreserved": true,
+        "backupBeforeApply": true
+      },
+      "validationSteps": [
+        "Probe repaired server in isolated sandbox profile before re-enabling in active mcpServers.",
+        "Record verified SHA-256 tool schema hash in lockfile."
+      ],
+      "rollbackPlan": "Restore timestamped backup snapshot from docs/discovery/backups/ or revert config patch.",
+      "simulated": true,
+      "status": "proposed",
+      "createdAt": "2026-12-08T16:53:57Z",
+      "updatedAt": "2026-12-08T16:53:57Z"
+    }
+  ],
+  "telemetryHistory": [
+    {
+      "id": "run:diag-1796817020856",
+      "timestamp": "2026-12-09T11:50:20Z",
+      "label": "11:50",
+      "healthFailures": 2,
+      "criticalFailures": 0,
+      "warnFailures": 1,
+      "recoveryLatencyMs": 30,
+      "recoveredCount": 0,
+      "freeRamGb": 2.25,
+      "simulatedDrill": true,
+      "source": "measured",
+      "eventSummary": "Full Self-Healing Sweep: Fault drill completed (2 incident(s) detected for safe repair diff preview)."
+    }
+  ]
+}

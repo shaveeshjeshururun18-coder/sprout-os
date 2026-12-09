@@ -441,6 +441,7 @@ test('buildSrtConfinedCommands and computeEfficiencyReport compute accurate RAM 
   assert.equal(report.activeStdioCount, 1);
   assert.equal(report.poweredByEngines.length, 5);
   assert.equal(report.deferredPromptTokensSource, 'measured');
+  assert.equal(report.measurements.tokenCountingMethod, 'bpe_o200k_base');
   assert.equal(report.measurements.hostProcessRssMb, 96);
   assert.equal(report.measurements.hostProcessRssSource, 'measured');
   assert.equal(report.measurements.measuredStdioProcessesCount, 1);
@@ -593,3 +594,163 @@ test('PHASE 2: usage-based skill pruning suggests demotion after N inactive days
   assert.equal(stale.suggestedDemote, true);
   assert.equal(stale.tokenSource, 'measured');
 });
+
+test('TRACK B: AdaptiveResponseCache keeps measuredTokensSaved separate from estimatedTokensSaved', () => {
+  const cache = new AdaptiveResponseCache<string>(8);
+  const t0 = 2_000_000;
+
+  // Heuristic-only entry must increment estimatedTokensSaved without inflating measuredTokensSaved
+  cache.set('heuristic-key', 'v1', 10_000, { estimatedTokens: 300 }, t0);
+  cache.get('heuristic-key', t0 + 100);
+  cache.get('heuristic-key', t0 + 200);
+
+  // Measured entry increments measuredTokensSaved directly
+  cache.set('measured-key', 'v2', 10_000, { measuredTokens: 120 }, t0);
+  cache.get('measured-key', t0 + 300);
+
+  const st = cache.stats(t0 + 400);
+  assert.equal(st.hits, 3);
+  assert.equal(st.estimatedTokensSaved, 600);
+  assert.equal(st.measuredTokensSaved, 120);
+});
+
+test('TRACK A: PendingApprovalStore persists to disk across reloads and expires approvals after TTL', async () => {
+  const fs = await import('node:fs');
+  const os = await import('node:os');
+  const path = await import('node:path');
+  const { PendingApprovalStore } = await import('./runtimePolicyEngine.ts');
+
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sprout-hitl-'));
+  try {
+    const storePath = path.join(tmpDir, 'hitl_approvals.json');
+    const t0 = Date.parse('2026-12-08T10:00:00Z');
+    const evalRes = evaluateToolCallPolicy('write_mcp_config', { server: 'github' }, { planGateApproved: false });
+
+    const store1 = new PendingApprovalStore(16, { persistPath: storePath, approvalTtlMs: 5_000 });
+    const rec = store1.enqueue(evalRes, t0);
+    assert.equal(rec.status, 'pending');
+    assert.ok(rec.expiresAt);
+    assert.ok(fs.existsSync(storePath));
+
+    store1.decide(rec.id, 'approve', t0 + 1_000);
+
+    // Reload from disk in a fresh store instance
+    const store2 = new PendingApprovalStore(16, { persistPath: storePath, approvalTtlMs: 5_000 });
+    assert.equal(store2.isApprovedForExactCall(rec.id, 'write_mcp_config', { server: 'github' }, t0 + 2_000), true);
+
+    // After TTL expires, exact-call approval MUST fail closed
+    assert.equal(store2.isApprovedForExactCall(rec.id, 'write_mcp_config', { server: 'github' }, t0 + 10_000), false);
+    const expiredRec = store2.list(t0 + 10_000).find((r) => r.id === rec.id)!;
+    assert.equal(expiredRec.status, 'expired');
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('TRACK A: Code Mode runs in an isolated child process, blocks host/prototype escapes, and labels tokens heuristic_estimated', async () => {
+  const { executeCodeModeScript } = await import('./codeModeSandbox.ts');
+
+  const benign = await executeCodeModeScript(
+    'const rows = await __invokeMcp("all"); return rows.filter((r) => r.ramMb <= 100).map((r) => r.server);',
+    {
+      github: { type: 'stdio', command: 'npx', args: [], ramEstimateMb: 90 },
+      playwright: { type: 'stdio', command: 'npx', args: [], ramEstimateMb: 260 },
+    },
+  );
+  assert.equal(benign.ok, true);
+  assert.equal(benign.isolationMode, 'isolated_child_process');
+  assert.equal(benign.tokenMeasurementSource, 'heuristic_estimated');
+  assert.match(benign.summary, /github/);
+
+  const escapeAttempt = await executeCodeModeScript(
+    'return this.constructor.constructor("return process.env")();',
+    { github: { type: 'stdio', command: 'npx', args: [], ramEstimateMb: 90 } },
+  );
+  assert.equal(escapeAttempt.ok, false);
+  assert.match(escapeAttempt.error || '', /blocked/i);
+});
+
+test('TRACK B: Windows CIM process parsers decode single/array JSON payloads and handle empty results cleanly', async () => {
+  const { parseWindowsCimProcesses } = await import('./efficiencyEngine.ts');
+  const { parseWindowsLiveProcessTelemetry } = await import('./resourceAndMcpInfra.ts');
+
+  const singleObjJson = JSON.stringify({
+    ProcessId: 8120,
+    WorkingSetSize: 104_857_600,
+    Name: 'node.exe',
+    CommandLine: 'node.exe @modelcontextprotocol/server-github',
+    CreationDate: '2026-12-08T10:00:00Z',
+  });
+  const arrJson = JSON.stringify([
+    { ProcessId: 100, WorkingSetSize: 52_428_800, Name: 'a.exe', CommandLine: 'a.exe --mcp' },
+    { ProcessId: 200, WorkingSetSize: 209_715_200, Name: 'b.exe', CommandLine: 'b.exe --mcp', PercentProcessorTime: 3.4 },
+  ]);
+
+  const effSingle = parseWindowsCimProcesses(singleObjJson);
+  assert.equal(effSingle.length, 1);
+  assert.equal(effSingle[0].pid, 8120);
+  assert.equal(effSingle[0].rssMb, 100);
+
+  const liveArr = parseWindowsLiveProcessTelemetry(arrJson);
+  assert.equal(liveArr.length, 2);
+  assert.equal(liveArr[0].pid, 200);
+  assert.equal(liveArr[0].rssMb, 200);
+  assert.equal(liveArr[0].cpuPct, 3.4);
+  assert.deepEqual(parseWindowsCimProcesses(''), []);
+  assert.deepEqual(parseWindowsLiveProcessTelemetry(''), []);
+});
+
+test('TRACK C: PR-safe evolution loop observes telemetry, diagnoses weaknesses, stages A/B replacements without auto-delete, and gates security-file PRs', async () => {
+  const {
+    buildEmptyObservationStore,
+    recordRuntimeObservation,
+    diagnoseWeaknessesFromObservations,
+    buildStagedAbReplacementPlan,
+    createIsolatedPatchProposal,
+  } = await import('./evolutionEngine.ts');
+
+  let obs = buildEmptyObservationStore('2026-12-08T00:00:00Z');
+  obs = recordRuntimeObservation(obs, { capabilityId: 'mcp:heavy', ok: false, latencyMs: 3200, ramMb: 480, errorCode: 'OOM' });
+  obs = recordRuntimeObservation(obs, { capabilityId: 'mcp:heavy', ok: false, latencyMs: 2800, ramMb: 510, errorCode: 'TIMEOUT' });
+  obs = recordRuntimeObservation(obs, { capabilityId: 'mcp:healthy', ok: true, latencyMs: 80, ramMb: 60 });
+  obs = recordRuntimeObservation(obs, { capabilityId: 'mcp:healthy', ok: true, latencyMs: 90, ramMb: 62 });
+
+  const weaknesses = diagnoseWeaknessesFromObservations(obs);
+  assert.equal(weaknesses.length, 1);
+  assert.equal(weaknesses[0].capabilityId, 'mcp:heavy');
+  assert.equal(weaknesses[0].severity, 'high');
+
+  const plan = buildStagedAbReplacementPlan({
+    id: 'shift-1',
+    branch: 'code_intel',
+    incumbentId: 'mcp:heavy',
+    incumbentName: 'Heavy MCP',
+    incumbentScore: 60,
+    incumbentRamMb: 480,
+    challengerId: 'mcp:lean',
+    challengerName: 'Lean MCP',
+    challengerUrl: 'https://github.com/example/lean-mcp',
+    challengerScore: 82,
+    challengerRamMb: 70,
+    challengerLicense: 'MIT',
+    ramDeltaMb: -410,
+    scoreDelta: 22,
+    rationale: 'Lower RAM footprint',
+  });
+  assert.equal(plan.retainIncumbentUntilVerified, true);
+  assert.equal(plan.autoDeleteAllowed, false);
+  assert.equal(plan.stage, 'STAGED_FOR_AB_VERIFY');
+
+  const secPr = createIsolatedPatchProposal({
+    slug: 'tighten-policy',
+    title: 'Tighten runtime policy check',
+    rationale: 'Harden execution path',
+    targetFiles: ['src/lib/runtimePolicyEngine.ts'],
+    nowIso: '2026-12-08T12:00:00Z',
+  });
+  assert.equal(secPr.requiresHumanApproval, true);
+  assert.equal(secPr.directMainPushAllowed, false);
+  assert.equal(secPr.modifiesSecurityGates, true);
+  assert.ok(secPr.requiredChecks.includes('explicit_security_maintainer_review'));
+});
+

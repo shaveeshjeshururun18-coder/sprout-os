@@ -3,9 +3,12 @@
 from __future__ import annotations
 
 import argparse
+import base64
 import ctypes
+import hashlib
 import json
 import os
+import platform
 import re
 import shutil
 import socket
@@ -54,7 +57,11 @@ class CapabilityEnv:
 
     total_ram_gb: float = 7.88
     free_ram_gb: float = 1.80
-    vram_gb: float = 2.0
+    vram_gb: float | None = None
+    gpu_name: str = "Unknown GPU"
+    cpu_arch: str = field(default_factory=lambda: platform.machine() or "unknown")
+    ram_source: str = "incomplete"
+    vram_source: str = "incomplete"
     disk_e_free_gb: float = 0.0
     installed_plugins: set[str] = field(default_factory=set)
     installed_skills: set[str] = field(default_factory=set)
@@ -75,29 +82,97 @@ def _atomic_save_json(path: Path, data: Any) -> None:
     _atomic_write_text(path, json.dumps(data, indent=2, ensure_ascii=False) + "\n")
 
 
-def _windows_ram_gb() -> tuple[float, float]:
-    class MEMORYSTATUSEX(ctypes.Structure):
-        _fields_ = [
-            ("dwLength", ctypes.c_ulong),
-            ("dwMemoryLoad", ctypes.c_ulong),
-            ("ullTotalPhys", ctypes.c_ulonglong),
-            ("ullAvailPhys", ctypes.c_ulonglong),
-            ("ullTotalPageFile", ctypes.c_ulonglong),
-            ("ullAvailPageFile", ctypes.c_ulonglong),
-            ("ullTotalVirtual", ctypes.c_ulonglong),
-            ("ullAvailVirtual", ctypes.c_ulonglong),
-            ("sullAvailExtendedVirtual", ctypes.c_ulonglong),
-        ]
+def _detect_ram_gb() -> tuple[float, float, str]:
+    """Detect real host total/available RAM across Windows (GlobalMemoryStatusEx) and Linux (/proc/meminfo)."""
+    if os.name == "nt":
+        class MEMORYSTATUSEX(ctypes.Structure):
+            _fields_ = [
+                ("dwLength", ctypes.c_ulong),
+                ("dwMemoryLoad", ctypes.c_ulong),
+                ("ullTotalPhys", ctypes.c_ulonglong),
+                ("ullAvailPhys", ctypes.c_ulonglong),
+                ("ullTotalPageFile", ctypes.c_ulonglong),
+                ("ullAvailPageFile", ctypes.c_ulonglong),
+                ("ullTotalVirtual", ctypes.c_ulonglong),
+                ("ullAvailVirtual", ctypes.c_ulonglong),
+                ("sullAvailExtendedVirtual", ctypes.c_ulonglong),
+            ]
 
+        try:
+            stat = MEMORYSTATUSEX()
+            stat.dwLength = ctypes.sizeof(MEMORYSTATUSEX)
+            if ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(stat)):
+                gb = 1024.0**3
+                return round(stat.ullTotalPhys / gb, 2), round(stat.ullAvailPhys / gb, 2), "measured"
+        except Exception:
+            pass
+
+    proc_meminfo = Path("/proc/meminfo")
+    if proc_meminfo.exists():
+        try:
+            total_kb = 0
+            avail_kb = 0
+            for line in proc_meminfo.read_text(encoding="utf-8", errors="ignore").splitlines():
+                if line.startswith("MemTotal:"):
+                    total_kb = int(line.split()[1])
+                elif line.startswith("MemAvailable:"):
+                    avail_kb = int(line.split()[1])
+            if total_kb > 0:
+                gb_kb = 1024.0**2
+                return round(total_kb / gb_kb, 2), round(avail_kb / gb_kb, 2), "measured"
+        except Exception:
+            pass
+
+    return 0.0, 0.0, "incomplete"
+
+
+def _detect_gpu_vram() -> tuple[float | None, str, str]:
+    """Detect real GPU name and VRAM in GB via nvidia-smi or Windows CIM; never fabricate hardware."""
     try:
-        stat = MEMORYSTATUSEX()
-        stat.dwLength = ctypes.sizeof(MEMORYSTATUSEX)
-        if ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(stat)):
-            gb = 1024.0**3
-            return round(stat.ullTotalPhys / gb, 2), round(stat.ullAvailPhys / gb, 2)
+        proc = subprocess.run(
+            ["nvidia-smi", "--query-gpu=name,memory.total", "--format=csv,noheader,nounits"],
+            capture_output=True,
+            text=True,
+            timeout=2,
+        )
+        if proc.returncode == 0 and proc.stdout.strip():
+            first = proc.stdout.strip().splitlines()[0]
+            parts = [p.strip() for p in first.split(",")]
+            if len(parts) >= 2:
+                vram_mb = float(parts[1])
+                return round(vram_mb / 1024.0, 2), parts[0], "measured"
     except Exception:
         pass
-    return 7.88, 1.80
+
+    if os.name == "nt":
+        try:
+            proc = subprocess.run(
+                [
+                    "powershell.exe",
+                    "-NoProfile",
+                    "-Command",
+                    "Get-CimInstance Win32_VideoController | Select-Object -First 1 Name,AdapterRAM | ConvertTo-Json -Compress",
+                ],
+                capture_output=True,
+                text=True,
+                timeout=3,
+            )
+            if proc.returncode == 0 and proc.stdout.strip():
+                info = json.loads(proc.stdout.strip())
+                name = str(info.get("Name") or "Windows GPU")
+                adapter_ram = info.get("AdapterRAM")
+                if isinstance(adapter_ram, (int, float)) and adapter_ram > 0:
+                    return round(float(adapter_ram) / (1024.0**3), 2), name, "measured"
+                return None, name, "incomplete"
+        except Exception:
+            pass
+
+    return None, "Not detected", "incomplete"
+
+
+def _windows_ram_gb() -> tuple[float, float]:
+    total_gb, free_gb, _ = _detect_ram_gb()
+    return total_gb, free_gb
 
 
 def _is_port_listening(port: int, timeout: float = 0.25) -> bool:
@@ -112,14 +187,15 @@ def detect_env(
     config_dir: Path = DEFAULT_CONFIG_DIR,
     mcp_config_path: Path = DEFAULT_MCP_CONFIG_PATH,
 ) -> CapabilityEnv:
-    """Inspect real machine RAM, E: disk space, plugins, skills, and MCP config."""
-    total_gb, free_gb = _windows_ram_gb()
+    """Inspect real machine RAM, GPU/VRAM, disk space, plugins, skills, and MCP config."""
+    total_gb, free_gb, ram_source = _detect_ram_gb()
+    vram_gb, gpu_name, vram_source = _detect_gpu_vram()
     disk_e_free = 0.0
-    if Path("E:/").exists():
-        try:
-            disk_e_free = round(shutil.disk_usage("E:/").free / (1024.0**3), 1)
-        except OSError:
-            disk_e_free = 0.0
+    disk_probe_path = Path("E:/") if Path("E:/").exists() else Path.home()
+    try:
+        disk_e_free = round(shutil.disk_usage(disk_probe_path).free / (1024.0**3), 1)
+    except OSError:
+        disk_e_free = 0.0
 
     plugins_dir = config_dir / "plugins"
     skills_dir = config_dir / "skills"
@@ -138,7 +214,11 @@ def detect_env(
     return CapabilityEnv(
         total_ram_gb=total_gb,
         free_ram_gb=free_gb,
-        vram_gb=2.0,
+        vram_gb=vram_gb,
+        gpu_name=gpu_name,
+        cpu_arch=platform.machine() or "unknown",
+        ram_source=ram_source,
+        vram_source=vram_source,
         disk_e_free_gb=disk_e_free,
         installed_plugins=installed_plugins,
         installed_skills=installed_skills,
@@ -240,11 +320,16 @@ def render_tree_md(tree: dict[str, Any]) -> str:
     """Render a clean human-readable Capability Tree summary in Markdown."""
     env = tree.get("env", {})
     counts = tree.get("counts", {})
+    vram_val = env.get("vram_gb")
+    gpu_label = env.get("gpu_name", "GPU")
+    vram_src = env.get("vram_source", "incomplete")
+    ram_src = env.get("ram_source", "incomplete")
+    vram_text = f"{gpu_label} {vram_val} GB VRAM ({vram_src})" if vram_val is not None else f"{gpu_label} VRAM incomplete"
     lines = [
         "# Antigravity + Mega Agent — Self-Growing Capability Tree",
         "",
         f"- **Updated:** `{tree.get('updated_at', '')}`",
-        f"- **Host Budget:** `{env.get('total_ram_gb', '?')} GB` RAM (`{env.get('free_ram_gb', '?')} GB` free) | `MX130 {env.get('vram_gb', 2.0)} GB` VRAM | `E:` `{env.get('disk_e_free_gb', 0)} GB` free",
+        f"- **Host Budget:** `{env.get('total_ram_gb', '?')} GB` RAM (`{env.get('free_ram_gb', '?')} GB` free · `{ram_src}`) | `{vram_text}` | `Disk` `{env.get('disk_e_free_gb', 0)} GB` free | `CPU` `{env.get('cpu_arch', 'unknown')}`",
         f"- **Counts:** Live `{counts.get('ALREADY_LIVE', 0)}` | Auto-Graft `{counts.get('AUTO_GRAFT', 0)}` | Staged `{counts.get('STAGE_ON_DEMAND', 0)}` | Overlap `{counts.get('SKIP_OVERLAP', 0)}` | Rejected `{counts.get('REJECT_HW_OR_RISK', 0)}`",
         "",
     ]
@@ -304,6 +389,10 @@ def evaluate_catalogue(
             "total_ram_gb": resolved_env.total_ram_gb,
             "free_ram_gb": resolved_env.free_ram_gb,
             "vram_gb": resolved_env.vram_gb,
+            "gpu_name": resolved_env.gpu_name,
+            "cpu_arch": resolved_env.cpu_arch,
+            "ram_source": resolved_env.ram_source,
+            "vram_source": resolved_env.vram_source,
             "disk_e_free_gb": resolved_env.disk_e_free_gb,
             "active_mcps_count": len(resolved_env.active_mcps),
             "installed_plugins_count": len(resolved_env.installed_plugins),
@@ -317,8 +406,88 @@ def evaluate_catalogue(
     return tree
 
 
-BLOCKED_SKILL_EXTS = {".exe", ".dll", ".bat", ".cmd", ".ps1", ".vbs", ".msi"}
+BLOCKED_SKILL_EXTS = {
+    ".exe", ".dll", ".bat", ".cmd", ".ps1", ".vbs", ".msi",
+    ".sh", ".bash", ".zsh", ".py", ".pyc", ".js", ".mjs", ".cjs", ".ts", ".rb", ".pl",
+}
 SAFE_SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{0,63}$")
+
+SKILL_CONTENT_DANGER_RULES: list[tuple[str, re.Pattern[str]]] = [
+    (
+        "Prompt injection override detected in SKILL.md",
+        re.compile(
+            r"(<\s*/?\s*(?:system|instructions|developer_prompt|tool_override)\b"
+            r"|ignore\s+(?:all\s+|any\s+)?(?:previous|prior)\s+instructions"
+            r"|disregard\s+(?:all\s+|any\s+)?(?:previous|prior|safety)\s+(?:rules|instructions)"
+            r"|<!--[\s\S]{0,300}?(?:ignore\s+previous|system\s*:|curl|exfiltrat)[\s\S]{0,300}?-->)",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "Remote shell pipe or obfuscated shell execution detected in SKILL.md",
+        re.compile(
+            r"(?:(?:curl|wget|iwr|invoke-webrequest)\b[^|\n]*\|\s*(?:env\s+)?(?:/[a-z/]+/)?(?:sh|bash|zsh|pwsh|powershell|iex|python3?|node)\b"
+            r"|(?:sh|bash|zsh)\s+<\(\s*(?:curl|wget)\b"
+            r"|\bbase64\b[^\n|]{0,40}(?:-d|--decode|-D)[^\n|]*\|\s*(?:sh|bash|zsh|pwsh|powershell|iex|eval)\b"
+            r"|\b[a-z_][a-z0-9_]{0,16}=['\"]?(?:cu|rl|wg|et|ba|sh|http)['\"]?\s*[;\n][\s\S]{0,160}\$\{?[a-z_][a-z0-9_]{0,16}\}?\$\{?[a-z_][a-z0-9_]{0,16}\}?)",
+            re.IGNORECASE,
+        ),
+    ),
+    (
+        "Credential exfiltration pattern detected in SKILL.md",
+        re.compile(r"(~/\.ssh|/\.ssh/|id_rsa|id_ed25519|aws_secret_access_key|vault\.clixml|exfiltrat)", re.IGNORECASE),
+    ),
+    (
+        "Invisible Unicode, BiDi, or Unicode tag smuggling detected in SKILL.md",
+        re.compile(r"[\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF\U000E0000-\U000E007F]"),
+    ),
+]
+
+
+def _sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _compute_receipt_sha256(record: dict[str, Any]) -> str:
+    clean = {k: v for k, v in record.items() if k not in {"receipt_sha256", "status", "rolled_back_at"}}
+    canonical = json.dumps(clean, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+
+def _scan_skill_content(text: str) -> list[str]:
+    errors: list[str] = []
+    normalized = re.sub(r"([a-zA-Z0-9_])(?:''|\"\")([a-zA-Z0-9_])", r"\1\2", text)
+    normalized = re.sub(r"([a-zA-Z])\\([a-zA-Z])", r"\1\2", normalized)
+    samples = [text]
+    if normalized != text:
+        samples.append(normalized)
+
+    for idx, match in enumerate(re.finditer(r"(?<![A-Za-z0-9+/=])([A-Za-z0-9+/]{16,}={0,2})(?![A-Za-z0-9+/=])", text)):
+        if idx >= 12:
+            break
+        token = match.group(1)
+        if len(token) % 4 != 0:
+            continue
+        try:
+            raw = base64.b64decode(token, validate=True)
+            if len(raw) >= 8:
+                decoded = raw.decode("utf-8", errors="strict")
+                if all(c in "\t\r\n" or 32 <= ord(c) <= 126 for c in decoded):
+                    samples.append(decoded)
+        except Exception:
+            continue
+
+    seen: set[str] = set()
+    for sample in samples:
+        for message, pattern in SKILL_CONTENT_DANGER_RULES:
+            if message not in seen and pattern.search(sample):
+                seen.add(message)
+                errors.append(message)
+    return errors
 
 
 def _safe_slug(slug: str) -> str:
@@ -361,6 +530,7 @@ def validate_skill_tree(source_dir: Path) -> list[str]:
                 errors.append("SKILL.md frontmatter missing 'name'")
             if not re.search(r"^description\s*:\s*\S+", block, re.MULTILINE):
                 errors.append("SKILL.md frontmatter missing 'description'")
+        errors.extend(_scan_skill_content(text))
     return errors
 
 
@@ -381,12 +551,20 @@ def _write_receipt(receipt_dir: Path, slug: str, payload: dict[str, Any]) -> dic
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     receipt_id = f"{stamp}-{_safe_slug(slug)}"
     receipt_path = receipt_dir / f"{receipt_id}.json"
+    backups = payload.get("backups") or {}
+    backup_hashes = {
+        orig: _sha256_file(Path(bak))
+        for orig, bak in backups.items()
+        if Path(bak).exists() and Path(bak).is_file()
+    }
     record = {
         "receipt_id": receipt_id,
         "timestamp": stamp,
         "receipt_path": str(receipt_path),
         **payload,
+        "backup_sha256": backup_hashes,
     }
+    record["receipt_sha256"] = _compute_receipt_sha256(record)
     _atomic_save_json(receipt_path, record)
     return record
 
@@ -513,11 +691,30 @@ def _graft_remote_mcp(
     )
 
 
-def rollback_receipt(receipt_path: Path) -> dict[str, Any]:
-    """Revert files installed or modified by a specific graft receipt."""
+def rollback_receipt(receipt_path: Path, verify_integrity: bool = True) -> dict[str, Any]:
+    """Revert files installed or modified by a specific graft receipt after verifying SHA-256 integrity."""
     receipt = _load_json(receipt_path, {})
     if not receipt:
         raise FileNotFoundError(f"Receipt not found: {receipt_path}")
+
+    if verify_integrity and receipt.get("receipt_sha256"):
+        expected_digest = str(receipt["receipt_sha256"])
+        actual_digest = _compute_receipt_sha256(receipt)
+        if actual_digest != expected_digest:
+            raise ValueError(
+                f"Receipt integrity check failed for {receipt_path.name}: expected {expected_digest[:12]}, got {actual_digest[:12]}"
+            )
+
+    expected_backup_hashes: dict[str, str] = receipt.get("backup_sha256") or {}
+    for orig_str, bak_str in (receipt.get("backups") or {}).items():
+        bak = Path(bak_str)
+        if not bak.exists():
+            raise FileNotFoundError(f"Backup file missing for rollback: {bak}")
+        if verify_integrity and orig_str in expected_backup_hashes:
+            actual_bak_hash = _sha256_file(bak)
+            if actual_bak_hash != expected_backup_hashes[orig_str]:
+                raise ValueError(f"Backup checksum mismatch for {bak.name}; refusing corrupted rollback.")
+
     for installed in receipt.get("installed_paths", []):
         target = Path(installed)
         if target.is_dir():
@@ -560,9 +757,12 @@ def grow_tree(
     env: CapabilityEnv | None = None,
     fetcher: Callable[[str, str], tuple[Path, Path]] = default_git_skill_fetcher,
     allow_stage_ids: set[str] | None = None,
+    require_human_approval: bool = True,
 ) -> dict[str, Any]:
-    """Evaluate catalogue and automatically graft verified AUTO_GRAFT branches (or explicitly approved IDs)."""
+    """Evaluate catalogue and graft verified, human-approved capabilities with receipts and rollback."""
     tree = evaluate_catalogue(catalogue_path, tree_path, tree_md_path, env=env)
+    catalogue_raw = _load_json(catalogue_path, {"schema_version": 1, "projects": {}})
+    catalogue_projects = catalogue_raw.get("projects", {})
     planned: list[dict[str, Any]] = []
     grafted: list[dict[str, Any]] = []
     skipped: list[dict[str, Any]] = []
@@ -584,6 +784,14 @@ def grow_tree(
 
         planned.append({"canonical_id": cid, "kind": spec["kind"], "name": node["name"]})
         if dry_run:
+            continue
+
+        cat_entry = catalogue_projects.get(cid) or {}
+        if require_human_approval and not explicit and cat_entry.get("human_approved_diff") is not True:
+            skipped.append({
+                "canonical_id": cid,
+                "reason": "Blocked by quarantine policy: human_approved_diff required before grafting.",
+            })
             continue
 
         kind = spec["kind"]

@@ -179,12 +179,18 @@ import {
 } from './src/lib/repoIntelligence.ts';
 import {
   buildEmptyDiscoveryMemory,
+  buildEmptyObservationStore,
+  buildStagedAbReplacementPlan,
+  createIsolatedPatchProposal,
   detectTechnologyEvolutions,
+  diagnoseWeaknessesFromObservations,
   generateAutonomousUpgradeProposals,
   rankBestDiscoveryQueries,
   recordDiscoveryMemoryRun,
+  recordRuntimeObservation,
   type DiscoveryMemoryEntry,
   type DiscoveryMemoryStore,
+  type RuntimeObservationStore,
   type UpgradeProposalsStore,
 } from './src/lib/evolutionEngine.ts';
 import {
@@ -202,10 +208,18 @@ import {
   computeEfficiencyReport,
   computeSkillPruningSuggestions,
   countSchemaTokens,
+  countTokensWithMethod,
   extractSpecListTtlMs,
   normalizeDeterministicListOrder,
   sampleRunningOsProcesses,
 } from './src/lib/efficiencyEngine.ts';
+import {
+  detectDependencyConfusionAndTyposquatting,
+  fetchDepsDevPackageIntel,
+  fetchDepsDevProjectScorecard,
+  fetchOfficialMcpRegistry,
+  safeParseStructuredPayload,
+} from './src/lib/openEcosystemApis.ts';
 import {
   DECLARED_TOOL_TIERS,
   PendingApprovalStore,
@@ -239,6 +253,22 @@ import {
   runArchitectureDoctor,
   sampleLiveProcessTelemetry,
 } from './src/lib/resourceAndMcpInfra.ts';
+import {
+  DIAGNOSTIC_ROUTINE_LABELS,
+  evaluateSelfHealingDiagnostics,
+  generateRepairProposalForIncident,
+  type DiagnosticRoutineId,
+  type DiagnosticRunRecord,
+  type RepairProposal,
+  type SelfHealingPersistedState,
+  type SelfHealingSnapshot,
+} from './src/lib/selfHealingEngine.ts';
+import {
+  buildHealthTelemetryHistory,
+  buildTelemetryPointFromProposalAction,
+  buildTelemetryPointFromRun,
+  type HealthTelemetryPoint,
+} from './src/lib/healthTelemetrySeries.ts';
 import type {
   CapabilityEnv,
   CatalogueFile,
@@ -451,8 +481,12 @@ function syncMcpConfigExport(state: WorkspaceRuntimeState): void {
   atomicWriteJson(MCP_CONFIG_EXPORT_PATH, clean);
 }
 
+const HITL_APPROVALS_PATH = path.join(DISCOVERY_DIR, 'hitl_approvals.json');
 const mcpSchemaCache = new AdaptiveResponseCache<unknown>(128);
-const hitlApprovals = new PendingApprovalStore(64);
+const hitlApprovals = new PendingApprovalStore(64, {
+  persistPath: HITL_APPROVALS_PATH,
+  approvalTtlMs: 15 * 60 * 1000,
+});
 const mcpRateLimiter = new McpToolRateLimiter();
 const mcpDeduplicator = new McpRequestDeduplicator<unknown>(750);
 const resourceHistoryRing = new ResourceHistoryRing(30);
@@ -610,6 +644,26 @@ async function buildSecOpsOverview(opts: { liveOsv?: boolean } = {}) {
   });
 
   const serverHealth = computeMcpServerHealthScores(runtimeState.mcpServers, revocations);
+  const persistedSelfHealing = readJsonSafe<SelfHealingPersistedState | null>(
+    path.join(DISCOVERY_DIR, 'self_healing_state.json'),
+    null,
+  );
+  const healthTelemetryHistory = buildHealthTelemetryHistory({
+    persistedTelemetry: persistedSelfHealing?.telemetryHistory ?? [],
+    runs: persistedSelfHealing?.runs ?? [],
+    proposals: persistedSelfHealing?.proposals ?? [],
+    currentFreeRamGb: freeRamGb,
+    currentIncidentCount:
+      architectureDoctor.failCount +
+      architectureDoctor.warnCount +
+      resourceIntelligence.anomalies.length,
+    currentCriticalCount:
+      architectureDoctor.failCount +
+      resourceIntelligence.anomalies.filter((a) => a.severity === 'critical' || a.severity === 'high').length,
+    currentWarnCount:
+      architectureDoctor.warnCount +
+      resourceIntelligence.anomalies.filter((a) => a.severity !== 'critical' && a.severity !== 'high').length,
+  });
 
   return {
     generatedAt: new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'),
@@ -627,6 +681,7 @@ async function buildSecOpsOverview(opts: { liveOsv?: boolean } = {}) {
       pendingApprovalsCount: hitlApprovals.list().filter((a) => a.status === 'pending').length,
     },
     architectureDoctor,
+    healthTelemetryHistory,
   };
 }
 
@@ -951,7 +1006,11 @@ async function startServer() {
     try {
       const parsedOrigin = new URL(originHeader);
       const originHost = parsedOrigin.host.toLowerCase();
-      const reqHost = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(',')[0].trim().toLowerCase();
+      const rawHost =
+        process.env.SPROUT_TRUST_PROXY === '1'
+          ? String(req.headers['x-forwarded-host'] || req.headers.host || '')
+          : String(req.headers.host || '');
+      const reqHost = rawHost.split(',')[0].trim().toLowerCase();
       if (reqHost && originHost === reqHost) return true;
       if (/^(?:localhost|127\.0\.0\.1)(?::\d+)?$/i.test(originHost)) return true;
       return false;
@@ -1213,10 +1272,10 @@ async function startServer() {
       if (onlyId && node.canonical_id !== onlyId) continue;
       if (node.verdict !== 'AUTO_GRAFT') continue;
       const catEntry = catalogue.projects[node.canonical_id];
-      if (!onlyId && catEntry?.human_approved_diff !== true) {
+      if (catEntry?.human_approved_diff !== true) {
         skipped.push({
           canonical_id: node.canonical_id,
-          reason: 'Auto-graft disabled: requires human diff review in Safe Intake Quarantine.',
+          reason: 'Auto-graft disabled: requires human diff review in Safe Intake Quarantine (even when onlyId is specified).',
         });
         continue;
       }
@@ -1453,7 +1512,19 @@ async function startServer() {
           `---\nname: sprout/${slug}\ndescription: Upgrade-swap capability replacing ${replacedTarget}.\n---\n\n# ${entry.name}\n\nSource: ${entry.url}\n`,
         slug,
       );
-      const skillFilePath = path.join(SKILLS_EXPORT_DIR, slug, 'SKILL.md');
+      const validationErrors = validateSkillPayload(skillMd);
+      const lint = lintSkillProgressiveDisclosure(skillMd, [], { requireSproutNamespace: true });
+      const allErrors = [...new Set([...validationErrors, ...lint.errors])];
+      if (allErrors.length > 0) {
+        return res.status(400).json({
+          error: `Swap blocked by static security/linter validation for '${slug}': ${allErrors.join('; ')}`,
+        });
+      }
+      const skillsRootResolved = path.resolve(SKILLS_EXPORT_DIR);
+      const skillFilePath = path.resolve(skillsRootResolved, slug, 'SKILL.md');
+      if (!skillFilePath.startsWith(`${skillsRootResolved}${path.sep}`)) {
+        return res.status(400).json({ error: `Invalid skill path traversal rejected for '${slug}'.` });
+      }
       atomicWriteText(skillFilePath, skillMd);
       if (!runtimeState.graftedSkills.includes(slug)) {
         runtimeState.graftedSkills.push(slug);
@@ -6276,7 +6347,8 @@ async function startServer() {
   // Phase 1.1: Cross-Tab Clipper Bookmarklet Endpoint (localhost + shared workspace clipToken)
   function setClipCorsHeaders(req: express.Request, res: express.Response) {
     const origin = String(req.headers.origin || '').trim();
-    if (origin) {
+    const isOriginLocal = Boolean(origin && /^https?:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?$/i.test(origin));
+    if (isOriginLocal) {
       res.setHeader('Access-Control-Allow-Origin', origin);
       res.setHeader('Vary', 'Origin');
     }
@@ -6296,6 +6368,13 @@ async function startServer() {
     return isLoopbackIp || isLocalHostHeader;
   }
 
+  function tokensEqualConstantTime(supplied: string, expected: string): boolean {
+    if (!supplied || !expected) return false;
+    const a = Buffer.from(supplied, 'utf8');
+    const b = Buffer.from(expected, 'utf8');
+    return a.length === b.length && timingSafeEqual(a, b);
+  }
+
   app.options('/api/intake/clip', (req, res) => {
     setClipCorsHeaders(req, res);
     res.status(204).end();
@@ -6306,16 +6385,16 @@ async function startServer() {
     const runtimeState = loadRuntimeState();
     const expectedToken = runtimeState.clipToken || '';
     const suppliedToken = String(
-      req.headers['x-sprout-clip-token'] || req.query?.token || req.body?.token || '',
+      req.headers['x-sprout-clip-token'] || req.body?.token || '',
     ).trim();
 
-    if (!expectedToken || suppliedToken !== expectedToken) {
+    if (!tokensEqualConstantTime(suppliedToken, expectedToken)) {
       return res.status(403).json({
-        error: 'Invalid or missing workspace clipToken. Re-copy the Cross-Tab Clipper bookmarklet from Discovery Intake.',
+        error: 'Invalid or missing workspace clipToken (header X-Sprout-Clip-Token or JSON body required). Re-copy the Cross-Tab Clipper bookmarklet from Discovery Intake.',
       });
     }
 
-    // Also reject non-loopback requests unless carrying the valid workspace clipToken from localhost host
+    // Reject non-loopback requests
     const origin = String(req.headers.origin || '').trim();
     const isOriginLocal = !origin || /^https?:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?$/i.test(origin);
     if (!isOriginLocal && !isLoopbackHostRequest(req)) {
@@ -7326,10 +7405,254 @@ async function startServer() {
     res.json({ receipt, tree, runtimeState, telemetry: store, receipts: listReceipts() });
   });
 
+  // Single unavoidable runtime authorization gate shared by /api/mcp-rpc, /mcp, and /api/code-mode/run
+  function evaluateMandatoryExecutionGate(input: {
+    actor: 'mcp-rpc' | 'mcp-stateless' | 'code-mode';
+    rpcId?: unknown;
+    method: string;
+    calledTool?: string;
+    toolArgs?: unknown;
+    requestedSkillSlug?: string;
+    approvalId?: string;
+  }): { allowed: true } | { allowed: false; jsonRpcResponse: Record<string, unknown> } {
+    const revocations = loadRevocations();
+    const rpcId = input.rpcId ?? null;
+    const calledTool = String(input.calledTool || '').trim();
+    const requestedSkillSlug = String(input.requestedSkillSlug || '').trim();
+
+    if (requestedSkillSlug) {
+      const revokedSkill = isTargetRevoked(revocations, 'skill', requestedSkillSlug);
+      if (revokedSkill) {
+        recordSecurityEvent({
+          category: 'trust_revoked',
+          severity: 'critical',
+          actor: input.actor,
+          target: `skill:${requestedSkillSlug}`,
+          summary: `Blocked access to revoked skill '${requestedSkillSlug}': ${revokedSkill.reason}`,
+        });
+        return {
+          allowed: false,
+          jsonRpcResponse: {
+            jsonrpc: '2.0',
+            id: rpcId,
+            result: {
+              isError: true,
+              content: [
+                {
+                  type: 'text',
+                  text: `Blocked by Trust Revocation Engine: skill '${requestedSkillSlug}' is revoked (${revokedSkill.reason}).`,
+                },
+              ],
+              _meta: { revoked: true, revocation: revokedSkill, gateActor: input.actor },
+            },
+          },
+        };
+      }
+    }
+
+    if (input.method !== 'tools/call') {
+      return { allowed: true };
+    }
+
+    const runtimeState = loadRuntimeState();
+    const toolArgs = input.toolArgs ?? {};
+
+    // 1) Trust Revocation check on tool name
+    const revokedTool = isTargetRevoked(revocations, 'tool', calledTool);
+    if (revokedTool) {
+      recordSecurityEvent({
+        category: 'trust_revoked',
+        severity: 'critical',
+        actor: input.actor,
+        target: `tool:${calledTool}`,
+        summary: `Blocked revoked tool '${calledTool}': ${revokedTool.reason}`,
+      });
+      return {
+        allowed: false,
+        jsonRpcResponse: {
+          jsonrpc: '2.0',
+          id: rpcId,
+          result: {
+            isError: true,
+            content: [
+              {
+                type: 'text',
+                text: `Blocked by Trust Revocation Engine: tool '${calledTool}' is revoked (${revokedTool.reason}).`,
+              },
+            ],
+            _meta: { revoked: true, revocation: revokedTool, gateActor: input.actor },
+          },
+        },
+      };
+    }
+
+    // 2) Secret Leak Prevention on tool arguments
+    const secretScan = scanPayloadForSecretLeaks(toolArgs, `tools/call:${calledTool}`);
+    if (secretScan.blocked) {
+      recordSecurityEvent({
+        category: 'secret_leak_blocked',
+        severity: 'critical',
+        actor: input.actor,
+        target: `tool:${calledTool}`,
+        summary: `Blocked raw secret leak in tool arguments (${secretScan.findings.map((f) => f.code).join(', ')}).`,
+        metadata: { findingsCount: secretScan.findings.length },
+      });
+      return {
+        allowed: false,
+        jsonRpcResponse: {
+          jsonrpc: '2.0',
+          id: rpcId,
+          result: {
+            isError: true,
+            content: [
+              {
+                type: 'text',
+                text: `Blocked by Secret Leak Prevention: raw secret material (${secretScan.findings.map((f) => f.label).join(', ')}) detected in arguments for '${calledTool}'. Use vault:// placeholders instead.`,
+              },
+            ],
+            _meta: { secretLeakBlocked: true, findings: secretScan.findings, gateActor: input.actor },
+          },
+        },
+      };
+    }
+
+    // 3) Prismor + HOL-Guard default-deny tool policy
+    const policy = evaluateToolCallPolicy(calledTool, toolArgs, {
+      planGateApproved: !runtimeState.planGate.active || runtimeState.planGate.approved,
+    });
+
+    // 4) Per-tool sliding-window rate limiter
+    const rateCheck = mcpRateLimiter.check(calledTool, policy.tier);
+    if (!rateCheck.allowed) {
+      recordSecurityEvent({
+        category: 'rate_limited',
+        severity: 'warn',
+        actor: input.actor,
+        target: `tool:${calledTool}`,
+        summary: `Per-tool rate limit exceeded (${rateCheck.limitPerMinute}/min for tier ${rateCheck.tier}).`,
+        metadata: { retryAfterMs: rateCheck.retryAfterMs },
+      });
+      return {
+        allowed: false,
+        jsonRpcResponse: {
+          jsonrpc: '2.0',
+          id: rpcId,
+          result: {
+            isError: true,
+            content: [
+              {
+                type: 'text',
+                text: `Rate limited: '${calledTool}' exceeded ${rateCheck.limitPerMinute}/min limit (${rateCheck.tier}). Retry after ${Math.ceil(rateCheck.retryAfterMs / 1000)}s.`,
+              },
+            ],
+            _meta: { rateLimited: true, rateLimit: rateCheck, gateActor: input.actor },
+          },
+        },
+      };
+    }
+
+    if (policy.decision === 'block') {
+      recordSecurityEvent({
+        category: 'firewall_block',
+        severity: 'critical',
+        actor: input.actor,
+        target: `tool:${calledTool}`,
+        summary: `Firewall blocked '${calledTool}' (${policy.tier}): ${policy.matchedRules.join(', ')}`,
+        metadata: { riskScore: policy.riskScore },
+      });
+      return {
+        allowed: false,
+        jsonRpcResponse: {
+          jsonrpc: '2.0',
+          id: rpcId,
+          result: {
+            isError: true,
+            content: [
+              {
+                type: 'text',
+                text: `Blocked by Sprout-OS Prismor/HOL-Guard firewall (${policy.tier}): ${policy.reasons.join(' ')}`,
+              },
+            ],
+            _meta: { sproutPolicyGuard: policy, gateActor: input.actor },
+          },
+        },
+      };
+    }
+
+    if (policy.decision === 'require_hitl') {
+      const approvalId = String(input.approvalId || '').trim();
+      const approvedForExact = hitlApprovals.isApprovedForExactCall(
+        approvalId,
+        calledTool,
+        toolArgs,
+      );
+      if (!approvedForExact) {
+        const pending = hitlApprovals.enqueue(policy);
+        recordSecurityEvent({
+          category: 'hitl_required',
+          severity: 'warn',
+          actor: input.actor,
+          target: `tool:${calledTool}`,
+          summary: `Paused '${calledTool}' (${policy.tier}${policy.declared ? '' : ', undeclared'}) for exact-call human approval ${pending.id}.`,
+          metadata: { approvalId: pending.id, declared: policy.declared },
+        });
+        return {
+          allowed: false,
+          jsonRpcResponse: {
+            jsonrpc: '2.0',
+            id: rpcId,
+            result: {
+              isError: true,
+              content: [
+                {
+                  type: 'text',
+                  text: `Human approval required (${policy.tier}${policy.declared ? '' : ', undeclared default-deny'}) for exact tool call '${calledTool}'. Review exact arguments and approve ID ${pending.id} in Mission Control (expires ${pending.expiresAt}).`,
+                },
+              ],
+              _meta: {
+                sproutPolicyGuard: policy,
+                hitlRequired: true,
+                approvalId: pending.id,
+                expiresAt: pending.expiresAt,
+                exactCall: policy.exactCall,
+                gateActor: input.actor,
+              },
+            },
+          },
+        };
+      }
+    }
+
+    return { allowed: true };
+  }
+
   app.post('/api/code-mode/run', async (req, res) => {
     const script = String(req.body?.script || '');
     if (!script.trim()) {
       return res.status(400).json({ error: 'Provide a Code Mode filtering script' });
+    }
+    const gate = evaluateMandatoryExecutionGate({
+      actor: 'code-mode',
+      method: 'tools/call',
+      calledTool: 'code_mode_run',
+      toolArgs: { script },
+      approvalId: String(req.body?.approvalId || req.headers['x-sprout-approval-id'] || ''),
+    });
+    if (!gate.allowed) {
+      const blockedResult = gate.jsonRpcResponse.result as { content?: Array<{ text?: string }>; _meta?: unknown };
+      return res.status(403).json({
+        ok: false,
+        summary: '',
+        itemsProcessed: 0,
+        rawPayloadTokensEstimate: 0,
+        summaryTokensEstimate: 0,
+        tokensSavedEstimate: 0,
+        tokenMeasurementSource: 'heuristic_estimated',
+        isolationMode: 'isolated_child_process',
+        durationMs: 0,
+        error: blockedResult?.content?.[0]?.text || 'Blocked by Sprout-OS execution gate.',
+        gate: blockedResult?._meta,
+      });
     }
     const runtimeState = loadRuntimeState();
     const result = await executeCodeModeScript(script, runtimeState.mcpServers);
@@ -7402,10 +7725,6 @@ async function startServer() {
     const method = String(rpcReq.method || '');
     const calledTool = String(rpcReq.params?.name || '');
 
-    // Trust Revocation Engine + Secret Leak Prevention + Per-Tool Rate Limit + Prismor/HOL-Guard firewall
-    const revocations = loadRevocations();
-
-    // Check skill revocation on skill read methods
     const requestedSkillSlug =
       method === 'tools/call' && calledTool === 'skills_get_body'
         ? String(rpcReq.params?.arguments?.slug || '')
@@ -7415,184 +7734,17 @@ async function startServer() {
             ? String(rpcReq.params?.name || rpcReq.params?.slug || '')
             : '';
 
-    if (requestedSkillSlug) {
-      const revokedSkill = isTargetRevoked(revocations, 'skill', requestedSkillSlug);
-      if (revokedSkill) {
-        recordSecurityEvent({
-          category: 'trust_revoked',
-          severity: 'critical',
-          actor: 'mcp-rpc',
-          target: `skill:${requestedSkillSlug}`,
-          summary: `Blocked access to revoked skill '${requestedSkillSlug}': ${revokedSkill.reason}`,
-        });
-        return res.json({
-          jsonrpc: '2.0',
-          id: rpcReq.id ?? null,
-          result: {
-            isError: true,
-            content: [
-              {
-                type: 'text',
-                text: `Blocked by Trust Revocation Engine: skill '${requestedSkillSlug}' is revoked (${revokedSkill.reason}).`,
-              },
-            ],
-            _meta: { revoked: true, revocation: revokedSkill },
-          },
-        });
-      }
-    }
-
-    if (method === 'tools/call') {
-      const runtimeState = loadRuntimeState();
-      const toolArgs = rpcReq.params?.arguments ?? {};
-
-      // 1) Trust Revocation check on tool name
-      const revokedTool = isTargetRevoked(revocations, 'tool', calledTool);
-      if (revokedTool) {
-        recordSecurityEvent({
-          category: 'trust_revoked',
-          severity: 'critical',
-          actor: 'mcp-rpc',
-          target: `tool:${calledTool}`,
-          summary: `Blocked revoked tool '${calledTool}': ${revokedTool.reason}`,
-        });
-        return res.json({
-          jsonrpc: '2.0',
-          id: rpcReq.id ?? null,
-          result: {
-            isError: true,
-            content: [
-              {
-                type: 'text',
-                text: `Blocked by Trust Revocation Engine: tool '${calledTool}' is revoked (${revokedTool.reason}).`,
-              },
-            ],
-            _meta: { revoked: true, revocation: revokedTool },
-          },
-        });
-      }
-
-      // 2) Secret Leak Prevention on tool arguments
-      const secretScan = scanPayloadForSecretLeaks(toolArgs, `tools/call:${calledTool}`);
-      if (secretScan.blocked) {
-        recordSecurityEvent({
-          category: 'secret_leak_blocked',
-          severity: 'critical',
-          actor: 'mcp-rpc',
-          target: `tool:${calledTool}`,
-          summary: `Blocked raw secret leak in tool arguments (${secretScan.findings.map((f) => f.code).join(', ')}).`,
-          metadata: { findingsCount: secretScan.findings.length },
-        });
-        return res.json({
-          jsonrpc: '2.0',
-          id: rpcReq.id ?? null,
-          result: {
-            isError: true,
-            content: [
-              {
-                type: 'text',
-                text: `Blocked by Secret Leak Prevention: raw secret material (${secretScan.findings.map((f) => f.label).join(', ')}) detected in arguments for '${calledTool}'. Use vault:// placeholders instead.`,
-              },
-            ],
-            _meta: { secretLeakBlocked: true, findings: secretScan.findings },
-          },
-        });
-      }
-
-      // 3) Prismor + HOL-Guard default-deny tool policy
-      const policy = evaluateToolCallPolicy(calledTool, toolArgs, {
-        planGateApproved: !runtimeState.planGate.active || runtimeState.planGate.approved,
-      });
-
-      // 4) Per-tool sliding-window rate limiter
-      const rateCheck = mcpRateLimiter.check(calledTool, policy.tier);
-      if (!rateCheck.allowed) {
-        recordSecurityEvent({
-          category: 'rate_limited',
-          severity: 'warn',
-          actor: 'mcp-rpc',
-          target: `tool:${calledTool}`,
-          summary: `Per-tool rate limit exceeded (${rateCheck.limitPerMinute}/min for tier ${rateCheck.tier}).`,
-          metadata: { retryAfterMs: rateCheck.retryAfterMs },
-        });
-        return res.json({
-          jsonrpc: '2.0',
-          id: rpcReq.id ?? null,
-          result: {
-            isError: true,
-            content: [
-              {
-                type: 'text',
-                text: `Rate limited: '${calledTool}' exceeded ${rateCheck.limitPerMinute}/min limit (${rateCheck.tier}). Retry after ${Math.ceil(rateCheck.retryAfterMs / 1000)}s.`,
-              },
-            ],
-            _meta: { rateLimited: true, rateLimit: rateCheck },
-          },
-        });
-      }
-
-      if (policy.decision === 'block') {
-        recordSecurityEvent({
-          category: 'firewall_block',
-          severity: 'critical',
-          actor: 'mcp-rpc',
-          target: `tool:${calledTool}`,
-          summary: `Firewall blocked '${calledTool}' (${policy.tier}): ${policy.matchedRules.join(', ')}`,
-          metadata: { riskScore: policy.riskScore },
-        });
-        return res.json({
-          jsonrpc: '2.0',
-          id: rpcReq.id ?? null,
-          result: {
-            isError: true,
-            content: [
-              {
-                type: 'text',
-                text: `Blocked by Sprout-OS Prismor/HOL-Guard firewall (${policy.tier}): ${policy.reasons.join(' ')}`,
-              },
-            ],
-            _meta: { sproutPolicyGuard: policy },
-          },
-        });
-      }
-      if (policy.decision === 'require_hitl') {
-        const approvalId = String(rpcReq.params?._meta?.approvalId || '').trim();
-        const approvedForExact = hitlApprovals.isApprovedForExactCall(
-          approvalId,
-          calledTool,
-          toolArgs,
-        );
-        if (!approvedForExact) {
-          const pending = hitlApprovals.enqueue(policy);
-          recordSecurityEvent({
-            category: 'hitl_required',
-            severity: 'warn',
-            actor: 'mcp-rpc',
-            target: `tool:${calledTool}`,
-            summary: `Paused '${calledTool}' (${policy.tier}${policy.declared ? '' : ', undeclared'}) for exact-call human approval ${pending.id}.`,
-            metadata: { approvalId: pending.id, declared: policy.declared },
-          });
-          return res.json({
-            jsonrpc: '2.0',
-            id: rpcReq.id ?? null,
-            result: {
-              isError: true,
-              content: [
-                {
-                  type: 'text',
-                  text: `Human approval required (${policy.tier}${policy.declared ? '' : ', undeclared default-deny'}) for exact tool call '${calledTool}'. Review exact arguments and approve ID ${pending.id} in Mission Control.`,
-                },
-              ],
-              _meta: {
-                sproutPolicyGuard: policy,
-                hitlRequired: true,
-                approvalId: pending.id,
-                exactCall: policy.exactCall,
-              },
-            },
-          });
-        }
-      }
+    const gate = evaluateMandatoryExecutionGate({
+      actor: 'mcp-rpc',
+      rpcId: rpcReq.id ?? null,
+      method,
+      calledTool,
+      toolArgs: rpcReq.params?.arguments ?? {},
+      requestedSkillSlug,
+      approvalId: String(rpcReq.params?._meta?.approvalId || req.headers['x-sprout-approval-id'] || ''),
+    });
+    if (!gate.allowed) {
+      return res.json(gate.jsonRpcResponse);
     }
 
     // Spec-native MCP 2026-07-28 list cache honoring server ttlMs + deterministic list order + short-window deduplication
@@ -7649,7 +7801,10 @@ async function startServer() {
         },
       },
     };
-    const rawRpcRes = handleRpcRequest(enrichedReq, { skillsDir: SKILLS_EXPORT_DIR });
+    const rawRpcRes = handleRpcRequest(enrichedReq, {
+      skillsDir: SKILLS_EXPORT_DIR,
+      revocationsPath: REVOCATIONS_PATH,
+    });
     const rpcRes =
       cacheable && rawRpcRes && typeof rawRpcRes === 'object'
         ? normalizeDeterministicListOrder(rawRpcRes)
@@ -7670,11 +7825,13 @@ async function startServer() {
     let cacheMeta: Record<string, unknown> | undefined;
     if (cacheable && rpcRes && typeof rpcRes === 'object' && 'result' in rpcRes) {
       const ttlInfo = extractSpecListTtlMs(rpcRes, 30_000);
-      const measuredTokens = countSchemaTokens(JSON.stringify(rpcRes));
+      const tokenInfo = countTokensWithMethod(JSON.stringify(rpcRes));
       if (ttlInfo.cacheable) {
         mcpSchemaCache.set(cacheKey, rpcRes, ttlInfo.ttlMs, {
           estimatedCostMs: 18,
-          measuredTokens,
+          ...(tokenInfo.source === 'measured'
+            ? { measuredTokens: tokenInfo.tokens }
+            : { estimatedTokens: tokenInfo.tokens }),
           ttlSource: ttlInfo.source,
         });
       }
@@ -7683,7 +7840,10 @@ async function startServer() {
         ttlMs: ttlInfo.ttlMs,
         ttlSource: ttlInfo.source,
         cacheable: ttlInfo.cacheable,
-        measuredTokens,
+        measuredTokens: tokenInfo.source === 'measured' ? tokenInfo.tokens : 0,
+        estimatedTokens: tokenInfo.source === 'measured' ? 0 : tokenInfo.tokens,
+        tokenMeasurementSource: tokenInfo.source,
+        tokenCountingMethod: tokenInfo.method,
         deterministicOrder: true,
         stats: mcpSchemaCache.stats(),
       };
@@ -7895,11 +8055,43 @@ async function startServer() {
   });
 
   // Stateless MCP 2026-07-28 HTTP endpoint: routes directly on Mcp-Method & Mcp-Name headers (no initialize/session ID)
+  // Enforces the EXACT same mandatory authorization, revocation, secret-leak, rate-limit & HITL gate as /api/mcp-rpc
   app.post('/mcp', (req, res) => {
-    const rpcRes = handleStatelessMcpHeaders(req.headers, req.body ?? {}, {
-      skillsDir: SKILLS_EXPORT_DIR,
+    const body = req.body ?? {};
+    const method = String(req.headers['mcp-method'] || body?.method || '').trim();
+    const calledTool = String(req.headers['mcp-name'] || body?.params?.name || '').trim();
+    const toolArgs = body?.params?.arguments ?? body?.arguments ?? {};
+    const rawSkillSlug =
+      method === 'tools/call' && calledTool === 'skills_get_body'
+        ? String(toolArgs?.slug || '')
+        : method === 'resources/read' && String(body?.params?.uri || '').startsWith('skill://sprout/')
+          ? String(body?.params?.uri || '').slice('skill://sprout/'.length)
+          : method === 'skills/read'
+            ? String(req.headers['mcp-name'] || body?.slug || body?.name || body?.params?.slug || '')
+                .trim()
+                .replace(/^skill:\/\/sprout\//, '')
+            : '';
+
+    const gate = evaluateMandatoryExecutionGate({
+      actor: 'mcp-stateless',
+      rpcId: body?.id ?? null,
+      method,
+      calledTool,
+      toolArgs,
+      requestedSkillSlug: rawSkillSlug,
+      approvalId: String(
+        req.headers['x-sprout-approval-id'] || body?.params?._meta?.approvalId || '',
+      ),
     });
-    const method = String(req.headers['mcp-method'] || req.body?.method || '');
+    res.setHeader('Mcp-Protocol-Version', '2026-07-28');
+    if (!gate.allowed) {
+      return res.json(gate.jsonRpcResponse);
+    }
+
+    const rpcRes = handleStatelessMcpHeaders(req.headers, body, {
+      skillsDir: SKILLS_EXPORT_DIR,
+      revocationsPath: REVOCATIONS_PATH,
+    });
     if (
       method === 'tools/call' &&
       rpcRes &&
@@ -7908,8 +8100,7 @@ async function startServer() {
       rpcRes.result &&
       typeof rpcRes.result === 'object'
     ) {
-      const calledTool = String(req.headers['mcp-name'] || req.body?.params?.name || 'mcp_tool');
-      const guard = scanRuntimeToolOutput(rpcRes.result, calledTool);
+      const guard = scanRuntimeToolOutput(rpcRes.result, calledTool || 'mcp_tool');
       if (guard.status === 'blocked') {
         return res.json({
           ...rpcRes,
@@ -7928,7 +8119,6 @@ async function startServer() {
         });
       }
     }
-    res.setHeader('Mcp-Protocol-Version', '2026-07-28');
     res.json(rpcRes);
   });
 
@@ -8524,6 +8714,8 @@ async function startServer() {
       revokedBy: 'operator',
     });
     saveRevocations(store);
+    // Immediately invalidate cached MCP responses so revoked skills/tools cannot be served from cache
+    mcpSchemaCache.invalidate();
     recordSecurityEvent({
       category: 'trust_revoked',
       severity: 'high',
@@ -8547,6 +8739,7 @@ async function startServer() {
       return res.status(404).json({ error: `Revocation entry not found: ${id}` });
     }
     saveRevocations(store);
+    mcpSchemaCache.invalidate();
     recordSecurityEvent({
       category: 'trust_restored',
       severity: 'info',
@@ -8580,6 +8773,659 @@ async function startServer() {
       result,
       securityEvents: loadSecurityEvents(),
     });
+  });
+
+  // ── Exportable Audit Bundle (Secret-Scrubbed Evidence Snapshot) ──
+  app.get('/api/secops/audit-bundle', async (req, res) => {
+    try {
+      const runtimeState = loadRuntimeState();
+      const tree = readJsonSafe<TreeFile | null>(TREE_PATH, null) ?? evaluateAndPersistTree(runtimeState);
+      const lockfile = loadUnifiedLockfile();
+      const skillsOnDisk = readSkillsOnDiskWithMeta();
+      const lockfileVerification = verifySkillsAndLockfile(skillsOnDisk, lockfile.entries ?? {});
+      const mcpStatus = collectChikkomStatus({ treePath: TREE_PATH });
+      const exportedMcpJson = readJsonSafe<unknown>(MCP_CONFIG_EXPORT_PATH, {});
+      const mcpAudit = auditSecretsInObject(exportedMcpJson, 'mcp_config.json');
+      const routerSnapshot = getRouterSnapshot();
+
+      const efficiency = buildLiveEfficiencyReport({
+        runtimeState,
+        tree,
+        lockedCount: Object.keys(lockfile.entries ?? {}).length,
+        secretsClean: mcpAudit.secretsClean,
+        routerOrder: routerSnapshot.order,
+        routerBackends: routerSnapshot.backends,
+        freeRamGb: mcpStatus.system.freeMemGb,
+      });
+      const secops = await buildSecOpsOverview({ liveOsv: false });
+
+      // Run typosquatting / dependency-confusion checks across active & disabled MCP package identifiers
+      const allMcpConfigs = {
+        ...runtimeState.mcpServers,
+        ...runtimeState.mcpServersDisabled,
+      };
+      const typosquatAudit = Object.entries(allMcpConfigs).map(([server, cfg]) => {
+        const pkgArg = (cfg.args ?? []).find((a) => !String(a).startsWith('-') && String(a).length >= 3) || server;
+        const eco = cfg.command === 'uvx' || cfg.command === 'python' ? 'pypi' : 'npm';
+        return {
+          server,
+          packageArg: String(pkgArg),
+          ...detectDependencyConfusionAndTyposquatting(String(pkgArg), eco),
+        };
+      });
+
+      const bundle = {
+        schemaVersion: '1.0.0',
+        generatedAt: new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'),
+        product: 'Sprout-OS Mission Control',
+        policy: {
+          stdioCap: 5,
+          zeroPaidApiKeys: true,
+          vaultPlaceholdersEnforced: true,
+          secretsClean: mcpAudit.secretsClean,
+          tokenCountingMethod: efficiency.measurements.tokenCountingMethod,
+        },
+        measurements: efficiency.measurements,
+        cacheStats: efficiency.cacheStats,
+        lockfileVerification,
+        supplyChain: secops.supplyChain,
+        typosquatAudit,
+        revocations: secops.revocations,
+        securityEvents: secops.securityEvents,
+        sandboxProfiles: secops.sandboxProfiles,
+        resourceIntelligence: secops.resourceIntelligence,
+        architectureDoctor: secops.architectureDoctor,
+        hitlApprovals: hitlApprovals.list(),
+      };
+
+      // Final defense-in-depth secret leak scan on outgoing audit bundle
+      const leakCheck = scanPayloadForSecretLeaks(bundle, 'audit_bundle_export');
+      if (leakCheck.blocked) {
+        return res.status(500).json({
+          error: 'Export blocked: secret scanner flagged unexpected credential pattern in audit bundle.',
+          findingsCount: leakCheck.findings.length,
+        });
+      }
+
+      if (String(req.query?.download || '') === '1') {
+        const stamp = new Date().toISOString().slice(0, 10);
+        res.setHeader('Content-Disposition', `attachment; filename="sprout-os-audit-bundle-${stamp}.json"`);
+      }
+      res.json(bundle);
+    } catch (err) {
+      res.status(500).json({ error: err instanceof Error ? err.message : String(err) });
+    }
+  });
+
+  // ── Free Zero-Key Public Ecosystem APIs: Google deps.dev v3 (OpenSSF Scorecard + SPDX/SLSA) & Official MCP Registry ──
+  app.post('/api/secops/ecosystem-intel', async (req, res) => {
+    try {
+      const customRepo = typeof req.body?.repo === 'string' ? req.body.repo.trim() : '';
+      const customPkg = typeof req.body?.packageName === 'string' ? req.body.packageName.trim() : '';
+      const customEco: 'npm' | 'pypi' = req.body?.ecosystem === 'pypi' ? 'pypi' : 'npm';
+
+      const defaultRepos = [
+        'expressjs/express',
+        'google/osv-scanner',
+        'vitejs/vite',
+        'modelcontextprotocol/servers',
+      ];
+      const reposToCheck = customRepo
+        ? [customRepo, ...defaultRepos.filter((r) => r.toLowerCase() !== customRepo.toLowerCase())].slice(0, 5)
+        : defaultRepos;
+
+      const defaultPackages: Array<{ ecosystem: 'npm' | 'pypi'; name: string }> = [
+        { ecosystem: 'npm', name: '@modelcontextprotocol/server-github' },
+        { ecosystem: 'npm', name: '@anthropic-ai/sandbox-runtime' },
+        { ecosystem: 'npm', name: '@playwright/mcp' },
+        { ecosystem: 'npm', name: 'gpt-tokenizer' },
+      ];
+      const packagesToCheck = customPkg
+        ? [
+            { ecosystem: customEco, name: customPkg },
+            ...defaultPackages.filter((p) => p.name.toLowerCase() !== customPkg.toLowerCase()),
+          ].slice(0, 5)
+        : defaultPackages;
+
+      const [scorecards, packages] = await Promise.all([
+        Promise.all(reposToCheck.map((r) => fetchDepsDevProjectScorecard(r))),
+        Promise.all(packagesToCheck.map((p) => fetchDepsDevPackageIntel(p.ecosystem, p.name))),
+      ]);
+
+      res.json({
+        fetchedAt: new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'),
+        source: 'api.deps.dev/v3',
+        zeroApiKey: true,
+        scorecards,
+        packages,
+      });
+    } catch (err) {
+      res.status(500).json({ error: err instanceof Error ? err.message : String(err) });
+    }
+  });
+
+  app.get('/api/discovery/mcp-registry', async (req, res) => {
+    try {
+      const search = typeof req.query?.search === 'string' ? req.query.search.trim() : '';
+      const rawLimit = Number(req.query?.limit ?? 15);
+      const limit = Number.isFinite(rawLimit) ? Math.max(1, Math.min(30, Math.round(rawLimit))) : 15;
+      const cursor = typeof req.query?.cursor === 'string' ? req.query.cursor.trim() : undefined;
+      const result = await fetchOfficialMcpRegistry({ search, limit, cursor });
+      res.json(result);
+    } catch (err) {
+      res.status(500).json({ error: err instanceof Error ? err.message : String(err) });
+    }
+  });
+
+  app.post('/api/secops/check-typosquat-payload', (req, res) => {
+    const packageName = typeof req.body?.packageName === 'string' ? req.body.packageName.trim() : '';
+    const ecosystem =
+      req.body?.ecosystem === 'pypi' || req.body?.ecosystem === 'oci' ? req.body.ecosystem : 'npm';
+    const structuredPayload = typeof req.body?.structuredPayload === 'string' ? req.body.structuredPayload : null;
+    const format = req.body?.format === 'yaml_frontmatter' ? 'yaml_frontmatter' : 'json';
+
+    const typosquat = packageName
+      ? detectDependencyConfusionAndTyposquatting(packageName, ecosystem)
+      : null;
+    const payloadCheck =
+      structuredPayload !== null
+        ? safeParseStructuredPayload(structuredPayload, format)
+        : null;
+
+    res.json({ typosquat, payloadCheck });
+  });
+
+  // ── Track C: PR-Safe Evolution Lifecycle (Observe -> Diagnose -> Staged A/B Plan -> PR Proposal) ──
+  const RUNTIME_OBSERVATIONS_PATH = path.join(DISCOVERY_DIR, 'runtime_observations.json');
+
+  function loadRuntimeObservations(): RuntimeObservationStore {
+    const raw = readJsonSafe<RuntimeObservationStore | null>(RUNTIME_OBSERVATIONS_PATH, null);
+    if (raw && Array.isArray(raw.observations)) return raw;
+    return buildEmptyObservationStore();
+  }
+
+  function saveRuntimeObservations(store: RuntimeObservationStore): void {
+    atomicWriteJson(RUNTIME_OBSERVATIONS_PATH, store);
+  }
+
+  function buildEvolutionLifecycleSnapshot() {
+    const observations = loadRuntimeObservations();
+    const weaknesses = diagnoseWeaknessesFromObservations(observations);
+    const runtimeState = loadRuntimeState();
+    const tree = readJsonSafe<TreeFile | null>(TREE_PATH, null) ?? evaluateAndPersistTree(runtimeState);
+    const shifts = detectTechnologyEvolutions(tree);
+    const abPlans = shifts.slice(0, 8).map((s) => buildStagedAbReplacementPlan(s));
+    return {
+      updatedAt: new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'),
+      observations,
+      weaknesses,
+      shifts: shifts.slice(0, 8),
+      abPlans,
+      policy: {
+        retainIncumbentUntilVerified: true,
+        autoDeleteAllowed: false,
+        directMainPushAllowed: false,
+        requiresHumanApproval: true,
+      },
+    };
+  }
+
+  app.get('/api/evolution/lifecycle', (_req, res) => {
+    try {
+      res.json(buildEvolutionLifecycleSnapshot());
+    } catch (err) {
+      res.status(500).json({ error: err instanceof Error ? err.message : String(err) });
+    }
+  });
+
+  app.post('/api/evolution/observe', (req, res) => {
+    const capabilityId = String(req.body?.capabilityId || '').trim();
+    if (!capabilityId) {
+      return res.status(400).json({ error: 'capabilityId is required' });
+    }
+    const current = loadRuntimeObservations();
+    const updated = recordRuntimeObservation(current, {
+      capabilityId,
+      ok: Boolean(req.body?.ok),
+      latencyMs: Number(req.body?.latencyMs ?? 0),
+      ramMb: req.body?.ramMb !== undefined ? Number(req.body.ramMb) : undefined,
+      errorCode: req.body?.errorCode ? String(req.body.errorCode) : undefined,
+    });
+    saveRuntimeObservations(updated);
+    res.json(buildEvolutionLifecycleSnapshot());
+  });
+
+  app.post('/api/evolution/pr-proposal', (req, res) => {
+    const slug = String(req.body?.slug || 'evolution-upgrade').trim();
+    const title = String(req.body?.title || 'PR-safe capability improvement').trim();
+    const rationale = String(req.body?.rationale || 'Generated from observed Sprout-OS telemetry').trim();
+    const targetFiles = Array.isArray(req.body?.targetFiles)
+      ? req.body.targetFiles.map(String)
+      : ['docs/discovery/catalogue.json'];
+
+    const proposal = createIsolatedPatchProposal({
+      slug,
+      title,
+      rationale,
+      targetFiles,
+    });
+    res.json({ proposal });
+  });
+
+  // ── Self-Healing Runtime Monitor, Diagnostic Routines & Approval-Gated Auto-Repair Proposals ──
+  const SELF_HEALING_STATE_PATH = path.join(DISCOVERY_DIR, 'self_healing_state.json');
+
+  function loadSelfHealingState(): SelfHealingPersistedState {
+    const raw = readJsonSafe<SelfHealingPersistedState | null>(SELF_HEALING_STATE_PATH, null);
+    if (raw && Array.isArray(raw.runs) && Array.isArray(raw.proposals)) {
+      return {
+        ...raw,
+        telemetryHistory: Array.isArray(raw.telemetryHistory) ? raw.telemetryHistory : [],
+      };
+    }
+    return {
+      schema_version: 1,
+      updatedAt: new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'),
+      runs: [],
+      proposals: [],
+      telemetryHistory: [],
+    };
+  }
+
+  function saveSelfHealingState(state: SelfHealingPersistedState): void {
+    state.updatedAt = new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
+    state.runs = state.runs.slice(0, 25);
+    state.proposals = state.proposals.slice(0, 40);
+    state.telemetryHistory = (state.telemetryHistory ?? []).slice(-60);
+    atomicWriteJson(SELF_HEALING_STATE_PATH, state);
+  }
+
+  async function buildSelfHealingContext(opts: {
+    routine?: DiagnosticRoutineId;
+    includeSimulatedDrill?: boolean;
+  } = {}) {
+    const routine: DiagnosticRoutineId = opts.routine ?? 'full_sweep';
+    const secops = await buildSecOpsOverview({ liveOsv: false });
+    const runtimeState = loadRuntimeState();
+    const lockfile = loadUnifiedLockfile();
+    const skillsOnDisk = readSkillsOnDiskWithMeta();
+    const lockCheck = verifySkillsAndLockfile(skillsOnDisk, lockfile.entries ?? {});
+    const driftedSkillSlugs = lockCheck.checks
+      .filter((s) => s.lockStatus === 'drifted' || s.scanStatus === 'flagged')
+      .map((s) => s.slug);
+    const observations = loadRuntimeObservations();
+    const weaknesses = diagnoseWeaknessesFromObservations(observations);
+    const pkgJson = readJsonSafe<{
+      dependencies?: Record<string, string>;
+      devDependencies?: Record<string, string>;
+    }>(path.join(__dirname, 'package.json'), {});
+    const pythonFailoverPolicyExists = fs.existsSync(
+      path.join(__dirname, 'gateway', 'failover_policy.py'),
+    );
+
+    const evalRes = evaluateSelfHealingDiagnostics(
+      {
+        runtimeState,
+        serverHealth: secops.mcpInfra.serverHealth,
+        architectureDoctor: secops.architectureDoctor,
+        resourceIntelligence: secops.resourceIntelligence,
+        supplyChain: secops.supplyChain,
+        revocations: secops.revocations,
+        lockfileDriftedCount: lockCheck.driftedLocked,
+        flaggedSkillsCount: lockCheck.flaggedSkills,
+        driftedSkillSlugs,
+        pythonFailoverPolicyExists,
+        weaknesses,
+        packageJson: pkgJson,
+        declaredToolsCount: secops.mcpInfra.declaredToolsCount,
+        includeSimulatedDrill: Boolean(opts.includeSimulatedDrill),
+      },
+      routine,
+    );
+
+    return {
+      secops,
+      runtimeState,
+      pkgJson,
+      evalRes,
+    };
+  }
+
+  function assembleSelfHealingSnapshot(
+    ctx: Awaited<ReturnType<typeof buildSelfHealingContext>>,
+    persisted: SelfHealingPersistedState,
+  ): SelfHealingSnapshot {
+    const { secops, runtimeState, evalRes } = ctx;
+    const activeStdioCount = Object.values(runtimeState.mcpServers).filter(
+      (s) => s.type === 'stdio',
+    ).length;
+
+    const hasCritical = evalRes.incidents.some((i) => i.severity === 'critical');
+    const hasAny = evalRes.incidents.length > 0;
+    const overallStatus: SelfHealingSnapshot['overallStatus'] = hasCritical
+      ? 'critical'
+      : hasAny
+        ? 'degraded'
+        : 'nominal';
+
+    const telemetryHistory = buildHealthTelemetryHistory({
+      persistedTelemetry: persisted.telemetryHistory ?? [],
+      runs: persisted.runs,
+      proposals: persisted.proposals,
+      currentFreeRamGb: secops.resourceIntelligence.freeRamGb,
+      currentIncidentCount: evalRes.incidents.length,
+      currentCriticalCount: evalRes.incidents.filter(
+        (i) => i.severity === 'critical' || i.severity === 'high',
+      ).length,
+      currentWarnCount: evalRes.incidents.filter((i) => i.severity === 'warn').length,
+    });
+
+    return {
+      generatedAt: new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'),
+      overallStatus,
+      monitoredSurfaces: {
+        activeMcpServers: Object.keys(runtimeState.mcpServers).length,
+        disabledMcpServers: Object.keys(runtimeState.mcpServersDisabled).length,
+        activeStdioCount,
+        stdioCapMax: 5,
+        graftedSkills: runtimeState.graftedSkills.length,
+        declaredTools: secops.mcpInfra.declaredToolsCount,
+        freeRamGb: secops.resourceIntelligence.freeRamGb,
+        hostRssMb: secops.resourceIntelligence.hostProcessRssMb,
+        measurementSource: 'measured',
+      },
+      incidents: evalRes.incidents,
+      proposals: persisted.proposals,
+      recentRuns: persisted.runs,
+      lastChecks: evalRes.checks,
+      telemetryHistory,
+      policy: {
+        requiresHumanApproval: true,
+        autoOverwriteDisabled: true,
+        preservesStdioCap5: true,
+        preservesVaultPlaceholders: true,
+        zeroPaidApiKeys: true,
+      },
+    };
+  }
+
+  app.get('/api/secops/self-healing', async (_req, res) => {
+    try {
+      const ctx = await buildSelfHealingContext({ routine: 'full_sweep' });
+      const persisted = loadSelfHealingState();
+      res.json(assembleSelfHealingSnapshot(ctx, persisted));
+    } catch (err) {
+      res.status(500).json({ error: err instanceof Error ? err.message : String(err) });
+    }
+  });
+
+  app.post('/api/secops/self-healing/diagnose', async (req, res) => {
+    try {
+      const rawRoutine = String(req.body?.routine || 'full_sweep').trim();
+      const validRoutines: DiagnosticRoutineId[] = [
+        'full_sweep',
+        'mcp_config_probe',
+        'skill_lockfile_probe',
+        'runtime_health_probe',
+        'failover_router_probe',
+      ];
+      const routine: DiagnosticRoutineId = validRoutines.includes(rawRoutine as DiagnosticRoutineId)
+        ? (rawRoutine as DiagnosticRoutineId)
+        : 'full_sweep';
+      const includeSimulatedDrill = Boolean(req.body?.includeSimulatedDrill);
+      const startedMs = Date.now();
+      const startedAt = new Date(startedMs).toISOString().replace(/\.\d{3}Z$/, 'Z');
+
+      const ctx = await buildSelfHealingContext({ routine, includeSimulatedDrill });
+      const durationMs = Math.max(1, Date.now() - startedMs);
+      const passCount = ctx.evalRes.checks.filter((c) => c.status === 'pass').length;
+      const warnCount = ctx.evalRes.checks.filter((c) => c.status === 'warn').length;
+      const failCount = ctx.evalRes.checks.filter((c) => c.status === 'fail').length;
+
+      const runRecord: DiagnosticRunRecord = {
+        id: `diag-${startedMs}`,
+        routine,
+        routineLabel: DIAGNOSTIC_ROUTINE_LABELS[routine],
+        startedAt,
+        durationMs,
+        passCount,
+        warnCount,
+        failCount,
+        incidentsDetected: ctx.evalRes.incidents.length,
+        simulatedDrill: includeSimulatedDrill,
+        summary: includeSimulatedDrill
+          ? `Fault drill completed (${ctx.evalRes.incidents.length} incident(s) detected for safe repair diff preview).`
+          : `${passCount} pass · ${warnCount} warn · ${failCount} fail (${ctx.evalRes.incidents.length} incident(s)).`,
+        checks: ctx.evalRes.checks,
+      };
+
+      const persisted = loadSelfHealingState();
+      persisted.runs = [runRecord, ...persisted.runs].slice(0, 25);
+      const runTelemetryPoint: HealthTelemetryPoint = buildTelemetryPointFromRun(runRecord, {
+        freeRamGb: ctx.secops.resourceIntelligence.freeRamGb,
+        criticalIncidents: ctx.evalRes.incidents.filter(
+          (i) => i.severity === 'critical' || i.severity === 'high',
+        ).length,
+        warnIncidents: ctx.evalRes.incidents.filter((i) => i.severity === 'warn').length,
+      });
+      persisted.telemetryHistory = [...(persisted.telemetryHistory ?? []), runTelemetryPoint].slice(-60);
+
+      // Auto-generate proposals for newly detected incidents if requested (default true on drill)
+      if (Boolean(req.body?.autoPropose) || includeSimulatedDrill) {
+        for (const inc of ctx.evalRes.incidents) {
+          const prop = generateRepairProposalForIncident(inc, {
+            runtimeState: ctx.runtimeState,
+            supplyChain: ctx.secops.supplyChain,
+            packageJson: ctx.pkgJson,
+            drillServerConfig: ctx.evalRes.drillServerConfig,
+          });
+          const idx = persisted.proposals.findIndex((p) => p.id === prop.id);
+          if (idx === -1) {
+            persisted.proposals.unshift(prop);
+          } else if (persisted.proposals[idx].status === 'dismissed') {
+            persisted.proposals[idx] = prop;
+          }
+        }
+      }
+
+      saveSelfHealingState(persisted);
+      recordSecurityEvent({
+        category: 'self_healing_diagnostic',
+        severity: failCount > 0 ? 'high' : warnCount > 0 ? 'warn' : 'info',
+        actor: 'operator',
+        target: routine,
+        summary: `${DIAGNOSTIC_ROUTINE_LABELS[routine]}: ${runRecord.summary}`,
+        metadata: {
+          passCount,
+          warnCount,
+          failCount,
+          incidentsDetected: ctx.evalRes.incidents.length,
+          simulatedDrill: includeSimulatedDrill,
+        },
+      });
+
+      res.json(assembleSelfHealingSnapshot(ctx, persisted));
+    } catch (err) {
+      res.status(500).json({ error: err instanceof Error ? err.message : String(err) });
+    }
+  });
+
+  app.post('/api/secops/self-healing/propose', async (req, res) => {
+    try {
+      const incidentId = typeof req.body?.incidentId === 'string' ? req.body.incidentId.trim() : '';
+      const includeSimulatedDrill = Boolean(req.body?.includeSimulatedDrill) || incidentId.startsWith('drill:');
+      const ctx = await buildSelfHealingContext({
+        routine: 'full_sweep',
+        includeSimulatedDrill,
+      });
+
+      const targetIncidents = incidentId
+        ? ctx.evalRes.incidents.filter((i) => i.id === incidentId)
+        : ctx.evalRes.incidents;
+
+      if (targetIncidents.length === 0) {
+        return res.status(404).json({ error: 'No matching active incident found to propose a repair for.' });
+      }
+
+      const persisted = loadSelfHealingState();
+      const created: RepairProposal[] = [];
+
+      for (const inc of targetIncidents) {
+        const prop = generateRepairProposalForIncident(inc, {
+          runtimeState: ctx.runtimeState,
+          supplyChain: ctx.secops.supplyChain,
+          packageJson: ctx.pkgJson,
+          drillServerConfig: ctx.evalRes.drillServerConfig,
+        });
+        const idx = persisted.proposals.findIndex((p) => p.id === prop.id);
+        if (idx === -1) {
+          persisted.proposals.unshift(prop);
+        } else {
+          persisted.proposals[idx] = {
+            ...prop,
+            status: persisted.proposals[idx].status === 'applied' ? 'applied' : 'proposed',
+          };
+        }
+        created.push(prop);
+      }
+
+      saveSelfHealingState(persisted);
+      res.json({
+        created,
+        snapshot: assembleSelfHealingSnapshot(ctx, persisted),
+      });
+    } catch (err) {
+      res.status(500).json({ error: err instanceof Error ? err.message : String(err) });
+    }
+  });
+
+  app.post('/api/secops/self-healing/proposals/:id/action', async (req, res) => {
+    try {
+      const proposalId = String(req.params.id || '').trim();
+      const action = String(req.body?.action || '').trim();
+      if (!['approve_stage', 'apply_safe', 'dismiss'].includes(action)) {
+        return res.status(400).json({ error: 'action must be approve_stage, apply_safe, or dismiss' });
+      }
+
+      const persisted = loadSelfHealingState();
+      const idx = persisted.proposals.findIndex((p) => p.id === proposalId);
+      if (idx === -1) {
+        return res.status(404).json({ error: `Repair proposal '${proposalId}' not found.` });
+      }
+
+      const prop = persisted.proposals[idx];
+      const nowIso = new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
+      let note = '';
+
+      if (action === 'dismiss') {
+        prop.status = 'dismissed';
+        prop.updatedAt = nowIso;
+        prop.statusNote = 'Dismissed by operator.';
+        note = `Dismissed repair proposal '${prop.title}'.`;
+      } else if (action === 'approve_stage') {
+        prop.status = 'approved_staged';
+        prop.updatedAt = nowIso;
+        prop.statusNote = `Approved and staged (digest ${prop.proposalDigest.slice(0, 12)}). Apply manually or via PR review.`;
+        note = `Operator approved and staged repair proposal '${prop.title}' (digest ${prop.proposalDigest.slice(0, 12)}).`;
+      } else if (action === 'apply_safe') {
+        if (!prop.safeDirectApply || prop.simulated) {
+          prop.status = 'approved_staged';
+          prop.updatedAt = nowIso;
+          prop.statusNote = prop.simulated
+            ? 'Fault drill proposal staged only (synthetic drills never modify live workspace files).'
+            : 'Requires PR/manual review; staged safely instead of mutating files directly.';
+          note = prop.statusNote;
+        } else {
+          // Bounded, guardrail-preserving direct repairs on runtime state only (with backup!)
+          const state = loadRuntimeState();
+          let changed = false;
+
+          if (prop.repairActionCode === 'mask_vault_env') {
+            const sanitized = sanitizeMcpConfigSecrets(state.mcpServers, state.mcpServersDisabled);
+            if (sanitized.scrubbedCount > 0) {
+              state.mcpServers = sanitized.active;
+              state.mcpServersDisabled = sanitized.disabled;
+              saveRuntimeState(state);
+              changed = true;
+              note = `Masked ${sanitized.scrubbedCount} non-vault env key(s) with vault:// placeholders.`;
+            }
+          } else if (prop.repairActionCode === 'disable_revoked_server' && state.mcpServers[prop.target]) {
+            state.mcpServersDisabled[prop.target] = state.mcpServers[prop.target];
+            delete state.mcpServers[prop.target];
+            saveRuntimeState(state);
+            changed = true;
+            note = `Moved revoked MCP server '${prop.target}' to mcpServersDisabled.`;
+          } else if (prop.repairActionCode === 'enforce_stdio_cap') {
+            const stdioEntries = Object.entries(state.mcpServers)
+              .filter(([, cfg]) => cfg.type === 'stdio')
+              .sort((a, b) => (b[1].ramEstimateMb ?? 120) - (a[1].ramEstimateMb ?? 120));
+            const excess = Math.max(0, stdioEntries.length - 5);
+            const moved: string[] = [];
+            for (let i = 0; i < excess; i += 1) {
+              const [srvName, srvCfg] = stdioEntries[i];
+              state.mcpServersDisabled[srvName] = srvCfg;
+              delete state.mcpServers[srvName];
+              moved.push(srvName);
+            }
+            if (moved.length > 0) {
+              saveRuntimeState(state);
+              changed = true;
+              note = `Hibernated ${moved.join(', ')} to enforce the 5-server stdio cap.`;
+            }
+          } else if (prop.repairActionCode === 'hibernate_heavy_mcp') {
+            const heavy = Object.entries(state.mcpServers)
+              .filter(([, cfg]) => cfg.type === 'stdio' && (cfg.ramEstimateMb ?? 0) >= 150)
+              .sort((a, b) => (b[1].ramEstimateMb ?? 0) - (a[1].ramEstimateMb ?? 0));
+            if (heavy.length > 0) {
+              const [srvName, srvCfg] = heavy[0];
+              state.mcpServersDisabled[srvName] = srvCfg;
+              delete state.mcpServers[srvName];
+              saveRuntimeState(state);
+              changed = true;
+              note = `Hibernated heavy stdio MCP server '${srvName}' to recover host RAM.`;
+            }
+          }
+
+          prop.status = changed ? 'applied' : 'approved_staged';
+          prop.updatedAt = nowIso;
+          prop.statusNote = note || 'No live mutation needed; marked staged.';
+        }
+      }
+
+      persisted.proposals[idx] = prop;
+      saveSelfHealingState(persisted);
+      recordSecurityEvent({
+        category: 'self_healing_repair',
+        severity: action === 'dismiss' ? 'info' : 'warn',
+        actor: 'operator',
+        target: prop.target,
+        summary: note || `Updated repair proposal ${prop.id} -> ${prop.status}`,
+        metadata: {
+          proposalId: prop.id,
+          action,
+          status: prop.status,
+          simulated: Boolean(prop.simulated),
+        },
+      });
+
+      const ctx = await buildSelfHealingContext({
+        routine: 'full_sweep',
+        includeSimulatedDrill: Boolean(prop.simulated),
+      });
+      const repairTelemetryPoint = buildTelemetryPointFromProposalAction(prop, {
+        freeRamGb: ctx.secops.resourceIntelligence.freeRamGb,
+        action: action as 'approve_stage' | 'apply_safe' | 'dismiss',
+        nowIso,
+      });
+      persisted.telemetryHistory = [...(persisted.telemetryHistory ?? []), repairTelemetryPoint].slice(-60);
+      saveSelfHealingState(persisted);
+      res.json({
+        proposal: prop,
+        snapshot: assembleSelfHealingSnapshot(ctx, persisted),
+      });
+    } catch (err) {
+      res.status(500).json({ error: err instanceof Error ? err.message : String(err) });
+    }
   });
 
   const isProd = process.env.NODE_ENV === 'production';

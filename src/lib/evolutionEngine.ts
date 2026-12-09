@@ -336,3 +336,207 @@ export function generateAutonomousUpgradeProposals(input: {
 
   return proposals;
 }
+
+// ── Sprout-OS 3.0 PR-Safe Evolution Loop (Observe -> Learn -> Stage A/B -> Propose Isolated PR) ──
+
+export interface RuntimeObservation {
+  capabilityId: string;
+  ok: boolean;
+  latencyMs: number;
+  ramMb?: number;
+  errorCode?: string;
+  recordedAt: string;
+}
+
+export interface RuntimeObservationStore {
+  schema_version: number;
+  updatedAt: string;
+  observations: RuntimeObservation[];
+}
+
+export interface DiagnosedWeakness {
+  capabilityId: string;
+  sampleCount: number;
+  failureRatePct: number;
+  avgLatencyMs: number;
+  peakRamMb: number;
+  severity: 'warn' | 'high';
+  reasons: string[];
+}
+
+export interface StagedAbReplacementPlan {
+  incumbentId: string;
+  challengerId: string;
+  stage: 'STAGED_FOR_AB_VERIFY';
+  retainIncumbentUntilVerified: true;
+  autoDeleteAllowed: false;
+  verificationSteps: string[];
+  rollbackTrigger: string;
+  ramDeltaMb: number;
+  scoreDelta: number;
+}
+
+export interface IsolatedPrPatchProposal {
+  id: string;
+  branchName: string;
+  title: string;
+  rationale: string;
+  targetFiles: string[];
+  requiredChecks: string[];
+  requiresHumanApproval: true;
+  directMainPushAllowed: false;
+  modifiesSecurityGates: boolean;
+  rollbackPlan: string;
+  createdAt: string;
+}
+
+export function buildEmptyObservationStore(nowIso?: string): RuntimeObservationStore {
+  return {
+    schema_version: 1,
+    updatedAt: nowIso ?? new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'),
+    observations: [],
+  };
+}
+
+/**
+ * Stage 01 (Observe): Record bounded runtime latency, RAM, and failure telemetry per capability.
+ */
+export function recordRuntimeObservation(
+  store: RuntimeObservationStore,
+  obs: Omit<RuntimeObservation, 'recordedAt'> & { recordedAt?: string },
+  maxEntries = 200,
+): RuntimeObservationStore {
+  const ts = obs.recordedAt ?? new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
+  const next: RuntimeObservation = {
+    capabilityId: String(obs.capabilityId || 'unknown').trim(),
+    ok: Boolean(obs.ok),
+    latencyMs: Math.max(0, Math.round(Number(obs.latencyMs) || 0)),
+    ...(typeof obs.ramMb === 'number' && Number.isFinite(obs.ramMb) ? { ramMb: Number(obs.ramMb.toFixed(1)) } : {}),
+    ...(obs.errorCode ? { errorCode: String(obs.errorCode).slice(0, 80) } : {}),
+    recordedAt: ts,
+  };
+  return {
+    schema_version: 1,
+    updatedAt: ts,
+    observations: [...store.observations, next].slice(-Math.max(10, maxEntries)),
+  };
+}
+
+/**
+ * Stage 02 (Learn): Diagnose repeated failure rates, high latency, or RAM regressions from real observations.
+ */
+export function diagnoseWeaknessesFromObservations(
+  store: RuntimeObservationStore,
+  thresholds: { maxFailureRatePct?: number; maxAvgLatencyMs?: number; maxPeakRamMb?: number } = {},
+): DiagnosedWeakness[] {
+  const maxFailure = thresholds.maxFailureRatePct ?? 25;
+  const maxLatency = thresholds.maxAvgLatencyMs ?? 2000;
+  const maxRam = thresholds.maxPeakRamMb ?? 350;
+
+  const grouped = new Map<string, RuntimeObservation[]>();
+  for (const row of store.observations) {
+    const list = grouped.get(row.capabilityId) ?? [];
+    list.push(row);
+    grouped.set(row.capabilityId, list);
+  }
+
+  const findings: DiagnosedWeakness[] = [];
+  for (const [capabilityId, rows] of grouped.entries()) {
+    if (rows.length < 2) continue;
+    const failures = rows.filter((r) => !r.ok).length;
+    const failureRatePct = Math.round((failures / rows.length) * 100);
+    const avgLatencyMs = Math.round(rows.reduce((s, r) => s + r.latencyMs, 0) / rows.length);
+    const peakRamMb = Math.max(0, ...rows.map((r) => r.ramMb ?? 0));
+    const reasons: string[] = [];
+
+    if (failureRatePct >= maxFailure) {
+      reasons.push(`Failure rate ${failureRatePct}% (${failures}/${rows.length}) exceeds ${maxFailure}% threshold.`);
+    }
+    if (avgLatencyMs > maxLatency) {
+      reasons.push(`Average latency ${avgLatencyMs}ms exceeds ${maxLatency}ms budget.`);
+    }
+    if (peakRamMb > maxRam) {
+      reasons.push(`Peak measured RAM ${peakRamMb} MB exceeds ${maxRam} MB per-capability budget.`);
+    }
+    if (reasons.length > 0) {
+      findings.push({
+        capabilityId,
+        sampleCount: rows.length,
+        failureRatePct,
+        avgLatencyMs,
+        peakRamMb,
+        severity: failureRatePct >= 50 || peakRamMb > maxRam * 1.4 ? 'high' : 'warn',
+        reasons,
+      });
+    }
+  }
+  return findings.sort((a, b) => b.failureRatePct - a.failureRatePct || b.peakRamMb - a.peakRamMb);
+}
+
+/**
+ * Stages 03–05 (Recommendation-First Staged A/B Replacement):
+ * Stages challenger alongside incumbent, requires health/smoke verification, and never auto-deletes working tools.
+ */
+export function buildStagedAbReplacementPlan(shift: TechnologyEvolutionShift): StagedAbReplacementPlan {
+  return {
+    incumbentId: shift.incumbentId,
+    challengerId: shift.challengerId,
+    stage: 'STAGED_FOR_AB_VERIFY',
+    retainIncumbentUntilVerified: true,
+    autoDeleteAllowed: false,
+    verificationSteps: [
+      `Stage ${shift.challengerName} in isolated disabled profile without removing ${shift.incumbentName}.`,
+      `Verify license (${shift.challengerLicense}), upstream commit SHA pin, and static quarantine scan.`,
+      `Run health check and compare real RAM/latency against ${shift.incumbentName} (${shift.incumbentRamMb} MB).`,
+      `Request explicit human approval before flipping active traffic; keep ${shift.incumbentName} in disabled rollback slot.`,
+    ],
+    rollbackTrigger: `Auto-revert to ${shift.incumbentName} if challenger fails health probe or exceeds RAM/latency budget.`,
+    ramDeltaMb: shift.ramDeltaMb,
+    scoreDelta: shift.scoreDelta,
+  };
+}
+
+const PROTECTED_SECURITY_FILE_RE = /(?:runtimePolicyEngine|securityOpsEngine|securityScanner|safeIntake|authz|sprout-autopilot\.yml|ci\.yml)/i;
+
+/**
+ * Stages 04–06 (PR-Safe Isolated Code Proposal):
+ * Generates a branch-isolated PR proposal gated by lint + tests + build + human review.
+ * Never permits direct push to main and flags any proposal touching security gate files.
+ */
+export function createIsolatedPatchProposal(input: {
+  slug: string;
+  title: string;
+  rationale: string;
+  targetFiles: string[];
+  nowIso?: string;
+}): IsolatedPrPatchProposal {
+  const safeSlug = String(input.slug || 'upgrade')
+    .toLowerCase()
+    .replace(/[^a-z0-9-]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 40) || 'upgrade';
+  const ts = input.nowIso ?? new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
+  const stamp = ts.replace(/[^0-9]/g, '').slice(0, 12);
+  const files = [...new Set(input.targetFiles.map((f) => String(f).trim()).filter(Boolean))];
+  const modifiesSecurityGates = files.some((f) => PROTECTED_SECURITY_FILE_RE.test(f));
+
+  return {
+    id: `evo-pr-${safeSlug}-${stamp}`,
+    branchName: `evolution/${safeSlug}-${stamp}`,
+    title: input.title,
+    rationale: input.rationale,
+    targetFiles: files,
+    requiredChecks: [
+      'npm run lint',
+      'npm test',
+      'npm run build',
+      ...(modifiesSecurityGates ? ['explicit_security_maintainer_review'] : []),
+    ],
+    requiresHumanApproval: true,
+    directMainPushAllowed: false,
+    modifiesSecurityGates,
+    rollbackPlan: `Revert isolated PR branch evolution/${safeSlug}-${stamp} or restore pre-upgrade receipt snapshot.`,
+    createdAt: ts,
+  };
+}
+

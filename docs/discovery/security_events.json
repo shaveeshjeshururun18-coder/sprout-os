@@ -1,7 +1,95 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-08T13:52:55Z",
+  "updated_at": "2026-12-09T11:50:20Z",
   "events": [
+    {
+      "id": "sec-09dfb1fd13",
+      "timestamp": "2026-12-09T11:50:20Z",
+      "category": "self_healing_diagnostic",
+      "severity": "warn",
+      "actor": "operator",
+      "target": "full_sweep",
+      "summary": "Full Self-Healing Sweep: Fault drill completed (2 incident(s) detected for safe repair diff preview).",
+      "metadata": {
+        "passCount": 8,
+        "warnCount": 1,
+        "failCount": 0,
+        "incidentsDetected": 2,
+        "simulatedDrill": true
+      }
+    },
+    {
+      "id": "sec-e98d816235",
+      "timestamp": "2026-12-08T16:53:57Z",
+      "category": "self_healing_repair",
+      "severity": "warn",
+      "actor": "operator",
+      "target": "package.json",
+      "summary": "Operator approved and staged repair proposal 'Pin 17 floating dependency range(s) to exact installed versions' (digest 280ea3dd9567).",
+      "metadata": {
+        "proposalId": "heal-280ea3dd9567",
+        "action": "approve_stage",
+        "status": "approved_staged",
+        "simulated": false
+      }
+    },
+    {
+      "id": "sec-1d8861130c",
+      "timestamp": "2026-12-08T16:53:57Z",
+      "category": "self_healing_diagnostic",
+      "severity": "warn",
+      "actor": "operator",
+      "target": "full_sweep",
+      "summary": "Full Self-Healing Sweep: Fault drill completed (3 incident(s) detected for safe repair diff preview).",
+      "metadata": {
+        "passCount": 7,
+        "warnCount": 2,
+        "failCount": 0,
+        "incidentsDetected": 3,
+        "simulatedDrill": true
+      }
+    },
+    {
+      "id": "sec-808b8284df",
+      "timestamp": "2026-12-08T16:53:56Z",
+      "category": "self_healing_diagnostic",
+      "severity": "warn",
+      "actor": "operator",
+      "target": "full_sweep",
+      "summary": "Full Self-Healing Sweep: 7 pass · 1 warn · 0 fail (1 incident(s)).",
+      "metadata": {
+        "passCount": 7,
+        "warnCount": 1,
+        "failCount": 0,
+        "incidentsDetected": 1,
+        "simulatedDrill": false
+      }
+    },
+    {
+      "id": "sec-6e356a3b9d",
+      "timestamp": "2026-12-08T15:00:19Z",
+      "category": "secret_leak_blocked",
+      "severity": "critical",
+      "actor": "mcp-rpc",
+      "target": "tool:skills_find_relevant",
+      "summary": "Blocked raw secret leak in tool arguments (github_pat).",
+      "metadata": {
+        "findingsCount": 1
+      }
+    },
+    {
+      "id": "sec-1dbd401b48",
+      "timestamp": "2026-12-08T15:00:19Z",
+      "category": "hitl_required",
+      "severity": "warn",
+      "actor": "mcp-stateless",
+      "target": "tool:rogue_unknown_tool",
+      "summary": "Paused 'rogue_unknown_tool' (UNKNOWN, undeclared) for exact-call human approval hitl-ac2685cf0f.",
+      "metadata": {
+        "approvalId": "hitl-ac2685cf0f",
+        "declared": false
+      }
+    },
     {
       "id": "sec-33f1dc8877",
       "timestamp": "2026-12-08T13:52:55Z",

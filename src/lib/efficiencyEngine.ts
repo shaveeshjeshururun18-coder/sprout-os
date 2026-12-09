@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process';
+import { encode as encodeBpeO200k } from 'gpt-tokenizer';
 import {
   invokePythonFailoverPolicy,
   type BackendName,
@@ -11,7 +12,7 @@ import type {
   WorkspaceRuntimeState,
 } from './types.ts';
 
-export type MeasurementSource = 'measured' | 'estimated';
+export type MeasurementSource = 'measured' | 'heuristic_estimated' | 'estimated' | 'incomplete';
 
 export interface CacheStats {
   entries: number;
@@ -33,26 +34,51 @@ interface CacheEntry<T> {
   ttlSource: 'server_spec' | 'default_fallback';
   estimatedCostMs: number;
   measuredTokens: number;
+  estimatedTokens: number;
 }
 
-/**
- * Counts real BPE-aligned tokens from actual JSON tool schemas or SKILL.md files.
- * Uses word/identifier/punctuation chunking (splitting long identifiers > 6 chars into subwords).
- */
-export function countSchemaTokens(text: string): number {
-  const src = String(text || '');
-  if (!src.trim()) return 0;
+export type TokenCountingMethod = 'bpe_o200k_base' | 'bpe_heuristic';
+
+function countHeuristicTokens(src: string): number {
   const pieces = src.match(/[A-Za-z0-9_]+|[^\sA-Za-z0-9_]/g);
   if (!pieces) return 0;
   let total = 0;
   for (const token of pieces) {
-    if (token.length <= 6) {
-      total += 1;
-    } else {
-      total += Math.ceil(token.length / 4);
-    }
+    total += token.length <= 6 ? 1 : Math.ceil(token.length / 4);
   }
   return total;
+}
+
+/**
+ * Counts real model-aware BPE tokens (`o200k_base` via `gpt-tokenizer`) from live JSON tool schemas
+ * or on-disk SKILL.md files. Falls back honestly to heuristic counting only if encoding throws.
+ */
+export function countTokensWithMethod(text: string): {
+  tokens: number;
+  method: TokenCountingMethod;
+  source: 'measured' | 'heuristic_estimated';
+} {
+  const src = String(text || '');
+  if (!src.trim()) {
+    return { tokens: 0, method: 'bpe_o200k_base', source: 'measured' };
+  }
+  try {
+    return {
+      tokens: encodeBpeO200k(src).length,
+      method: 'bpe_o200k_base',
+      source: 'measured',
+    };
+  } catch {
+    return {
+      tokens: countHeuristicTokens(src),
+      method: 'bpe_heuristic',
+      source: 'heuristic_estimated',
+    };
+  }
+}
+
+export function countSchemaTokens(text: string): number {
+  return countTokensWithMethod(text).tokens;
 }
 
 /**
@@ -155,6 +181,7 @@ export class AdaptiveResponseCache<T = unknown> {
   private misses = 0;
   private estimatedMsSaved = 0;
   private measuredTokensSaved = 0;
+  private estimatedTokensSaved = 0;
   private lastTtlMs: number | null = null;
   private lastTtlSource: 'server_spec' | 'default_fallback' | null = null;
 
@@ -187,6 +214,7 @@ export class AdaptiveResponseCache<T = unknown> {
     this.hits += 1;
     this.estimatedMsSaved += hit.estimatedCostMs;
     this.measuredTokensSaved += hit.measuredTokens;
+    this.estimatedTokensSaved += hit.estimatedTokens;
     return {
       value: hit.value,
       ttlMs: hit.ttlMs,
@@ -226,10 +254,16 @@ export class AdaptiveResponseCache<T = unknown> {
     this.lastTtlMs = effectiveTtl;
     this.lastTtlSource = ttlSource;
 
-    const measuredTokens = Math.max(
-      0,
-      Math.round(meta.measuredTokens ?? meta.estimatedTokens ?? 0),
-    );
+    // Strictly separate real model-measured tokens from heuristic estimates (never alias)
+    const measuredTokens =
+      typeof meta.measuredTokens === 'number' && Number.isFinite(meta.measuredTokens)
+        ? Math.max(0, Math.round(meta.measuredTokens))
+        : 0;
+    const estimatedTokens =
+      typeof meta.estimatedTokens === 'number' && Number.isFinite(meta.estimatedTokens)
+        ? Math.max(0, Math.round(meta.estimatedTokens))
+        : 0;
+
     this.store.set(key, {
       value,
       expiresAt: nowMs + effectiveTtl,
@@ -237,6 +271,7 @@ export class AdaptiveResponseCache<T = unknown> {
       ttlSource,
       estimatedCostMs: Math.max(1, Math.round(meta.estimatedCostMs ?? 14)),
       measuredTokens,
+      estimatedTokens,
     });
   }
 
@@ -269,7 +304,7 @@ export class AdaptiveResponseCache<T = unknown> {
       hitRatePct: total === 0 ? 0 : Math.round((this.hits / total) * 100),
       estimatedMsSaved: this.estimatedMsSaved,
       measuredTokensSaved: this.measuredTokensSaved,
-      estimatedTokensSaved: this.measuredTokensSaved,
+      estimatedTokensSaved: this.estimatedTokensSaved,
       lastTtlMs: this.lastTtlMs,
       lastTtlSource: this.lastTtlSource,
     };
@@ -348,13 +383,71 @@ export interface RunningProcessSample {
   command: string;
 }
 
+export interface RunningProcessSampleResult {
+  status: 'measured' | 'incomplete';
+  platform: NodeJS.Platform;
+  processes: RunningProcessSample[];
+  reason?: string;
+}
+
 /**
- * Samples live OS process RSS in MB using `ps` on POSIX hosts (safe execFileSync, no shell).
- * Returns empty array cleanly if OS sampling is unavailable.
+ * Parses JSON output from Windows `Get-CimInstance Win32_Process` into RunningProcessSample rows.
  */
-export function sampleRunningOsProcesses(): RunningProcessSample[] {
+export function parseWindowsCimProcesses(rawJson: string): RunningProcessSample[] {
+  const trimmed = String(rawJson || '').trim();
+  if (!trimmed) return [];
+  const parsed = JSON.parse(trimmed) as unknown;
+  const list = Array.isArray(parsed) ? parsed : [parsed];
+  const rows: RunningProcessSample[] = [];
+  for (const item of list) {
+    if (!item || typeof item !== 'object') continue;
+    const rec = item as Record<string, unknown>;
+    const pid = Number(rec.ProcessId);
+    const wsBytes = Number(rec.WorkingSetSize);
+    const command = String(rec.CommandLine || rec.Name || '').trim();
+    if (Number.isFinite(pid) && Number.isFinite(wsBytes) && command) {
+      rows.push({
+        pid,
+        rssMb: Number((wsBytes / (1024 * 1024)).toFixed(1)),
+        command,
+      });
+    }
+  }
+  return rows;
+}
+
+/**
+ * Samples live OS process RSS/WorkingSet in MB using `Get-CimInstance Win32_Process` on Windows
+ * or `ps` on POSIX hosts (safe execFileSync, no shell). Reports `status: 'incomplete'` on failure
+ * instead of silently treating missing measurements as zero.
+ */
+export function sampleRunningOsProcessesWithStatus(): RunningProcessSampleResult {
   if (process.platform === 'win32') {
-    return [];
+    try {
+      const out = execFileSync(
+        'powershell.exe',
+        [
+          '-NoProfile',
+          '-Command',
+          'Get-CimInstance Win32_Process | Select-Object ProcessId,WorkingSetSize,Name,CommandLine | ConvertTo-Json -Compress',
+        ],
+        { encoding: 'utf8', timeout: 3000, maxBuffer: 4 * 1024 * 1024 },
+      );
+      const rows = parseWindowsCimProcesses(out);
+      return {
+        status: rows.length > 0 ? 'measured' : 'incomplete',
+        platform: process.platform,
+        processes: rows,
+        ...(rows.length === 0 ? { reason: 'Windows CIM returned no process rows.' } : {}),
+      };
+    } catch (err) {
+      return {
+        status: 'incomplete',
+        platform: process.platform,
+        processes: [],
+        reason: err instanceof Error ? err.message : 'Windows CIM process query unavailable.',
+      };
+    }
   }
   try {
     const out = execFileSync('ps', ['-eo', 'pid=,rss=,args='], {
@@ -376,10 +469,24 @@ export function sampleRunningOsProcesses(): RunningProcessSample[] {
         });
       }
     }
-    return rows;
-  } catch {
-    return [];
+    return {
+      status: rows.length > 0 ? 'measured' : 'incomplete',
+      platform: process.platform,
+      processes: rows,
+      ...(rows.length === 0 ? { reason: 'POSIX ps returned no rows.' } : {}),
+    };
+  } catch (err) {
+    return {
+      status: 'incomplete',
+      platform: process.platform,
+      processes: [],
+      reason: err instanceof Error ? err.message : 'OS process sampling unavailable.',
+    };
   }
+}
+
+export function sampleRunningOsProcesses(): RunningProcessSample[] {
+  return sampleRunningOsProcessesWithStatus().processes;
 }
 
 export interface ServerMeasurementRow {
@@ -395,6 +502,8 @@ export interface ServerMeasurementRow {
 export interface RealMeasurementSummary {
   hostProcessRssMb: number;
   hostProcessRssSource: 'measured';
+  processTelemetryStatus: 'measured' | 'incomplete';
+  tokenCountingMethod: TokenCountingMethod;
   activeMcpRamMb: number;
   activeMcpRamSource: MeasurementSource | 'mixed';
   measuredStdioProcessesCount: number;
@@ -415,11 +524,14 @@ export function measureServersAndSchemas(params: {
   skillsOnDisk?: Array<{ slug: string; content: string }>;
   liveToolsListJson?: string;
   runningProcesses?: RunningProcessSample[];
+  processTelemetryStatus?: 'measured' | 'incomplete';
   hostRssBytes?: number;
 }): RealMeasurementSummary {
   const hostRssBytes = params.hostRssBytes ?? process.memoryUsage().rss;
   const hostProcessRssMb = Number((hostRssBytes / (1024 * 1024)).toFixed(1));
   const procs = params.runningProcesses ?? [];
+  const processTelemetryStatus: 'measured' | 'incomplete' =
+    params.processTelemetryStatus ?? (procs.length > 0 ? 'measured' : 'incomplete');
 
   const serverRows: ServerMeasurementRow[] = [];
   let measuredStdioProcessesCount = 0;
@@ -476,13 +588,15 @@ export function measureServersAndSchemas(params: {
     }
   }
 
-  // Real measured schema tokens from Chikkom Mission Control live tools/list JSON
-  const liveMcpSchemaTokens = params.liveToolsListJson
-    ? countSchemaTokens(params.liveToolsListJson)
-    : 0;
-  const liveMcpSchemaTokensSource: MeasurementSource = params.liveToolsListJson
-    ? 'measured'
+  // Real model-aware o200k_base BPE token count from live Chikkom Mission Control tools/list JSON
+  const liveSchemaCount = params.liveToolsListJson
+    ? countTokensWithMethod(params.liveToolsListJson)
+    : null;
+  const liveMcpSchemaTokens = liveSchemaCount ? liveSchemaCount.tokens : 0;
+  const liveMcpSchemaTokensSource: MeasurementSource = liveSchemaCount
+    ? liveSchemaCount.source
     : 'estimated';
+  let observedTokenMethod: TokenCountingMethod = liveSchemaCount?.method ?? 'bpe_o200k_base';
 
   if (params.liveToolsListJson) {
     serverRows.unshift({
@@ -492,11 +606,11 @@ export function measureServersAndSchemas(params: {
       ramSource: 'measured',
       pid: process.pid,
       schemaTokens: liveMcpSchemaTokens,
-      schemaTokenSource: 'measured',
+      schemaTokenSource: liveMcpSchemaTokensSource,
     });
   }
 
-  // Real measured skill tokens from on-disk SKILL.md files (frontmatter loaded vs deferred body)
+  // Real model-aware o200k_base BPE skill token count from on-disk SKILL.md files (frontmatter vs deferred body)
   let skillFrontmatterTokens = 0;
   let skillDeferredBodyTokens = 0;
   let skillTokensSource: MeasurementSource = 'estimated';
@@ -506,13 +620,23 @@ export function measureServersAndSchemas(params: {
     for (const sk of params.skillsOnDisk) {
       const fmMatch = sk.content.match(/^\s*---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
       if (fmMatch) {
-        skillFrontmatterTokens += countSchemaTokens(fmMatch[1]);
-        skillDeferredBodyTokens += countSchemaTokens(fmMatch[2]);
+        const fmRes = countTokensWithMethod(fmMatch[1]);
+        const bodyRes = countTokensWithMethod(fmMatch[2]);
+        skillFrontmatterTokens += fmRes.tokens;
+        skillDeferredBodyTokens += bodyRes.tokens;
+        if (fmRes.source !== 'measured' || bodyRes.source !== 'measured') {
+          skillTokensSource = 'heuristic_estimated';
+          observedTokenMethod = 'bpe_heuristic';
+        }
       } else {
-        const total = countSchemaTokens(sk.content);
-        const front = Math.min(60, total);
+        const allRes = countTokensWithMethod(sk.content);
+        const front = Math.min(60, allRes.tokens);
         skillFrontmatterTokens += front;
-        skillDeferredBodyTokens += Math.max(0, total - front);
+        skillDeferredBodyTokens += Math.max(0, allRes.tokens - front);
+        if (allRes.source !== 'measured') {
+          skillTokensSource = 'heuristic_estimated';
+          observedTokenMethod = 'bpe_heuristic';
+        }
       }
     }
   }
@@ -534,11 +658,15 @@ export function measureServersAndSchemas(params: {
       ? 'mixed'
       : hasMeasuredActive
         ? 'measured'
-        : 'estimated';
+        : processTelemetryStatus === 'incomplete'
+          ? 'incomplete'
+          : 'estimated';
 
   return {
     hostProcessRssMb,
     hostProcessRssSource: 'measured',
+    processTelemetryStatus,
+    tokenCountingMethod: observedTokenMethod,
     activeMcpRamMb,
     activeMcpRamSource,
     measuredStdioProcessesCount,

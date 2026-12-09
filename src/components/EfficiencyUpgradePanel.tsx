@@ -60,16 +60,23 @@ const WINDOWS_DOCTOR_COMMANDS: Array<{
   },
 ];
 
-function SourceLabel({ source }: { source: 'measured' | 'estimated' | 'mixed' }) {
+function SourceLabel({
+  source,
+}: {
+  source: 'measured' | 'heuristic_estimated' | 'estimated' | 'incomplete' | 'mixed';
+}) {
   const cls =
     source === 'measured'
       ? 'text-emerald-700 bg-emerald-50 border-emerald-200'
       : source === 'mixed'
         ? 'text-teal-700 bg-teal-50 border-teal-200'
-        : 'text-amber-700 bg-amber-50 border-amber-200';
+        : source === 'incomplete'
+          ? 'text-rose-700 bg-rose-50 border-rose-200'
+          : 'text-amber-700 bg-amber-50 border-amber-200';
+  const label = source === 'heuristic_estimated' ? 'heuristic est.' : source;
   return (
     <span className={`inline-block px-1.5 py-0.5 text-[10px] font-mono font-medium rounded border ${cls}`}>
-      {source}
+      {label}
     </span>
   );
 }

@@ -94,6 +94,7 @@ export interface SecOpsOverviewResponse {
     pendingApprovalsCount: number;
   };
   architectureDoctor: ArchitectureDoctorReport;
+  healthTelemetryHistory: HealthTelemetryPointResponse[];
 }
 import type {
   RejectionReasonTag,
@@ -1221,4 +1222,343 @@ export const api = {
         body: JSON.stringify({ payload, location }),
       },
     ),
+
+  getAuditBundle: () =>
+    requestJson<Record<string, unknown>>('/api/secops/audit-bundle'),
+
+  runEcosystemIntel: (opts: { repo?: string; packageName?: string; ecosystem?: 'npm' | 'pypi' } = {}) =>
+    requestJson<{
+      fetchedAt: string;
+      source: string;
+      zeroApiKey: boolean;
+      scorecards: Array<{
+        repo: string;
+        source: string;
+        available: boolean;
+        overallScore: number | null;
+        date: string | null;
+        checks: Array<{ name: string; score: number; reason: string }>;
+        riskVerdict: 'strong' | 'moderate' | 'weak' | 'unavailable';
+        error?: string;
+      }>;
+      packages: Array<{
+        ecosystem: 'npm' | 'pypi';
+        packageName: string;
+        version: string | null;
+        source: string;
+        available: boolean;
+        licenses: string[];
+        advisoryIds: string[];
+        slsaProvenanceCount: number;
+        publishedAt: string | null;
+        typosquatFindings: Array<{ code: string; severity: string; reason: string; impersonatedTarget?: string }>;
+        error?: string;
+      }>;
+    }>('/api/secops/ecosystem-intel', {
+      method: 'POST',
+      body: JSON.stringify(opts),
+    }),
+
+  queryOfficialMcpRegistry: (search = '', limit = 12) =>
+    requestJson<{
+      source: string;
+      fetchedAt: string;
+      query: string;
+      count: number;
+      nextCursor: string | null;
+      servers: Array<{
+        name: string;
+        title: string;
+        description: string;
+        version: string;
+        repositoryUrl: string | null;
+        packages: Array<{ registryType: string; identifier: string; version: string; transportType: string }>;
+        remotes: Array<{ type: string; url: string }>;
+        estimatedRamMb: number;
+        hardwareFit: 'zero_ram_remote' | 'fit_local_stdio' | 'stage_heavy_oci';
+        typosquatFindings: Array<{ code: string; severity: string; reason: string }>;
+        updatedAt: string | null;
+      }>;
+      error?: string;
+    }>(`/api/discovery/mcp-registry?search=${encodeURIComponent(search)}&limit=${encodeURIComponent(String(limit))}`),
+
+  getEvolutionLifecycle: () =>
+    requestJson<{
+      updatedAt: string;
+      observations: {
+        schema_version: number;
+        updatedAt: string;
+        observations: Array<{
+          capabilityId: string;
+          ok: boolean;
+          latencyMs: number;
+          ramMb?: number;
+          errorCode?: string;
+          recordedAt: string;
+        }>;
+      };
+      weaknesses: Array<{
+        capabilityId: string;
+        sampleCount: number;
+        failureRatePct: number;
+        avgLatencyMs: number;
+        peakRamMb: number;
+        severity: 'warn' | 'high';
+        reasons: string[];
+      }>;
+      abPlans: Array<{
+        incumbentId: string;
+        challengerId: string;
+        stage: string;
+        retainIncumbentUntilVerified: true;
+        autoDeleteAllowed: false;
+        verificationSteps: string[];
+        rollbackTrigger: string;
+        ramDeltaMb: number;
+        scoreDelta: number;
+      }>;
+      policy: {
+        retainIncumbentUntilVerified: boolean;
+        autoDeleteAllowed: boolean;
+        directMainPushAllowed: boolean;
+        requiresHumanApproval: boolean;
+      };
+    }>('/api/evolution/lifecycle'),
+
+  recordEvolutionObservation: (obs: {
+    capabilityId: string;
+    ok: boolean;
+    latencyMs: number;
+    ramMb?: number;
+    errorCode?: string;
+  }) =>
+    requestJson<{
+      updatedAt: string;
+      observations: {
+        schema_version: number;
+        updatedAt: string;
+        observations: Array<{
+          capabilityId: string;
+          ok: boolean;
+          latencyMs: number;
+          ramMb?: number;
+          errorCode?: string;
+          recordedAt: string;
+        }>;
+      };
+      weaknesses: Array<{
+        capabilityId: string;
+        sampleCount: number;
+        failureRatePct: number;
+        avgLatencyMs: number;
+        peakRamMb: number;
+        severity: 'warn' | 'high';
+        reasons: string[];
+      }>;
+      abPlans: Array<{
+        incumbentId: string;
+        challengerId: string;
+        stage: string;
+        retainIncumbentUntilVerified: true;
+        autoDeleteAllowed: false;
+        verificationSteps: string[];
+        rollbackTrigger: string;
+        ramDeltaMb: number;
+        scoreDelta: number;
+      }>;
+      policy: {
+        retainIncumbentUntilVerified: boolean;
+        autoDeleteAllowed: boolean;
+        directMainPushAllowed: boolean;
+        requiresHumanApproval: boolean;
+      };
+    }>('/api/evolution/observe', {
+      method: 'POST',
+      body: JSON.stringify(obs),
+    }),
+
+  createEvolutionPrProposal: (input: {
+    slug: string;
+    title: string;
+    rationale: string;
+    targetFiles: string[];
+  }) =>
+    requestJson<{
+      proposal: {
+        id: string;
+        branchName: string;
+        title: string;
+        rationale: string;
+        targetFiles: string[];
+        requiredChecks: string[];
+        requiresHumanApproval: true;
+        directMainPushAllowed: false;
+        modifiesSecurityGates: boolean;
+        rollbackPlan: string;
+        createdAt: string;
+      };
+    }>('/api/evolution/pr-proposal', {
+      method: 'POST',
+      body: JSON.stringify(input),
+    }),
+
+  getSelfHealingStatus: () =>
+    requestJson<SelfHealingSnapshotResponse>('/api/secops/self-healing'),
+
+  runSelfHealingDiagnostic: (opts: {
+    routine?: DiagnosticRoutineId;
+    includeSimulatedDrill?: boolean;
+    autoPropose?: boolean;
+  } = {}) =>
+    requestJson<SelfHealingSnapshotResponse>('/api/secops/self-healing/diagnose', {
+      method: 'POST',
+      body: JSON.stringify(opts),
+    }),
+
+  proposeSelfHealingRepair: (opts: {
+    incidentId?: string;
+    includeSimulatedDrill?: boolean;
+  } = {}) =>
+    requestJson<{
+      created: RepairProposalItem[];
+      snapshot: SelfHealingSnapshotResponse;
+    }>('/api/secops/self-healing/propose', {
+      method: 'POST',
+      body: JSON.stringify(opts),
+    }),
+
+  actOnRepairProposal: (
+    proposalId: string,
+    action: 'approve_stage' | 'apply_safe' | 'dismiss',
+  ) =>
+    requestJson<{
+      proposal: RepairProposalItem;
+      snapshot: SelfHealingSnapshotResponse;
+    }>(`/api/secops/self-healing/proposals/${encodeURIComponent(proposalId)}/action`, {
+      method: 'POST',
+      body: JSON.stringify({ action }),
+    }),
 };
+
+export type DiagnosticRoutineId =
+  | 'full_sweep'
+  | 'mcp_config_probe'
+  | 'skill_lockfile_probe'
+  | 'runtime_health_probe'
+  | 'failover_router_probe';
+
+export interface SelfHealingIncidentItem {
+  id: string;
+  category: string;
+  severity: 'critical' | 'high' | 'warn';
+  target: string;
+  targetType: 'mcp_server' | 'skill' | 'package' | 'host_runtime' | 'router';
+  title: string;
+  detail: string;
+  evidenceSource: 'measured' | 'estimated';
+  simulated?: boolean;
+  detectedAt: string;
+  autoRepairSupported: boolean;
+  safeDirectApply: boolean;
+  repairActionCode: string;
+}
+
+export interface RepairProposalItem {
+  id: string;
+  incidentId: string;
+  proposalDigest: string;
+  title: string;
+  severity: 'critical' | 'high' | 'warn';
+  targetFile: string;
+  target: string;
+  repairActionCode: string;
+  summary: string;
+  rationale: string;
+  beforeSnippet: string;
+  afterSnippet: string;
+  riskTier: 'low_safe_config' | 'guarded_state_change' | 'manual_review_only';
+  safeDirectApply: boolean;
+  requiresHumanApproval: true;
+  preservesGuardrails: {
+    stdioCapPreserved: boolean;
+    vaultPlaceholdersPreserved: boolean;
+    zeroPaidKeysPreserved: boolean;
+    backupBeforeApply: boolean;
+  };
+  validationSteps: string[];
+  rollbackPlan: string;
+  simulated?: boolean;
+  status: 'proposed' | 'approved_staged' | 'applied' | 'dismissed';
+  createdAt: string;
+  updatedAt: string;
+  statusNote?: string;
+}
+
+export interface DiagnosticCheckItemResponse {
+  id: string;
+  routine: DiagnosticRoutineId;
+  name: string;
+  status: 'pass' | 'warn' | 'fail';
+  detail: string;
+  evidenceSource: 'measured' | 'estimated';
+  durationMs: number;
+}
+
+export interface DiagnosticRunRecordResponse {
+  id: string;
+  routine: DiagnosticRoutineId;
+  routineLabel: string;
+  startedAt: string;
+  durationMs: number;
+  passCount: number;
+  warnCount: number;
+  failCount: number;
+  incidentsDetected: number;
+  simulatedDrill: boolean;
+  summary: string;
+  checks: DiagnosticCheckItemResponse[];
+}
+
+export interface HealthTelemetryPointResponse {
+  id: string;
+  timestamp: string;
+  label: string;
+  healthFailures: number;
+  criticalFailures: number;
+  warnFailures: number;
+  recoveryLatencyMs: number;
+  recoveredCount: number;
+  freeRamGb: number;
+  simulatedDrill: boolean;
+  source: 'measured' | 'baseline_replay';
+  eventSummary: string;
+}
+
+export interface SelfHealingSnapshotResponse {
+  generatedAt: string;
+  overallStatus: 'nominal' | 'degraded' | 'critical';
+  monitoredSurfaces: {
+    activeMcpServers: number;
+    disabledMcpServers: number;
+    activeStdioCount: number;
+    stdioCapMax: number;
+    graftedSkills: number;
+    declaredTools: number;
+    freeRamGb: number;
+    hostRssMb: number;
+    measurementSource: 'measured';
+  };
+  incidents: SelfHealingIncidentItem[];
+  proposals: RepairProposalItem[];
+  recentRuns: DiagnosticRunRecordResponse[];
+  lastChecks: DiagnosticCheckItemResponse[];
+  telemetryHistory: HealthTelemetryPointResponse[];
+  policy: {
+    requiresHumanApproval: true;
+    autoOverwriteDisabled: true;
+    preservesStdioCap5: true;
+    preservesVaultPlaceholders: true;
+    zeroPaidApiKeys: true;
+  };
+}
+

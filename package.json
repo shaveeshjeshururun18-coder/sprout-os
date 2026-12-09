@@ -8,30 +8,32 @@
     "build": "vite build",
     "start": "npx tsx server.ts",
     "lint": "tsc --noEmit",
-    "test": "tsx --test src/lib/sprout.test.ts && node --test plugins/chikkom-mission-control/tests/server.test.mjs"
+    "test": "tsx --test src/lib/sprout.test.ts src/lib/efficiencyAndPolicy.test.ts src/lib/secopsAndResourceInfra.test.ts src/lib/d3CapabilityHierarchy.test.ts src/lib/liveTreeAndKeyHygiene.test.ts src/lib/openEcosystemApis.test.ts src/lib/selfHealingEngine.test.ts src/lib/healthTelemetrySeries.test.ts && node --test plugins/chikkom-mission-control/tests/server.test.mjs && python3 -m unittest discover -s tests -p 'test_*.py' -v"
   },
   "dependencies": {
     "@anthropic-ai/sandbox-runtime": "0.0.83",
     "@types/cross-spawn": "6.0.6",
-    "@types/d3": "^7.4.3",
+    "@types/d3": "7.4.3",
     "cross-spawn": "8.0.0",
-    "d3": "^7.9.2",
-    "express": "^5.1.0",
-    "lucide-react": "^0.511.0",
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0",
+    "d3": "7.9.2",
+    "express": "5.3.0",
+    "gpt-tokenizer": "4.1.2",
+    "lucide-react": "0.511.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "recharts": "3.11.3",
     "toolprint": "0.4.1"
   },
   "devDependencies": {
-    "@tailwindcss/vite": "^4.1.4",
-    "@types/express": "^5.0.1",
-    "@types/node": "^22.15.2",
-    "@types/react": "^19.1.2",
-    "@types/react-dom": "^19.1.2",
-    "@vitejs/plugin-react": "^4.4.1",
-    "tailwindcss": "^4.1.4",
-    "tsx": "^4.19.3",
-    "typescript": "^5.8.3",
-    "vite": "^6.3.2"
+    "@tailwindcss/vite": "4.3.5",
+    "@types/express": "5.0.6",
+    "@types/node": "22.20.7",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "4.7.0",
+    "tailwindcss": "4.3.5",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "vite": "6.4.6"
   }
 }

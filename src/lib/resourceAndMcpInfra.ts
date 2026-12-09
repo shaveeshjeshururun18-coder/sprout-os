@@ -61,8 +61,68 @@ const SUSPICIOUS_PROCESS_RULES: Array<{
   },
 ];
 
-export function sampleLiveProcessTelemetry(): LiveProcessTelemetry[] {
-  if (process.platform === 'win32') return [];
+export interface LiveProcessTelemetryResult {
+  status: 'measured' | 'incomplete';
+  platform: NodeJS.Platform;
+  processes: LiveProcessTelemetry[];
+  reason?: string;
+}
+
+export function parseWindowsLiveProcessTelemetry(rawJson: string): LiveProcessTelemetry[] {
+  const trimmed = String(rawJson || '').trim();
+  if (!trimmed) return [];
+  const parsed = JSON.parse(trimmed) as unknown;
+  const list = Array.isArray(parsed) ? parsed : [parsed];
+  const rows: LiveProcessTelemetry[] = [];
+  for (const item of list) {
+    if (!item || typeof item !== 'object') continue;
+    const rec = item as Record<string, unknown>;
+    const pid = Number(rec.ProcessId);
+    const wsBytes = Number(rec.WorkingSetSize);
+    const command = String(rec.CommandLine || rec.Name || '').trim();
+    const cpuPct = Number(rec.PercentProcessorTime ?? 0);
+    if (Number.isFinite(pid) && Number.isFinite(wsBytes) && command) {
+      rows.push({
+        pid,
+        rssMb: Number((wsBytes / (1024 * 1024)).toFixed(1)),
+        cpuPct: Number.isFinite(cpuPct) ? Number(cpuPct.toFixed(1)) : 0,
+        elapsed: String(rec.CreationDate || 'win-cim'),
+        command,
+      });
+    }
+  }
+  rows.sort((a, b) => b.rssMb - a.rssMb || b.cpuPct - a.cpuPct);
+  return rows;
+}
+
+export function sampleLiveProcessTelemetryWithStatus(): LiveProcessTelemetryResult {
+  if (process.platform === 'win32') {
+    try {
+      const out = execFileSync(
+        'powershell.exe',
+        [
+          '-NoProfile',
+          '-Command',
+          'Get-CimInstance Win32_Process | Select-Object ProcessId,WorkingSetSize,Name,CommandLine,CreationDate | ConvertTo-Json -Compress',
+        ],
+        { encoding: 'utf8', timeout: 3000, maxBuffer: 4 * 1024 * 1024 },
+      );
+      const rows = parseWindowsLiveProcessTelemetry(out);
+      return {
+        status: rows.length > 0 ? 'measured' : 'incomplete',
+        platform: process.platform,
+        processes: rows,
+        ...(rows.length === 0 ? { reason: 'Windows CIM returned no live processes.' } : {}),
+      };
+    } catch (err) {
+      return {
+        status: 'incomplete',
+        platform: process.platform,
+        processes: [],
+        reason: err instanceof Error ? err.message : 'Windows CIM query unavailable.',
+      };
+    }
+  }
   try {
     const out = execFileSync('ps', ['-eo', 'pid=,rss=,pcpu=,etime=,args='], {
       encoding: 'utf8',
@@ -86,10 +146,24 @@ export function sampleLiveProcessTelemetry(): LiveProcessTelemetry[] {
       }
     }
     rows.sort((a, b) => b.rssMb - a.rssMb || b.cpuPct - a.cpuPct);
-    return rows;
-  } catch {
-    return [];
+    return {
+      status: rows.length > 0 ? 'measured' : 'incomplete',
+      platform: process.platform,
+      processes: rows,
+      ...(rows.length === 0 ? { reason: 'POSIX ps returned no live processes.' } : {}),
+    };
+  } catch (err) {
+    return {
+      status: 'incomplete',
+      platform: process.platform,
+      processes: [],
+      reason: err instanceof Error ? err.message : 'Process telemetry unavailable.',
+    };
   }
+}
+
+export function sampleLiveProcessTelemetry(): LiveProcessTelemetry[] {
+  return sampleLiveProcessTelemetryWithStatus().processes;
 }
 
 export class ResourceHistoryRing {

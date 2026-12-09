@@ -5,6 +5,9 @@ import {
   CheckCircle2,
   Copy,
   Cpu,
+  Download,
+  Globe,
+  HeartPulse,
   Lock,
   Package,
   RefreshCw,
@@ -19,8 +22,18 @@ import {
   type SecOpsOverviewResponse,
   type SecretLeakScanResult,
 } from '../api';
+import { EcosystemAndEvolutionTab } from './EcosystemAndEvolutionTab';
+import { HealthTelemetryChart } from './HealthTelemetryChart';
+import { SelfHealingTab } from './SelfHealingTab';
 
-type SecOpsTab = 'timeline' | 'supply_chain' | 'sandbox_mcp' | 'resources' | 'doctor';
+type SecOpsTab =
+  | 'timeline'
+  | 'self_healing'
+  | 'supply_chain'
+  | 'sandbox_mcp'
+  | 'resources'
+  | 'doctor'
+  | 'ecosystem_evolution';
 type EventFilter = 'all' | 'critical' | 'revocations' | 'approvals';
 
 export function SecurityOpsView() {
@@ -59,6 +72,30 @@ export function SecurityOpsView() {
   useEffect(() => {
     void loadOverview();
   }, []);
+
+  const [exportingBundle, setExportingBundle] = useState(false);
+
+  async function handleExportAuditBundle() {
+    setExportingBundle(true);
+    setError(null);
+    try {
+      const bundle = await api.getAuditBundle();
+      const json = JSON.stringify(bundle, null, 2);
+      const blob = new Blob([json], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `sprout-os-audit-bundle-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to export audit bundle.');
+    } finally {
+      setExportingBundle(false);
+    }
+  }
 
   async function handleRunOsvScan() {
     setScanningOsv(true);
@@ -191,6 +228,16 @@ export function SecurityOpsView() {
             </button>
             <button
               type="button"
+              data-testid="export-audit-bundle-btn"
+              disabled={exportingBundle}
+              onClick={() => void handleExportAuditBundle()}
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-md border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-50 whitespace-nowrap shrink-0"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span>{exportingBundle ? 'Exporting...' : 'Export Audit Bundle'}</span>
+            </button>
+            <button
+              type="button"
               onClick={() => void loadOverview()}
               className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-md border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 whitespace-nowrap shrink-0"
             >
@@ -265,10 +312,16 @@ export function SecurityOpsView() {
           {(
             [
               { id: 'timeline', label: `Timeline & Revocation (${data.securityEvents.events.length})`, icon: ShieldAlert },
+              {
+                id: 'self_healing',
+                label: `Self-Healing (${data.architectureDoctor.failCount + data.architectureDoctor.warnCount + data.resourceIntelligence.anomalies.length})`,
+                icon: HeartPulse,
+              },
               { id: 'supply_chain', label: `Supply Chain (${data.supplyChain.summary.totalPackages})`, icon: Package },
               { id: 'sandbox_mcp', label: `Sandbox & MCP Infra (${data.sandboxProfiles.length})`, icon: Lock },
               { id: 'resources', label: `Resources (${data.resourceIntelligence.anomalies.length} alerts)`, icon: Cpu },
               { id: 'doctor', label: `Architecture Doctor (${data.architectureDoctor.passCount}/${data.architectureDoctor.checks.length})`, icon: Stethoscope },
+              { id: 'ecosystem_evolution', label: 'Ecosystem APIs & Evolution', icon: Globe },
             ] as const
           ).map((tab) => {
             const Icon = tab.icon;
@@ -301,7 +354,14 @@ export function SecurityOpsView() {
 
       {/* TAB 1: Security Event Timeline, Trust Revocation Engine & Secret Leak Prevention */}
       {activeTab === 'timeline' && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div className="space-y-5">
+          <HealthTelemetryChart
+            points={data.healthTelemetryHistory ?? []}
+            testId="secops-telemetry-chart"
+            onOpenSelfHealing={() => setActiveTab('self_healing')}
+          />
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
           {/* Left 7 cols: Security Event Timeline */}
           <section className="lg:col-span-7 bg-white border border-slate-200 rounded-lg divide-y divide-slate-200">
             <div className="p-4 flex flex-wrap items-center justify-between gap-2">
@@ -525,6 +585,7 @@ export function SecurityOpsView() {
                 )}
               </div>
             </section>
+          </div>
           </div>
         </div>
       )}
@@ -949,6 +1010,14 @@ export function SecurityOpsView() {
             ))}
           </div>
         </section>
+      )}
+
+      {/* TAB 6: Zero-Key Ecosystem APIs (Official MCP Registry + deps.dev OpenSSF Scorecard) & PR-Safe Evolution Lab */}
+      {activeTab === 'ecosystem_evolution' && <EcosystemAndEvolutionTab />}
+
+      {/* TAB 7: Self-Healing Runtime Monitor, Diagnostic Routines & Auto-Repaired Config Proposals */}
+      {activeTab === 'self_healing' && (
+        <SelfHealingTab onStateMutated={() => void loadOverview()} />
       )}
     </div>
   );

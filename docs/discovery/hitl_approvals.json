@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "updatedAt": "2026-12-08T16:53:56Z",
+  "records": [
+    {
+      "id": "hitl-ac2685cf0f",
+      "toolName": "rogue_unknown_tool",
+      "tier": "UNKNOWN",
+      "declared": false,
+      "args": {
+        "cmd": "whoami"
+      },
+      "argsPrettyJson": "{\n  \"cmd\": \"whoami\"\n}",
+      "callDigestSha256": "d55c2a2f0c183afcf6e4815aac452f5e19b70dab6abc7ba6d9bff5b7f4219580",
+      "riskScore": 65,
+      "reasons": [
+        "Default-deny policy: undeclared tool 'rogue_unknown_tool' has no declared permission tier and requires explicit human approval after inspecting the exact call and arguments."
+      ],
+      "status": "expired",
+      "createdAt": "2026-12-08T15:00:19Z",
+      "decidedAt": null,
+      "expiresAt": "2026-12-08T15:15:19Z"
+    }
+  ]
+}

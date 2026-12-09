@@ -1,4 +1,6 @@
 import { createHash, randomBytes } from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
 import {
   normalizeUpstreamCommitSha,
   scanUntrustedIntakeStatic,
@@ -32,7 +34,7 @@ export const DECLARED_TOOL_TIERS: Readonly<Record<string, DeclaredToolTier>> = O
   resolve_library_id: 'READ_ONLY',
   get_library_docs: 'READ_ONLY',
 
-  // Workspace write tools
+  // Workspace write / isolated script tools
   write_mcp_config: 'WORKSPACE_WRITE',
   write_file: 'WORKSPACE_WRITE',
   edit_file: 'WORKSPACE_WRITE',
@@ -42,6 +44,7 @@ export const DECLARED_TOOL_TIERS: Readonly<Record<string, DeclaredToolTier>> = O
   graft_capability: 'WORKSPACE_WRITE',
   sync_host: 'WORKSPACE_WRITE',
   git_commit: 'WORKSPACE_WRITE',
+  code_mode_run: 'WORKSPACE_WRITE',
 
   // Network egress / external mutation tools
   fetch_url: 'NETWORK_EGRESS',
@@ -92,9 +95,10 @@ export interface PendingApprovalRecord {
   callDigestSha256: string;
   riskScore: number;
   reasons: string[];
-  status: 'pending' | 'approved' | 'denied';
+  status: 'pending' | 'approved' | 'denied' | 'expired';
   createdAt: string;
   decidedAt: string | null;
+  expiresAt: string;
 }
 
 const DESTRUCTIVE_PATTERNS: Array<{ code: string; re: RegExp; reason: string }> = [
@@ -390,19 +394,90 @@ export function evaluateToolCallPolicy(
   };
 }
 
+export interface PendingApprovalStoreOptions {
+  persistPath?: string;
+  approvalTtlMs?: number;
+}
+
 /**
- * In-memory human-in-the-loop (HITL) approval queue bound cryptographically to exact tool + arguments.
+ * Human-in-the-loop (HITL) approval queue bound cryptographically to exact tool + arguments,
+ * with expiry TTL enforcement and optional atomic disk persistence so approvals survive restarts.
  */
 export class PendingApprovalStore {
   private readonly items = new Map<string, PendingApprovalRecord>();
   private readonly maxRecords: number;
+  private readonly persistPath: string | null;
+  private readonly approvalTtlMs: number;
 
-  constructor(maxRecords = 64) {
+  constructor(maxRecords = 64, options: PendingApprovalStoreOptions = {}) {
     this.maxRecords = Math.max(8, maxRecords);
+    this.persistPath = options.persistPath ? path.resolve(options.persistPath) : null;
+    this.approvalTtlMs = Math.max(1_000, options.approvalTtlMs ?? 15 * 60 * 1000);
+    this.loadFromDisk();
   }
 
-  enqueue(evaluation: ToolCallPolicyEvaluation): PendingApprovalRecord {
-    // Deduplicate existing pending record for exact same call digest
+  private loadFromDisk(): void {
+    if (!this.persistPath || !fs.existsSync(this.persistPath)) return;
+    try {
+      const raw = JSON.parse(fs.readFileSync(this.persistPath, 'utf8'));
+      const records = Array.isArray(raw?.records) ? raw.records : [];
+      for (const rec of records) {
+        if (rec && typeof rec.id === 'string' && typeof rec.callDigestSha256 === 'string') {
+          this.items.set(rec.id, {
+            ...rec,
+            expiresAt:
+              typeof rec.expiresAt === 'string'
+                ? rec.expiresAt
+                : new Date(Date.now() + this.approvalTtlMs).toISOString().replace(/\.\d{3}Z$/, 'Z'),
+          });
+        }
+      }
+    } catch {
+      // Ignore corrupt approval file; fail closed with empty queue
+    }
+  }
+
+  private persistToDisk(): void {
+    if (!this.persistPath) return;
+    try {
+      fs.mkdirSync(path.dirname(this.persistPath), { recursive: true });
+      const tmp = `${this.persistPath}.${process.pid}.tmp`;
+      fs.writeFileSync(
+        tmp,
+        JSON.stringify(
+          {
+            schema_version: 1,
+            updatedAt: new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'),
+            records: [...this.items.values()],
+          },
+          null,
+          2,
+        ) + '\n',
+        'utf8',
+      );
+      fs.renameSync(tmp, this.persistPath);
+    } catch {
+      // Best-effort persistence
+    }
+  }
+
+  private pruneExpired(nowMs = Date.now()): void {
+    let changed = false;
+    for (const rec of this.items.values()) {
+      if (rec.status === 'pending' || rec.status === 'approved') {
+        const exp = Date.parse(rec.expiresAt);
+        if (Number.isFinite(exp) && exp <= nowMs) {
+          rec.status = 'expired';
+          changed = true;
+        }
+      }
+    }
+    if (changed) this.persistToDisk();
+  }
+
+  enqueue(evaluation: ToolCallPolicyEvaluation, nowMs = Date.now()): PendingApprovalRecord {
+    this.pruneExpired(nowMs);
+    // Deduplicate existing non-expired pending record for exact same call digest
     for (const existing of this.items.values()) {
       if (
         existing.status === 'pending' &&
@@ -427,29 +502,50 @@ export class PendingApprovalStore {
       riskScore: evaluation.riskScore,
       reasons: [...evaluation.reasons],
       status: 'pending',
-      createdAt: new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'),
+      createdAt: new Date(nowMs).toISOString().replace(/\.\d{3}Z$/, 'Z'),
       decidedAt: null,
+      expiresAt: new Date(nowMs + this.approvalTtlMs).toISOString().replace(/\.\d{3}Z$/, 'Z'),
     };
     this.items.set(id, record);
+    this.persistToDisk();
     return record;
   }
 
-  list(): PendingApprovalRecord[] {
+  list(nowMs = Date.now()): PendingApprovalRecord[] {
+    this.pruneExpired(nowMs);
     return [...this.items.values()].reverse();
   }
 
-  decide(id: string, action: 'approve' | 'deny'): PendingApprovalRecord | null {
+  decide(id: string, action: 'approve' | 'deny', nowMs = Date.now()): PendingApprovalRecord | null {
+    this.pruneExpired(nowMs);
     const rec = this.items.get(id);
     if (!rec) return null;
+    if (rec.status === 'expired') return rec;
     rec.status = action === 'approve' ? 'approved' : 'denied';
-    rec.decidedAt = new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
+    rec.decidedAt = new Date(nowMs).toISOString().replace(/\.\d{3}Z$/, 'Z');
+    if (action === 'approve') {
+      rec.expiresAt = new Date(nowMs + this.approvalTtlMs).toISOString().replace(/\.\d{3}Z$/, 'Z');
+    }
+    this.persistToDisk();
     return rec;
   }
 
-  isApprovedForExactCall(approvalId: string, toolName: string, args: unknown): boolean {
+  isApprovedForExactCall(
+    approvalId: string,
+    toolName: string,
+    args: unknown,
+    nowMs = Date.now(),
+  ): boolean {
     if (!approvalId) return false;
+    this.pruneExpired(nowMs);
     const rec = this.items.get(approvalId);
     if (!rec || rec.status !== 'approved') return false;
+    const exp = Date.parse(rec.expiresAt);
+    if (Number.isFinite(exp) && exp <= nowMs) {
+      rec.status = 'expired';
+      this.persistToDisk();
+      return false;
+    }
     const exact = buildExactCallPayload(toolName, args);
     return rec.callDigestSha256 === exact.callDigestSha256;
   }
