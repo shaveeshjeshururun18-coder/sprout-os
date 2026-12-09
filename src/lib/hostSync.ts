@@ -1,5 +1,6 @@
 import type { GraftReceipt } from './types';
 import { auditSecretsInObject } from './governance';
+import { sha256HexSync } from './sha256';
 
 export type IdeSyncTargetId = 'gemini' | 'claude' | 'cursor' | 'vscode';
 
@@ -52,6 +53,7 @@ export interface HostSyncArtifact {
   statusLabel: 'approved' | 'unapproved';
   diffStatus: 'added' | 'modified' | 'unchanged';
   digest: string;
+  digestAlgorithm: 'sha256';
 }
 
 export interface LastHostSyncManifest {
@@ -87,13 +89,8 @@ function joinWindowsPath(base: string, rel: string): string {
   return `${cleanBase}\\${cleanRel}`;
 }
 
-function fnv1aHex(str: string): string {
-  let h = 0x811c9dc5;
-  for (let i = 0; i < str.length; i += 1) {
-    h ^= str.charCodeAt(i);
-    h = Math.imul(h, 0x01000193);
-  }
-  return (h >>> 0).toString(16).padStart(8, '0');
+function computeArtifactSha256(str: string): string {
+  return sha256HexSync(str);
 }
 
 export function resolveIdeSyncTargets(
@@ -372,12 +369,14 @@ export function buildHostSyncPlan(opts: {
   );
 
   const prevFiles = opts.lastManifest?.files ?? {};
-  const computeDiff = (relPath: string, content: string): 'added' | 'modified' | 'unchanged' => {
-    const digest = fnv1aHex(content);
+  const computeDiff = (relPath: string, digest: string): 'added' | 'modified' | 'unchanged' => {
     if (!(relPath in prevFiles)) return 'added';
-    return prevFiles[relPath] === digest ? 'unchanged' : 'modified';
+    return String(prevFiles[relPath] || '').trim().toLowerCase() === digest.toLowerCase()
+      ? 'unchanged'
+      : 'modified';
   };
 
+  const mcpDigest = computeArtifactSha256(opts.mcpConfigJson);
   const artifacts: HostSyncArtifact[] = [
     {
       relativePath: 'mcp_config.json',
@@ -387,8 +386,9 @@ export function buildHostSyncPlan(opts: {
       approved: activeReceipts.length > 0 || Boolean(mcpReceipt),
       receiptId: mcpReceipt?.receipt_id ?? activeReceipts[0]?.receipt_id ?? null,
       statusLabel: activeReceipts.length > 0 || Boolean(mcpReceipt) ? 'approved' : 'unapproved',
-      diffStatus: computeDiff('mcp_config.json', opts.mcpConfigJson),
-      digest: fnv1aHex(opts.mcpConfigJson),
+      diffStatus: computeDiff('mcp_config.json', mcpDigest),
+      digest: mcpDigest,
+      digestAlgorithm: 'sha256',
     },
   ];
 
@@ -397,6 +397,7 @@ export function buildHostSyncPlan(opts: {
       r.installed_paths.some((p) => p.includes(`skills/${skill.slug}/`)),
     );
     const relPath = `skills/${skill.slug}/SKILL.md`;
+    const skillDigest = computeArtifactSha256(skill.skillMd);
     artifacts.push({
       relativePath: relPath,
       targetPath: joinWindowsPath(primaryTarget.targetDir, `skills\\${skill.slug}\\SKILL.md`),
@@ -405,8 +406,9 @@ export function buildHostSyncPlan(opts: {
       approved: Boolean(receipt),
       receiptId: receipt?.receipt_id ?? null,
       statusLabel: receipt ? 'approved' : 'unapproved',
-      diffStatus: computeDiff(relPath, skill.skillMd),
-      digest: fnv1aHex(skill.skillMd),
+      diffStatus: computeDiff(relPath, skillDigest),
+      digest: skillDigest,
+      digestAlgorithm: 'sha256',
     });
   }
 

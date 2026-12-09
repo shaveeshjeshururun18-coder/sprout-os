@@ -1,8 +1,11 @@
 # Sprout-OS — Full Technical Audit, Competitor Research, Threat Model & Architecture Report
 
-> **Research Date:** 2026-12-09
-> **Repository Reference:** `https://github.com/shaveeshjeshururun18-coder/sprout-os`
-> **Audit Standard:** Evidence-driven; facts, interpretations, and recommendations separated; zero fabricated benchmarks or unverified claims.
+> **Audit Metadata (Refreshed):**
+> - **Audit Timestamp (UTC):** `2026-12-09T14:00:00Z`
+> - **Repository Reference:** `https://github.com/shaveeshjeshururun18-coder/sprout-os` (audit baseline commit `71f54818d0ff655aaed0bac252ab6f2970f1424d` + local remediation patchset)
+> - **Verification Environment:** Linux container (Ubuntu/Debian), Node 22 (`tsx`), Python 3 (`unittest`)
+> - **Verification Separation:** Code-existence, unit-tested, CI-workflow-configured, live-local-verified, and real-Windows-11-host-verified states are tracked explicitly below.
+> - **Audit Standard:** Evidence-driven; facts, interpretations, and recommendations separated; zero fabricated benchmarks or unverified claims.
 
 ---
 
@@ -10,43 +13,65 @@
 
 Sprout-OS is a **self-growing, hardware-aware AI capability operating system for local and hybrid agent environments**. Rather than acting only as an MCP gateway or tool list, it unifies multi-source discovery, hardware-guarded capability evaluation (tuned for modest ~8 GB RAM / 2 GB VRAM hosts), static security scanning, digest-bound human approvals, atomic backup/rollback integration, canonical multi-model failover, and live security operations.
 
-**Key Audit Findings (Facts):**
-- **Test baseline:** All **86/86** automated tests pass locally (`65` TypeScript `node:test` specs + `7` MCP sidecar specs + `14` Python `unittest` specs), with clean `tsc --noEmit` and Vite production build (`npm run build`).
-- **Supply-chain hygiene:** All **21/21** packages in `package.json` are exact-pinned (zero floating `^`/`~` ranges); GitHub Actions workflows use read-only default permissions, commit-SHA pinned actions, and PR-only autopilot updates.
-- **Unavoidable runtime enforcement:** Default-deny tool tier authorization, trust revocations, secret-leak blocking, and prompt-injection output scrubbing are wired directly into both the Express `/api/mcp-rpc` proxy (`server.ts`) and the MCP sidecar (`plugins/chikkom-mission-control/server.mjs`).
-- **Honest gaps remaining:** Real Windows 11 execution (`sync-host.ps1`, Windows CIM per-process RAM sampling, `sandbox-runtime` Windows setup) and remote GitHub Actions CI workflow execution on a pushed PR remain **NOT VERIFIED** inside this Linux workspace container and require verification on a Windows 11 host and GitHub repository.
+**Key Audit Findings & Remediation Status (Facts):**
+- **Supply-chain hygiene:** All **22/22** direct dependencies across `dependencies` (12) and `devDependencies` (10) in `package.json` are exact-pinned (zero floating `^`/`~` ranges); GitHub Actions workflows use read-only default permissions, commit-SHA pinned actions, and PR-only autopilot updates.
+- **Network safety (`F-01` resolved):** Express control plane defaults to loopback bind (`127.0.0.1`) via `src/lib/controlPlaneAuth.ts`. Non-loopback exposure (`SPROUT_BIND_HOST`) is explicit opt-in and **refuses startup** unless `SPROUT_CONTROL_TOKEN` is set; timing-safe token validation and loopback peer enforcement apply to mutating `/api/*` routes and `/mcp`.
+- **Autopilot safety & durable hand-off (`F-02`, `F-03`, `F-04` resolved):** Scheduled ticks no longer pass `manual: true`; `source: 'scheduled'` always enforces `minFreeRamGb`, `enabled=false`, and `runId + jobId` idempotency keys. `.github/workflows/sprout-autopilot.yml` writes a SHA-256 artifact manifest, fails on empty staging (`if-no-files-found: error`), verifies uploaded artifact existence via GitHub API, verifies downloaded checksums before opening the PR, and explicitly distinguishes durable PR artifacts from ephemeral runner mutations.
+- **Truthful telemetry & resource reporting (`F-05`–`F-08`, `F-11`, `F-14` resolved):** Simulated fault drills carry `evidenceSource: 'simulated'` / `source: 'simulated'` and are excluded from measured aggregates; staging a repair increments `stagedCount` (never `recoveredCount`, which requires post-apply verification); historical runs keep captured RAM or `null` (`unknown`); `measurementSource` is derived from actual sampler output; Sprout Node process RSS is named `sproutProcessRssMb`; RAM-based model advice is labeled `estimated_not_benchmarked`.
+- **Evolution eligibility & DNS/digest hardening (`F-09`, `F-10`, `F-12`, `F-13` resolved):** `detectTechnologyEvolutions` whitelists only `AUTO_GRAFT` / `REPLACE_CANDIDATE` (never `SKIP_OVERLAP` or `STAGE_ON_DEMAND`), marks rubric deltas as `predicted_rubric_delta`, and adds `evaluateEvolutionBenchmarkGate()`; `mcpProbe.ts` pins single-lookup validated public IPs and revalidates redirects; `hostSync.ts` uses SHA-256 (`src/lib/sha256.ts`).
+- **Unavoidable runtime enforcement:** Default-deny tool tier authorization, trust revocations, secret-leak blocking, and prompt-injection output scrubbing are wired into both the Express `/api/mcp-rpc` proxy (`server.ts`) and the MCP sidecar (`plugins/chikkom-mission-control/runtime/server.mjs`), backed by shared corpus parity tests (`MCP-001`).
+- **Honest gaps remaining:** Real Windows 11 host execution (`scripts/doctor-host.ps1`, `scripts/sync-host.ps1`, Windows CIM per-process RAM sampling) and remote GitHub Actions CI runs (including the new `windows-latest` job in `.github/workflows/ci.yml`) remain **NOT VERIFIED** inside this Linux container until pushed and executed in those environments.
+
+---
+
+## 1.5 Metric Truth Glossary & Scope Boundaries
+
+| Status / Source | Exact Meaning in Sprout-OS |
+| :--- | :--- |
+| `measured` | Collected from a live runtime, OS kernel, or service probe at the recorded timestamp. |
+| `estimated` | Calculated from a heuristic, manifest, unspawned MCP assumption, or RAM threshold (`estimated_not_benchmarked`). |
+| `simulated` | Generated by a non-destructive fault drill, fixture, or test scenario; never counted in measured totals. |
+| `baseline_replay` | Deterministic historical reference series for UI chart continuity; never mixed into live measured counts. |
+| `incomplete` | Sampler ran (e.g., Windows CIM query returned empty or timed out) without enough data for a complete claim. |
+| `stale` | Previously measured value older than the active freshness window. |
+| `unknown` | No valid evidence available (represented as `null` rather than backfilling today's RAM or substituting `0`). |
+
+**Control-Plane Network & Auth Policy:**
+- Default bind host: `127.0.0.1` (loopback-only; LAN hosts cannot connect).
+- Non-loopback bind (`SPROUT_BIND_HOST=0.0.0.0` or LAN IP): startup fails closed unless `SPROUT_CONTROL_TOKEN` is configured; all mutating `/api/*` routes and `/mcp` require timing-safe `Authorization: Bearer <token>` or `x-sprout-control-token`.
+- Audited exception: `/api/intake/clip` allows browser bookmarklet clipping into the never-execute quarantine queue on loopback when no token is configured, and requires the token whenever `SPROUT_CONTROL_TOKEN` is set or bound non-loopback.
+
+**Scheduled Autopilot Persistence Scope (Durable vs Ephemeral):**
+- **Durable (PR allowlist -> `main` after human review):** `catalogue.json`, `watchlist.json`, `youtube_channels.json`, `autopilot_state.json` (including checkpoint & idempotency keys), `knowledge_vault.json`, `KNOWLEDGE_VAULT.md`, `TREE.md`, `tree.json`.
+- **Ephemeral (runner-local only, NOT installed on user's Windows host):** Any runner-local `runtime_state.json`, grafted skill files, MCP configs, or receipts created during a cloud run. Host installation requires explicit operator approval and host sync.
 
 ---
 
 ## 2. Exact Repository Snapshot and Method
 
 - **Inspection Date:** `2026-12-09`
-- **Workspace Snapshot:** Audited directly against the live workspace filesystem (`/app/applet`). Note: `.git` metadata is not present in this sandbox container, so the live local branch/commit SHA could not be read via `git rev-parse`; prior external inspection referenced commit `2832d02a3b44555250dd01554b0476535218f103`.
+- **Baseline Reviewed Commit (GitHub):** `71f54818d0ff655aaed0bac252ab6f2970f1424d` (GitHub CI run `48297595052` passed on Ubuntu; prior Autopilot run `48284664635` failed artifact hand-off — remediated in local workspace).
 - **Verification Method:**
-  1. Static inspection of `server.ts`, `src/lib/*`, `src/components/*`, `gateway/*`, `plugins/chikkom-mission-control/*`, `scripts/*`, `.github/workflows/*`, `package.json`, and `README.md`.
-  2. Live execution of `npm test`, `npm run lint` (`tsc --noEmit`), and `npm run build` (`vite build`).
-  3. Live HTTP verification of local endpoints (`http://localhost:3000/api/*`) and zero-API-key external public APIs (`registry.modelcontextprotocol.io/v0.1/servers` and `api.deps.dev/v3`).
-  4. Headless Chromium (`playwright-cli` at `1440×900`) end-to-end UI verification with console error inspection.
-  5. Live web search verification (2026-12-09) of the 7 closest open-source competitor repositories.
+  1. Static inspection of `server.ts`, `src/lib/*`, `src/components/*`, `gateway/*`, `plugins/chikkom-mission-control/runtime/server.mjs`, `scripts/*`, `.github/workflows/*`, `package.json`, and `README.md`.
+  2. Live local execution of `npm test` (including `src/lib/auditRemediationAcceptance.test.ts` covering `SEC-001..003`, `AUTO-001..005`, `TEL-001..004`, `EVO-001..003`, `NET-001..002`, `WIN-001..002`, `MCP-001`), `npm run lint` (`tsc --noEmit`), and `npm run build` (`vite build`).
+  3. Headless Chromium (`playwright-cli` at `1440×900`) end-to-end UI verification on `http://localhost:3000` with console error inspection.
 
 ---
 
 ## 3. Implemented Feature Inventory
 
-| Feature | Status | Exact File / Function | Test Evidence | Runtime Evidence | Limitation | Confidence |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| Multi-source discovery (GitHub, YouTube, Web, Official MCP Registry v0.1) | **IMPLEMENTED** | `src/lib/githubDiscovery.ts`, `youtubeChannels.ts`, `webDiscovery.ts`, `openEcosystemApis.ts` (`fetchOfficialMcpRegistry`) | `sprout.test.ts`, `openEcosystemApis.test.ts` (pass) | Live HTTP 200 from `registry.modelcontextprotocol.io/v0.1/servers` | GitHub unauthenticated rate limits apply when no PAT is set | High |
-| Hardware-aware capability evaluation & 5-stdio cap | **IMPLEMENTED** | `src/lib/capabilityTree.ts`, `src/lib/resourceAndMcpInfra.ts`, `server.ts` | `sprout.test.ts`, `test_capability_tree.py` (pass) | Verified in Mission Control & Security Ops (`3/5 max`) | Unspawned MCP RAM budgets remain labeled `estimated` | High |
-| Guarded auto-grafter with backup, receipts & rollback | **IMPLEMENTED** | `server.ts` (`/api/receipts/:id/rollback`), Python grafter (`test_capability_tree.py`) | `test_capability_tree.py` tests backup, rollback & tampered-receipt rejection | Receipt inspection & rollback endpoints live | Host-side Windows file grafting needs Windows host test | High |
-| Real BPE tokenizer (`o200k_base`) & measured/estimated separation | **IMPLEMENTED** | `src/lib/efficiencyEngine.ts` (`countTokensWithMethod`, `AdaptiveResponseCache`) | `efficiencyAndPolicy.test.ts`, `openEcosystemApis.test.ts` (pass) | `/api/efficiency/report` returns `bpe_o200k_base` & `measured` | Local models with non-OpenAI tokenizers are approximated by `o200k_base` | High |
-| Spec-native MCP `ttlMs` caching & deterministic ordering | **IMPLEMENTED** | `src/lib/efficiencyEngine.ts` (`extractSpecListTtlMs`, `normalizeDeterministicListOrder`, `AdaptiveResponseCache`) | Concurrent stress + TTL + invalidation tests in `openEcosystemApis.test.ts` (pass) | Wired on `/api/mcp-rpc` in `server.ts` | In-memory LRU resets on server restart | High |
-| Default-deny tool tiers & digest-bound HITL approval | **IMPLEMENTED** | `src/lib/runtimePolicyEngine.ts` (`evaluateToolCallPolicy`, `PendingApprovalStore`), `plugins/chikkom-mission-control/server.mjs` | `efficiencyAndPolicy.test.ts`, `server.test.mjs` (pass) | Enforced on live `/api/mcp-rpc` & MCP sidecar | Requires operator discipline not to bypass Sprout-OS gateway | High |
-| Canonical multi-model failover policy (Python + TS) | **IMPLEMENTED** | `gateway/failover_policy.py`, `gateway/router.py`, `gateway/health.py`, `src/lib/routerEngine.ts` | `test_gateway_router.py`, `efficiencyAndPolicy.test.ts` (pass) | TS invokes canonical Python policy | Live Ollama/cloud latency depends on user local runtime | High |
-| Supply Chain Guardian (`deps.dev` v3 Scorecard/SPDX/SLSA + OSV.dev + typosquat guard) | **IMPLEMENTED** | `src/lib/securityOpsEngine.ts`, `src/lib/openEcosystemApis.ts` | `secopsAndResourceInfra.test.ts`, `openEcosystemApis.test.ts` (pass) | Live HTTP 200 from `api.deps.dev/v3` (`expressjs/express` 8.5/10, SLSA counts) | Some newer MCP repos lack published OpenSSF Scorecards (honestly shown `n/a`) | High |
-| Self-Healing monitor, diagnostic routines & auto-repair proposals | **IMPLEMENTED** | `src/lib/selfHealingEngine.ts`, `src/components/SelfHealingTab.tsx`, `server.ts` (`/api/secops/self-healing/*`) | `selfHealingEngine.test.ts` (pass) | Verified in headless Chromium (0 console errors) | Complex code patches stage for PR/human review rather than auto-editing source | High |
-| Exportable secret-scrubbed Audit Bundle | **IMPLEMENTED** | `server.ts` (`GET /api/secops/audit-bundle`), `SecurityOpsView.tsx` | Verified HTTP 200 & zero secret leaks | Download button verified in Security Ops | Single-node JSON snapshot (not streamed SIEM) | High |
-| Windows host sync, CIM RAM sampler & Doctor preflight | **PARTIAL / NOT VERIFIED ON WINDOWS** | `src/lib/hostSync.ts`, `src/lib/resourceAndMcpInfra.ts` (`parseWindowsLiveProcessTelemetry`), `scripts/sync-host.ps1` | Parser unit-tested on mock CIM JSON (`secopsAndResourceInfra.test.ts`) | Linux `ps` verified live; Windows CIM path **NOT VERIFIED** on real Windows 11 | Must be tested on an actual Windows 11 host | Medium |
-| GitHub Actions CI & PR-only autopilot workflows | **IMPLEMENTED (LOCAL) / NOT VERIFIED REMOTE** | `.github/workflows/ci.yml`, `.github/workflows/sprout-autopilot.yml` | Static inspection confirms SHA pins, `contents: read`, PR-only autopilot | Remote GitHub Actions runner **NOT VERIFIED** | Requires push to GitHub to observe green PR run | Medium |
+| Feature | Code / Unit / CI / Live Host Status | Exact File / Function | Verification Evidence | Limitation | Confidence |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Loopback-default bind & mandatory non-loopback token auth | **CODE + UNIT + HTTP TESTED** | `src/lib/controlPlaneAuth.ts`, `server.ts` | `SEC-001`, `SEC-002`, `SEC-003` pass | Real multi-host LAN test pending user network | High |
+| Multi-source discovery (GitHub, YouTube, Web, Official MCP Registry v0.1) | **CODE + UNIT + LIVE LOCAL** | `src/lib/githubDiscovery.ts`, `youtubeChannels.ts`, `webDiscovery.ts`, `openEcosystemApis.ts` | `sprout.test.ts`, `openEcosystemApis.test.ts` | GitHub unauthenticated rate limits apply without PAT | High |
+| Guarded Autopilot RAM floor, idempotency & SHA-256 artifact hand-off | **CODE + UNIT TESTED / REMOTE RUN PENDING** | `src/lib/autopilot.ts`, `scripts/autopilot-cli.ts`, `.github/workflows/sprout-autopilot.yml` | `AUTO-001`–`AUTO-005` pass | Remote GitHub Actions run pending push | High |
+| Hardware-aware capability evaluation & 5-stdio cap | **CODE + UNIT + LIVE LOCAL** | `src/lib/capabilityTree.ts`, `src/lib/resourceAndMcpInfra.ts`, `server.ts` | `sprout.test.ts`, `test_capability_tree.py`, `TEL-004` | Unspawned MCP RAM & model advice labeled `estimated` | High |
+| Guarded auto-grafter with SHA-256 host-sync digests, receipts & rollback | **CODE + UNIT TESTED** | `src/lib/hostSync.ts`, `src/lib/sha256.ts`, `server.ts`, Python grafter | `WIN-001`, `test_capability_tree.py` | Real Windows 11 host apply pending user PC | High |
+| DNS-pinned remote MCP probe with redirect validation | **CODE + UNIT TESTED** | `src/lib/mcpProbe.ts` (`fetchPublicHttpsWithManualRedirects`) | `NET-001`, `NET-002` pass | Live external third-party MCP endpoints vary | High |
+| Default-deny tool tiers, revocations & sidecar parity | **CODE + UNIT + PARITY TESTED** | `src/lib/runtimePolicyEngine.ts`, `src/lib/securityOpsEngine.ts`, `plugins/chikkom-mission-control/runtime/server.mjs` | `MCP-001`, `efficiencyAndPolicy.test.ts`, `server.test.mjs` | Static rules cannot prove runtime benignity | High |
+| Truthful Self-Healing monitor & Recharts telemetry history | **CODE + UNIT + BROWSER VERIFIED** | `src/lib/selfHealingEngine.ts`, `src/lib/healthTelemetrySeries.ts`, `src/components/HealthTelemetryChart.tsx`, `SelfHealingTab.tsx` | `TEL-001`–`TEL-004`, `selfHealingEngine.test.ts`, Chromium check | Complex source fixes stage for PR review | High |
+| Evolution eligibility whitelist & empirical benchmark gate | **CODE + UNIT TESTED** | `src/lib/evolutionEngine.ts` (`detectTechnologyEvolutions`, `evaluateEvolutionBenchmarkGate`) | `EVO-001`–`EVO-003` pass | Live A/B runner harness execution pending workload fixtures | High |
+| Windows host sync, CIM RAM sampler & Doctor preflight | **CODE + MOCK-TESTED + WINDOWS CI ADDED / REAL HOST PENDING** | `scripts/doctor-host.ps1`, `scripts/sync-host.ps1`, `.github/workflows/ci.yml` (`verify-windows`), `resourceAndMcpInfra.ts` | `WIN-001`, `WIN-002`, `secopsAndResourceInfra.test.ts` | Real Windows 11 PC & remote `windows-latest` CI run not yet observed | Medium |
 
 ---
 
@@ -70,7 +95,7 @@ Lockfile Pinning & Approval Gate (runtimePolicyEngine.ts, docs/discovery/intake_
 Guarded Integrator & Rollback Manager (server.ts, backup snapshots, tamper-checked receipts)
    │  [Atomic writes, vault:// secret enforcement, reversible receipts]
    ▼
-Runtime Gateway & Canonical Failover Router (server.ts /api/mcp-rpc, plugins/chikkom-mission-control/server.mjs, gateway/failover_policy.py)
+Runtime Gateway & Canonical Failover Router (server.ts /api/mcp-rpc, plugins/chikkom-mission-control/runtime/server.mjs, gateway/failover_policy.py)
    │  [Default-deny tiers, Trust Revocation Engine, Secret Leak Prevention, spec-native ttlMs deterministic cache]
    ▼
 Observability, Self-Healing & PR-Safe Evolution (SecurityOpsView.tsx, SelfHealingTab.tsx, EcosystemAndEvolutionTab.tsx)
@@ -179,9 +204,12 @@ Labels: `VERIFIED YES`, `PARTIAL`, `NO EVIDENCE`, `NOT APPLICABLE`, `NOT CHECKED
 | 18 | Source / upstream drift | Upstream repo changes after initial scan | Silent supply-chain compromise | Lockfile pins local SHA-256 + upstream repo & commit SHA; drift forces re-scan & re-approval | `efficiencyAndPolicy.test.ts` |
 | 19 | Partial installation | Interrupted graft or malformed write | Corrupted config/skills | Atomic writes (`atomicWriteJson`) + pre-change backups | `test_capability_tree.py` |
 | 20 | Rollback failure | Tampered receipt or corrupted backup archive | Inability to recover prior state | Checksum verification rejects tampered receipts/corrupted backups cleanly | `test_capability_tree.py` |
-| 21 | CI / autopilot supply-chain abuse | Untrusted web intake committing to `main` | Repo compromise via scheduled job | Read-only default workflow permissions, SHA-pinned Actions, PR-only autopilot | Static audit of `.github/workflows/*.yml` |
+| 21 | CI / autopilot supply-chain abuse | Untrusted web intake committing to `main` | Repo compromise via scheduled job | Read-only default workflow permissions, SHA-pinned Actions, PR-only autopilot, SHA-256 artifact manifest & idempotency keys | `AUTO-003`, `AUTO-004`, `AUTO-005` |
+| 22 | DNS rebinding & private redirect probing | Remote MCP probe URLs & HTTP 30x redirects | Access to localhost, LAN, multicast, or cloud metadata (`169.254.169.254`) | Single-resolution validated IP pinning with preserved TLS SNI + per-hop redirect validation (`src/lib/mcpProbe.ts`) | `NET-001`, `NET-002` |
+| 23 | Tool output exfiltration & sidecar policy drift | Malicious MCP server returning secrets or prompt injections | Bypass via stdio sidecar vs Express proxy mismatch | Shared policy checks (prompt injection, secret leaks, revocations) enforced across Express and `plugins/chikkom-mission-control/runtime/server.mjs` | `MCP-001` |
+| 24 | Same-user Windows DPAPI boundary | Local Windows processes running under the same user account | Reading DPAPI-encrypted local vault files | DPAPI is user-profile scoped and does not isolate same-user malware; mitigate with least-scope per-server tokens, short TTLs, and never injecting secrets into untrusted skills | Documented in `docs/SECRET_SCOPES.md` |
 
-*Engineering caution:* Static scanning never proves runtime safety. Runtime isolation, least-privilege tokens, default-deny approvals, and revocations remain mandatory.
+*Engineering caution:* Static scanning never proves runtime safety (known bypass classes include dynamic imports, obfuscation, runtime-generated commands, Unicode confusables, and polyglot files — treat clean static scans as "no known rule matched", not "proven safe"). Runtime isolation, least-privilege tokens, default-deny approvals, and revocations remain mandatory.
 
 ---
 
@@ -217,18 +245,19 @@ Keep Sprout-OS as a **modular local monolith** (single Node/Express process + ca
 
 ## 12. Acceptance Tests and Metrics
 
-- **Automated Verification Commands (Verified 2026-12-09):**
-  - `npm test` → **86/86 passing** (`65` TS + `7` MCP sidecar + `14` Python)
-  - `npm run lint` (`tsc --noEmit`) → **0 errors**
-  - `npm run build` (`vite build`) → **clean production bundle**
+- **Automated Verification Commands:**
+  - `npm test` (TS unit tests + 20-case audit acceptance suite `auditRemediationAcceptance.test.ts` + MCP sidecar tests + Python `unittest`)
+  - `npm run lint` (`tsc --noEmit`)
+  - `npm run build` (`vite build`)
 - **Acceptance Gate Status:**
-  - Provenance & exact pinning: **PASS** (`21/21` exact-pinned packages in `package.json`, SHA-256 + upstream commit lockfile)
-  - Adversarial security suite (10 attack classes): **PASS**
-  - Live execution-path approval & revocation enforcement: **PASS**
-  - Rollback & tamper-detection drill: **PASS**
-  - Canonical TS/Python failover conformance: **PASS**
-  - Concurrent cache TTL & invalidation stress test: **PASS**
-  - Real Windows 11 host telemetry & remote GitHub Actions run: **PENDING USER HOST / GITHUB PUSH**
+  - Control-plane bind & token auth (`SEC-001..003`): **PASS (unit + HTTP loopback integration)**
+  - Scheduled Autopilot guards, manifest & idempotency (`AUTO-001..005`): **PASS (unit)** · remote GitHub run **PENDING PUSH**
+  - Truthful health telemetry & resource reporting (`TEL-001..004`): **PASS (unit + browser verified)**
+  - Evolution eligibility & empirical benchmark gate (`EVO-001..003`): **PASS (unit)**
+  - DNS-pinned probe & redirect safety (`NET-001..002`): **PASS (unit)**
+  - Provenance & exact pinning: **PASS** (`22/22` exact-pinned direct packages in `package.json`, SHA-256 `hostSync` & lockfile digests)
+  - Express/sidecar policy parity (`MCP-001`): **PASS (unit corpus parity)**
+  - Windows scripts & CIM incomplete handling (`WIN-001..002`): **PASS (mock/static + `windows-latest` CI added)** · real Windows 11 host run **PENDING USER HOST / GITHUB PUSH**
 
 ---
 

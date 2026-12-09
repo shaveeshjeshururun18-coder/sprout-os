@@ -301,7 +301,7 @@ export function SecurityOpsView() {
               {data.resourceIntelligence.freeRamGb.toFixed(2)} GB free
             </div>
             <div className="text-xs text-slate-500 font-mono tabular-nums">
-              Host RSS {data.resourceIntelligence.hostProcessRssMb} MB · Max concurrency{' '}
+              Sprout RSS {data.resourceIntelligence.sproutProcessRssMb ?? data.resourceIntelligence.hostProcessRssMb} MB · Max concurrency{' '}
               {data.resourceIntelligence.adaptiveConcurrencyLimit}
             </div>
           </div>
@@ -805,7 +805,9 @@ export function SecurityOpsView() {
                 <h2 className="text-sm font-semibold text-slate-900">
                   Memory-Aware Model &amp; Concurrency Policy
                 </h2>
-                <span className="text-xs font-mono text-emerald-700">measured</span>
+                <span className="text-xs font-mono text-amber-700">
+                  estimated · not benchmarked
+                </span>
               </div>
               <div className="text-sm font-medium text-teal-800">
                 {data.resourceIntelligence.recommendedModelTier.label}
@@ -816,7 +818,12 @@ export function SecurityOpsView() {
               <div className="pt-2 border-t border-slate-100 text-xs font-mono tabular-nums text-slate-700 flex flex-wrap gap-4">
                 <span>Pressure: {data.resourceIntelligence.ramPressureLevel}</span>
                 <span>Adaptive Concurrency: {data.resourceIntelligence.adaptiveConcurrencyLimit}</span>
-                <span>Host RSS: {data.resourceIntelligence.hostProcessRssMb} MB</span>
+                <span>
+                  Sprout Process RSS: {data.resourceIntelligence.sproutProcessRssMb ?? data.resourceIntelligence.hostProcessRssMb} MB
+                </span>
+                <span>
+                  Sampler: {data.resourceIntelligence.processTelemetrySource}
+                </span>
               </div>
             </section>
 

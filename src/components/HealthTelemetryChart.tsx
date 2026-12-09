@@ -38,17 +38,22 @@ function TelemetryTooltip({ active, payload }: CustomTooltipProps) {
   const pt = payload[0]?.payload;
   if (!pt) return null;
 
+  const sourceTone =
+    pt.source === 'measured'
+      ? 'text-emerald-700 font-semibold'
+      : pt.source === 'simulated'
+        ? 'text-amber-700 font-semibold'
+        : pt.source === 'incomplete'
+          ? 'text-amber-700'
+          : 'text-slate-500';
+
   return (
     <div className="bg-white border border-slate-200 rounded-md shadow-sm p-3 text-xs space-y-1.5 max-w-xs">
       <div className="flex items-center justify-between gap-3 border-b border-slate-100 pb-1.5 font-mono tabular-nums">
         <span className="font-semibold text-slate-900">{pt.timestamp.replace('T', ' ').replace('Z', ' UTC')}</span>
-        <span
-          className={
-            pt.source === 'measured' ? 'text-emerald-700 font-semibold' : 'text-slate-500'
-          }
-        >
-          {pt.source === 'measured' ? 'measured' : 'baseline'}
-          {pt.simulatedDrill ? ' · drill' : ''}
+        <span className={sourceTone}>
+          {pt.source.replace('_', ' ')}
+          {pt.simulatedDrill && pt.source !== 'simulated' ? ' · drill' : ''}
         </span>
       </div>
 
@@ -63,10 +68,16 @@ function TelemetryTooltip({ active, payload }: CustomTooltipProps) {
         </div>
         <div className="text-slate-500">Recovery Latency</div>
         <div className="text-right font-semibold text-teal-800">{pt.recoveryLatencyMs} ms</div>
-        <div className="text-slate-500">Recovered</div>
+        <div className="text-slate-500">Verified Recovered</div>
         <div className="text-right text-slate-800">{pt.recoveredCount}</div>
+        <div className="text-slate-500">Staged Only</div>
+        <div className="text-right text-slate-800">{pt.stagedCount ?? 0}</div>
         <div className="text-slate-500">Free Host RAM</div>
-        <div className="text-right text-slate-800">{pt.freeRamGb.toFixed(2)} GB</div>
+        <div className="text-right text-slate-800">
+          {typeof pt.freeRamGb === 'number' && Number.isFinite(pt.freeRamGb)
+            ? `${pt.freeRamGb.toFixed(2)} GB`
+            : 'unknown'}
+        </div>
       </div>
 
       <div className="pt-1 border-t border-slate-100 text-[11px] text-slate-600 leading-snug">
@@ -117,11 +128,11 @@ export function HealthTelemetryChart({
             </h2>
             <span className="text-slate-300" aria-hidden="true">·</span>
             <span className="text-xs font-mono tabular-nums text-slate-500">
-              {summary.measuredPoints} measured / {summary.baselinePoints} baseline samples
+              {summary.measuredPoints} measured · {summary.simulatedPoints} simulated · {summary.baselinePoints} baseline
             </span>
           </div>
           <p className="text-xs text-slate-500 max-w-3xl">
-            Dual-axis time-series of critical/warning runtime health incidents against recovery turnaround latency (ms). Live diagnostic sweeps and repair approvals append measured points automatically.
+            Dual-axis time-series separating measured sweeps, simulated fault drills, and baseline replay. Staged approvals are tracked separately from post-apply verified recoveries.
           </p>
         </div>
 
@@ -226,12 +237,12 @@ export function HealthTelemetryChart({
             {summary.totalFailures}
           </div>
           <div className="text-[11px] font-mono tabular-nums text-slate-500">
-            <span className={summary.criticalFailures > 0 ? 'text-rose-700 font-medium' : ''}>
-              {summary.criticalFailures} critical/high
+            <span className={summary.measuredFailures > 0 ? 'text-rose-700 font-medium' : ''}>
+              {summary.measuredFailures} measured
             </span>
             {' · '}
-            <span className={summary.warnFailures > 0 ? 'text-amber-700 font-medium' : ''}>
-              {summary.warnFailures} warn
+            <span className={summary.simulatedFailures > 0 ? 'text-amber-700 font-medium' : ''}>
+              {summary.simulatedFailures} simulated
             </span>
           </div>
         </div>
@@ -244,8 +255,11 @@ export function HealthTelemetryChart({
           >
             {summary.avgRecoveryLatencyMs} ms
           </div>
-          <div className="text-[11px] font-mono tabular-nums text-slate-500">
-            p95 {summary.p95RecoveryLatencyMs} ms · {summary.totalRecovered} recovered
+          <div
+            data-testid={`${testId}-recovery-staged`}
+            className="text-[11px] font-mono tabular-nums text-slate-500"
+          >
+            {summary.totalRecovered} verified recovered · {summary.totalStaged} staged
           </div>
         </div>
 
@@ -255,7 +269,7 @@ export function HealthTelemetryChart({
             {summary.minRecoveryLatencyMs}–{summary.maxRecoveryLatencyMs} ms
           </div>
           <div className="text-[11px] font-mono tabular-nums text-slate-500">
-            Peak failures per sample: {summary.peakFailuresInWindow}
+            p95 {summary.p95RecoveryLatencyMs} ms · peak {summary.peakFailuresInWindow} failures/sample
           </div>
         </div>
 
@@ -265,10 +279,10 @@ export function HealthTelemetryChart({
             data-testid={`${testId}-measured-count`}
             className="text-lg font-semibold font-mono tabular-nums text-slate-900"
           >
-            {summary.measuredPoints} live
+            {summary.measuredPoints} measured
           </div>
           <div className="text-[11px] font-mono tabular-nums text-slate-500">
-            {summary.baselinePoints} baseline replay · {summary.totalPoints} plotted
+            {summary.simulatedPoints} drill · {summary.baselinePoints} baseline · {summary.incompletePoints} incomplete
           </div>
         </div>
       </div>

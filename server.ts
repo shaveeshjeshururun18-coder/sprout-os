@@ -143,10 +143,12 @@ import {
   advanceAutopilotState,
   buildDefaultAutopilotState,
   buildInitialBoomQueue,
+  evaluateAutopilotTickGuards,
   selectNextTrickleJob,
   type AutopilotJob,
   type AutopilotState,
   type AutopilotTickLog,
+  type AutopilotTickSource,
 } from './src/lib/autopilot.ts';
 import {
   HISTORICAL_HARVEST_PACKS,
@@ -251,8 +253,12 @@ import {
   computeMcpServerHealthScores,
   computeResourceIntelligence,
   runArchitectureDoctor,
-  sampleLiveProcessTelemetry,
+  sampleLiveProcessTelemetryWithStatus,
 } from './src/lib/resourceAndMcpInfra.ts';
+import {
+  evaluateControlPlaneAuth,
+  resolveControlPlaneBindPolicy,
+} from './src/lib/controlPlaneAuth.ts';
 import {
   DIAGNOSTIC_ROUTINE_LABELS,
   evaluateSelfHealingDiagnostics,
@@ -610,16 +616,19 @@ async function buildSecOpsOverview(opts: { liveOsv?: boolean } = {}) {
   });
 
   const sandboxProfiles = buildServerSandboxProfiles(runtimeState.mcpServers);
-  const hostRssMb = Number((process.memoryUsage().rss / (1024 * 1024)).toFixed(1));
+  const sproutProcessRssMb = Number((process.memoryUsage().rss / (1024 * 1024)).toFixed(1));
   const freeRamGb = mcpStatus.system.freeMemGb;
   const totalRamGb = mcpStatus.system.totalMemGb;
-  resourceHistoryRing.record(hostRssMb, freeRamGb);
-  const liveProcesses = sampleLiveProcessTelemetry();
+  resourceHistoryRing.record(sproutProcessRssMb, freeRamGb);
+  const processSample = sampleLiveProcessTelemetryWithStatus();
   const resourceIntelligence = computeResourceIntelligence({
     freeRamGb,
     totalRamGb,
-    hostRssMb,
-    processes: liveProcesses,
+    sproutProcessRssMb,
+    hostRssMb: sproutProcessRssMb,
+    processes: processSample.processes,
+    processSamplerStatus: processSample.status,
+    processSamplerReason: processSample.reason,
     history: resourceHistoryRing.list(),
     activeMcpServers: runtimeState.mcpServers,
     disabledMcpServers: runtimeState.mcpServersDisabled,
@@ -653,6 +662,8 @@ async function buildSecOpsOverview(opts: { liveOsv?: boolean } = {}) {
     runs: persistedSelfHealing?.runs ?? [],
     proposals: persistedSelfHealing?.proposals ?? [],
     currentFreeRamGb: freeRamGb,
+    currentMeasurementSource:
+      resourceIntelligence.processTelemetrySource === 'measured' ? 'measured' : 'incomplete',
     currentIncidentCount:
       architectureDoctor.failCount +
       architectureDoctor.warnCount +
@@ -996,59 +1007,31 @@ function getRouterSnapshot() {
 }
 
 async function startServer() {
+  // Resolve safe bind policy upfront: defaults to 127.0.0.1 and refuses non-loopback bind without SPROUT_CONTROL_TOKEN
+  const bindPolicy = resolveControlPlaneBindPolicy(process.env);
+  if (bindPolicy.startupWarning) {
+    console.warn(`[Sprout-OS Security] ${bindPolicy.startupWarning}`);
+  }
+
   const app = express();
   app.use(express.json({ limit: '2mb' }));
 
-  // CVE-2026-25253 Defense: Control-Plane Origin + Optional Bearer Token Guard
-  function isAllowedControlPlaneOrigin(req: express.Request): boolean {
-    const originHeader = String(req.headers.origin || '').trim();
-    if (!originHeader) return true; // Non-browser local CLI / same-host requests
-    try {
-      const parsedOrigin = new URL(originHeader);
-      const originHost = parsedOrigin.host.toLowerCase();
-      const rawHost =
-        process.env.SPROUT_TRUST_PROXY === '1'
-          ? String(req.headers['x-forwarded-host'] || req.headers.host || '')
-          : String(req.headers.host || '');
-      const reqHost = rawHost.split(',')[0].trim().toLowerCase();
-      if (reqHost && originHost === reqHost) return true;
-      if (/^(?:localhost|127\.0\.0\.1)(?::\d+)?$/i.test(originHost)) return true;
-      return false;
-    } catch {
-      return false;
-    }
-  }
-
-  function hasValidControlToken(req: express.Request): boolean {
-    const configured = String(process.env.SPROUT_CONTROL_TOKEN || '').trim();
-    if (!configured) return true; // Open on single-user local preview unless SPROUT_CONTROL_TOKEN is set
-    const authHeader = String(req.headers.authorization || '').trim();
-    const bearer = authHeader.toLowerCase().startsWith('bearer ') ? authHeader.slice(7).trim() : '';
-    const custom = String(req.headers['x-sprout-control-token'] || '').trim();
-    const candidate = bearer || custom;
-    if (!candidate) return false;
-    const a = Buffer.from(candidate, 'utf8');
-    const b = Buffer.from(configured, 'utf8');
-    return a.length === b.length && timingSafeEqual(a, b);
-  }
-
+  // Control-Plane Origin + Timing-Safe Bearer Token + Loopback Peer Guard
   app.use((req, res, next) => {
-    const isMutatingApi =
-      req.path.startsWith('/api/') &&
-      req.path !== '/api/intake/clip' &&
-      ['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method.toUpperCase());
-    const isMcpEndpoint = req.path === '/mcp';
-    if (isMutatingApi || isMcpEndpoint) {
-      if (!isAllowedControlPlaneOrigin(req)) {
-        return res.status(403).json({
-          error: 'Control-plane origin validation rejected cross-origin request (CVE-2026-25253 guard).',
-        });
-      }
-      if (!hasValidControlToken(req)) {
-        return res.status(401).json({
-          error: 'Missing or invalid control-plane bearer token (SPROUT_CONTROL_TOKEN).',
-        });
-      }
+    const decision = evaluateControlPlaneAuth(
+      {
+        method: req.method,
+        path: req.path,
+        headers: req.headers,
+        remoteAddress: req.socket?.remoteAddress,
+      },
+      bindPolicy,
+      process.env,
+    );
+    if (!decision.allowed) {
+      return res.status(decision.statusCode ?? 401).json({
+        error: decision.reason || 'Control-plane authentication rejected request.',
+      });
     }
     next();
   });
@@ -4463,6 +4446,8 @@ async function startServer() {
       initialBoomQueue: Array.isArray(raw.initialBoomQueue) ? raw.initialBoomQueue : fallback.initialBoomQueue,
       totals: { ...fallback.totals, ...(raw.totals ?? {}) },
       history: Array.isArray(raw.history) ? raw.history : [],
+      completedJobKeys: Array.isArray(raw.completedJobKeys) ? raw.completedJobKeys : [],
+      lastCheckpoint: raw.lastCheckpoint ?? null,
     };
   }
 
@@ -4470,7 +4455,15 @@ async function startServer() {
     atomicWriteJson(AUTOPILOT_STATE_PATH, { ...state, running: false });
   }
 
-  async function executeAutopilotTick(opts: { manual?: boolean } = {}): Promise<{
+  async function executeAutopilotTick(
+    opts: {
+      source?: AutopilotTickSource;
+      force?: boolean;
+      allowDisabledOverride?: boolean;
+      runId?: string;
+      manual?: boolean;
+    } = {},
+  ): Promise<{
     tick: AutopilotTickLog;
     autopilot: AutopilotState;
   }> {
@@ -4481,6 +4474,11 @@ async function startServer() {
     const startedMs = Date.now();
     const startedAt = new Date(startedMs).toISOString().replace(/\.\d{3}Z$/, 'Z');
     let state = loadAutopilotState();
+
+    // Separate scheduled automation from authenticated interactive operator triggers
+    const source: AutopilotTickSource =
+      opts.source ?? (opts.manual === true ? 'operator_interactive' : 'scheduled');
+    const force = source === 'operator_interactive' && Boolean(opts.force);
 
     // Pick next job (INITIAL_BOOM queue first, then SLOW_TRICKLE watermark rotation)
     const ytStore = loadYoutubeChannelsStore();
@@ -4506,7 +4504,15 @@ async function startServer() {
     }
 
     const freeRamGb = Number((os.freemem() / 1024 ** 3).toFixed(2));
-    if (!opts.manual && freeRamGb < state.minFreeRamGb) {
+    const guard = evaluateAutopilotTickGuards(state, job, {
+      source,
+      freeRamGb,
+      force,
+      allowDisabledOverride: Boolean(opts.allowDisabledOverride),
+      runId: opts.runId,
+    });
+
+    if (!guard.allow) {
       autopilotInFlight = false;
       const skippedLog: AutopilotTickLog = {
         tickId: `tick-${startedMs}`,
@@ -4514,10 +4520,14 @@ async function startServer() {
         finishedAt: new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'),
         durationMs: Date.now() - startedMs,
         phase: state.phase,
+        jobId: job.id,
         jobKind: job.kind,
         jobLabel: job.label,
-        status: 'skipped_ram',
-        summary: `Paused to protect host RAM (${freeRamGb} GB free < ${state.minFreeRamGb} GB floor).`,
+        source,
+        runId: opts.runId,
+        idempotencyKey: guard.idempotencyKey,
+        status: guard.skipStatus ?? 'skipped_ram',
+        summary: guard.reason ?? 'Autopilot tick skipped by safety guard.',
         reposSaved: 0,
         videosArchived: 0,
         watchlistAdded: 0,
@@ -4527,6 +4537,23 @@ async function startServer() {
       const next = advanceAutopilotState(state, skippedLog, { poppedBoomJob: false });
       saveAutopilotState(next);
       return { tick: skippedLog, autopilot: next };
+    }
+
+    if (guard.forcedOverride) {
+      recordSecurityEvent({
+        category: 'runtime_anomaly',
+        severity: 'warn',
+        actor: 'operator',
+        target: `autopilot:${job.id}`,
+        summary: `Operator applied one-time RAM floor override (${freeRamGb} GB free < ${state.minFreeRamGb} GB floor) on interactive tick.`,
+        metadata: {
+          source,
+          force: true,
+          freeRamGb,
+          minFreeRamGb: state.minFreeRamGb,
+          runId: opts.runId ?? 'interactive',
+        },
+      });
     }
 
     let reposSaved = 0;
@@ -4715,8 +4742,13 @@ async function startServer() {
       finishedAt,
       durationMs: Date.now() - startedMs,
       phase: state.phase,
+      jobId: job.id,
       jobKind: job.kind,
       jobLabel: job.label,
+      source,
+      runId: opts.runId,
+      idempotencyKey: guard.idempotencyKey,
+      forcedOverride: guard.forcedOverride,
       status,
       summary,
       reposSaved,
@@ -4809,7 +4841,10 @@ async function startServer() {
 
     if (req.body?.runNow !== false) {
       try {
-        const result = await executeAutopilotTick({ manual: true });
+        const result = await executeAutopilotTick({
+          source: 'operator_interactive',
+          force: Boolean(req.body?.force),
+        });
         return res.json(result);
       } catch (err) {
         return res.status(500).json({ error: err instanceof Error ? err.message : String(err), autopilot: nextState });
@@ -4820,7 +4855,20 @@ async function startServer() {
 
   app.post('/api/autopilot/tick', async (req, res) => {
     try {
-      const result = await executeAutopilotTick({ manual: req.body?.manual !== false });
+      const requestedSource: AutopilotTickSource =
+        req.body?.source === 'scheduled'
+          ? 'scheduled'
+          : req.body?.source === 'operator_interactive'
+            ? 'operator_interactive'
+            : req.body?.manual === false
+              ? 'scheduled'
+              : 'operator_interactive';
+      const result = await executeAutopilotTick({
+        source: requestedSource,
+        force: requestedSource === 'operator_interactive' && Boolean(req.body?.force),
+        allowDisabledOverride: Boolean(req.body?.allowDisabledOverride),
+        runId: typeof req.body?.runId === 'string' && req.body.runId.trim() ? req.body.runId.trim() : undefined,
+      });
       res.json(result);
     } catch (err) {
       res.status(409).json({ error: err instanceof Error ? err.message : String(err) });
@@ -5901,7 +5949,7 @@ async function startServer() {
       const nowMs = Date.now();
       if (state.backoffUntil && Date.parse(state.backoffUntil) > nowMs) return;
       if (state.nextTickAt && Date.parse(state.nextTickAt) > nowMs) return;
-      void executeAutopilotTick({ manual: false }).catch(() => {
+      void executeAutopilotTick({ source: 'scheduled' }).catch(() => {
         // Error recorded inside autopilot state history
       });
     }, 60_000);
@@ -9108,11 +9156,17 @@ async function startServer() {
         ? 'degraded'
         : 'nominal';
 
+    const derivedSamplerSource: 'measured' | 'incomplete' =
+      secops.resourceIntelligence.processTelemetrySource === 'measured'
+        ? 'measured'
+        : 'incomplete';
+
     const telemetryHistory = buildHealthTelemetryHistory({
       persistedTelemetry: persisted.telemetryHistory ?? [],
       runs: persisted.runs,
       proposals: persisted.proposals,
       currentFreeRamGb: secops.resourceIntelligence.freeRamGb,
+      currentMeasurementSource: derivedSamplerSource === 'measured' ? 'measured' : 'incomplete',
       currentIncidentCount: evalRes.incidents.length,
       currentCriticalCount: evalRes.incidents.filter(
         (i) => i.severity === 'critical' || i.severity === 'high',
@@ -9131,8 +9185,14 @@ async function startServer() {
         graftedSkills: runtimeState.graftedSkills.length,
         declaredTools: secops.mcpInfra.declaredToolsCount,
         freeRamGb: secops.resourceIntelligence.freeRamGb,
-        hostRssMb: secops.resourceIntelligence.hostProcessRssMb,
-        measurementSource: 'measured',
+        sproutProcessRssMb: secops.resourceIntelligence.sproutProcessRssMb,
+        hostRssMb: secops.resourceIntelligence.sproutProcessRssMb,
+        sampledProcessesRssMb: secops.resourceIntelligence.sampledProcessesRssMb,
+        processSamplingCoverage: secops.resourceIntelligence.processSamplingCoverage,
+        osMemorySource: secops.resourceIntelligence.osMemorySource,
+        sproutProcessRssSource: 'measured',
+        processSamplerSource: derivedSamplerSource,
+        measurementSource: derivedSamplerSource,
       },
       incidents: evalRes.incidents,
       proposals: persisted.proposals,
@@ -9181,6 +9241,11 @@ async function startServer() {
       const passCount = ctx.evalRes.checks.filter((c) => c.status === 'pass').length;
       const warnCount = ctx.evalRes.checks.filter((c) => c.status === 'warn').length;
       const failCount = ctx.evalRes.checks.filter((c) => c.status === 'fail').length;
+      const runMeasurementSource: 'measured' | 'simulated' | 'incomplete' = includeSimulatedDrill
+        ? 'simulated'
+        : ctx.secops.resourceIntelligence.processTelemetrySource === 'measured'
+          ? 'measured'
+          : 'incomplete';
 
       const runRecord: DiagnosticRunRecord = {
         id: `diag-${startedMs}`,
@@ -9193,8 +9258,12 @@ async function startServer() {
         failCount,
         incidentsDetected: ctx.evalRes.incidents.length,
         simulatedDrill: includeSimulatedDrill,
+        capturedFreeRamGb: ctx.secops.resourceIntelligence.freeRamGb,
+        capturedTotalRamGb: ctx.secops.resourceIntelligence.totalRamGb,
+        capturedSproutProcessRssMb: ctx.secops.resourceIntelligence.sproutProcessRssMb,
+        capturedMeasurementSource: runMeasurementSource,
         summary: includeSimulatedDrill
-          ? `Fault drill completed (${ctx.evalRes.incidents.length} incident(s) detected for safe repair diff preview).`
+          ? `Fault drill completed (${ctx.evalRes.incidents.length} simulated incident(s) detected for safe repair diff preview).`
           : `${passCount} pass · ${warnCount} warn · ${failCount} fail (${ctx.evalRes.incidents.length} incident(s)).`,
         checks: ctx.evalRes.checks,
       };
@@ -9203,6 +9272,7 @@ async function startServer() {
       persisted.runs = [runRecord, ...persisted.runs].slice(0, 25);
       const runTelemetryPoint: HealthTelemetryPoint = buildTelemetryPointFromRun(runRecord, {
         freeRamGb: ctx.secops.resourceIntelligence.freeRamGb,
+        measurementSource: runMeasurementSource,
         criticalIncidents: ctx.evalRes.incidents.filter(
           (i) => i.severity === 'critical' || i.severity === 'high',
         ).length,
@@ -9320,19 +9390,22 @@ async function startServer() {
       if (action === 'dismiss') {
         prop.status = 'dismissed';
         prop.updatedAt = nowIso;
+        prop.verificationOutcome = 'unverified';
         prop.statusNote = 'Dismissed by operator.';
         note = `Dismissed repair proposal '${prop.title}'.`;
       } else if (action === 'approve_stage') {
         prop.status = 'approved_staged';
         prop.updatedAt = nowIso;
-        prop.statusNote = `Approved and staged (digest ${prop.proposalDigest.slice(0, 12)}). Apply manually or via PR review.`;
+        prop.verificationOutcome = 'staged_only';
+        prop.statusNote = `Approved and staged (digest ${prop.proposalDigest.slice(0, 12)}). Staged only — not counted as verified recovery until applied and re-checked.`;
         note = `Operator approved and staged repair proposal '${prop.title}' (digest ${prop.proposalDigest.slice(0, 12)}).`;
       } else if (action === 'apply_safe') {
         if (!prop.safeDirectApply || prop.simulated) {
           prop.status = 'approved_staged';
           prop.updatedAt = nowIso;
+          prop.verificationOutcome = 'staged_only';
           prop.statusNote = prop.simulated
-            ? 'Fault drill proposal staged only (synthetic drills never modify live workspace files).'
+            ? 'Fault drill proposal staged only (synthetic drills never modify live workspace files or count as measured recovery).'
             : 'Requires PR/manual review; staged safely instead of mutating files directly.';
           note = prop.statusNote;
         } else {
@@ -9388,12 +9461,40 @@ async function startServer() {
 
           prop.status = changed ? 'applied' : 'approved_staged';
           prop.updatedAt = nowIso;
+          prop.verificationOutcome = changed ? 'unverified' : 'staged_only';
           prop.statusNote = note || 'No live mutation needed; marked staged.';
         }
       }
 
+      // Post-action diagnostic verification before recording recovery telemetry
+      const ctx = await buildSelfHealingContext({
+        routine: 'full_sweep',
+        includeSimulatedDrill: Boolean(prop.simulated),
+      });
+      let verifiedRecovered = false;
+      if (action === 'apply_safe' && prop.status === 'applied' && !prop.simulated) {
+        const incidentStillPresent = ctx.evalRes.incidents.some((i) => i.id === prop.incidentId);
+        verifiedRecovered = !incidentStillPresent;
+        prop.verificationOutcome = verifiedRecovered ? 'verified_recovered' : 'unverified';
+        if (verifiedRecovered) {
+          prop.verifiedRecoveredAt = nowIso;
+          prop.statusNote = `${prop.statusNote} Post-repair diagnostic verified incident cleared at ${nowIso}.`;
+        } else {
+          prop.statusNote = `${prop.statusNote} Post-repair check still detected incident; recovery not verified.`;
+        }
+      }
+
       persisted.proposals[idx] = prop;
+      const repairTelemetryPoint = buildTelemetryPointFromProposalAction(prop, {
+        freeRamGb: ctx.secops.resourceIntelligence.freeRamGb,
+        action: action as 'approve_stage' | 'apply_safe' | 'dismiss',
+        nowIso,
+        verifiedRecovered,
+        verifiedAt: verifiedRecovered ? nowIso : undefined,
+      });
+      persisted.telemetryHistory = [...(persisted.telemetryHistory ?? []), repairTelemetryPoint].slice(-60);
       saveSelfHealingState(persisted);
+
       recordSecurityEvent({
         category: 'self_healing_repair',
         severity: action === 'dismiss' ? 'info' : 'warn',
@@ -9404,21 +9505,12 @@ async function startServer() {
           proposalId: prop.id,
           action,
           status: prop.status,
+          verificationOutcome: prop.verificationOutcome ?? 'unverified',
+          verifiedRecovered,
           simulated: Boolean(prop.simulated),
         },
       });
 
-      const ctx = await buildSelfHealingContext({
-        routine: 'full_sweep',
-        includeSimulatedDrill: Boolean(prop.simulated),
-      });
-      const repairTelemetryPoint = buildTelemetryPointFromProposalAction(prop, {
-        freeRamGb: ctx.secops.resourceIntelligence.freeRamGb,
-        action: action as 'approve_stage' | 'apply_safe' | 'dismiss',
-        nowIso,
-      });
-      persisted.telemetryHistory = [...(persisted.telemetryHistory ?? []), repairTelemetryPoint].slice(-60);
-      saveSelfHealingState(persisted);
       res.json({
         proposal: prop,
         snapshot: assembleSelfHealingSnapshot(ctx, persisted),
@@ -9444,8 +9536,10 @@ async function startServer() {
   }
 
   const port = Number(process.env.PORT || 3000);
-  app.listen(port, '0.0.0.0', () => {
-    console.log(`Sprout-OS Mission Control listening on http://0.0.0.0:${port}`);
+  app.listen(port, bindPolicy.bindHost, () => {
+    console.log(
+      `Sprout-OS Mission Control listening on http://${bindPolicy.bindHost}:${port} (${bindPolicy.isLoopback ? 'loopback-only' : 'non-loopback + token required'})`,
+    );
   });
 }
 

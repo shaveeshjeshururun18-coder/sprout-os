@@ -26,6 +26,13 @@ export type IncidentCategory =
   | 'runtime_health'
   | 'failover_integrity';
 
+export type SelfHealingEvidenceSource =
+  | 'measured'
+  | 'estimated'
+  | 'simulated'
+  | 'incomplete'
+  | 'unknown';
+
 export interface SelfHealingIncident {
   id: string;
   category: IncidentCategory;
@@ -34,7 +41,7 @@ export interface SelfHealingIncident {
   targetType: 'mcp_server' | 'skill' | 'package' | 'host_runtime' | 'router';
   title: string;
   detail: string;
-  evidenceSource: 'measured' | 'estimated';
+  evidenceSource: SelfHealingEvidenceSource;
   simulated?: boolean;
   detectedAt: string;
   autoRepairSupported: boolean;
@@ -77,6 +84,8 @@ export interface RepairProposal {
   rollbackPlan: string;
   simulated?: boolean;
   status: 'proposed' | 'approved_staged' | 'applied' | 'dismissed';
+  verificationOutcome?: 'verified_recovered' | 'staged_only' | 'unverified' | 'dismissed';
+  verifiedRecoveredAt?: string;
   createdAt: string;
   updatedAt: string;
   statusNote?: string;
@@ -88,7 +97,7 @@ export interface DiagnosticCheckItem {
   name: string;
   status: 'pass' | 'warn' | 'fail';
   detail: string;
-  evidenceSource: 'measured' | 'estimated';
+  evidenceSource: SelfHealingEvidenceSource;
   durationMs: number;
 }
 
@@ -103,6 +112,10 @@ export interface DiagnosticRunRecord {
   failCount: number;
   incidentsDetected: number;
   simulatedDrill: boolean;
+  capturedFreeRamGb?: number | null;
+  capturedTotalRamGb?: number | null;
+  capturedSproutProcessRssMb?: number | null;
+  capturedMeasurementSource?: SelfHealingEvidenceSource;
   summary: string;
   checks: DiagnosticCheckItem[];
 }
@@ -126,8 +139,18 @@ export interface SelfHealingSnapshot {
     graftedSkills: number;
     declaredTools: number;
     freeRamGb: number;
+    /** Process RSS of the Sprout-OS Node control-plane process only (NOT total host RAM). */
+    sproutProcessRssMb: number;
+    /** @deprecated Backward-compatible alias for sproutProcessRssMb. */
     hostRssMb: number;
-    measurementSource: 'measured';
+    /** Aggregate RSS across live sampled OS processes, or null when process sampler is incomplete. */
+    sampledProcessesRssMb: number | null;
+    processSamplingCoverage: string;
+    osMemorySource: 'measured';
+    sproutProcessRssSource: 'measured';
+    processSamplerSource: 'measured' | 'incomplete';
+    /** Derived overall measurement provenance (never hardcoded 'measured' when process sampler is incomplete). */
+    measurementSource: 'measured' | 'incomplete' | 'estimated' | 'unknown';
   };
   incidents: SelfHealingIncident[];
   proposals: RepairProposal[];
@@ -209,7 +232,7 @@ export function buildSimulatedDrillIncidents(nowIso: string): {
       title: `Broken MCP transport command on '${syntheticServerName}' (Fault Drill)`,
       detail:
         'Stdio server is missing an executable command and is drift-locked after unexpected schema mutation.',
-      evidenceSource: 'measured',
+      evidenceSource: 'simulated',
       simulated: true,
       detectedAt: nowIso,
       autoRepairSupported: true,
@@ -225,7 +248,7 @@ export function buildSimulatedDrillIncidents(nowIso: string): {
       title: `Unmasked raw env secret in '${syntheticServerName}' (Fault Drill)`,
       detail:
         'Environment key API_TOKEN holds a raw literal instead of a vault:// placeholder reference.',
-      evidenceSource: 'measured',
+      evidenceSource: 'simulated',
       simulated: true,
       detectedAt: nowIso,
       autoRepairSupported: true,
@@ -524,7 +547,7 @@ export function evaluateSelfHealingDiagnostics(
           : input.resourceIntelligence.anomalies.length > 0
             ? 'warn'
             : 'pass',
-      detail: `${freeRam.toFixed(2)} GB free RAM · ${input.resourceIntelligence.hostProcessRssMb} MB host RSS · ${input.resourceIntelligence.anomalies.length} active runtime anomalies.`,
+      detail: `${freeRam.toFixed(2)} GB free RAM · ${input.resourceIntelligence.sproutProcessRssMb ?? input.resourceIntelligence.hostProcessRssMb} MB Sprout RSS · ${input.resourceIntelligence.anomalies.length} active runtime anomalies.`,
       evidenceSource: 'measured',
       durationMs: 5,
     });

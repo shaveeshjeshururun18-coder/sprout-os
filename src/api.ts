@@ -1447,6 +1447,15 @@ export type DiagnosticRoutineId =
   | 'runtime_health_probe'
   | 'failover_router_probe';
 
+export type TelemetrySourceType =
+  | 'measured'
+  | 'estimated'
+  | 'simulated'
+  | 'baseline_replay'
+  | 'incomplete'
+  | 'stale'
+  | 'unknown';
+
 export interface SelfHealingIncidentItem {
   id: string;
   category: string;
@@ -1455,7 +1464,7 @@ export interface SelfHealingIncidentItem {
   targetType: 'mcp_server' | 'skill' | 'package' | 'host_runtime' | 'router';
   title: string;
   detail: string;
-  evidenceSource: 'measured' | 'estimated';
+  evidenceSource: 'measured' | 'estimated' | 'simulated' | 'incomplete' | 'unknown';
   simulated?: boolean;
   detectedAt: string;
   autoRepairSupported: boolean;
@@ -1492,6 +1501,8 @@ export interface RepairProposalItem {
   createdAt: string;
   updatedAt: string;
   statusNote?: string;
+  verifiedRecoveredAt?: string;
+  verificationOutcome?: 'verified_recovered' | 'staged_only' | 'unverified';
 }
 
 export interface DiagnosticCheckItemResponse {
@@ -1500,7 +1511,7 @@ export interface DiagnosticCheckItemResponse {
   name: string;
   status: 'pass' | 'warn' | 'fail';
   detail: string;
-  evidenceSource: 'measured' | 'estimated';
+  evidenceSource: 'measured' | 'estimated' | 'simulated' | 'incomplete' | 'unknown';
   durationMs: number;
 }
 
@@ -1515,6 +1526,10 @@ export interface DiagnosticRunRecordResponse {
   failCount: number;
   incidentsDetected: number;
   simulatedDrill: boolean;
+  capturedFreeRamGb?: number | null;
+  capturedTotalRamGb?: number | null;
+  capturedSproutProcessRssMb?: number | null;
+  capturedMeasurementSource?: 'measured' | 'estimated' | 'simulated' | 'incomplete' | 'unknown';
   summary: string;
   checks: DiagnosticCheckItemResponse[];
 }
@@ -1528,9 +1543,12 @@ export interface HealthTelemetryPointResponse {
   warnFailures: number;
   recoveryLatencyMs: number;
   recoveredCount: number;
-  freeRamGb: number;
+  stagedCount: number;
+  verifiedRecovery?: boolean;
+  verifiedAt?: string;
+  freeRamGb: number | null;
   simulatedDrill: boolean;
-  source: 'measured' | 'baseline_replay';
+  source: TelemetrySourceType;
   eventSummary: string;
 }
 
@@ -1545,8 +1563,14 @@ export interface SelfHealingSnapshotResponse {
     graftedSkills: number;
     declaredTools: number;
     freeRamGb: number;
+    sproutProcessRssMb: number;
     hostRssMb: number;
-    measurementSource: 'measured';
+    sampledProcessesRssMb: number | null;
+    processSamplingCoverage: 'complete' | 'partial' | 'incomplete';
+    osMemorySource: 'measured' | 'unknown';
+    sproutProcessRssSource: 'measured';
+    processSamplerSource: 'measured' | 'incomplete' | 'estimated';
+    measurementSource: 'measured' | 'incomplete' | 'estimated' | 'unknown';
   };
   incidents: SelfHealingIncidentItem[];
   proposals: RepairProposalItem[];

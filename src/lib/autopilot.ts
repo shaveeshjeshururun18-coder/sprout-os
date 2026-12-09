@@ -23,15 +23,38 @@ export interface AutopilotJob {
   };
 }
 
+export type AutopilotTickSource = 'scheduled' | 'operator_interactive';
+
+export interface AutopilotCheckpoint {
+  runId: string;
+  jobId: string;
+  idempotencyKey: string;
+  status: 'completed' | 'failed' | 'skipped';
+  reconciled: boolean;
+  completedAt: string;
+  artifactManifestSha256?: string;
+}
+
 export interface AutopilotTickLog {
   tickId: string;
   startedAt: string;
   finishedAt: string;
   durationMs: number;
   phase: AutopilotPhase;
+  jobId?: string;
   jobKind: AutopilotJobKind;
   jobLabel: string;
-  status: 'ok' | 'skipped_ram' | 'skipped_backoff' | 'error';
+  source?: AutopilotTickSource;
+  forcedOverride?: boolean;
+  runId?: string;
+  idempotencyKey?: string;
+  status:
+    | 'ok'
+    | 'skipped_ram'
+    | 'skipped_disabled'
+    | 'skipped_idempotent'
+    | 'skipped_backoff'
+    | 'error';
   summary: string;
   reposSaved: number;
   videosArchived: number;
@@ -59,6 +82,8 @@ export interface AutopilotState {
   trickleCursor: number;
   dynamicQueryCursor: number;
   customHuntQueries: string[];
+  completedJobKeys?: string[];
+  lastCheckpoint?: AutopilotCheckpoint | null;
   totals: {
     ticksRun: number;
     reposSaved: number;
@@ -171,6 +196,8 @@ export function buildDefaultAutopilotState(opts: {
     trickleCursor: 0,
     dynamicQueryCursor: 0,
     customHuntQueries: [],
+    completedJobKeys: [],
+    lastCheckpoint: null,
     totals: {
       ticksRun: 0,
       reposSaved: 0,
@@ -181,6 +208,155 @@ export function buildDefaultAutopilotState(opts: {
     },
     history: [],
   };
+}
+
+export function buildAutopilotIdempotencyKey(runId: string, jobId: string): string {
+  const cleanRun = String(runId || 'default-run').trim();
+  const cleanJob = String(jobId || 'unknown-job').trim();
+  return `${cleanRun}:${cleanJob}`;
+}
+
+export interface AutopilotGuardDecision {
+  allow: boolean;
+  skipStatus?: 'skipped_disabled' | 'skipped_ram' | 'skipped_idempotent';
+  reason?: string;
+  forcedOverride: boolean;
+  idempotencyKey: string;
+}
+
+/**
+ * Pure guard evaluator for Autopilot ticks.
+ * - Scheduled automation (`source === 'scheduled'`) ALWAYS enforces `enabled === true` (unless
+ *   an explicit `allowDisabledOverride` flag is set) and ALWAYS enforces `minFreeRamGb` (cannot force).
+ * - Only `operator_interactive` may request `force: true` to override RAM floor, and that override
+ *   is explicitly recorded as `forcedOverride: true`.
+ * - Any job whose `idempotencyKey` (`runId:jobId` or stable `jobId` already completed in the same run)
+ *   is already in `completedJobKeys` is skipped with zero duplicate side effects.
+ */
+export function evaluateAutopilotTickGuards(
+  state: AutopilotState,
+  job: AutopilotJob,
+  opts: {
+    source: AutopilotTickSource;
+    force?: boolean;
+    allowDisabledOverride?: boolean;
+    freeRamGb: number;
+    runId?: string;
+  },
+): AutopilotGuardDecision {
+  const runId = String(opts.runId || 'interactive').trim();
+  const idempotencyKey = buildAutopilotIdempotencyKey(runId, job.id);
+  const completedKeys = Array.isArray(state.completedJobKeys) ? state.completedJobKeys : [];
+
+  // 1. Idempotency check: prevent duplicate execution on retry after crash/PR failure
+  if (completedKeys.includes(idempotencyKey)) {
+    return {
+      allow: false,
+      skipStatus: 'skipped_idempotent',
+      reason: `Job '${job.id}' already completed for idempotency key '${idempotencyKey}'; skipping duplicate execution.`,
+      forcedOverride: false,
+      idempotencyKey,
+    };
+  }
+
+  // 2. Explicit enabled=false semantics for scheduled automation
+  if (opts.source === 'scheduled' && !state.enabled && !opts.allowDisabledOverride) {
+    return {
+      allow: false,
+      skipStatus: 'skipped_disabled',
+      reason: 'Autopilot is disabled (enabled=false in autopilot_state.json); scheduled tick exited without work.',
+      forcedOverride: false,
+      idempotencyKey,
+    };
+  }
+
+  // 3. RAM floor check: scheduled mode can NEVER bypass minFreeRamGb
+  const canForce = opts.source === 'operator_interactive' && Boolean(opts.force);
+  if (opts.freeRamGb < state.minFreeRamGb && !canForce) {
+    return {
+      allow: false,
+      skipStatus: 'skipped_ram',
+      reason: `Paused to protect host RAM (${opts.freeRamGb} GB free < ${state.minFreeRamGb} GB floor; source=${opts.source}).`,
+      forcedOverride: false,
+      idempotencyKey,
+    };
+  }
+
+  return {
+    allow: true,
+    forcedOverride: canForce && opts.freeRamGb < state.minFreeRamGb,
+    idempotencyKey,
+  };
+}
+
+export interface AutopilotArtifactManifestEntry {
+  name: string;
+  bytes: number;
+  sha256: string;
+}
+
+export interface AutopilotArtifactManifest {
+  schema_version: 1;
+  runId: string;
+  createdAt: string;
+  fileCount: number;
+  durableFiles: AutopilotArtifactManifestEntry[];
+}
+
+export function buildAutopilotArtifactManifest(opts: {
+  runId: string;
+  stagedFiles: Array<{ name: string; content: string | Buffer }>;
+  sha256Fn: (data: string | Buffer) => string;
+  nowIso?: string;
+}): { ok: boolean; manifest?: AutopilotArtifactManifest; error?: string } {
+  const createdAt = opts.nowIso ?? new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
+  if (!Array.isArray(opts.stagedFiles) || opts.stagedFiles.length === 0) {
+    return {
+      ok: false,
+      error: 'Artifact staging directory is empty; refusing upload before creating manifest.',
+    };
+  }
+  const durableFiles: AutopilotArtifactManifestEntry[] = opts.stagedFiles.map((f) => {
+    const bytes = typeof f.content === 'string' ? Buffer.byteLength(f.content, 'utf8') : f.content.length;
+    return {
+      name: f.name,
+      bytes,
+      sha256: opts.sha256Fn(f.content),
+    };
+  });
+  return {
+    ok: true,
+    manifest: {
+      schema_version: 1,
+      runId: opts.runId,
+      createdAt,
+      fileCount: durableFiles.length,
+      durableFiles,
+    },
+  };
+}
+
+export function verifyUploadedArtifactListing(opts: {
+  expectedArtifactName: string;
+  uploadedArtifactId: string | null | undefined;
+  listedArtifacts: Array<{ id?: string | number; name?: string }>;
+}): { ok: boolean; error?: string } {
+  if (!opts.uploadedArtifactId || !String(opts.uploadedArtifactId).trim()) {
+    return {
+      ok: false,
+      error: `Upload step did not return an artifact ID for '${opts.expectedArtifactName}'.`,
+    };
+  }
+  const match = (opts.listedArtifacts ?? []).find(
+    (a) => a && a.name === opts.expectedArtifactName,
+  );
+  if (!match) {
+    return {
+      ok: false,
+      error: `Uploaded artifact '${opts.expectedArtifactName}' (id=${opts.uploadedArtifactId}) could not be listed in GitHub Actions API; failing before PR job.`,
+    };
+  }
+  return { ok: true };
 }
 
 /**
@@ -255,7 +431,7 @@ export function selectNextTrickleJob(
 }
 
 /**
- * Pure state transition helper after a tick completes (or fails).
+ * Pure state transition helper after a tick completes (or fails/skips).
  */
 export function advanceAutopilotState(
   state: AutopilotState,
@@ -274,6 +450,10 @@ export function advanceAutopilotState(
   let trickleCursor = state.trickleCursor;
   let dynamicQueryCursor = state.dynamicQueryCursor ?? 0;
 
+  const prevKeys = Array.isArray(state.completedJobKeys) ? state.completedJobKeys : [];
+  let completedJobKeys = prevKeys;
+  let lastCheckpoint = state.lastCheckpoint ?? null;
+
   if (log.status === 'ok') {
     if (opts.poppedBoomJob) {
       boomCompletedJobs += 1;
@@ -286,6 +466,19 @@ export function advanceAutopilotState(
       if (log.jobKind === 'unlimited_dynamic_hunt') {
         dynamicQueryCursor += 1;
       }
+    }
+    if (log.idempotencyKey && !completedJobKeys.includes(log.idempotencyKey)) {
+      completedJobKeys = [...completedJobKeys, log.idempotencyKey].slice(-100);
+    }
+    if (log.runId && log.jobId && log.idempotencyKey) {
+      lastCheckpoint = {
+        runId: log.runId,
+        jobId: log.jobId,
+        idempotencyKey: log.idempotencyKey,
+        status: 'completed',
+        reconciled: false,
+        completedAt: nowIso,
+      };
     }
   }
 
@@ -307,6 +500,8 @@ export function advanceAutopilotState(
         : Math.max(2, state.tickIntervalMinutes);
   const nextTickAt = new Date(nowMs + intervalMin * 60_000).toISOString().replace(/\.\d{3}Z$/, 'Z');
 
+  const isWorkExecuted = log.status === 'ok' || log.status === 'error';
+
   return {
     ...state,
     phase: nextPhase,
@@ -320,8 +515,10 @@ export function advanceAutopilotState(
     initialBoomQueue: nextQueue,
     trickleCursor,
     dynamicQueryCursor,
+    completedJobKeys,
+    lastCheckpoint,
     totals: {
-      ticksRun: state.totals.ticksRun + 1,
+      ticksRun: state.totals.ticksRun + (isWorkExecuted ? 1 : 0),
       reposSaved: state.totals.reposSaved + log.reposSaved,
       videosArchived: state.totals.videosArchived + log.videosArchived,
       watchlistAdded: state.totals.watchlistAdded + log.watchlistAdded,

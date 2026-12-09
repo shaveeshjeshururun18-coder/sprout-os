@@ -32,8 +32,11 @@ export interface TechnologyEvolutionShift {
   challengerScore: number;
   challengerRamMb: number;
   challengerLicense: string;
+  challengerVerdict?: string;
   scoreDelta: number;
   ramDeltaMb: number; // negative = saves RAM
+  comparisonBasis?: 'predicted_rubric_delta' | 'empirical_ab_benchmark';
+  benchmarkStatus?: 'not_benchmarked' | 'insufficient_evidence' | 'passed' | 'rejected_regression';
   rationale: string;
 }
 
@@ -136,12 +139,44 @@ export function rankBestDiscoveryQueries(store: DiscoveryMemoryStore, limit = 8)
 }
 
 /**
- * Technology Evolution Tracker: compares live tools vs stronger/lighter candidates in every branch.
+ * Strict whitelist of tree verdicts eligible to act as direct swap challengers.
+ * - ALREADY_LIVE: incumbent only, never challenger.
+ * - AUTO_GRAFT / REPLACE_CANDIDATE: eligible for candidate ranking (still requires empirical benchmark + human approval).
+ * - STAGE_ON_DEMAND: stage-only candidate until benchmarked; NEVER emitted as a live swap challenger.
+ * - SKIP_OVERLAP: NEVER eligible as a replacement challenger.
+ * - REJECT_HW_OR_RISK: NEVER eligible.
+ */
+export const ELIGIBLE_SWAP_CHALLENGER_VERDICTS = new Set<string>([
+  'AUTO_GRAFT',
+  'REPLACE_CANDIDATE',
+]);
+
+export interface StageOnlyEvolutionCandidate {
+  id: string;
+  branch: string;
+  incumbentId: string;
+  incumbentName: string;
+  challengerId: string;
+  challengerName: string;
+  challengerUrl: string;
+  challengerVerdict: 'STAGE_ON_DEMAND';
+  predictedScoreDelta: number;
+  predictedRamDeltaMb: number;
+  benchmarkStatus: 'not_benchmarked';
+  stageAction: 'stage_only_until_benchmarked';
+  rationale: string;
+}
+
+/**
+ * Technology Evolution Tracker: ranks strictly whitelisted challengers against incumbents using
+ * predicted rubric/RAM deltas (never implies a live empirical A/B benchmark has already run).
  */
 export function detectTechnologyEvolutions(tree: TreeFile): TechnologyEvolutionShift[] {
   const byBranch = new Map<string, typeof tree.nodes>();
   for (const node of tree.nodes) {
-    if (node.verdict === 'REJECT_HW_OR_RISK') continue;
+    if (node.verdict !== 'ALREADY_LIVE' && !ELIGIBLE_SWAP_CHALLENGER_VERDICTS.has(node.verdict)) {
+      continue;
+    }
     const list = byBranch.get(node.branch) ?? [];
     list.push(node);
     byBranch.set(node.branch, list);
@@ -151,7 +186,7 @@ export function detectTechnologyEvolutions(tree: TreeFile): TechnologyEvolutionS
   for (const [branch, members] of byBranch.entries()) {
     const live = members.filter((m) => m.verdict === 'ALREADY_LIVE');
     const challengers = members
-      .filter((m) => m.verdict !== 'ALREADY_LIVE')
+      .filter((m) => ELIGIBLE_SWAP_CHALLENGER_VERDICTS.has(m.verdict))
       .sort((a, b) => b.total_score - a.total_score || a.ram_footprint_mb - b.ram_footprint_mb);
 
     if (live.length === 0 || challengers.length === 0) continue;
@@ -176,17 +211,192 @@ export function detectTechnologyEvolutions(tree: TreeFile): TechnologyEvolutionS
         challengerScore: bestChallenger.total_score,
         challengerRamMb: bestChallenger.ram_footprint_mb,
         challengerLicense: bestChallenger.license,
+        challengerVerdict: bestChallenger.verdict,
         scoreDelta,
         ramDeltaMb,
+        comparisonBasis: 'predicted_rubric_delta',
+        benchmarkStatus: 'not_benchmarked',
         rationale:
           ramDeltaMb < 0
-            ? `${bestChallenger.name} cuts RAM by ${Math.abs(ramDeltaMb)} MB (${scoreDelta >= 0 ? `+${scoreDelta}` : scoreDelta} pts) vs ${weakestLive.name} in ${branch}.`
-            : `${bestChallenger.name} outscores ${weakestLive.name} by +${scoreDelta} pts (${bestChallenger.license}) in ${branch}.`,
+            ? `Predicted rubric/RAM delta (not yet A/B benchmarked): ${bestChallenger.name} estimates ${Math.abs(ramDeltaMb)} MB less RAM (${scoreDelta >= 0 ? `+${scoreDelta}` : scoreDelta} pts) vs ${weakestLive.name} in ${branch}.`
+            : `Predicted rubric delta (not yet A/B benchmarked): ${bestChallenger.name} outscores ${weakestLive.name} by +${scoreDelta} pts (${bestChallenger.license}) in ${branch}.`,
       });
     }
   }
 
   return shifts.sort((a, b) => b.scoreDelta - a.scoreDelta || a.ramDeltaMb - b.ramDeltaMb);
+}
+
+/**
+ * Separately lists STAGE_ON_DEMAND candidates as stage-only items (never direct live swap challengers).
+ */
+export function detectStageOnlyEvolutionCandidates(tree: TreeFile): StageOnlyEvolutionCandidate[] {
+  const byBranch = new Map<string, typeof tree.nodes>();
+  for (const node of tree.nodes) {
+    if (node.verdict !== 'ALREADY_LIVE' && node.verdict !== 'STAGE_ON_DEMAND') continue;
+    const list = byBranch.get(node.branch) ?? [];
+    list.push(node);
+    byBranch.set(node.branch, list);
+  }
+
+  const staged: StageOnlyEvolutionCandidate[] = [];
+  for (const [branch, members] of byBranch.entries()) {
+    const live = members.filter((m) => m.verdict === 'ALREADY_LIVE');
+    const stageCandidates = members
+      .filter((m) => m.verdict === 'STAGE_ON_DEMAND')
+      .sort((a, b) => b.total_score - a.total_score || a.ram_footprint_mb - b.ram_footprint_mb);
+    if (live.length === 0 || stageCandidates.length === 0) continue;
+
+    const weakestLive = [...live].sort((a, b) => a.total_score - b.total_score)[0];
+    const cand = stageCandidates[0];
+    const predictedScoreDelta = cand.total_score - weakestLive.total_score;
+    const predictedRamDeltaMb = cand.ram_footprint_mb - weakestLive.ram_footprint_mb;
+
+    staged.push({
+      id: `stage:${branch}:${cand.canonical_id}`,
+      branch,
+      incumbentId: weakestLive.canonical_id,
+      incumbentName: weakestLive.name,
+      challengerId: cand.canonical_id,
+      challengerName: cand.name,
+      challengerUrl: cand.url,
+      challengerVerdict: 'STAGE_ON_DEMAND',
+      predictedScoreDelta,
+      predictedRamDeltaMb,
+      benchmarkStatus: 'not_benchmarked',
+      stageAction: 'stage_only_until_benchmarked',
+      rationale: `${cand.name} has verdict STAGE_ON_DEMAND; stage in isolation and run empirical A/B benchmark before proposing any swap.`,
+    });
+  }
+  return staged;
+}
+
+export interface EvolutionBenchmarkMetrics {
+  capabilityId: string;
+  samples: number;
+  taskSuccessRate: number; // 0..1
+  failureRate: number; // 0..1
+  p50LatencyMs: number;
+  p95LatencyMs: number;
+  peakRamMb: number;
+  securityChecksPassed: boolean;
+  windowsCompatible: boolean;
+  rollbackVerified: boolean;
+  staticRubricScore?: number;
+}
+
+export interface EvolutionBenchmarkGateResult {
+  decision: 'PROMOTE_ELIGIBLE' | 'INSUFFICIENT_EVIDENCE' | 'REJECTED_REGRESSION';
+  eligibleForApproval: boolean;
+  requiresDigestBoundHumanApproval: true;
+  reasons: string[];
+  deltas: {
+    taskSuccessDelta: number;
+    failureRateDelta: number;
+    p95LatencyDeltaMs: number;
+    peakRamDeltaMb: number;
+  };
+}
+
+/**
+ * Empirical benchmark promotion gate (F-10 / EVO-003).
+ * Rejects any challenger that regresses measured reliability, security, rollback verification,
+ * Windows compatibility, or RAM budget — even when static rubric scores improved.
+ */
+export function evaluateEvolutionBenchmarkGate(
+  incumbent: EvolutionBenchmarkMetrics,
+  challenger: EvolutionBenchmarkMetrics,
+  opts: {
+    minSamples?: number;
+    minTaskSuccessImprovement?: number;
+    maxPeakRamRegressionMb?: number;
+  } = {},
+): EvolutionBenchmarkGateResult {
+  const minSamples = opts.minSamples ?? 3;
+  const minSuccessDelta = opts.minTaskSuccessImprovement ?? 0.02;
+  const maxRamRegressionMb = opts.maxPeakRamRegressionMb ?? 64;
+
+  const deltas = {
+    taskSuccessDelta: Number((challenger.taskSuccessRate - incumbent.taskSuccessRate).toFixed(4)),
+    failureRateDelta: Number((challenger.failureRate - incumbent.failureRate).toFixed(4)),
+    p95LatencyDeltaMs: Math.round(challenger.p95LatencyMs - incumbent.p95LatencyMs),
+    peakRamDeltaMb: Math.round(challenger.peakRamMb - incumbent.peakRamMb),
+  };
+
+  if (incumbent.samples < minSamples || challenger.samples < minSamples) {
+    return {
+      decision: 'INSUFFICIENT_EVIDENCE',
+      eligibleForApproval: false,
+      requiresDigestBoundHumanApproval: true,
+      reasons: [
+        `Repeated benchmark runs required (incumbent=${incumbent.samples}, challenger=${challenger.samples}, minimum=${minSamples}).`,
+      ],
+      deltas,
+    };
+  }
+
+  const regressions: string[] = [];
+  if (!challenger.securityChecksPassed) {
+    regressions.push('Challenger failed security/prompt-injection/privilege boundary benchmark.');
+  }
+  if (!challenger.rollbackVerified) {
+    regressions.push('Challenger rollback verification to incumbent has not passed.');
+  }
+  if (incumbent.windowsCompatible && !challenger.windowsCompatible) {
+    regressions.push('Challenger regressed Windows 11 compatibility.');
+  }
+  if (challenger.failureRate > incumbent.failureRate + 0.005) {
+    regressions.push(
+      `Measured reliability regressed (failure rate ${(incumbent.failureRate * 100).toFixed(1)}% -> ${(challenger.failureRate * 100).toFixed(1)}%).`,
+    );
+  }
+  if (challenger.taskSuccessRate < incumbent.taskSuccessRate) {
+    regressions.push(
+      `Measured task success regressed (${(incumbent.taskSuccessRate * 100).toFixed(1)}% -> ${(challenger.taskSuccessRate * 100).toFixed(1)}%).`,
+    );
+  }
+  if (deltas.peakRamDeltaMb > maxRamRegressionMb) {
+    regressions.push(
+      `Measured peak RAM regressed by +${deltas.peakRamDeltaMb} MB (exceeds +${maxRamRegressionMb} MB budget).`,
+    );
+  }
+
+  if (regressions.length > 0) {
+    return {
+      decision: 'REJECTED_REGRESSION',
+      eligibleForApproval: false,
+      requiresDigestBoundHumanApproval: true,
+      reasons: regressions,
+      deltas,
+    };
+  }
+
+  const meaningfulGain =
+    deltas.taskSuccessDelta >= minSuccessDelta ||
+    deltas.p95LatencyDeltaMs <= -50 ||
+    deltas.peakRamDeltaMb <= -50;
+
+  if (!meaningfulGain) {
+    return {
+      decision: 'INSUFFICIENT_EVIDENCE',
+      eligibleForApproval: false,
+      requiresDigestBoundHumanApproval: true,
+      reasons: [
+        'Challenger did not meet minimum empirical improvement threshold in task success, p95 latency, or peak RAM.',
+      ],
+      deltas,
+    };
+  }
+
+  return {
+    decision: 'PROMOTE_ELIGIBLE',
+    eligibleForApproval: true,
+    requiresDigestBoundHumanApproval: true,
+    reasons: [
+      `Empirical benchmark passed across ${challenger.samples} runs with zero reliability/security/RAM regressions; ready for digest-bound human approval.`,
+    ],
+    deltas,
+  };
 }
 
 /**
@@ -204,7 +414,7 @@ export function generateAutonomousUpgradeProposals(input: {
   const proposals: AutonomousUpgradeProposal[] = [];
   const seenTargets = new Set<string>();
 
-  // 1. Evolution Swap Upgrades
+  // 1. Evolution Swap Upgrades (whitelisted challengers only, explicitly labeled as predicted deltas until benchmarked)
   for (const evo of input.evolutions.slice(0, 6)) {
     const id = `prop:swap:${evo.challengerId}`;
     if (seenTargets.has(evo.challengerId)) continue;
@@ -225,8 +435,9 @@ export function generateAutonomousUpgradeProposals(input: {
       license: evo.challengerLicense,
       evidence: [
         evo.rationale,
-        `Rubric score: ${evo.incumbentScore} → ${evo.challengerScore} (${evo.scoreDelta >= 0 ? '+' : ''}${evo.scoreDelta} pts)`,
-        `RAM delta: ${evo.incumbentRamMb} MB → ${evo.challengerRamMb} MB`,
+        `Predicted rubric score delta (not benchmarked): ${evo.incumbentScore} → ${evo.challengerScore} (${evo.scoreDelta >= 0 ? '+' : ''}${evo.scoreDelta} pts)`,
+        `Estimated RAM delta: ${evo.incumbentRamMb} MB → ${evo.challengerRamMb} MB`,
+        'Benchmark gate: empirical A/B runs + digest-bound human approval required before promotion.',
       ],
       rollbackPlan: `Immutable graft receipt preserves ${evo.incumbentName}; 1-click Rollback restores previous config immediately.`,
       status: prevDec?.status ?? 'pending',

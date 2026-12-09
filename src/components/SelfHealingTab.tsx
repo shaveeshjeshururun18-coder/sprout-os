@@ -255,7 +255,14 @@ export function SelfHealingTab({ onStateMutated }: SelfHealingTabProps) {
         <div className="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-slate-200">
           <div className="p-4 space-y-1">
             <div className="text-xs text-slate-500">
-              Active Incidents · <span className="font-mono text-emerald-700">measured</span>
+              Active Incidents ·{' '}
+              <span
+                className={`font-mono ${
+                  snapshot.incidents.some((i) => i.simulated) ? 'text-amber-700' : 'text-emerald-700'
+                }`}
+              >
+                {snapshot.incidents.some((i) => i.simulated) ? 'includes simulated' : 'measured'}
+              </span>
             </div>
             <div
               data-testid="self-healing-incident-count"
@@ -278,7 +285,17 @@ export function SelfHealingTab({ onStateMutated }: SelfHealingTabProps) {
 
           <div className="p-4 space-y-1">
             <div className="text-xs text-slate-500">
-              Diagnostic Probes · <span className="font-mono text-emerald-700">measured</span>
+              Diagnostic Probes ·{' '}
+              <span
+                data-testid="self-healing-measurement-source"
+                className={`font-mono ${
+                  snapshot.monitoredSurfaces.measurementSource === 'measured'
+                    ? 'text-emerald-700'
+                    : 'text-amber-700'
+                }`}
+              >
+                {snapshot.monitoredSurfaces.measurementSource}
+              </span>
             </div>
             <div className="text-2xl font-semibold font-mono tabular-nums text-slate-900">
               {passChecksCount}/{snapshot.lastChecks.length} pass
@@ -306,15 +323,23 @@ export function SelfHealingTab({ onStateMutated }: SelfHealingTabProps) {
 
           <div className="p-4 space-y-1">
             <div className="text-xs text-slate-500">
-              Monitored Runtime · <span className="font-mono text-emerald-700">measured</span>
+              Monitored Runtime ·{' '}
+              <span
+                className={`font-mono ${
+                  snapshot.monitoredSurfaces.processSamplerSource === 'measured'
+                    ? 'text-emerald-700'
+                    : 'text-amber-700'
+                }`}
+              >
+                {snapshot.monitoredSurfaces.processSamplerSource}
+              </span>
             </div>
             <div className="text-2xl font-semibold font-mono tabular-nums text-slate-900">
               {snapshot.monitoredSurfaces.activeStdioCount}/{snapshot.monitoredSurfaces.stdioCapMax} stdio
             </div>
             <div className="text-xs text-slate-500 font-mono tabular-nums">
-              {snapshot.monitoredSurfaces.freeRamGb.toFixed(2)} GB free ·{' '}
-              {snapshot.monitoredSurfaces.graftedSkills} skills ·{' '}
-              {snapshot.monitoredSurfaces.declaredTools} tools
+              {snapshot.monitoredSurfaces.freeRamGb.toFixed(2)} GB free · Sprout RSS{' '}
+              {snapshot.monitoredSurfaces.sproutProcessRssMb ?? snapshot.monitoredSurfaces.hostRssMb} MB
             </div>
           </div>
         </div>
@@ -512,8 +537,18 @@ export function SelfHealingTab({ onStateMutated }: SelfHealingTabProps) {
                         <span className="text-slate-300">·</span>
                         <span className="text-slate-900 font-medium">{inc.target}</span>
                         <span className="text-slate-300">·</span>
-                        <span className="text-emerald-700">{inc.evidenceSource}</span>
-                        {inc.simulated && (
+                        <span
+                          className={
+                            inc.evidenceSource === 'simulated'
+                              ? 'text-amber-700 font-semibold'
+                              : inc.evidenceSource === 'measured'
+                                ? 'text-emerald-700'
+                                : 'text-slate-600'
+                          }
+                        >
+                          {inc.evidenceSource}
+                        </span>
+                        {inc.simulated && inc.evidenceSource !== 'simulated' && (
                           <>
                             <span className="text-slate-300">·</span>
                             <span className="text-amber-700 font-semibold">simulated drill</span>

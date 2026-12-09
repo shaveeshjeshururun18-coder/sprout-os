@@ -46,14 +46,22 @@ function makeBaseInput(overrides: Partial<EvaluateSelfHealingInput> = {}): Evalu
       sampledAt: '2026-12-08T00:00:00Z',
       freeRamGb: 4.5,
       totalRamGb: 8.0,
+      osMemorySource: 'measured',
+      sproutProcessRssMb: 140,
+      sproutProcessRssSource: 'measured',
       hostProcessRssMb: 140,
       hostProcessRssSource: 'measured',
+      sampledProcessesRssMb: 280,
+      processSamplingCoverage: 'complete',
       ramPressureLevel: 'nominal',
       adaptiveConcurrencyLimit: 4,
       recommendedModelTier: {
         tier: 'local_7b_q4_eligible',
-        label: '7B Q4',
-        reason: 'Nominal RAM',
+        label: 'Estimated up to 7B Q4 (unbenchmarked)',
+        reason: 'Heuristic estimate only',
+        status: 'estimated_not_benchmarked',
+        confidence: 'medium',
+        assumptions: ['4K context', 'No measured launch test'],
       },
       processTelemetrySource: 'measured',
       history: [],
@@ -160,6 +168,7 @@ test('SELF-HEALING: fault drill injects non-destructive incidents and generates 
   const res = evaluateSelfHealingDiagnostics(base, 'full_sweep');
   assert.equal(res.incidents.length, 2);
   assert.ok(res.incidents.every((i) => i.simulated === true));
+  assert.ok(res.incidents.every((i) => i.evidenceSource === 'simulated'));
   assert.ok(res.drillServerConfig);
 
   const proposal = generateRepairProposalForIncident(res.incidents[0], {

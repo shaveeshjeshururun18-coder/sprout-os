@@ -95,10 +95,19 @@ export function parseWindowsLiveProcessTelemetry(rawJson: string): LiveProcessTe
   return rows;
 }
 
-export function sampleLiveProcessTelemetryWithStatus(): LiveProcessTelemetryResult {
-  if (process.platform === 'win32') {
+export function sampleLiveProcessTelemetryWithStatus(opts?: {
+  platform?: NodeJS.Platform;
+  execFn?: (file: string, args: string[], options: { encoding: 'utf8'; timeout: number; maxBuffer?: number }) => string;
+}): LiveProcessTelemetryResult {
+  const platform = opts?.platform ?? process.platform;
+  const runExec =
+    opts?.execFn ??
+    ((file: string, args: string[], options: { encoding: 'utf8'; timeout: number; maxBuffer?: number }) =>
+      execFileSync(file, args, options));
+
+  if (platform === 'win32') {
     try {
-      const out = execFileSync(
+      const out = runExec(
         'powershell.exe',
         [
           '-NoProfile',
@@ -110,21 +119,21 @@ export function sampleLiveProcessTelemetryWithStatus(): LiveProcessTelemetryResu
       const rows = parseWindowsLiveProcessTelemetry(out);
       return {
         status: rows.length > 0 ? 'measured' : 'incomplete',
-        platform: process.platform,
+        platform,
         processes: rows,
         ...(rows.length === 0 ? { reason: 'Windows CIM returned no live processes.' } : {}),
       };
     } catch (err) {
       return {
         status: 'incomplete',
-        platform: process.platform,
+        platform,
         processes: [],
         reason: err instanceof Error ? err.message : 'Windows CIM query unavailable.',
       };
     }
   }
   try {
-    const out = execFileSync('ps', ['-eo', 'pid=,rss=,pcpu=,etime=,args='], {
+    const out = runExec('ps', ['-eo', 'pid=,rss=,pcpu=,etime=,args='], {
       encoding: 'utf8',
       timeout: 2000,
     });
@@ -148,14 +157,14 @@ export function sampleLiveProcessTelemetryWithStatus(): LiveProcessTelemetryResu
     rows.sort((a, b) => b.rssMb - a.rssMb || b.cpuPct - a.cpuPct);
     return {
       status: rows.length > 0 ? 'measured' : 'incomplete',
-      platform: process.platform,
+      platform,
       processes: rows,
       ...(rows.length === 0 ? { reason: 'POSIX ps returned no live processes.' } : {}),
     };
   } catch (err) {
     return {
       status: 'incomplete',
-      platform: process.platform,
+      platform,
       processes: [],
       reason: err instanceof Error ? err.message : 'Process telemetry unavailable.',
     };
@@ -338,8 +347,18 @@ export function predictServerLaunchImpact(params: {
 
 export interface ResourceIntelligenceReport {
   sampledAt: string;
+  /** Resident Set Size of the Sprout-OS Node control-plane process only (not host-wide total). */
+  sproutProcessRssMb: number;
+  sproutProcessRssSource: 'measured';
+  /** @deprecated Backward-compatible alias for sproutProcessRssMb. */
   hostProcessRssMb: number;
+  /** @deprecated Backward-compatible alias for sproutProcessRssSource. */
   hostProcessRssSource: 'measured';
+  /** Aggregate RSS of live sampled OS processes, or null when sampler is incomplete. */
+  sampledProcessesRssMb: number | null;
+  processSamplingCoverage: string;
+  processSamplerReason?: string;
+  osMemorySource: 'measured';
   freeRamGb: number;
   totalRamGb: number;
   ramPressureLevel: 'nominal' | 'elevated' | 'critical';
@@ -348,9 +367,12 @@ export interface ResourceIntelligenceReport {
     tier: 'cloud_free_only' | 'local_small_1_5b_3b' | 'local_7b_q4_eligible';
     label: string;
     reason: string;
+    status: 'estimated_not_benchmarked';
+    confidence: 'low' | 'medium';
+    assumptions: string[];
   };
   topProcesses: LiveProcessTelemetry[];
-  processTelemetrySource: MeasurementSource;
+  processTelemetrySource: MeasurementSource | 'incomplete';
   history: MemoryTrendSample[];
   anomalies: RuntimeBehaviorAnomaly[];
   launchPredictions: ServerLaunchPrediction[];
@@ -359,35 +381,54 @@ export interface ResourceIntelligenceReport {
 export function computeResourceIntelligence(params: {
   freeRamGb: number;
   totalRamGb: number;
-  hostRssMb: number;
+  hostRssMb?: number;
+  sproutProcessRssMb?: number;
   processes: LiveProcessTelemetry[];
+  processSamplerStatus?: 'measured' | 'incomplete';
+  processSamplerReason?: string;
   history: MemoryTrendSample[];
   activeMcpServers: Record<string, McpServerConfig>;
   disabledMcpServers: Record<string, McpServerConfig>;
 }): ResourceIntelligenceReport {
   const free = params.freeRamGb;
+  const sproutRssMb = params.sproutProcessRssMb ?? params.hostRssMb ?? 0;
   const ramPressureLevel: 'nominal' | 'elevated' | 'critical' =
     free < 2.0 ? 'critical' : free < 2.8 ? 'elevated' : 'nominal';
 
   const adaptiveConcurrencyLimit = free < 2.0 ? 1 : free < 3.0 ? 2 : free < 4.5 ? 3 : 4;
 
+  const baseAssumptions = [
+    'Estimated from free RAM only (not benchmarked on this host)',
+    'Assumes ~4K context window & Q4_K_M quantization KV-cache overhead',
+    'GPU/VRAM availability and concurrent OS memory spikes are unmeasured',
+  ];
+
   const recommendedModelTier =
     free < 2.0
       ? {
           tier: 'cloud_free_only' as const,
-          label: 'Remote Free Cloud Only (Gemini / Kilo / FCC)',
-          reason: `Free RAM (${free.toFixed(2)} GB) is below 2.0 GB — local Ollama models are gated off to avoid OOM.`,
+          label: 'Estimated: Remote Free Cloud Only (Not Benchmarked Locally)',
+          reason: `Estimated constraint: free RAM (${free.toFixed(2)} GB) is below 2.0 GB — local Ollama models are gated off to reduce OOM risk.`,
+          status: 'estimated_not_benchmarked' as const,
+          confidence: 'medium' as const,
+          assumptions: baseAssumptions,
         }
       : free < 3.2
         ? {
             tier: 'local_small_1_5b_3b' as const,
-            label: 'Local 1.5B–3B Quantized + Free Cloud Fallback',
-            reason: `Free RAM (${free.toFixed(2)} GB) safely fits qwen2.5-coder:1.5b / 3b Q4_K_M without swapping.`,
+            label: 'Estimated Range: 1.5B–3B Q4 (Not Benchmarked on This Host)',
+            reason: `Estimated fit range: ${free.toFixed(2)} GB free RAM may fit a 1.5B–3B Q4 model at 4K context; actual suitability depends on KV cache, runtime overhead, VRAM, and concurrent apps.`,
+            status: 'estimated_not_benchmarked' as const,
+            confidence: 'low' as const,
+            assumptions: baseAssumptions,
           }
         : {
             tier: 'local_7b_q4_eligible' as const,
-            label: 'Local up to 7B Q4_K_M + Full Free Cloud Failover',
-            reason: `Healthy RAM headroom (${free.toFixed(2)} GB free) supports 7B quantized local inference.`,
+            label: 'Estimated Range: Up to 7B Q4 Candidate (Not Benchmarked on This Host)',
+            reason: `Estimated fit range: ${free.toFixed(2)} GB free RAM is projected for 3B–7B Q4 trials at 4K context; run a measured launch test before relying on local inference.`,
+            status: 'estimated_not_benchmarked' as const,
+            confidence: 'low' as const,
+            assumptions: baseAssumptions,
           };
 
   const activeStdioCount = Object.values(params.activeMcpServers).filter(
@@ -407,18 +448,32 @@ export function computeResourceIntelligence(params: {
     );
 
   const anomalies = detectRuntimeBehaviorAnomalies(params.processes, params.history, free);
+  const samplerMeasured =
+    params.processes.length > 0 && params.processSamplerStatus !== 'incomplete';
+  const sampledProcessesRssMb = samplerMeasured
+    ? Number(params.processes.reduce((sum, p) => sum + p.rssMb, 0).toFixed(1))
+    : null;
+  const processSamplingCoverage = samplerMeasured
+    ? `${params.processes.length} live process(es) sampled`
+    : params.processSamplerReason || 'Incomplete: OS process sampler returned no process rows';
 
   return {
     sampledAt: new Date().toISOString().replace(/\.\d{3}Z$/, 'Z'),
-    hostProcessRssMb: params.hostRssMb,
+    sproutProcessRssMb: sproutRssMb,
+    sproutProcessRssSource: 'measured',
+    hostProcessRssMb: sproutRssMb,
     hostProcessRssSource: 'measured',
+    sampledProcessesRssMb,
+    processSamplingCoverage,
+    ...(params.processSamplerReason ? { processSamplerReason: params.processSamplerReason } : {}),
+    osMemorySource: 'measured',
     freeRamGb: free,
     totalRamGb: params.totalRamGb,
     ramPressureLevel,
     adaptiveConcurrencyLimit,
     recommendedModelTier,
     topProcesses: params.processes.slice(0, 10),
-    processTelemetrySource: params.processes.length > 0 ? 'measured' : 'estimated',
+    processTelemetrySource: samplerMeasured ? 'measured' : 'incomplete',
     history: params.history,
     anomalies,
     launchPredictions,

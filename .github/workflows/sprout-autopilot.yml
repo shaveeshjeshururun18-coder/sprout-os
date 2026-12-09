@@ -14,6 +14,11 @@ on:
         description: 'Number of autopilot ticks to execute'
         required: false
         default: '3'
+      allow_disabled_override:
+        description: 'Allow one-time dispatch when autopilot_state.json has enabled=false (still enforces RAM floor)'
+        type: boolean
+        required: false
+        default: false
 
 # Strict least-privilege default: untrusted ingestion runs read-only
 permissions:
@@ -24,6 +29,11 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      actions: read
+    outputs:
+      artifact_id: ${{ steps.upload_discovery.outputs.artifact-id }}
+      manifest_sha256: ${{ steps.stage_artifacts.outputs.manifest_sha256 }}
+      staged_file_count: ${{ steps.stage_artifacts.outputs.staged_file_count }}
     steps:
       - name: Checkout repository (read-only)
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -41,12 +51,14 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
-      - name: Run Sprout-OS Headless Autopilot (read-only ingestion)
+      - name: Preflight checkpoint & guarded Autopilot CLI (read-only ingestion)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SPROUT_HEADLESS: '1'
           INPUT_MODE: ${{ github.event.inputs.mode }}
           INPUT_TICKS: ${{ github.event.inputs.ticks }}
+          INPUT_ALLOW_DISABLED: ${{ github.event.inputs.allow_disabled_override }}
+          RUN_ID: ${{ github.run_id }}
         run: |
           MODE="${INPUT_MODE:-trickle}"
           if [[ "$MODE" != "trickle" && "$MODE" != "boom" ]]; then
@@ -58,33 +70,101 @@ jobs:
             echo "Invalid ticks: $TICKS" >&2
             exit 1
           fi
-          npx tsx scripts/autopilot-cli.ts --mode="$MODE" --ticks="$TICKS"
+          ALLOW_OVERRIDE="false"
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" && "$INPUT_ALLOW_DISABLED" == "true" ]]; then
+            ALLOW_OVERRIDE="true"
+          fi
+          npx tsx scripts/autopilot-cli.ts \
+            --mode="$MODE" \
+            --ticks="$TICKS" \
+            --source=scheduled \
+            --run-id="gh-$RUN_ID" \
+            --allow-disabled-override="$ALLOW_OVERRIDE"
 
-      - name: Stage allowlisted discovery artifacts (no SQLite WAL/SHM)
+      - name: Stage allowlisted discovery artifacts and generate SHA-256 manifest
+        id: stage_artifacts
+        env:
+          RUN_ID: ${{ github.run_id }}
         run: |
+          rm -rf .autopilot-stage
           mkdir -p .autopilot-stage
-          CANDIDATES=(
-            catalogue.json
-            watchlist.json
-            youtube_channels.json
-            autopilot_state.json
-            knowledge_vault.json
-            KNOWLEDGE_VAULT.md
-            TREE.md
-            tree.json
-          )
-          for file in "${CANDIDATES[@]}"; do
-            if [ -f "docs/discovery/$file" ]; then
-              cp "docs/discovery/$file" ".autopilot-stage/$file"
-            fi
-          done
+          node -e '
+            const fs = require("node:fs");
+            const path = require("node:path");
+            const crypto = require("node:crypto");
+            const allowlist = [
+              "catalogue.json",
+              "watchlist.json",
+              "youtube_channels.json",
+              "autopilot_state.json",
+              "knowledge_vault.json",
+              "KNOWLEDGE_VAULT.md",
+              "TREE.md",
+              "tree.json"
+            ];
+            const files = [];
+            for (const name of allowlist) {
+              const src = path.join("docs", "discovery", name);
+              if (fs.existsSync(src) && fs.statSync(src).isFile()) {
+                const buf = fs.readFileSync(src);
+                fs.writeFileSync(path.join(".autopilot-stage", name), buf);
+                files.push({
+                  name,
+                  bytes: buf.length,
+                  sha256: crypto.createHash("sha256").update(buf).digest("hex"),
+                });
+              }
+            }
+            if (files.length === 0) {
+              console.error("ERROR: Staging directory is empty; expected at least one allowlisted discovery file.");
+              process.exit(1);
+            }
+            const manifest = {
+              schema_version: 1,
+              runId: "gh-" + (process.env.RUN_ID || "unknown"),
+              createdAt: new Date().toISOString().replace(/\.\d{3}Z$/, "Z"),
+              fileCount: files.length,
+              durableFiles: files,
+              ephemeralRunnerOnlyNote: "Runner-side skill/MCP mutations are ephemeral and NOT installed on any user host until synced locally.",
+            };
+            const manifestRaw = JSON.stringify(manifest, null, 2) + "\n";
+            fs.writeFileSync(path.join(".autopilot-stage", "manifest.json"), manifestRaw, "utf8");
+            const manifestSha = crypto.createHash("sha256").update(manifestRaw, "utf8").digest("hex");
+            console.log("Staged discovery manifest (" + files.length + " files, sha256=" + manifestSha + "):");
+            for (const f of files) {
+              console.log("  - " + f.name + " (" + f.bytes + " bytes, sha256=" + f.sha256.slice(0, 12) + ")");
+            }
+            if (process.env.GITHUB_OUTPUT) {
+              fs.appendFileSync(process.env.GITHUB_OUTPUT, "manifest_sha256=" + manifestSha + "\n");
+              fs.appendFileSync(process.env.GITHUB_OUTPUT, "staged_file_count=" + files.length + "\n");
+            }
+          '
 
-      - name: Upload allowlisted discovery artifacts
+      - name: Upload allowlisted discovery artifacts (fail if empty)
+        id: upload_discovery
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: sprout-autopilot-discovery
-          path: .autopilot-stage/*
+          path: .autopilot-stage/
+          if-no-files-found: error
           retention-days: 1
+
+      - name: Verify uploaded artifact exists before exiting ingest job
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ARTIFACT_ID: ${{ steps.upload_discovery.outputs.artifact-id }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          if [ -z "$ARTIFACT_ID" ]; then
+            echo "ERROR: actions/upload-artifact did not emit an artifact-id." >&2
+            exit 1
+          fi
+          COUNT="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${RUN_ID}/artifacts" --jq '[.artifacts[] | select(.name == "sprout-autopilot-discovery")] | length')"
+          echo "Verified artifact upload: id=${ARTIFACT_ID}, matching_count=${COUNT}"
+          if [ "${COUNT:-0}" -lt 1 ]; then
+            echo "ERROR: Artifact sprout-autopilot-discovery not listed in GitHub Actions API for run ${RUN_ID}." >&2
+            exit 1
+          fi
 
   open-sync-pr:
     needs: autopilot-ingest
@@ -102,9 +182,51 @@ jobs:
           name: sprout-autopilot-discovery
           path: .autopilot-stage
 
-      - name: Apply discovery updates and open Pull Request (never push to main)
+      - name: Verify artifact manifest SHA-256 checksums before applying
+        env:
+          EXPECTED_MANIFEST_SHA: ${{ needs.autopilot-ingest.outputs.manifest_sha256 }}
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const path = require("node:path");
+            const crypto = require("node:crypto");
+            const manifestPath = path.join(".autopilot-stage", "manifest.json");
+            if (!fs.existsSync(manifestPath)) {
+              console.error("ERROR: Downloaded artifact is missing manifest.json");
+              process.exit(1);
+            }
+            const raw = fs.readFileSync(manifestPath, "utf8");
+            const actualManifestSha = crypto.createHash("sha256").update(raw, "utf8").digest("hex");
+            if (process.env.EXPECTED_MANIFEST_SHA && actualManifestSha !== process.env.EXPECTED_MANIFEST_SHA) {
+              console.error("ERROR: Manifest SHA-256 mismatch! expected=" + process.env.EXPECTED_MANIFEST_SHA + " actual=" + actualManifestSha);
+              process.exit(1);
+            }
+            const manifest = JSON.parse(raw);
+            if (!Array.isArray(manifest.durableFiles) || manifest.durableFiles.length === 0) {
+              console.error("ERROR: Manifest contains zero durable files.");
+              process.exit(1);
+            }
+            for (const entry of manifest.durableFiles) {
+              const p = path.join(".autopilot-stage", path.basename(entry.name));
+              if (!fs.existsSync(p)) {
+                console.error("ERROR: Missing manifest file: " + entry.name);
+                process.exit(1);
+              }
+              const buf = fs.readFileSync(p);
+              const digest = crypto.createHash("sha256").update(buf).digest("hex");
+              if (digest !== entry.sha256 || buf.length !== entry.bytes) {
+                console.error("ERROR: Checksum/size mismatch for " + entry.name);
+                process.exit(1);
+              }
+            }
+            console.log("Verified " + manifest.durableFiles.length + " artifact files against SHA-256 manifest (" + actualManifestSha.slice(0, 12) + ").");
+          '
+
+      - name: Apply verified discovery updates and open Pull Request (never push to main)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MANIFEST_SHA: ${{ needs.autopilot-ingest.outputs.manifest_sha256 }}
+          ARTIFACT_ID: ${{ needs.autopilot-ingest.outputs.artifact_id }}
         run: |
           CANDIDATES=(
             catalogue.json
@@ -123,6 +245,20 @@ jobs:
               EXISTING+=("docs/discovery/$file")
             fi
           done
+
+          # Mark checkpoint reconciled now that verified artifact files were applied for PR proposal
+          node -e '
+            const fs = require("node:fs");
+            const p = "docs/discovery/autopilot_state.json";
+            if (fs.existsSync(p)) {
+              const st = JSON.parse(fs.readFileSync(p, "utf8"));
+              if (st.lastCheckpoint) {
+                st.lastCheckpoint.reconciled = true;
+                st.lastCheckpoint.artifactManifestSha256 = process.env.MANIFEST_SHA || "";
+              }
+              fs.writeFileSync(p, JSON.stringify(st, null, 2) + "\n", "utf8");
+            }
+          '
           rm -rf .autopilot-stage
 
           if [ "${#EXISTING[@]}" -gt 0 ]; then
@@ -142,13 +278,23 @@ jobs:
           git commit -m "chore(autopilot): incremental discovery sync [skip ci]"
           git push --force-with-lease origin "$BRANCH"
 
+          PR_BODY="$(cat <<EOF
+          Automated discovery update generated by read-only \`autopilot-ingest\` job (Artifact ID: \`${ARTIFACT_ID}\`, Manifest SHA-256: \`${MANIFEST_SHA}\`).
+
+          ### Durable vs Ephemeral Scope
+          - **Durable discovery files proposed in this PR:** \`catalogue.json\`, \`watchlist.json\`, \`youtube_channels.json\`, \`autopilot_state.json\`, \`knowledge_vault.json\`, \`KNOWLEDGE_VAULT.md\`, \`TREE.md\`, \`tree.json\`.
+          - **Ephemeral runner-only state (NOT installed on your workstation):** Any runner-side skill staging, graft receipts, \`runtime_state.json\`, MCP configs, or lockfile updates are NOT applied to your local host automatically. Review this PR and run local host sync (\`scripts/sync-host.ps1\`) to install approved capabilities.
+          EOF
+          )"
+
           EXISTING_PR="$(gh pr list --head "$BRANCH" --base main --state open --json number --jq '.[0].number // empty')"
           if [ -z "$EXISTING_PR" ]; then
             gh pr create \
               --base main \
               --head "$BRANCH" \
               --title "chore(autopilot): incremental discovery sync" \
-              --body "Automated discovery update generated by read-only \`autopilot-ingest\` job. Review diff before merging into \`main\`."
+              --body "$PR_BODY"
           else
+            gh pr edit "$EXISTING_PR" --body "$PR_BODY"
             echo "Updated existing open PR #$EXISTING_PR on branch $BRANCH"
           fi

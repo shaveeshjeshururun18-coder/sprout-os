@@ -60,6 +60,7 @@ test('filterHealthTelemetrySeries respects 24h/7d/all time windows and drill tog
       warnFailures: 1,
       recoveryLatencyMs: 600,
       recoveredCount: 1,
+      stagedCount: 0,
       freeRamGb: 4.1,
       simulatedDrill: false,
       source: 'baseline_replay',
@@ -74,9 +75,10 @@ test('filterHealthTelemetrySeries respects 24h/7d/all time windows and drill tog
       warnFailures: 0,
       recoveryLatencyMs: 42,
       recoveredCount: 0,
+      stagedCount: 0,
       freeRamGb: 4.4,
       simulatedDrill: true,
-      source: 'measured',
+      source: 'simulated',
       eventSummary: 'drill',
     },
     {
@@ -88,6 +90,7 @@ test('filterHealthTelemetrySeries respects 24h/7d/all time windows and drill tog
       warnFailures: 1,
       recoveryLatencyMs: 120,
       recoveredCount: 1,
+      stagedCount: 0,
       freeRamGb: 4.6,
       simulatedDrill: false,
       source: 'measured',
@@ -160,9 +163,12 @@ test('computeTelemetrySummary and proposal-action recovery latency compute accur
     freeRamGb: 4.5,
     action: 'apply_safe',
     nowIso: '2026-12-09T11:50:01Z',
+    verifiedRecovered: true,
+    verifiedAt: '2026-12-09T11:50:01Z',
   });
   assert.equal(repairPoint.recoveryLatencyMs, 1000);
   assert.equal(repairPoint.recoveredCount, 1);
+  assert.equal(repairPoint.stagedCount, 0);
   assert.equal(repairPoint.source, 'measured');
 
   const runPoint = buildTelemetryPointFromRun(
@@ -186,12 +192,16 @@ test('computeTelemetrySummary and proposal-action recovery latency compute accur
   const summary = computeTelemetrySummary([runPoint, repairPoint]);
   assert.equal(summary.totalPoints, 2);
   assert.equal(summary.measuredPoints, 2);
+  assert.equal(summary.simulatedPoints, 0);
   assert.equal(summary.baselinePoints, 0);
   assert.equal(summary.totalFailures, 2);
+  assert.equal(summary.measuredFailures, 2);
+  assert.equal(summary.simulatedFailures, 0);
   assert.equal(summary.criticalFailures, 1);
   assert.equal(summary.warnFailures, 1);
   assert.equal(summary.totalFailures, summary.criticalFailures + summary.warnFailures);
   assert.equal(summary.totalRecovered, 1);
+  assert.equal(summary.totalStaged, 0);
   assert.equal(summary.avgRecoveryLatencyMs, 600);
   assert.equal(summary.minRecoveryLatencyMs, 200);
   assert.equal(summary.maxRecoveryLatencyMs, 1000);

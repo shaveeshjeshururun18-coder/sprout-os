@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { lookup as dnsLookup } from 'node:dns/promises';
+import https from 'node:https';
 import net from 'node:net';
 import type { A2aAgentCardSummary, McpProbeMetadata } from './types';
 import { isSafePublicHttpUrl } from './githubDiscovery';
@@ -11,50 +12,131 @@ import {
   type ScanFinding,
 } from './securityScanner';
 
+export interface ResolvedPublicTarget {
+  url: URL;
+  pinnedIp: string;
+  family: 4 | 6;
+}
+
+export type McpDnsResolver = (
+  hostname: string,
+) => Promise<Array<{ address: string; family?: number }>>;
+
+export interface PinnedHttpResponse {
+  status: number;
+  ok: boolean;
+  headers: Headers;
+  json: () => Promise<unknown>;
+  text: () => Promise<string>;
+}
+
+export type PinnedHttpsExecutor = (
+  target: ResolvedPublicTarget,
+  init: RequestInit,
+  timeoutMs: number,
+) => Promise<PinnedHttpResponse>;
+
+export interface McpNetworkDeps {
+  resolver?: McpDnsResolver;
+  executor?: PinnedHttpsExecutor;
+}
+
 export function isPrivateOrReservedIp(ipRaw: string): boolean {
-  const ip = ipRaw.trim().replace(/^::ffff:/i, '');
+  const ip = ipRaw.trim().replace(/^\[|\]$/g, '').replace(/^::ffff:/i, '');
   if (!net.isIP(ip)) return false;
 
   if (net.isIPv4(ip)) {
     const parts = ip.split('.').map(Number);
-    const [a, b] = parts;
+    const [a, b, c] = parts;
     if (a === 0 || a === 10 || a === 127) return true;
-    if (a === 169 && b === 254) return true;
+    if (a === 169 && b === 254) return true; // Link-local & cloud metadata (169.254.169.254)
     if (a === 172 && b >= 16 && b <= 31) return true;
     if (a === 192 && b === 168) return true;
-    if (a === 100 && b >= 64 && b <= 127) return true; // CGNAT
+    if (a === 100 && b >= 64 && b <= 127) return true; // CGNAT / RFC 6598
+    if (a === 192 && b === 0 && (c === 0 || c === 2)) return true; // IETF / TEST-NET-1
+    if (a === 198 && (b === 18 || b === 19)) return true; // Benchmarking
+    if (a === 198 && b === 51 && c === 100) return true; // TEST-NET-2
+    if (a === 203 && b === 0 && c === 113) return true; // TEST-NET-3
+    if (a >= 224) return true; // Multicast (224.0.0.0/4) & reserved/broadcast (240.0.0.0/4)
     return false;
   }
 
   const lower = ip.toLowerCase();
   if (lower === '::1' || lower === '::') return true;
-  if (lower.startsWith('fc') || lower.startsWith('fd')) return true; // fc00::/7
-  if (/^fe[89ab]/i.test(lower)) return true; // fe80::/10
+  if (lower.startsWith('fc') || lower.startsWith('fd')) return true; // fc00::/7 ULA
+  if (/^fe[89ab]/i.test(lower)) return true; // fe80::/10 link-local
+  if (lower.startsWith('ff')) return true; // ff00::/8 multicast
   return false;
 }
 
-export async function assertSafePublicUrlWithDns(urlString: string): Promise<URL> {
+export async function resolveAndPinSafePublicUrl(
+  urlString: string,
+  opts: { resolver?: McpDnsResolver } = {},
+): Promise<ResolvedPublicTarget> {
   const parsed = isSafePublicHttpUrl(urlString);
   if (!parsed || parsed.protocol !== 'https:') {
     throw new Error(`Blocked unsafe or non-HTTPS MCP target: ${urlString}`);
   }
-  if (net.isIP(parsed.hostname) && isPrivateOrReservedIp(parsed.hostname)) {
-    throw new Error(`Blocked private/reserved IP MCP target: ${parsed.hostname}`);
+  const cleanHost = parsed.hostname.replace(/^\[|\]$/g, '');
+  const ipFamily = net.isIP(cleanHost);
+  if (ipFamily === 4 || ipFamily === 6) {
+    if (isPrivateOrReservedIp(cleanHost)) {
+      throw new Error(`Blocked private/reserved IP MCP target: ${cleanHost}`);
+    }
+    return { url: parsed, pinnedIp: cleanHost, family: ipFamily };
+  }
+
+  const resolver =
+    opts.resolver ??
+    (async (host: string) => dnsLookup(host, { all: true }));
+
+  const resolved = await resolver(cleanHost);
+  if (!Array.isArray(resolved) || resolved.length === 0) {
+    throw new Error(`DNS resolution returned no addresses for '${cleanHost}'`);
+  }
+
+  for (const rec of resolved) {
+    if (!rec?.address || isPrivateOrReservedIp(rec.address)) {
+      throw new Error(
+        `DNS resolved '${cleanHost}' to private/reserved IP ${rec?.address || 'unknown'}`,
+      );
+    }
+  }
+
+  const first = resolved[0];
+  const detectedFamily = net.isIP(first.address);
+  if (detectedFamily !== 4 && detectedFamily !== 6) {
+    throw new Error(`DNS resolved '${cleanHost}' to invalid IP '${first.address}'`);
+  }
+  return {
+    url: parsed,
+    pinnedIp: first.address,
+    family: detectedFamily,
+  };
+}
+
+export async function assertSafePublicUrlWithDns(
+  urlString: string,
+  opts: { resolver?: McpDnsResolver } = {},
+): Promise<URL> {
+  const parsed = isSafePublicHttpUrl(urlString);
+  if (!parsed || parsed.protocol !== 'https:') {
+    throw new Error(`Blocked unsafe or non-HTTPS MCP target: ${urlString}`);
+  }
+  const cleanHost = parsed.hostname.replace(/^\[|\]$/g, '');
+  if (net.isIP(cleanHost) && isPrivateOrReservedIp(cleanHost)) {
+    throw new Error(`Blocked private/reserved IP MCP target: ${cleanHost}`);
   }
   try {
-    const resolved = await dnsLookup(parsed.hostname, { all: true });
-    for (const rec of resolved) {
-      if (isPrivateOrReservedIp(rec.address)) {
-        throw new Error(`DNS resolved '${parsed.hostname}' to private/reserved IP ${rec.address}`);
-      }
-    }
+    const target = await resolveAndPinSafePublicUrl(urlString, opts);
+    return target.url;
   } catch (err) {
-    if (err instanceof Error && /private\/reserved IP/i.test(err.message)) {
+    if (err instanceof Error && /private\/reserved IP|Blocked unsafe/i.test(err.message)) {
       throw err;
     }
-    // Non-fatal DNS offline miss (fetch itself handles reachability/timeouts)
+    // Preserve non-fatal offline DNS behavior for standalone validation callers
+    return parsed;
   }
-  return parsed;
 }
 
 export interface McpProbeResult {
@@ -155,36 +237,145 @@ export function detectMcpToolDrift(
   return { drifted: false, driftedTools: [], reason: '' };
 }
 
-async function fetchPublicHttpsWithManualRedirects(
+function normalizeRequestHeaders(rawHeaders: HeadersInit | undefined): Record<string, string> {
+  const out: Record<string, string> = {};
+  if (!rawHeaders) return out;
+  if (rawHeaders instanceof Headers) {
+    rawHeaders.forEach((v, k) => {
+      out[k] = v;
+    });
+  } else if (Array.isArray(rawHeaders)) {
+    for (const [k, v] of rawHeaders) {
+      out[k] = v;
+    }
+  } else {
+    for (const [k, v] of Object.entries(rawHeaders)) {
+      if (v !== undefined) out[k] = String(v);
+    }
+  }
+  return out;
+}
+
+/**
+ * Executes an HTTPS request pinned strictly to the validated IP address (`target.pinnedIp`)
+ * while preserving TLS SNI and hostname certificate verification (`servername: target.url.hostname`),
+ * preventing DNS rebinding / TOCTOU between validation and socket connect.
+ */
+export async function executePinnedHttpsRequest(
+  target: ResolvedPublicTarget,
+  init: RequestInit,
+  timeoutMs = 5000,
+): Promise<PinnedHttpResponse> {
+  if (isPrivateOrReservedIp(target.pinnedIp)) {
+    throw new Error(`Blocked private/reserved pinned IP before connect: ${target.pinnedIp}`);
+  }
+
+  const headers = normalizeRequestHeaders(init.headers);
+  const bodyStr = typeof init.body === 'string' ? init.body : undefined;
+  if (bodyStr !== undefined && !headers['Content-Length'] && !headers['content-length']) {
+    headers['Content-Length'] = String(Buffer.byteLength(bodyStr, 'utf8'));
+  }
+
+  return new Promise<PinnedHttpResponse>((resolve, reject) => {
+    const req = https.request(
+      {
+        protocol: 'https:',
+        hostname: target.url.hostname,
+        port: target.url.port ? Number(target.url.port) : 443,
+        path: `${target.url.pathname}${target.url.search}`,
+        method: init.method || 'GET',
+        headers: {
+          Host: target.url.host,
+          ...headers,
+        },
+        servername: target.url.hostname,
+        rejectUnauthorized: true,
+        timeout: timeoutMs,
+        lookup: (_hostname, options, callback) => {
+          // Double-check invariant inside socket lookup callback so private IPs can never be dialed
+          if (isPrivateOrReservedIp(target.pinnedIp)) {
+            callback(new Error(`Blocked private/reserved IP at connect: ${target.pinnedIp}`), '', 4);
+            return;
+          }
+          if (options && typeof options === 'object' && options.all) {
+            (
+              callback as unknown as (
+                err: NodeJS.ErrnoException | null,
+                addresses: Array<{ address: string; family: number }>,
+              ) => void
+            )(null, [{ address: target.pinnedIp, family: target.family }]);
+            return;
+          }
+          callback(null, target.pinnedIp, target.family);
+        },
+      },
+      (res) => {
+        const chunks: Buffer[] = [];
+        let totalBytes = 0;
+        const maxResponseBytes = 2 * 1024 * 1024;
+        res.on('data', (chunk: Buffer) => {
+          totalBytes += chunk.length;
+          if (totalBytes <= maxResponseBytes) {
+            chunks.push(chunk);
+          }
+        });
+        res.on('end', () => {
+          const rawBody = Buffer.concat(chunks).toString('utf8');
+          const respHeaders = new Headers();
+          for (const [k, v] of Object.entries(res.headers)) {
+            if (Array.isArray(v)) {
+              for (const item of v) respHeaders.append(k, item);
+            } else if (v !== undefined) {
+              respHeaders.set(k, v);
+            }
+          }
+          const status = res.statusCode ?? 0;
+          resolve({
+            status,
+            ok: status >= 200 && status < 300,
+            headers: respHeaders,
+            text: async () => rawBody,
+            json: async () => JSON.parse(rawBody),
+          });
+        });
+      },
+    );
+
+    req.on('timeout', () => {
+      req.destroy(new Error(`Pinned HTTPS request timed out after ${timeoutMs} ms`));
+    });
+    req.on('error', (err) => reject(err));
+    if (bodyStr !== undefined) {
+      req.write(bodyStr, 'utf8');
+    }
+    req.end();
+  });
+}
+
+export async function fetchPublicHttpsWithManualRedirects(
   initialUrl: string,
   init: RequestInit,
   maxHops = 2,
-): Promise<{ response: Response; finalUrl: string }> {
-  let current = initialUrl;
+  deps: McpNetworkDeps = {},
+): Promise<{ response: PinnedHttpResponse; finalUrl: string; pinnedIp: string }> {
+  const executor = deps.executor ?? executePinnedHttpsRequest;
+  let target = await resolveAndPinSafePublicUrl(initialUrl, { resolver: deps.resolver });
+
   for (let hop = 0; hop <= maxHops; hop++) {
-    const parsed = await assertSafePublicUrlWithDns(current);
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 5000);
-    try {
-      const resp = await fetch(parsed.toString(), {
-        ...init,
-        redirect: 'manual',
-        signal: controller.signal,
-      });
-      if (resp.status >= 300 && resp.status < 400) {
-        const location = resp.headers.get('location');
-        if (!location) {
-          throw new Error(`MCP endpoint returned redirect ${resp.status} without Location`);
-        }
-        const resolved = new URL(location, parsed.toString()).toString();
-        const safeNext = await assertSafePublicUrlWithDns(resolved);
-        current = safeNext.toString();
-        continue;
+    const resp = await executor(target, init, 5000);
+    if (resp.status >= 300 && resp.status < 400) {
+      const location = resp.headers.get('location');
+      if (!location) {
+        throw new Error(`MCP endpoint returned redirect ${resp.status} without Location`);
       }
-      return { response: resp, finalUrl: parsed.toString() };
-    } finally {
-      clearTimeout(timer);
+      const resolvedNextUrl = new URL(location, target.url.toString()).toString();
+      // Validate and pin the redirect destination once before following
+      target = await resolveAndPinSafePublicUrl(resolvedNextUrl, {
+        resolver: deps.resolver,
+      });
+      continue;
     }
+    return { response: resp, finalUrl: target.url.toString(), pinnedIp: target.pinnedIp };
   }
   throw new Error(`Too many HTTP redirects probing ${initialUrl}`);
 }

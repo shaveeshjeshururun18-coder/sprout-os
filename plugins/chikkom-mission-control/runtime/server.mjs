@@ -96,8 +96,12 @@ function readJsonSafe(filePath, fallback) {
 function findActiveRevocation(targetType, targetId, options = {}) {
   const revPath = options.revocationsPath || DEFAULT_REVOCATIONS_PATH;
   const store = readJsonSafe(revPath, null);
-  const items = Array.isArray(store?.revocations) ? store.revocations : [];
-  const normId = String(targetId || '').trim().toLowerCase();
+  const items = Array.isArray(store?.entries)
+    ? store.entries
+    : Array.isArray(store?.revocations)
+      ? store.revocations
+      : [];
+  const normId = String(targetId || '').trim().toLowerCase().replace(/^sprout\//, '');
   if (!normId) return null;
   return (
     items.find(
@@ -105,7 +109,7 @@ function findActiveRevocation(targetType, targetId, options = {}) {
         r &&
         r.active !== false &&
         String(r.targetType || '').toLowerCase() === targetType &&
-        String(r.targetId || '').trim().toLowerCase() === normId,
+        String(r.targetId || '').trim().toLowerCase().replace(/^sprout\//, '') === normId,
     ) || null
   );
 }
