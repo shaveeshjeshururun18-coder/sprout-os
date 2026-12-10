@@ -8,95 +8,12 @@
   "running": false,
   "consecutiveFailures": 0,
   "backoffUntil": null,
-  "lastTickAt": "2026-12-06T17:19:22Z",
-  "nextTickAt": "2026-12-09T16:30:51Z",
+  "lastTickAt": "2026-12-10T13:07:39Z",
+  "nextTickAt": "2026-12-10T13:10:39Z",
   "boomCompletedAt": null,
   "boomTotalJobs": 31,
-  "boomCompletedJobs": 0,
+  "boomCompletedJobs": 7,
   "initialBoomQueue": [
-    {
-      "id": "boom-free-addons",
-      "kind": "free_research_addons",
-      "label": "Install Free Research, YouTube & Free LLM API Addons Pack",
-      "params": {}
-    },
-    {
-      "id": "boom-yt-1",
-      "kind": "youtube_channel_batch",
-      "label": "Backfill YouTube Creator Radar batch 1 (4 channels)",
-      "params": {
-        "channelIds": [
-          "UCKWC82uauYyb1oqPGwC_hoQ",
-          "UC0DZj1PNa_Fp0MU6uPSKv5w",
-          "UCMwVTLZIRRUyyVrkjDpn4pA",
-          "UC_x36zCEGilGpB1m-V4gmjg"
-        ]
-      }
-    },
-    {
-      "id": "boom-yt-2",
-      "kind": "youtube_channel_batch",
-      "label": "Backfill YouTube Creator Radar batch 2 (4 channels)",
-      "params": {
-        "channelIds": [
-          "UC2WmuBuFq6gL08QYG-JjXKw",
-          "UC55ODQSvARtgSyc8ThfiepQ",
-          "UCawZsQWqfGSbCI5yjkdVkTA",
-          "UCrXSVX9a1mj8l0CMLwKgMVw"
-        ]
-      }
-    },
-    {
-      "id": "boom-yt-3",
-      "kind": "youtube_channel_batch",
-      "label": "Backfill YouTube Creator Radar batch 3 (4 channels)",
-      "params": {
-        "channelIds": [
-          "UCn8ujwUInbJkBhffxqAPBVQ",
-          "UCHaF9kM2wn8C3CLRwLkC2GQ",
-          "UCNJ1Ymd5yFuUPtn21xtRbbw",
-          "UCsBjURrPoezykLs9EqgamOA"
-        ]
-      }
-    },
-    {
-      "id": "boom-yt-4",
-      "kind": "youtube_channel_batch",
-      "label": "Backfill YouTube Creator Radar batch 4 (4 channels)",
-      "params": {
-        "channelIds": [
-          "UCr0177QLvGFFgiRDM5DmJLQ",
-          "UCFR0Wg4hXHHg-HnOoApNoIg",
-          "UCFbgoMcZtvdNAj_6QTlx6pw",
-          "UCUwRLyShEJPUclVmfzqb-Ug"
-        ]
-      }
-    },
-    {
-      "id": "boom-yt-5",
-      "kind": "youtube_channel_batch",
-      "label": "Backfill YouTube Creator Radar batch 5 (4 channels)",
-      "params": {
-        "channelIds": [
-          "UCeVDShTc5NjpZJjH9egKo_g",
-          "UCXscWHHuyZhwjR1yl5UpTjg",
-          "UCL3X1SYwnz24KhgN_-neaUQ",
-          "UC4edK_jN3TjxcR1JIKIVRMQ"
-        ]
-      }
-    },
-    {
-      "id": "boom-yt-6",
-      "kind": "youtube_channel_batch",
-      "label": "Backfill YouTube Creator Radar batch 6 (3 channels)",
-      "params": {
-        "channelIds": [
-          "UCE_2mSIvi_eCLKWG5nb5lyg",
-          "UCp72BWkj-Y3qUFUEW3G7UQg",
-          "UCyC03Zwy8Gq1xfwFeE1qpdw"
-        ]
-      }
-    },
     {
       "id": "boom-gem-low-ram-models",
       "kind": "hidden_gem_pack",
@@ -303,17 +220,165 @@
   "trickleCursor": 0,
   "dynamicQueryCursor": 2,
   "customHuntQueries": [],
-  "completedJobKeys": [],
+  "completedJobKeys": [
+    "interactive:boom-free-addons",
+    "interactive:boom-yt-1",
+    "interactive:boom-yt-2",
+    "interactive:boom-yt-3",
+    "interactive:boom-yt-4",
+    "interactive:boom-yt-5",
+    "interactive:boom-yt-6"
+  ],
   "lastCheckpoint": null,
   "totals": {
-    "ticksRun": 2,
-    "reposSaved": 45,
-    "videosArchived": 34,
-    "watchlistAdded": 7,
+    "ticksRun": 9,
+    "reposSaved": 290,
+    "videosArchived": 204,
+    "watchlistAdded": 17,
     "grafted": 17,
-    "etag304Hits": 1
+    "etag304Hits": 4
   },
   "history": [
+    {
+      "tickId": "tick-1796908010516",
+      "startedAt": "2026-12-10T13:06:50Z",
+      "finishedAt": "2026-12-10T13:07:39Z",
+      "durationMs": 48670,
+      "phase": "INITIAL_BOOM",
+      "jobId": "boom-yt-6",
+      "jobKind": "youtube_channel_batch",
+      "jobLabel": "Backfill YouTube Creator Radar batch 6 (3 channels)",
+      "source": "scheduled",
+      "idempotencyKey": "interactive:boom-yt-6",
+      "forcedOverride": false,
+      "status": "ok",
+      "summary": "Swept 3 YouTube channel(s): archived 31 quality videos/Shorts, saved 47 repos & 0 watchlist leads.",
+      "reposSaved": 47,
+      "videosArchived": 31,
+      "watchlistAdded": 0,
+      "grafted": 0,
+      "etag304Hits": 2
+    },
+    {
+      "tickId": "tick-1796907667582",
+      "startedAt": "2026-12-10T13:01:07Z",
+      "finishedAt": "2026-12-10T13:02:58Z",
+      "durationMs": 110527,
+      "phase": "INITIAL_BOOM",
+      "jobId": "boom-yt-5",
+      "jobKind": "youtube_channel_batch",
+      "jobLabel": "Backfill YouTube Creator Radar batch 5 (4 channels)",
+      "source": "scheduled",
+      "idempotencyKey": "interactive:boom-yt-5",
+      "forcedOverride": false,
+      "status": "ok",
+      "summary": "Swept 4 YouTube channel(s): archived 30 quality videos/Shorts, saved 113 repos & 0 watchlist leads.",
+      "reposSaved": 113,
+      "videosArchived": 30,
+      "watchlistAdded": 0,
+      "grafted": 0,
+      "etag304Hits": 1
+    },
+    {
+      "tickId": "tick-1796907427530",
+      "startedAt": "2026-12-10T12:57:07Z",
+      "finishedAt": "2026-12-10T12:57:47Z",
+      "durationMs": 40336,
+      "phase": "INITIAL_BOOM",
+      "jobId": "boom-yt-4",
+      "jobKind": "youtube_channel_batch",
+      "jobLabel": "Backfill YouTube Creator Radar batch 4 (4 channels)",
+      "source": "scheduled",
+      "idempotencyKey": "interactive:boom-yt-4",
+      "forcedOverride": false,
+      "status": "ok",
+      "summary": "Swept 4 YouTube channel(s): archived 43 quality videos/Shorts, saved 44 repos & 1 watchlist leads.",
+      "reposSaved": 44,
+      "videosArchived": 43,
+      "watchlistAdded": 1,
+      "grafted": 0,
+      "etag304Hits": 0
+    },
+    {
+      "tickId": "tick-1796907236281",
+      "startedAt": "2026-12-10T12:53:56Z",
+      "finishedAt": "2026-12-10T12:54:04Z",
+      "durationMs": 8530,
+      "phase": "INITIAL_BOOM",
+      "jobId": "boom-yt-3",
+      "jobKind": "youtube_channel_batch",
+      "jobLabel": "Backfill YouTube Creator Radar batch 3 (4 channels)",
+      "source": "scheduled",
+      "idempotencyKey": "interactive:boom-yt-3",
+      "forcedOverride": false,
+      "status": "ok",
+      "summary": "Swept 4 YouTube channel(s): archived 27 quality videos/Shorts, saved 8 repos & 5 watchlist leads.",
+      "reposSaved": 8,
+      "videosArchived": 27,
+      "watchlistAdded": 5,
+      "grafted": 0,
+      "etag304Hits": 0
+    },
+    {
+      "tickId": "tick-1796907039087",
+      "startedAt": "2026-12-10T12:50:39Z",
+      "finishedAt": "2026-12-10T12:50:49Z",
+      "durationMs": 10775,
+      "phase": "INITIAL_BOOM",
+      "jobId": "boom-yt-2",
+      "jobKind": "youtube_channel_batch",
+      "jobLabel": "Backfill YouTube Creator Radar batch 2 (4 channels)",
+      "source": "scheduled",
+      "idempotencyKey": "interactive:boom-yt-2",
+      "forcedOverride": false,
+      "status": "ok",
+      "summary": "Swept 4 YouTube channel(s): archived 27 quality videos/Shorts, saved 11 repos & 1 watchlist leads.",
+      "reposSaved": 11,
+      "videosArchived": 27,
+      "watchlistAdded": 1,
+      "grafted": 0,
+      "etag304Hits": 0
+    },
+    {
+      "tickId": "tick-1796906799087",
+      "startedAt": "2026-12-10T12:46:39Z",
+      "finishedAt": "2026-12-10T12:46:49Z",
+      "durationMs": 10320,
+      "phase": "INITIAL_BOOM",
+      "jobId": "boom-yt-1",
+      "jobKind": "youtube_channel_batch",
+      "jobLabel": "Backfill YouTube Creator Radar batch 1 (4 channels)",
+      "source": "scheduled",
+      "idempotencyKey": "interactive:boom-yt-1",
+      "forcedOverride": false,
+      "status": "ok",
+      "summary": "Swept 4 YouTube channel(s): archived 12 quality videos/Shorts, saved 10 repos & 3 watchlist leads.",
+      "reposSaved": 10,
+      "videosArchived": 12,
+      "watchlistAdded": 3,
+      "grafted": 0,
+      "etag304Hits": 0
+    },
+    {
+      "tickId": "tick-1796906619085",
+      "startedAt": "2026-12-10T12:43:39Z",
+      "finishedAt": "2026-12-10T12:43:39Z",
+      "durationMs": 86,
+      "phase": "INITIAL_BOOM",
+      "jobId": "boom-free-addons",
+      "jobKind": "free_research_addons",
+      "jobLabel": "Install Free Research, YouTube & Free LLM API Addons Pack",
+      "source": "scheduled",
+      "idempotencyKey": "interactive:boom-free-addons",
+      "forcedOverride": false,
+      "status": "ok",
+      "summary": "Installed 12 zero-key Free Research/YouTube/Free-LLM addons; auto-grafted 0.",
+      "reposSaved": 12,
+      "videosArchived": 0,
+      "watchlistAdded": 0,
+      "grafted": 0,
+      "etag304Hits": 0
+    },
     {
       "tickId": "tick-1796577526862",
       "startedAt": "2026-12-06T17:18:46Z",

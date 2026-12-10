@@ -946,7 +946,13 @@ export function SecurityOpsView() {
                       <td className="py-2 px-4 font-mono tabular-nums font-medium text-slate-900">
                         {proc.rssMb} MB
                       </td>
-                      <td className="py-2 px-4 font-mono tabular-nums text-slate-700">{proc.cpuPct}%</td>
+                      <td className="py-2 px-4 font-mono tabular-nums text-slate-700">
+                        {proc.cpuPct !== null && proc.cpuPct !== undefined ? (
+                          `${proc.cpuPct}%`
+                        ) : (
+                          <span className="text-slate-400">Unavailable</span>
+                        )}
+                      </td>
                       <td className="py-2 px-4 font-mono tabular-nums text-slate-500">{proc.elapsed}</td>
                       <td className="py-2 px-4 font-mono text-[11px] text-slate-600 truncate max-w-md">
                         {proc.command}

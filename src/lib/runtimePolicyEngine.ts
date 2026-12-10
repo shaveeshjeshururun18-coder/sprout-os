@@ -2,6 +2,7 @@ import { createHash, randomBytes } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import {
+  isValidPinnedCommitSha,
   normalizeUpstreamCommitSha,
   scanUntrustedIntakeStatic,
   type UnifiedIntakeLockEntry,
@@ -397,23 +398,50 @@ export function evaluateToolCallPolicy(
 export interface PendingApprovalStoreOptions {
   persistPath?: string;
   approvalTtlMs?: number;
+  expiredRetentionMs?: number;
 }
 
 /**
  * Human-in-the-loop (HITL) approval queue bound cryptographically to exact tool + arguments,
- * with expiry TTL enforcement and optional atomic disk persistence so approvals survive restarts.
+ * with fail-closed expiry TTL enforcement, priority eviction (expired/denied evicted before active),
+ * immutable terminal decisions, and optional atomic disk persistence.
  */
 export class PendingApprovalStore {
   private readonly items = new Map<string, PendingApprovalRecord>();
   private readonly maxRecords: number;
   private readonly persistPath: string | null;
   private readonly approvalTtlMs: number;
+  private readonly expiredRetentionMs: number;
 
   constructor(maxRecords = 64, options: PendingApprovalStoreOptions = {}) {
-    this.maxRecords = Math.max(8, maxRecords);
+    this.maxRecords = Math.max(4, maxRecords);
     this.persistPath = options.persistPath ? path.resolve(options.persistPath) : null;
     this.approvalTtlMs = Math.max(1_000, options.approvalTtlMs ?? 15 * 60 * 1000);
+    this.expiredRetentionMs = Math.max(1_000, options.expiredRetentionMs ?? 60 * 60 * 1000);
     this.loadFromDisk();
+  }
+
+  private evictOneForCapacity(): boolean {
+    const priorities: Array<PendingApprovalRecord['status']> = [
+      'expired',
+      'denied',
+      'pending',
+      'approved',
+    ];
+    for (const status of priorities) {
+      for (const [key, rec] of this.items.entries()) {
+        if (rec.status === status) {
+          this.items.delete(key);
+          return true;
+        }
+      }
+    }
+    const first = this.items.keys().next().value;
+    if (first !== undefined) {
+      this.items.delete(first);
+      return true;
+    }
+    return false;
   }
 
   private loadFromDisk(): void {
@@ -423,14 +451,22 @@ export class PendingApprovalStore {
       const records = Array.isArray(raw?.records) ? raw.records : [];
       for (const rec of records) {
         if (rec && typeof rec.id === 'string' && typeof rec.callDigestSha256 === 'string') {
+          const parsedExp = typeof rec.expiresAt === 'string' ? Date.parse(rec.expiresAt) : NaN;
+          const validExp = Number.isFinite(parsedExp);
+          const status: PendingApprovalRecord['status'] =
+            !validExp && (rec.status === 'pending' || rec.status === 'approved')
+              ? 'expired'
+              : rec.status;
           this.items.set(rec.id, {
             ...rec,
-            expiresAt:
-              typeof rec.expiresAt === 'string'
-                ? rec.expiresAt
-                : new Date(Date.now() + this.approvalTtlMs).toISOString().replace(/\.\d{3}Z$/, 'Z'),
+            status,
+            // Fail closed on missing or corrupted expiresAt: never extend lifetime into the future
+            expiresAt: validExp ? rec.expiresAt : '1970-01-01T00:00:00Z',
           });
         }
+      }
+      while (this.items.size > this.maxRecords) {
+        if (!this.evictOneForCapacity()) break;
       }
     } catch {
       // Ignore corrupt approval file; fail closed with empty queue
@@ -461,18 +497,39 @@ export class PendingApprovalStore {
     }
   }
 
-  private pruneExpired(nowMs = Date.now()): void {
+  pruneExpired(nowMs = Date.now()): { expiredCount: number; evictedCount: number } {
     let changed = false;
-    for (const rec of this.items.values()) {
-      if (rec.status === 'pending' || rec.status === 'approved') {
-        const exp = Date.parse(rec.expiresAt);
-        if (Number.isFinite(exp) && exp <= nowMs) {
-          rec.status = 'expired';
+    let expiredCount = 0;
+    let evictedCount = 0;
+
+    for (const [id, rec] of [...this.items.entries()]) {
+      const exp = Date.parse(rec.expiresAt);
+      const isInvalidOrPast = !Number.isFinite(exp) || exp <= nowMs;
+
+      if ((rec.status === 'pending' || rec.status === 'approved') && isInvalidOrPast) {
+        rec.status = 'expired';
+        expiredCount += 1;
+        changed = true;
+      }
+
+      if (rec.status === 'expired') {
+        const pastRetention = !Number.isFinite(exp) || exp + this.expiredRetentionMs <= nowMs;
+        if (pastRetention) {
+          this.items.delete(id);
+          evictedCount += 1;
           changed = true;
         }
       }
     }
+
+    while (this.items.size > this.maxRecords) {
+      if (!this.evictOneForCapacity()) break;
+      evictedCount += 1;
+      changed = true;
+    }
+
     if (changed) this.persistToDisk();
+    return { expiredCount, evictedCount };
   }
 
   enqueue(evaluation: ToolCallPolicyEvaluation, nowMs = Date.now()): PendingApprovalRecord {
@@ -486,9 +543,8 @@ export class PendingApprovalStore {
         return existing;
       }
     }
-    if (this.items.size >= this.maxRecords) {
-      const oldestKey = this.items.keys().next().value;
-      if (oldestKey !== undefined) this.items.delete(oldestKey);
+    while (this.items.size >= this.maxRecords) {
+      if (!this.evictOneForCapacity()) break;
     }
     const id = `hitl-${randomBytes(5).toString('hex')}`;
     const record: PendingApprovalRecord = {
@@ -520,7 +576,8 @@ export class PendingApprovalStore {
     this.pruneExpired(nowMs);
     const rec = this.items.get(id);
     if (!rec) return null;
-    if (rec.status === 'expired') return rec;
+    // Decisions are terminal: expired, denied, or already-approved records cannot be silently flipped or extended
+    if (rec.status !== 'pending') return rec;
     rec.status = action === 'approve' ? 'approved' : 'denied';
     rec.decidedAt = new Date(nowMs).toISOString().replace(/\.\d{3}Z$/, 'Z');
     if (action === 'approve') {
@@ -541,7 +598,7 @@ export class PendingApprovalStore {
     const rec = this.items.get(approvalId);
     if (!rec || rec.status !== 'approved') return false;
     const exp = Date.parse(rec.expiresAt);
-    if (Number.isFinite(exp) && exp <= nowMs) {
+    if (!Number.isFinite(exp) || exp <= nowMs) {
       rec.status = 'expired';
       this.persistToDisk();
       return false;
@@ -708,7 +765,12 @@ export function verifySkillsAndLockfile(
           `local_sha_drift (expected ${lock.skillSha256.slice(0, 12)}, got ${sha256.slice(0, 12)}; re-scan and re-approval required)`,
         );
       }
-      if (observedUpstreamCommitSha && pinnedUpstreamSha && observedUpstreamCommitSha !== pinnedUpstreamSha) {
+      if (upstreamRepo && !isValidPinnedCommitSha(pinnedUpstreamSha)) {
+        driftReasons.push(
+          `unpinned_upstream_commit (${upstreamRepo} has missing/unpinned commit SHA '${pinnedUpstreamSha ?? 'none'}'; pin exact commit and re-approve)`,
+        );
+        driftedUpstream += 1;
+      } else if (observedUpstreamCommitSha && pinnedUpstreamSha && observedUpstreamCommitSha !== pinnedUpstreamSha) {
         driftReasons.push(
           `upstream_commit_drift (${pinnedUpstreamSha.slice(0, 12)} → ${observedUpstreamCommitSha.slice(0, 12)}; re-scan and re-approval required)`,
         );

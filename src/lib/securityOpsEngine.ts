@@ -1,5 +1,5 @@
 import { createHash, randomBytes } from 'node:crypto';
-import type { UnifiedIntakeLockEntry } from './safeIntake.ts';
+import { isValidPinnedCommitSha, type UnifiedIntakeLockEntry } from './safeIntake.ts';
 import { SRT_PINNED_PACKAGE, SRT_WINDOWS_PREREQUISITE } from './efficiencyEngine.ts';
 import type { McpServerConfig } from './types.ts';
 
@@ -316,6 +316,7 @@ export interface SupplyChainPackageRow {
   resolvedVersion: string;
   section: 'dependencies' | 'devDependencies';
   exactPinned: boolean;
+  versionDrift?: boolean;
   license: string;
   licenseStatus: LicenseCompatibility;
   vulnerabilities: Array<{ id: string; summary: string; severity: string }>;
@@ -340,6 +341,7 @@ export interface SupplyChainReport {
     copyleftOrUnknownLicenses: number;
     lockedSkillsCount: number;
     upstreamPinnedSkillsCount: number;
+    unpinnedUpstreamSkillsCount?: number;
     activeMcpServersCount: number;
   };
   packages: SupplyChainPackageRow[];
@@ -356,13 +358,45 @@ export function classifyLicenseCompatibility(licenseRaw: string): LicenseCompati
   return 'unknown';
 }
 
+const EXACT_SEMVER_RE = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/;
+const EXACT_NPM_ALIAS_RE = /^npm:[^@\s]+@(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?)$/;
+const EXACT_GIT_SHA_PIN_RE = /^(?:git\+https?:\/\/|github:)[^\s#]+#([0-9a-f]{40})$/i;
+
 export function normalizeSemverVersion(spec: string): { resolved: string; exactPinned: boolean } {
   const raw = String(spec || '').trim();
-  const exactPinned = /^\d+\.\d+\.\d+(?:-[A-Za-z0-9.-]+)?$/.test(raw);
-  const cleaned = raw.replace(/^[\^~>=<\s]+/, '').trim();
+  if (!raw) return { resolved: '', exactPinned: false };
+
+  // Explicitly floating / wildcard / range / dist-tag forms are never exact pins
+  if (
+    raw === '*' ||
+    /^(?:latest|next|canary|beta|alpha|rc)$/i.test(raw) ||
+    /[*^~<>|]|\s+-\s+|\.x\b/i.test(raw)
+  ) {
+    const firstSemver = raw.match(/\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?/);
+    return {
+      resolved: firstSemver ? firstSemver[0] : raw.replace(/^[\^~>=<\s]+/, '').trim() || raw,
+      exactPinned: false,
+    };
+  }
+
+  if (EXACT_SEMVER_RE.test(raw)) {
+    return { resolved: raw, exactPinned: true };
+  }
+
+  const npmAlias = raw.match(EXACT_NPM_ALIAS_RE);
+  if (npmAlias) {
+    return { resolved: npmAlias[1], exactPinned: true };
+  }
+
+  const gitShaPin = raw.match(EXACT_GIT_SHA_PIN_RE);
+  if (gitShaPin) {
+    return { resolved: gitShaPin[1], exactPinned: true };
+  }
+
+  // Unpinned git/file/workspace/http references are not exact pins
   return {
-    resolved: cleaned || raw,
-    exactPinned,
+    resolved: raw,
+    exactPinned: false,
   };
 }
 
@@ -393,13 +427,19 @@ export function buildSupplyChainReport(params: {
       const { resolved, exactPinned } = normalizeSemverVersion(specVersion);
       const installed = params.installedMeta?.[name];
       const resolvedVersion = installed?.version || resolved;
+      const versionDrift = Boolean(
+        exactPinned &&
+          installed?.version &&
+          EXACT_SEMVER_RE.test(resolved) &&
+          installed.version !== resolved,
+      );
       const license = installed?.license || 'Unknown';
       const licenseStatus = classifyLicenseCompatibility(license);
       const vulnerabilities = params.osvFindingsByPkg?.[name] ?? [];
       const riskLevel: 'low' | 'medium' | 'high' =
         vulnerabilities.length > 0
           ? 'high'
-          : !exactPinned || licenseStatus === 'copyleft_review'
+          : !exactPinned || versionDrift || licenseStatus === 'copyleft_review'
             ? 'medium'
             : 'low';
 
@@ -408,7 +448,8 @@ export function buildSupplyChainReport(params: {
         specVersion,
         resolvedVersion,
         section,
-        exactPinned,
+        exactPinned: exactPinned && !versionDrift,
+        ...(versionDrift ? { versionDrift: true } : {}),
         license,
         licenseStatus,
         vulnerabilities,
@@ -423,14 +464,19 @@ export function buildSupplyChainReport(params: {
 
   const lockValues = Object.values(params.lockfileEntries ?? {});
   let upstreamPinnedSkillsCount = 0;
+  let unpinnedUpstreamSkillsCount = 0;
   for (const entry of lockValues) {
-    if (entry.upstreamRepo && entry.upstreamCommitSha) {
-      upstreamPinnedSkillsCount += 1;
-      edges.push({
-        from: `skill:${entry.name}`,
-        to: `github:${entry.upstreamRepo}@${entry.upstreamCommitSha.slice(0, 12)}`,
-        relation: 'upstream_pinned',
-      });
+    if (entry.upstreamRepo) {
+      if (isValidPinnedCommitSha(entry.upstreamCommitSha)) {
+        upstreamPinnedSkillsCount += 1;
+        edges.push({
+          from: `skill:${entry.name}`,
+          to: `github:${entry.upstreamRepo}@${entry.upstreamCommitSha.slice(0, 12)}`,
+          relation: 'upstream_pinned',
+        });
+      } else {
+        unpinnedUpstreamSkillsCount += 1;
+      }
     }
   }
 
@@ -460,6 +506,7 @@ export function buildSupplyChainReport(params: {
       copyleftOrUnknownLicenses,
       lockedSkillsCount: lockValues.length,
       upstreamPinnedSkillsCount,
+      unpinnedUpstreamSkillsCount,
       activeMcpServersCount: Object.keys(params.activeMcpServers ?? {}).length,
     },
     packages,

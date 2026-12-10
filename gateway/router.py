@@ -26,6 +26,7 @@ import argparse
 import json
 import logging
 import os
+import socket
 import sys
 import threading
 import time
@@ -52,6 +53,13 @@ except Exception:  # router must run standalone
 LOG = logging.getLogger("router")
 
 FALLBACK_MODEL = dict(_DEFAULT_FALLBACK_MODEL)
+
+# Configurable HTTP safety ceilings (override via environment or server attributes)
+MAX_REQUEST_BODY_BYTES = max(1024, int(os.environ.get("ROUTER_MAX_BODY_BYTES", str(1 * 1024 * 1024))))
+REQUEST_READ_TIMEOUT_S = max(0.5, float(os.environ.get("ROUTER_REQUEST_TIMEOUT_S", "15.0")))
+MAX_CONCURRENT_REQUESTS = max(1, int(os.environ.get("ROUTER_MAX_CONCURRENT_REQUESTS", "32")))
+BODY_READ_CHUNK_BYTES = 8192
+MAX_CHUNK_LINE_BYTES = 256
 
 
 # ----------------------------------------------------------------------
@@ -474,9 +482,11 @@ class Router:
             p = dict(payload)
             p["model"] = mid
             t0 = time.perf_counter()
+            settled = False
             try:
                 resp = self.open_upstream(name, p, stream)
             except urllib.error.HTTPError as e:
+                settled = True
                 self.reg.record_failure(name)
                 detail = e.read(2000).decode("utf-8", "replace")
                 last = (e.code, detail)
@@ -487,11 +497,17 @@ class Router:
                     raise RouteError(400, detail)
                 continue
             except Exception as e:
+                settled = True
                 self.reg.record_failure(name)
                 last = (0, f"{type(e).__name__}: {e}")
                 LOG.warning("backend %s unreachable: %s", name, type(e).__name__)
                 continue
+            finally:
+                if not settled:
+                    # Cleanly release HALF_OPEN trial slot on BaseException / cancellation
+                    self.reg.release_probe(name)
             latency = (time.perf_counter() - t0) * 1000
+            settled = True
             self.reg.record_success(name, latency)
             return resp, name, mid, latency
         raise RouteError(503, json.dumps({"error": "all backends failed", "last": last}))
@@ -503,14 +519,46 @@ class RouteError(Exception):
         self.detail = detail
 
 
+class RequestBodyError(Exception):
+    def __init__(self, code: int, detail: str):
+        super().__init__(detail)
+        self.code = code
+        self.detail = detail
+
+
 # ----------------------------------------------------------------------
 # HTTP server
 # ----------------------------------------------------------------------
 ROUTER = None  # set in main
 
 
+class BoundedRouterServer(ThreadingHTTPServer):
+    """ThreadingHTTPServer with explicit body size, socket read timeout, and concurrency limits."""
+
+    daemon_threads = True
+
+    def __init__(
+        self,
+        server_address,
+        RequestHandlerClass,
+        *,
+        max_body_bytes: int = MAX_REQUEST_BODY_BYTES,
+        request_timeout_s: float = REQUEST_READ_TIMEOUT_S,
+        max_concurrent_requests: int = MAX_CONCURRENT_REQUESTS,
+    ):
+        self.max_body_bytes = max(1, int(max_body_bytes))
+        self.request_timeout_s = max(0.05, float(request_timeout_s))
+        self.concurrency_semaphore = threading.BoundedSemaphore(max(1, int(max_concurrent_requests)))
+        super().__init__(server_address, RequestHandlerClass)
+
+
 class Handler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
+    _fallback_semaphore = threading.BoundedSemaphore(MAX_CONCURRENT_REQUESTS)
+
+    def setup(self):
+        self.timeout = getattr(self.server, "request_timeout_s", REQUEST_READ_TIMEOUT_S)
+        super().setup()
 
     def log_message(self, fmt, *args):
         LOG.info("%s %s", self.address_string(), fmt % args)
@@ -524,6 +572,100 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header(k, v)
         self.end_headers()
         self.wfile.write(data)
+
+    def _read_exact_bounded(self, length: int, max_bytes: int) -> bytes:
+        if length < 0:
+            raise RequestBodyError(400, "invalid negative Content-Length")
+        if length > max_bytes:
+            self.close_connection = True
+            raise RequestBodyError(
+                413,
+                f"request body exceeds maximum allowed size ({max_bytes} bytes)",
+            )
+        if length == 0:
+            return b""
+        buf = bytearray()
+        remaining = length
+        while remaining > 0:
+            chunk = self.rfile.read(min(BODY_READ_CHUNK_BYTES, remaining))
+            if not chunk:
+                self.close_connection = True
+                raise RequestBodyError(400, "unexpected EOF while reading request body")
+            buf.extend(chunk)
+            remaining -= len(chunk)
+            if len(buf) > max_bytes:
+                self.close_connection = True
+                raise RequestBodyError(
+                    413,
+                    f"request body exceeds maximum allowed size ({max_bytes} bytes)",
+                )
+        return bytes(buf)
+
+    def _read_chunked_bounded(self, max_bytes: int) -> bytes:
+        buf = bytearray()
+        while True:
+            line = self.rfile.readline(MAX_CHUNK_LINE_BYTES + 1)
+            if not line or len(line) > MAX_CHUNK_LINE_BYTES:
+                self.close_connection = True
+                raise RequestBodyError(400, "malformed chunked transfer encoding")
+            size_token = line.split(b";", 1)[0].strip()
+            try:
+                chunk_size = int(size_token, 16)
+            except ValueError:
+                self.close_connection = True
+                raise RequestBodyError(400, "invalid chunk size in chunked body")
+            if chunk_size < 0:
+                self.close_connection = True
+                raise RequestBodyError(400, "negative chunk size in chunked body")
+            if chunk_size == 0:
+                # Consume trailer lines until blank line
+                while True:
+                    trailer = self.rfile.readline(MAX_CHUNK_LINE_BYTES + 1)
+                    if not trailer or trailer in (b"\r\n", b"\n"):
+                        break
+                break
+            if len(buf) + chunk_size > max_bytes:
+                self.close_connection = True
+                raise RequestBodyError(
+                    413,
+                    f"chunked request body exceeds maximum allowed size ({max_bytes} bytes)",
+                )
+            remaining = chunk_size
+            while remaining > 0:
+                piece = self.rfile.read(min(BODY_READ_CHUNK_BYTES, remaining))
+                if not piece:
+                    self.close_connection = True
+                    raise RequestBodyError(400, "unexpected EOF inside chunked body")
+                buf.extend(piece)
+                remaining -= len(piece)
+            crlf = self.rfile.read(2)
+            if crlf not in (b"\r\n", b"\n"):
+                self.close_connection = True
+                raise RequestBodyError(400, "missing CRLF after chunk payload")
+        return bytes(buf)
+
+    def _read_request_body(self) -> bytes:
+        max_bytes = getattr(self.server, "max_body_bytes", MAX_REQUEST_BODY_BYTES)
+        transfer_encoding = (self.headers.get("Transfer-Encoding") or "").lower()
+        try:
+            if "chunked" in transfer_encoding:
+                return self._read_chunked_bounded(max_bytes)
+            raw_len = self.headers.get("Content-Length")
+            if raw_len is None or not str(raw_len).strip():
+                self.close_connection = True
+                raise RequestBodyError(411, "Content-Length header is required")
+            try:
+                length = int(str(raw_len).strip())
+            except ValueError:
+                self.close_connection = True
+                raise RequestBodyError(400, "malformed Content-Length header")
+            return self._read_exact_bounded(length, max_bytes)
+        except (TimeoutError, socket.timeout):
+            self.close_connection = True
+            raise RequestBodyError(408, "request body read timed out")
+        except OSError as exc:
+            self.close_connection = True
+            raise RequestBodyError(400, f"failed to read request body: {type(exc).__name__}")
 
     def do_GET(self):
         if self.path == "/healthz":
@@ -541,58 +683,72 @@ class Handler(BaseHTTPRequestHandler):
         if self.path not in ("/v1/chat/completions", "/v1/messages"):
             self._send(404, {"error": "not found"})
             return
-        try:
-            length = int(self.headers.get("Content-Length", 0))
-            payload = json.loads(self.rfile.read(length).decode("utf-8"))
-        except (ValueError, OSError):
-            self._send(400, {"error": "invalid JSON body"})
+        sem = getattr(self.server, "concurrency_semaphore", self._fallback_semaphore)
+        if not sem.acquire(blocking=False):
+            self.close_connection = True
+            self._send(503, {"error": "router concurrency limit reached"})
             return
-        anthropic_endpoint = self.path == "/v1/messages"
-        oai_payload = anthropic_to_oai_payload(payload) if anthropic_endpoint else payload
-        stream = bool(oai_payload.get("stream"))
-        t0 = time.perf_counter()
         try:
-            resp, name, mid, latency = ROUTER.route(oai_payload)
-        except RouteError as e:
-            self._send(e.code, {"error": {"message": e.detail[:1500], "type": "router_error"}})
-            return
-        backend = ROUTER.backends[name]
-        extra = {"X-Router-Backend": name, "X-Router-Model": mid}
-        try:
-            if stream:
-                self.send_response(200)
-                self.send_header("Content-Type", "text/event-stream")
-                self.send_header("Cache-Control", "no-cache")
-                self.send_header("Connection", "close")
-                for k, v in extra.items():
-                    self.send_header(k, v)
-                self.end_headers()
-                if anthropic_endpoint:
-                    gen = oai_sse_to_anthropic(resp, mid) if backend.fmt == "openai" \
-                        else _raw_sse(resp)
-                else:
-                    gen = anthropic_sse_to_oai(resp, mid) if backend.fmt == "anthropic" \
-                        else _raw_sse(resp)
-                for piece in gen:
-                    self.wfile.write(piece.encode("utf-8") if isinstance(piece, str) else piece)
-                    self.wfile.flush()
-                self.close_connection = True
-            else:
-                body = json.loads(resp.read().decode("utf-8", "replace"))
-                if anthropic_endpoint:
-                    out = body if backend.fmt == "anthropic" else oai_to_anthropic_response(body)
-                else:
-                    out = anthropic_to_oai(body, mid) if backend.fmt == "anthropic" else body
-                self._send(200, out, extra=extra)
-            log_trace(layer="router", model_id=mid, status_code=200,
-                      latency_ms=(time.perf_counter() - t0) * 1000)
-        except Exception as e:
-            ROUTER.reg.record_failure(name)
-            LOG.warning("stream/response error on %s: %s", name, type(e).__name__)
             try:
-                self.close_connection = True
-            except Exception:
-                pass
+                raw_body = self._read_request_body()
+            except RequestBodyError as exc:
+                self._send(exc.code, {"error": exc.detail})
+                return
+            try:
+                payload = json.loads(raw_body.decode("utf-8"))
+                if not isinstance(payload, dict):
+                    raise ValueError("JSON root must be an object")
+            except (ValueError, UnicodeDecodeError):
+                self._send(400, {"error": "invalid JSON body"})
+                return
+            anthropic_endpoint = self.path == "/v1/messages"
+            oai_payload = anthropic_to_oai_payload(payload) if anthropic_endpoint else payload
+            stream = bool(oai_payload.get("stream"))
+            t0 = time.perf_counter()
+            try:
+                resp, name, mid, latency = ROUTER.route(oai_payload)
+            except RouteError as e:
+                self._send(e.code, {"error": {"message": e.detail[:1500], "type": "router_error"}})
+                return
+            backend = ROUTER.backends[name]
+            extra = {"X-Router-Backend": name, "X-Router-Model": mid}
+            try:
+                if stream:
+                    self.send_response(200)
+                    self.send_header("Content-Type", "text/event-stream")
+                    self.send_header("Cache-Control", "no-cache")
+                    self.send_header("Connection", "close")
+                    for k, v in extra.items():
+                        self.send_header(k, v)
+                    self.end_headers()
+                    if anthropic_endpoint:
+                        gen = oai_sse_to_anthropic(resp, mid) if backend.fmt == "openai" \
+                            else _raw_sse(resp)
+                    else:
+                        gen = anthropic_sse_to_oai(resp, mid) if backend.fmt == "anthropic" \
+                            else _raw_sse(resp)
+                    for piece in gen:
+                        self.wfile.write(piece.encode("utf-8") if isinstance(piece, str) else piece)
+                        self.wfile.flush()
+                    self.close_connection = True
+                else:
+                    body = json.loads(resp.read().decode("utf-8", "replace"))
+                    if anthropic_endpoint:
+                        out = body if backend.fmt == "anthropic" else oai_to_anthropic_response(body)
+                    else:
+                        out = anthropic_to_oai(body, mid) if backend.fmt == "anthropic" else body
+                    self._send(200, out, extra=extra)
+                log_trace(layer="router", model_id=mid, status_code=200,
+                          latency_ms=(time.perf_counter() - t0) * 1000)
+            except Exception as e:
+                ROUTER.reg.record_failure(name)
+                LOG.warning("stream/response error on %s: %s", name, type(e).__name__)
+                try:
+                    self.close_connection = True
+                except Exception:
+                    pass
+        finally:
+            sem.release()
 
 
 def _raw_sse(resp):
@@ -661,8 +817,13 @@ def main():
 
     threading.Thread(target=refresher, daemon=True).start()
 
-    srv = ThreadingHTTPServer((args.host, args.port), Handler)
-    srv.daemon_threads = True
+    srv = BoundedRouterServer(
+        (args.host, args.port),
+        Handler,
+        max_body_bytes=MAX_REQUEST_BODY_BYTES,
+        request_timeout_s=REQUEST_READ_TIMEOUT_S,
+        max_concurrent_requests=MAX_CONCURRENT_REQUESTS,
+    )
     LOG.info("router listening on %s:%d | backends: %s", args.host, args.port, ", ".join(backends))
     try:
         srv.serve_forever()

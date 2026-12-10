@@ -1,7 +1,43 @@
 {
   "schema_version": 1,
-  "updatedAt": "2026-12-06T17:36:40Z",
+  "updatedAt": "2026-12-10T13:07:39Z",
   "entries": [
+    {
+      "key": "youtube_radar:backfill youtube creator radar batch 5 (4 channels)",
+      "query": "Backfill YouTube Creator Radar batch 5 (4 channels)",
+      "source": "youtube_radar",
+      "runs": 1,
+      "reposCaptured": 113,
+      "pdfsOrDocsCaptured": 0,
+      "videosCaptured": 30,
+      "highSignalHits": 113,
+      "efficiencyScore": 99,
+      "lastRunAt": "2026-12-10T13:02:58Z"
+    },
+    {
+      "key": "youtube_radar:backfill youtube creator radar batch 6 (3 channels)",
+      "query": "Backfill YouTube Creator Radar batch 6 (3 channels)",
+      "source": "youtube_radar",
+      "runs": 1,
+      "reposCaptured": 47,
+      "pdfsOrDocsCaptured": 0,
+      "videosCaptured": 31,
+      "highSignalHits": 47,
+      "efficiencyScore": 99,
+      "lastRunAt": "2026-12-10T13:07:39Z"
+    },
+    {
+      "key": "youtube_radar:backfill youtube creator radar batch 4 (4 channels)",
+      "query": "Backfill YouTube Creator Radar batch 4 (4 channels)",
+      "source": "youtube_radar",
+      "runs": 1,
+      "reposCaptured": 44,
+      "pdfsOrDocsCaptured": 0,
+      "videosCaptured": 43,
+      "highSignalHits": 44,
+      "efficiencyScore": 99,
+      "lastRunAt": "2026-12-10T12:57:47Z"
+    },
     {
       "key": "youtube_radar:backfill youtube creator radar batch 1 (4 channels)",
       "query": "Backfill YouTube Creator Radar batch 1 (4 channels)",
@@ -15,6 +51,18 @@
       "lastRunAt": "2026-12-06T17:19:22Z"
     },
     {
+      "key": "daily_pipeline:daily full discovery (all)",
+      "query": "Daily Full Discovery (all)",
+      "source": "daily_pipeline",
+      "runs": 1,
+      "reposCaptured": 19,
+      "pdfsOrDocsCaptured": 28,
+      "videosCaptured": 0,
+      "highSignalHits": 10,
+      "efficiencyScore": 99,
+      "lastRunAt": "2026-12-10T12:54:46Z"
+    },
+    {
       "key": "daily_pipeline:24h full repository + web discovery pipeline",
       "query": "24h Full Repository + Web Discovery Pipeline",
       "source": "daily_pipeline",
@@ -25,6 +73,18 @@
       "highSignalHits": 10,
       "efficiencyScore": 99,
       "lastRunAt": "2026-12-06T17:36:40Z"
+    },
+    {
+      "key": "youtube_radar:backfill youtube creator radar batch 3 (4 channels)",
+      "query": "Backfill YouTube Creator Radar batch 3 (4 channels)",
+      "source": "youtube_radar",
+      "runs": 1,
+      "reposCaptured": 8,
+      "pdfsOrDocsCaptured": 0,
+      "videosCaptured": 27,
+      "highSignalHits": 8,
+      "efficiencyScore": 99,
+      "lastRunAt": "2026-12-10T12:54:04Z"
     },
     {
       "key": "unlimited_hunt:install free research, youtube & free llm api addons pack",

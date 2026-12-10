@@ -1,5 +1,5 @@
 import express from 'express';
-import { randomBytes, timingSafeEqual } from 'node:crypto';
+import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -261,6 +261,11 @@ import {
   resolveControlPlaneBindPolicy,
 } from './src/lib/controlPlaneAuth.ts';
 import {
+  normalizeStressTestConfig,
+  runBatchCapabilityStressTest,
+  type BatchStressTestReport,
+} from './src/lib/batchCapabilityStressTest.ts';
+import {
   DIAGNOSTIC_ROUTINE_LABELS,
   evaluateSelfHealingDiagnostics,
   generateRepairProposalForIncident,
@@ -334,6 +339,7 @@ const UNIFIED_LOCKFILE_PATH = path.join(DISCOVERY_DIR, 'intake_lockfile.json');
 const SECURITY_EVENTS_PATH = path.join(DISCOVERY_DIR, 'security_events.json');
 const REVOCATIONS_PATH = path.join(DISCOVERY_DIR, 'revocations.json');
 const SERVER_CARDS_PATH = path.join(DISCOVERY_DIR, 'server_cards.json');
+const LAST_BATCH_STRESS_TEST_PATH = path.join(DISCOVERY_DIR, 'last_batch_stress_test.json');
 const SYNC_SCRIPT_PATH = path.join(__dirname, 'scripts', 'sync-host.ps1');
 
 const DEFAULT_MCP_SERVERS: Record<string, McpServerConfig> = {
@@ -1015,9 +1021,10 @@ async function startServer() {
   }
 
   const app = express();
-  app.use(express.json({ limit: '2mb' }));
 
-  // Control-Plane Origin + Timing-Safe Bearer Token + Loopback Peer Guard
+  // Control-Plane Origin + Timing-Safe Bearer Token + Loopback Peer Guard MUST run
+  // BEFORE express.json() so unauthenticated or cross-origin requests are rejected
+  // prior to buffering or parsing any request body.
   app.use((req, res, next) => {
     const decision = evaluateControlPlaneAuth(
       {
@@ -1036,6 +1043,24 @@ async function startServer() {
     }
     next();
   });
+
+  app.use(express.json({ limit: '2mb' }));
+  app.use(
+    (
+      err: unknown,
+      _req: express.Request,
+      res: express.Response,
+      next: express.NextFunction,
+    ) => {
+      if (err && typeof err === 'object' && 'type' in err && (err as { type?: string }).type === 'entity.too.large') {
+        return res.status(413).json({ error: 'Request payload exceeds 2 MB control-plane limit.' });
+      }
+      if (err instanceof SyntaxError && 'status' in err) {
+        return res.status(400).json({ error: 'Invalid JSON request body.' });
+      }
+      next(err);
+    },
+  );
 
   // Ensure initial runtime state and exported capability artifacts exist
   const initialState = loadRuntimeState();
@@ -1210,6 +1235,185 @@ async function startServer() {
       tree,
       treeMd: fs.readFileSync(TREE_MD_PATH, 'utf8'),
     });
+  });
+
+  function loadLastBatchStressTest(): BatchStressTestReport | null {
+    try {
+      if (!fs.existsSync(LAST_BATCH_STRESS_TEST_PATH)) return null;
+      const parsed = JSON.parse(
+        fs.readFileSync(LAST_BATCH_STRESS_TEST_PATH, 'utf8'),
+      ) as BatchStressTestReport;
+      if (parsed && typeof parsed.runId === 'string' && Array.isArray(parsed.results)) {
+        return parsed;
+      }
+    } catch {
+      // Ignore corrupt cached stress report
+    }
+    return null;
+  }
+
+  app.get('/api/tree/stress-test/latest', (_req, res) => {
+    res.json({ report: loadLastBatchStressTest() });
+  });
+
+  app.post('/api/tree/stress-test', async (req, res) => {
+    try {
+      const body = (req.body && typeof req.body === 'object' ? req.body : {}) as Record<
+        string,
+        unknown
+      >;
+      const config = normalizeStressTestConfig({
+        concurrency: body.concurrency as number | undefined,
+        iterations: body.iterations as number | undefined,
+        profile: body.profile as 'standard' | 'burst' | 'security_strict' | undefined,
+        branch: typeof body.branch === 'string' ? body.branch : 'ALL',
+        includeNetworkProbes: Boolean(body.includeNetworkProbes),
+        nodeIds: Array.isArray(body.nodeIds)
+          ? body.nodeIds.map((v) => String(v ?? ''))
+          : undefined,
+      });
+      const mergeIntoLatest = Boolean(body.mergeIntoLatest);
+
+      const runtimeState = loadRuntimeState();
+      const tree = evaluateAndPersistTree(runtimeState);
+      const catalogue = loadCatalogue();
+      const revocations = loadRevocations();
+      const lockfile = loadUnifiedLockfile();
+      const skillsBase = path.resolve(SKILLS_EXPORT_DIR);
+      const graftedSet = new Set(
+        (runtimeState.graftedSkills ?? []).map((s) => String(s).toLowerCase()),
+      );
+
+      const resolveSkillOnDisk = async (node: TreeNode) => {
+        const catEntry = catalogue.projects[node.canonical_id];
+        const rawCandidates = [
+          node.graft?.slug,
+          catEntry?.skill_slug,
+          node.name.split('/').pop(),
+          node.canonical_id.split('/').pop(),
+        ].filter((v): v is string => typeof v === 'string' && v.trim().length > 0);
+
+        const tried = new Set<string>();
+        for (const raw of rawCandidates) {
+          let slug: string;
+          try {
+            slug = safeSlug(raw);
+          } catch {
+            continue;
+          }
+          if (tried.has(slug)) continue;
+          tried.add(slug);
+          const candidatePath = path.resolve(skillsBase, slug, 'SKILL.md');
+          if (!candidatePath.startsWith(skillsBase + path.sep)) continue;
+          if (fs.existsSync(candidatePath)) {
+            const content = fs.readFileSync(candidatePath, 'utf8');
+            const sha256 = createHash('sha256').update(content, 'utf8').digest('hex');
+            return { slug, content, sha256 };
+          }
+        }
+
+        // Secondary fallback: match against graftedSkills by normalized suffix
+        const nodeTokens = `${node.name} ${node.canonical_id}`
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-');
+        for (const slug of graftedSet) {
+          if (slug.length >= 4 && nodeTokens.includes(slug)) {
+            const candidatePath = path.resolve(skillsBase, slug, 'SKILL.md');
+            if (candidatePath.startsWith(skillsBase + path.sep) && fs.existsSync(candidatePath)) {
+              const content = fs.readFileSync(candidatePath, 'utf8');
+              const sha256 = createHash('sha256').update(content, 'utf8').digest('hex');
+              return { slug, content, sha256 };
+            }
+          }
+        }
+
+        if (node.graft?.skill_md) {
+          const content = node.graft.skill_md;
+          const sha256 = createHash('sha256').update(content, 'utf8').digest('hex');
+          return { slug: node.graft.slug ?? null, content, sha256 };
+        }
+        return { slug: null, content: null, sha256: null };
+      };
+
+      const report = await runBatchCapabilityStressTest(
+        {
+          activeNodes: tree.nodes,
+          hostTotalRamGb: tree.env.total_ram_gb,
+          hostFreeRamGb: tree.env.free_ram_gb,
+          revocations,
+          activeMcpServers: runtimeState.mcpServers,
+          lockfileEntries: lockfile.entries ?? {},
+          readSkillContent: resolveSkillOnDisk,
+          probeRemoteMcp: async (serverUrl) => {
+            const t0 = performance.now();
+            try {
+              const probe = await probeRemoteMcp2026(serverUrl, {
+                bypassCache: false,
+              });
+              const latencyMs = Number(Math.max(1, performance.now() - t0).toFixed(2));
+              return {
+                ok: probe.ok,
+                latencyMs,
+                toolsCount: probe.tools.length,
+                detail: probe.ok
+                  ? `HTTPS MCP responded (${probe.tools.length} tools discovered in ${latencyMs} ms).`
+                  : `HTTPS MCP unreachable or error: ${probe.error || probe.metadata?.probe_note || 'probe failed'}.`,
+              };
+            } catch (err) {
+              const latencyMs = Number(Math.max(1, performance.now() - t0).toFixed(2));
+              return {
+                ok: false,
+                latencyMs,
+                detail: `HTTPS probe blocked/failed: ${err instanceof Error ? err.message : String(err)}`,
+              };
+            }
+          },
+        },
+        config,
+      );
+
+      let finalReport: BatchStressTestReport = report;
+      if (mergeIntoLatest && config.nodeIds && config.nodeIds.length > 0) {
+        const previous = loadLastBatchStressTest();
+        if (previous && previous.results.length > 0) {
+          const freshById = new Map(report.results.map((r) => [r.canonicalId, r]));
+          const mergedResults = previous.results.map(
+            (r) => freshById.get(r.canonicalId) ?? r,
+          );
+          for (const fresh of report.results) {
+            if (!mergedResults.some((r) => r.canonicalId === fresh.canonicalId)) {
+              mergedResults.push(fresh);
+            }
+          }
+          const passedNodes = mergedResults.filter((r) => r.status === 'pass').length;
+          const warnedNodes = mergedResults.filter((r) => r.status === 'warn').length;
+          const failedNodes = mergedResults.filter((r) => r.status === 'fail').length;
+          finalReport = {
+            ...previous,
+            completedAt: report.completedAt,
+            results: mergedResults,
+            summary: {
+              ...previous.summary,
+              testedNodes: mergedResults.length,
+              passedNodes,
+              warnedNodes,
+              failedNodes,
+              passRatePct:
+                mergedResults.length === 0
+                  ? 100
+                  : Number(((passedNodes / mergedResults.length) * 100).toFixed(1)),
+            },
+          };
+        }
+      }
+
+      atomicWriteJson(LAST_BATCH_STRESS_TEST_PATH, finalReport);
+      res.json({ report: finalReport });
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Batch capability stress test failed.',
+      });
+    }
   });
 
   async function resolveRepoCommitSha(repoUrl?: string): Promise<string | undefined> {
@@ -6407,14 +6611,7 @@ async function startServer() {
 
   function isLoopbackHostRequest(req: express.Request): boolean {
     const addr = String(req.socket.remoteAddress || '').trim();
-    const host = String(req.headers.host || '').toLowerCase();
-    const isLoopbackIp = addr === '127.0.0.1' || addr === '::1' || addr === '::ffff:127.0.0.1';
-    const isLocalHostHeader =
-      host.startsWith('localhost:') ||
-      host === 'localhost' ||
-      host.startsWith('127.0.0.1:') ||
-      host === '127.0.0.1';
-    return isLoopbackIp || isLocalHostHeader;
+    return addr === '127.0.0.1' || addr === '::1' || addr === '::ffff:127.0.0.1';
   }
 
   function tokensEqualConstantTime(supplied: string, expected: string): boolean {

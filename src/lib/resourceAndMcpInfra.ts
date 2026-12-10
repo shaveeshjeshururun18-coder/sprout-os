@@ -9,7 +9,8 @@ import type { McpServerConfig, TreeFile, WorkspaceRuntimeState } from './types.t
 export interface LiveProcessTelemetry {
   pid: number;
   rssMb: number;
-  cpuPct: number;
+  cpuPct: number | null;
+  cpuStatus?: 'measured' | 'unavailable';
   elapsed: string;
   command: string;
 }
@@ -68,6 +69,25 @@ export interface LiveProcessTelemetryResult {
   reason?: string;
 }
 
+/**
+ * Windows PowerShell CIM query joining Win32_Process with Win32_PerfFormattedData_PerfProc_Process
+ * so CPU utilization is genuinely measured (normalized by logical core count) and missing counters
+ * are emitted as $null rather than fabricated zeros.
+ */
+export const WINDOWS_PROCESS_TELEMETRY_PS_COMMAND =
+  '$cpus = [Math]::Max(1, [Environment]::ProcessorCount); ' +
+  '$perf = @{}; ' +
+  'try { Get-CimInstance Win32_PerfFormattedData_PerfProc_Process | ForEach-Object { ' +
+  'if ($null -ne $_.IDProcess -and $null -ne $_.PercentProcessorTime) { ' +
+  '$perf[[int]$_.IDProcess] = [Math]::Round(([double]$_.PercentProcessorTime / $cpus), 1) ' +
+  '} } } catch {}; ' +
+  'Get-CimInstance Win32_Process | ForEach-Object { ' +
+  '$p = [int]$_.ProcessId; ' +
+  '[PSCustomObject]@{ ProcessId = $p; WorkingSetSize = $_.WorkingSetSize; Name = $_.Name; ' +
+  'CommandLine = $_.CommandLine; CreationDate = $_.CreationDate; ' +
+  'PercentProcessorTime = if ($perf.ContainsKey($p)) { $perf[$p] } else { $null } } ' +
+  '} | ConvertTo-Json -Compress';
+
 export function parseWindowsLiveProcessTelemetry(rawJson: string): LiveProcessTelemetry[] {
   const trimmed = String(rawJson || '').trim();
   if (!trimmed) return [];
@@ -80,18 +100,27 @@ export function parseWindowsLiveProcessTelemetry(rawJson: string): LiveProcessTe
     const pid = Number(rec.ProcessId);
     const wsBytes = Number(rec.WorkingSetSize);
     const command = String(rec.CommandLine || rec.Name || '').trim();
-    const cpuPct = Number(rec.PercentProcessorTime ?? 0);
+    const rawCpu = rec.PercentProcessorTime;
+    const hasCpu =
+      rawCpu !== null &&
+      rawCpu !== undefined &&
+      rawCpu !== '' &&
+      Number.isFinite(Number(rawCpu)) &&
+      Number(rawCpu) >= 0;
+    const cpuPct = hasCpu ? Number(Number(rawCpu).toFixed(1)) : null;
+
     if (Number.isFinite(pid) && Number.isFinite(wsBytes) && command) {
       rows.push({
         pid,
         rssMb: Number((wsBytes / (1024 * 1024)).toFixed(1)),
-        cpuPct: Number.isFinite(cpuPct) ? Number(cpuPct.toFixed(1)) : 0,
+        cpuPct,
+        cpuStatus: hasCpu ? 'measured' : 'unavailable',
         elapsed: String(rec.CreationDate || 'win-cim'),
         command,
       });
     }
   }
-  rows.sort((a, b) => b.rssMb - a.rssMb || b.cpuPct - a.cpuPct);
+  rows.sort((a, b) => b.rssMb - a.rssMb || (b.cpuPct ?? -1) - (a.cpuPct ?? -1));
   return rows;
 }
 
@@ -109,12 +138,8 @@ export function sampleLiveProcessTelemetryWithStatus(opts?: {
     try {
       const out = runExec(
         'powershell.exe',
-        [
-          '-NoProfile',
-          '-Command',
-          'Get-CimInstance Win32_Process | Select-Object ProcessId,WorkingSetSize,Name,CommandLine,CreationDate | ConvertTo-Json -Compress',
-        ],
-        { encoding: 'utf8', timeout: 3000, maxBuffer: 4 * 1024 * 1024 },
+        ['-NoProfile', '-Command', WINDOWS_PROCESS_TELEMETRY_PS_COMMAND],
+        { encoding: 'utf8', timeout: 4000, maxBuffer: 4 * 1024 * 1024 },
       );
       const rows = parseWindowsLiveProcessTelemetry(out);
       return {
@@ -149,12 +174,13 @@ export function sampleLiveProcessTelemetryWithStatus(opts?: {
           pid,
           rssMb: Number((rssKb / 1024).toFixed(1)),
           cpuPct: Number(cpuPct.toFixed(1)),
+          cpuStatus: 'measured',
           elapsed: m[4],
           command: m[5],
         });
       }
     }
-    rows.sort((a, b) => b.rssMb - a.rssMb || b.cpuPct - a.cpuPct);
+    rows.sort((a, b) => b.rssMb - a.rssMb || (b.cpuPct ?? -1) - (a.cpuPct ?? -1));
     return {
       status: rows.length > 0 ? 'measured' : 'incomplete',
       platform,

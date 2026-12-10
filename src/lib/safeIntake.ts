@@ -339,6 +339,25 @@ export function scanUntrustedIntakeStatic(input: StaticIntakeScanInput): Quarant
     });
   }
 
+  const commitSha = (input.commitSha || '').trim() || 'UNPINNED_REQUIRE_SHA';
+
+  // 6. Flag missing or floating upstream commit SHA pins on remote/untrusted repository intakes
+  const detectedUpstreamRepo = extractUpstreamRepo(input.sourceUrl, input.skillMd);
+  if (
+    (detectedUpstreamRepo ||
+      input.sourceTier === 'github_untrusted' ||
+      input.sourceTier === 'youtube_untrusted') &&
+    !isValidPinnedCommitSha(commitSha)
+  ) {
+    pushFinding({
+      severity: 'high',
+      category: 'supply_chain',
+      code: 'missing_upstream_commit_pin',
+      file: 'upstream-ref',
+      message: `Upstream commit identifier '${commitSha}' is missing or floating (requires an exact 7–64 hex commit SHA before trusting).`,
+    });
+  }
+
   const hasCritical = findings.some((f) => f.severity === 'critical');
   const status: QuarantineStatus = hasCritical ? 'blocked' : 'quarantined';
 
@@ -349,7 +368,6 @@ export function scanUntrustedIntakeStatic(input: StaticIntakeScanInput): Quarant
       .replace(/^-+|-+$/g, '')
       .slice(0, 48) || 'quarantined-item';
 
-  const commitSha = (input.commitSha || '').trim() || 'UNPINNED_REQUIRE_SHA';
   const proposedSkillMd =
     input.skillMd?.trim() ||
     (input.kind === 'skill'
@@ -442,6 +460,18 @@ export function normalizeUpstreamCommitSha(commitSha?: string | null): string {
   return raw;
 }
 
+/**
+ * Returns true only for a genuine immutable commit SHA (7–64 lowercase/uppercase hex chars)
+ * or explicit sha256:<64-hex> content digest. Rejects floating refs (main/HEAD/latest) and placeholders.
+ */
+export function isValidPinnedCommitSha(commitSha?: string | null): boolean {
+  const normalized = normalizeUpstreamCommitSha(commitSha);
+  if (!normalized || normalized === 'UNPINNED_REQUIRE_SHA') return false;
+  if (/^[0-9a-f]{7,64}$/i.test(normalized)) return true;
+  if (/^sha256:[0-9a-f]{64}$/i.test(normalized)) return true;
+  return false;
+}
+
 export function buildUnifiedLockEntry(
   record: QuarantineRecord,
   approvedBy = 'human-diff-review',
@@ -485,17 +515,35 @@ export function verifyUnifiedLockEntry(
 ): { ok: boolean; requiresRescanAndApproval: boolean; driftReasons: string[] } {
   const driftReasons: string[] = [];
   const lockedUpstreamSha = normalizeUpstreamCommitSha(lock.upstreamCommitSha || lock.commitSha);
-  const currentUpstreamSha = current.upstreamCommitSha
-    ? normalizeUpstreamCommitSha(current.upstreamCommitSha)
-    : current.commitSha
-      ? normalizeUpstreamCommitSha(current.commitSha)
-      : null;
+  const hasCurrentCommitField =
+    current.upstreamCommitSha !== undefined || current.commitSha !== undefined;
+  const currentUpstreamSha =
+    current.upstreamCommitSha !== undefined
+      ? normalizeUpstreamCommitSha(current.upstreamCommitSha)
+      : current.commitSha !== undefined
+        ? normalizeUpstreamCommitSha(current.commitSha)
+        : null;
 
-  if (currentUpstreamSha && lockedUpstreamSha && currentUpstreamSha !== lockedUpstreamSha) {
+  const requiresUpstreamPin = Boolean(
+    lock.upstreamRepo ||
+      lock.sourceTier === 'github_untrusted' ||
+      lock.sourceTier === 'youtube_untrusted',
+  );
+
+  if (requiresUpstreamPin && !isValidPinnedCommitSha(lockedUpstreamSha)) {
+    driftReasons.push(
+      `unpinned_upstream_commit (lock entry lacks a valid pinned commit SHA '${lockedUpstreamSha}'; pin exact commit and re-approve)`,
+    );
+  } else if (requiresUpstreamPin && hasCurrentCommitField && !isValidPinnedCommitSha(currentUpstreamSha)) {
+    driftReasons.push(
+      `missing_current_upstream_commit (current upstream commit identifier '${currentUpstreamSha ?? 'missing'}' is unpinned; re-verify pinned commit)`,
+    );
+  } else if (currentUpstreamSha && lockedUpstreamSha && currentUpstreamSha !== lockedUpstreamSha) {
     driftReasons.push(
       `upstream_commit_drift (${lockedUpstreamSha.slice(0, 8)} → ${currentUpstreamSha.slice(0, 8)}; re-scan and human re-approval required)`,
     );
   }
+
   if (lock.skillSha256 && typeof current.skillMd === 'string') {
     const exactActual = sha256Hex(current.skillMd);
     const trimmedActual = sha256Hex(current.skillMd.trim());

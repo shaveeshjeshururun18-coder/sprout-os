@@ -1,0 +1,3122 @@
+{
+  "runId": "stress-mxhkouhx-xrol",
+  "startedAt": "2026-12-10T13:08:23Z",
+  "completedAt": "2026-12-10T13:08:23Z",
+  "config": {
+    "concurrency": 12,
+    "iterations": 5,
+    "profile": "burst",
+    "branch": "ALL",
+    "includeNetworkProbes": false
+  },
+  "summary": {
+    "totalActiveNodes": 59,
+    "testedNodes": 59,
+    "passedNodes": 58,
+    "warnedNodes": 1,
+    "failedNodes": 0,
+    "passRatePct": 98.3,
+    "totalIterationsExecuted": 295,
+    "totalChecksExecuted": 1405,
+    "wallDurationMs": 43.12,
+    "throughputNodesPerSec": 1368.3,
+    "p50LatencyMs": 1.61,
+    "p95LatencyMs": 5.98,
+    "maxLatencyMs": 8.34,
+    "peakConcurrencyObserved": 12,
+    "simultaneousRamMb": 5480,
+    "hostTotalRamGb": 4,
+    "hostFreeRamGb": 2.55,
+    "ramBudgetStatus": "fail"
+  },
+  "results": [
+    {
+      "canonicalId": "github.com/mvanhorn/last30days-skill",
+      "name": "mvanhorn/last30days-skill",
+      "branch": "docs_web",
+      "integrationType": "skill",
+      "ramFootprintMb": 0,
+      "status": "warn",
+      "iterationsRun": 5,
+      "checksPassed": 4,
+      "checksWarned": 1,
+      "checksFailed": 0,
+      "minMs": 1.14,
+      "avgMs": 1.25,
+      "p95Ms": 1.41,
+      "maxMs": 1.41,
+      "checks": [
+        {
+          "id": "trust_revocation",
+          "label": "Trust & Revocation Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Not revoked in active trust store."
+        },
+        {
+          "id": "skill_integrity",
+          "label": "Skill Payload & Injection Scan",
+          "status": "warn",
+          "durationMs": 0.05,
+          "detail": "No local SKILL.md file matched on disk; verified via catalogue metadata only."
+        },
+        {
+          "id": "mcp_hygiene",
+          "label": "MCP Config & Secret Hygiene",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Active stdio MCP 'github' passed vault:// & lock checks."
+        },
+        {
+          "id": "ram_budget",
+          "label": "Host RAM Budget Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero idle RAM footprint (0 MB)."
+        },
+        {
+          "id": "api_key_hygiene",
+          "label": "API Key Hygiene Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero-key capability verified."
+        }
+      ],
+      "testedAt": "2026-12-10T13:08:23Z"
+    },
+    {
+      "canonicalId": "github.com/hashgraph-online/hol-guard",
+      "name": "hashgraph-online/hol-guard",
+      "branch": "docs_web",
+      "integrationType": "skill",
+      "ramFootprintMb": 0,
+      "status": "pass",
+      "iterationsRun": 5,
+      "checksPassed": 5,
+      "checksWarned": 0,
+      "checksFailed": 0,
+      "minMs": 1.11,
+      "avgMs": 2.68,
+      "p95Ms": 8.34,
+      "maxMs": 8.34,
+      "checks": [
+        {
+          "id": "trust_revocation",
+          "label": "Trust & Revocation Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Not revoked in active trust store."
+        },
+        {
+          "id": "skill_integrity",
+          "label": "Skill Payload & Injection Scan",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "SKILL.md validated cleanly (214 chars, 0 injection hits)."
+        },
+        {
+          "id": "mcp_hygiene",
+          "label": "MCP Config & Secret Hygiene",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Active stdio MCP 'github' passed vault:// & lock checks."
+        },
+        {
+          "id": "ram_budget",
+          "label": "Host RAM Budget Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero idle RAM footprint (0 MB)."
+        },
+        {
+          "id": "api_key_hygiene",
+          "label": "API Key Hygiene Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero-key capability verified."
+        }
+      ],
+      "testedAt": "2026-12-10T13:08:23Z"
+    },
+    {
+      "canonicalId": "github.com/maximhq/bifrost",
+      "name": "maximhq/bifrost",
+      "branch": "docs_web",
+      "integrationType": "skill",
+      "ramFootprintMb": 0,
+      "status": "pass",
+      "iterationsRun": 5,
+      "checksPassed": 6,
+      "checksWarned": 0,
+      "checksFailed": 0,
+      "minMs": 1.06,
+      "avgMs": 2.21,
+      "p95Ms": 6.09,
+      "maxMs": 6.09,
+      "checks": [
+        {
+          "id": "trust_revocation",
+          "label": "Trust & Revocation Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Not revoked in active trust store."
+        },
+        {
+          "id": "skill_integrity",
+          "label": "Skill Payload & Injection Scan",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "SKILL.md validated cleanly (257 chars, 0 injection hits)."
+        },
+        {
+          "id": "lockfile_pin",
+          "label": "Lockfile SHA-256 & Commit Pin",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Verified lockfile entry pinned at 5fff6464e9."
+        },
+        {
+          "id": "mcp_hygiene",
+          "label": "MCP Config & Secret Hygiene",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Active stdio MCP 'github' passed vault:// & lock checks."
+        },
+        {
+          "id": "ram_budget",
+          "label": "Host RAM Budget Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero idle RAM footprint (0 MB)."
+        },
+        {
+          "id": "api_key_hygiene",
+          "label": "API Key Hygiene Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero-key capability verified."
+        }
+      ],
+      "testedAt": "2026-12-10T13:08:23Z"
+    },
+    {
+      "canonicalId": "github.com/affaan-m/agentshield",
+      "name": "affaan-m/agentshield",
+      "branch": "docs_web",
+      "integrationType": "skill",
+      "ramFootprintMb": 0,
+      "status": "pass",
+      "iterationsRun": 5,
+      "checksPassed": 5,
+      "checksWarned": 0,
+      "checksFailed": 0,
+      "minMs": 1.02,
+      "avgMs": 2.18,
+      "p95Ms": 5.98,
+      "maxMs": 5.98,
+      "checks": [
+        {
+          "id": "trust_revocation",
+          "label": "Trust & Revocation Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Not revoked in active trust store."
+        },
+        {
+          "id": "skill_integrity",
+          "label": "Skill Payload & Injection Scan",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "SKILL.md validated cleanly (208 chars, 0 injection hits)."
+        },
+        {
+          "id": "mcp_hygiene",
+          "label": "MCP Config & Secret Hygiene",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Active stdio MCP 'github' passed vault:// & lock checks."
+        },
+        {
+          "id": "ram_budget",
+          "label": "Host RAM Budget Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero idle RAM footprint (0 MB)."
+        },
+        {
+          "id": "api_key_hygiene",
+          "label": "API Key Hygiene Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero-key capability verified."
+        }
+      ],
+      "testedAt": "2026-12-10T13:08:23Z"
+    },
+    {
+      "canonicalId": "github.com/anthropic-experimental/sandbox-runtime",
+      "name": "anthropic-experimental/sandbox-runtime",
+      "branch": "agent_harness",
+      "integrationType": "skill",
+      "ramFootprintMb": 0,
+      "status": "pass",
+      "iterationsRun": 5,
+      "checksPassed": 6,
+      "checksWarned": 0,
+      "checksFailed": 0,
+      "minMs": 0.99,
+      "avgMs": 2.08,
+      "p95Ms": 5.56,
+      "maxMs": 5.56,
+      "checks": [
+        {
+          "id": "trust_revocation",
+          "label": "Trust & Revocation Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Not revoked in active trust store."
+        },
+        {
+          "id": "skill_integrity",
+          "label": "Skill Payload & Injection Scan",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "SKILL.md validated cleanly (794 chars, 0 injection hits)."
+        },
+        {
+          "id": "lockfile_pin",
+          "label": "Lockfile SHA-256 & Commit Pin",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Verified lockfile entry pinned at 0bbebed0aa."
+        },
+        {
+          "id": "mcp_hygiene",
+          "label": "MCP Config & Secret Hygiene",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Active stdio MCP 'github' passed vault:// & lock checks."
+        },
+        {
+          "id": "ram_budget",
+          "label": "Host RAM Budget Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero idle RAM footprint (0 MB)."
+        },
+        {
+          "id": "api_key_hygiene",
+          "label": "API Key Hygiene Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero-key capability verified."
+        }
+      ],
+      "testedAt": "2026-12-10T13:08:23Z"
+    },
+    {
+      "canonicalId": "github.com/cisco-ai-defense/skill-scanner",
+      "name": "cisco-ai-defense/skill-scanner",
+      "branch": "docs_web",
+      "integrationType": "skill",
+      "ramFootprintMb": 0,
+      "status": "pass",
+      "iterationsRun": 5,
+      "checksPassed": 6,
+      "checksWarned": 0,
+      "checksFailed": 0,
+      "minMs": 0.97,
+      "avgMs": 2.03,
+      "p95Ms": 5.34,
+      "maxMs": 5.34,
+      "checks": [
+        {
+          "id": "trust_revocation",
+          "label": "Trust & Revocation Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Not revoked in active trust store."
+        },
+        {
+          "id": "skill_integrity",
+          "label": "Skill Payload & Injection Scan",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "SKILL.md validated cleanly (318 chars, 0 injection hits)."
+        },
+        {
+          "id": "lockfile_pin",
+          "label": "Lockfile SHA-256 & Commit Pin",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Verified lockfile entry pinned at 86d13d3c8d."
+        },
+        {
+          "id": "mcp_hygiene",
+          "label": "MCP Config & Secret Hygiene",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Active stdio MCP 'github' passed vault:// & lock checks."
+        },
+        {
+          "id": "ram_budget",
+          "label": "Host RAM Budget Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero idle RAM footprint (0 MB)."
+        },
+        {
+          "id": "api_key_hygiene",
+          "label": "API Key Hygiene Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero-key capability verified."
+        }
+      ],
+      "testedAt": "2026-12-10T13:08:23Z"
+    },
+    {
+      "canonicalId": "github.com/jestatsio/toolprint",
+      "name": "jestatsio/toolprint",
+      "branch": "agent_harness",
+      "integrationType": "skill",
+      "ramFootprintMb": 0,
+      "status": "pass",
+      "iterationsRun": 5,
+      "checksPassed": 6,
+      "checksWarned": 0,
+      "checksFailed": 0,
+      "minMs": 0.94,
+      "avgMs": 2.02,
+      "p95Ms": 5.29,
+      "maxMs": 5.29,
+      "checks": [
+        {
+          "id": "trust_revocation",
+          "label": "Trust & Revocation Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Not revoked in active trust store."
+        },
+        {
+          "id": "skill_integrity",
+          "label": "Skill Payload & Injection Scan",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "SKILL.md validated cleanly (699 chars, 0 injection hits)."
+        },
+        {
+          "id": "lockfile_pin",
+          "label": "Lockfile SHA-256 & Commit Pin",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Verified lockfile entry pinned at 565c09f8de."
+        },
+        {
+          "id": "mcp_hygiene",
+          "label": "MCP Config & Secret Hygiene",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Active stdio MCP 'github' passed vault:// & lock checks."
+        },
+        {
+          "id": "ram_budget",
+          "label": "Host RAM Budget Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero idle RAM footprint (0 MB)."
+        },
+        {
+          "id": "api_key_hygiene",
+          "label": "API Key Hygiene Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero-key capability verified."
+        }
+      ],
+      "testedAt": "2026-12-10T13:08:23Z"
+    },
+    {
+      "canonicalId": "github.com/coleam00/archon",
+      "name": "coleam00/Archon",
+      "branch": "automation_workflows",
+      "integrationType": "cli_wrapper",
+      "ramFootprintMb": 0,
+      "status": "pass",
+      "iterationsRun": 5,
+      "checksPassed": 5,
+      "checksWarned": 0,
+      "checksFailed": 0,
+      "minMs": 1.25,
+      "avgMs": 2.51,
+      "p95Ms": 4.71,
+      "maxMs": 4.71,
+      "checks": [
+        {
+          "id": "trust_revocation",
+          "label": "Trust & Revocation Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Not revoked in active trust store."
+        },
+        {
+          "id": "skill_integrity",
+          "label": "Skill Payload & Injection Scan",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "SKILL.md validated cleanly (188 chars, 0 injection hits)."
+        },
+        {
+          "id": "mcp_hygiene",
+          "label": "MCP Config & Secret Hygiene",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Active stdio MCP 'github' passed vault:// & lock checks."
+        },
+        {
+          "id": "ram_budget",
+          "label": "Host RAM Budget Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero idle RAM footprint (0 MB)."
+        },
+        {
+          "id": "api_key_hygiene",
+          "label": "API Key Hygiene Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero-key capability verified."
+        }
+      ],
+      "testedAt": "2026-12-10T13:08:23Z"
+    },
+    {
+      "canonicalId": "github.com/jina-ai/reader",
+      "name": "jina-ai/reader",
+      "branch": "docs",
+      "integrationType": "skill",
+      "ramFootprintMb": 0,
+      "status": "pass",
+      "iterationsRun": 5,
+      "checksPassed": 5,
+      "checksWarned": 0,
+      "checksFailed": 0,
+      "minMs": 1.35,
+      "avgMs": 2.52,
+      "p95Ms": 4.65,
+      "maxMs": 4.65,
+      "checks": [
+        {
+          "id": "trust_revocation",
+          "label": "Trust & Revocation Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Not revoked in active trust store."
+        },
+        {
+          "id": "skill_integrity",
+          "label": "Skill Payload & Injection Scan",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "SKILL.md validated cleanly (370 chars, 0 injection hits)."
+        },
+        {
+          "id": "mcp_hygiene",
+          "label": "MCP Config & Secret Hygiene",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Active stdio MCP 'github' passed vault:// & lock checks."
+        },
+        {
+          "id": "ram_budget",
+          "label": "Host RAM Budget Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero idle RAM footprint (0 MB)."
+        },
+        {
+          "id": "api_key_hygiene",
+          "label": "API Key Hygiene Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero-key capability verified."
+        }
+      ],
+      "testedAt": "2026-12-10T13:08:23Z"
+    },
+    {
+      "canonicalId": "github.com/nexu-io/openmotion",
+      "name": "nexu-io/openmotion",
+      "branch": "docs_web",
+      "integrationType": "skill",
+      "ramFootprintMb": 0,
+      "status": "pass",
+      "iterationsRun": 5,
+      "checksPassed": 5,
+      "checksWarned": 0,
+      "checksFailed": 0,
+      "minMs": 1.19,
+      "avgMs": 2.4,
+      "p95Ms": 4.65,
+      "maxMs": 4.65,
+      "checks": [
+        {
+          "id": "trust_revocation",
+          "label": "Trust & Revocation Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Not revoked in active trust store."
+        },
+        {
+          "id": "skill_integrity",
+          "label": "Skill Payload & Injection Scan",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "SKILL.md validated cleanly (191 chars, 0 injection hits)."
+        },
+        {
+          "id": "mcp_hygiene",
+          "label": "MCP Config & Secret Hygiene",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Active stdio MCP 'github' passed vault:// & lock checks."
+        },
+        {
+          "id": "ram_budget",
+          "label": "Host RAM Budget Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero idle RAM footprint (0 MB)."
+        },
+        {
+          "id": "api_key_hygiene",
+          "label": "API Key Hygiene Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero-key capability verified."
+        }
+      ],
+      "testedAt": "2026-12-10T13:08:23Z"
+    },
+    {
+      "canonicalId": "github.com/jeecgboot/jeecgboot",
+      "name": "jeecgboot/JeecgBoot",
+      "branch": "docs_web",
+      "integrationType": "skill",
+      "ramFootprintMb": 0,
+      "status": "pass",
+      "iterationsRun": 5,
+      "checksPassed": 5,
+      "checksWarned": 0,
+      "checksFailed": 0,
+      "minMs": 1.22,
+      "avgMs": 2.42,
+      "p95Ms": 4.63,
+      "maxMs": 4.63,
+      "checks": [
+        {
+          "id": "trust_revocation",
+          "label": "Trust & Revocation Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Not revoked in active trust store."
+        },
+        {
+          "id": "skill_integrity",
+          "label": "Skill Payload & Injection Scan",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "SKILL.md validated cleanly (210 chars, 0 injection hits)."
+        },
+        {
+          "id": "mcp_hygiene",
+          "label": "MCP Config & Secret Hygiene",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Active stdio MCP 'github' passed vault:// & lock checks."
+        },
+        {
+          "id": "ram_budget",
+          "label": "Host RAM Budget Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero idle RAM footprint (0 MB)."
+        },
+        {
+          "id": "api_key_hygiene",
+          "label": "API Key Hygiene Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero-key capability verified."
+        }
+      ],
+      "testedAt": "2026-12-10T13:08:23Z"
+    },
+    {
+      "canonicalId": "github.com/zseven-w/openpencil",
+      "name": "ZSeven-W/openpencil",
+      "branch": "docs_web",
+      "integrationType": "skill",
+      "ramFootprintMb": 0,
+      "status": "pass",
+      "iterationsRun": 5,
+      "checksPassed": 5,
+      "checksWarned": 0,
+      "checksFailed": 0,
+      "minMs": 1.37,
+      "avgMs": 2.48,
+      "p95Ms": 4.46,
+      "maxMs": 4.46,
+      "checks": [
+        {
+          "id": "trust_revocation",
+          "label": "Trust & Revocation Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Not revoked in active trust store."
+        },
+        {
+          "id": "skill_integrity",
+          "label": "Skill Payload & Injection Scan",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "SKILL.md validated cleanly (187 chars, 0 injection hits)."
+        },
+        {
+          "id": "mcp_hygiene",
+          "label": "MCP Config & Secret Hygiene",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Active stdio MCP 'github' passed vault:// & lock checks."
+        },
+        {
+          "id": "ram_budget",
+          "label": "Host RAM Budget Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero idle RAM footprint (0 MB)."
+        },
+        {
+          "id": "api_key_hygiene",
+          "label": "API Key Hygiene Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero-key capability verified."
+        }
+      ],
+      "testedAt": "2026-12-10T13:08:23Z"
+    },
+    {
+      "canonicalId": "github.com/fengshao1227/ccg-workflow",
+      "name": "fengshao1227/ccg-workflow",
+      "branch": "automation_workflows",
+      "integrationType": "skill",
+      "ramFootprintMb": 0,
+      "status": "pass",
+      "iterationsRun": 5,
+      "checksPassed": 5,
+      "checksWarned": 0,
+      "checksFailed": 0,
+      "minMs": 1.18,
+      "avgMs": 2.49,
+      "p95Ms": 4.28,
+      "maxMs": 4.28,
+      "checks": [
+        {
+          "id": "trust_revocation",
+          "label": "Trust & Revocation Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Not revoked in active trust store."
+        },
+        {
+          "id": "skill_integrity",
+          "label": "Skill Payload & Injection Scan",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "SKILL.md validated cleanly (224 chars, 0 injection hits)."
+        },
+        {
+          "id": "mcp_hygiene",
+          "label": "MCP Config & Secret Hygiene",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Active stdio MCP 'github' passed vault:// & lock checks."
+        },
+        {
+          "id": "ram_budget",
+          "label": "Host RAM Budget Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero idle RAM footprint (0 MB)."
+        },
+        {
+          "id": "api_key_hygiene",
+          "label": "API Key Hygiene Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero-key capability verified."
+        }
+      ],
+      "testedAt": "2026-12-10T13:08:23Z"
+    },
+    {
+      "canonicalId": "github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "name": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "branch": "ui_frontend",
+      "integrationType": "skill",
+      "ramFootprintMb": 0,
+      "status": "pass",
+      "iterationsRun": 5,
+      "checksPassed": 5,
+      "checksWarned": 0,
+      "checksFailed": 0,
+      "minMs": 1.4,
+      "avgMs": 2.54,
+      "p95Ms": 4.18,
+      "maxMs": 4.18,
+      "checks": [
+        {
+          "id": "trust_revocation",
+          "label": "Trust & Revocation Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Not revoked in active trust store."
+        },
+        {
+          "id": "skill_integrity",
+          "label": "Skill Payload & Injection Scan",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "SKILL.md validated cleanly (226 chars, 0 injection hits)."
+        },
+        {
+          "id": "mcp_hygiene",
+          "label": "MCP Config & Secret Hygiene",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Active stdio MCP 'github' passed vault:// & lock checks."
+        },
+        {
+          "id": "ram_budget",
+          "label": "Host RAM Budget Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero idle RAM footprint (0 MB)."
+        },
+        {
+          "id": "api_key_hygiene",
+          "label": "API Key Hygiene Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero-key capability verified."
+        }
+      ],
+      "testedAt": "2026-12-10T13:08:23Z"
+    },
+    {
+      "canonicalId": "plugin/safelatch",
+      "name": "safelatch (agy-guard)",
+      "branch": "agent_harness",
+      "integrationType": "plugin",
+      "ramFootprintMb": 30,
+      "status": "pass",
+      "iterationsRun": 5,
+      "checksPassed": 3,
+      "checksWarned": 0,
+      "checksFailed": 0,
+      "minMs": 0.61,
+      "avgMs": 1.38,
+      "p95Ms": 4.18,
+      "maxMs": 4.18,
+      "checks": [
+        {
+          "id": "trust_revocation",
+          "label": "Trust & Revocation Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Not revoked in active trust store."
+        },
+        {
+          "id": "ram_budget",
+          "label": "Host RAM Budget Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "30 MB footprint fits within 4 GB host budget."
+        },
+        {
+          "id": "api_key_hygiene",
+          "label": "API Key Hygiene Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero-key capability verified."
+        }
+      ],
+      "testedAt": "2026-12-10T13:08:23Z"
+    },
+    {
+      "canonicalId": "github.com/hoppscotch/hoppscotch",
+      "name": "hoppscotch/hoppscotch",
+      "branch": "automation_workflows",
+      "integrationType": "cli_wrapper",
+      "ramFootprintMb": 0,
+      "status": "pass",
+      "iterationsRun": 5,
+      "checksPassed": 5,
+      "checksWarned": 0,
+      "checksFailed": 0,
+      "minMs": 1.44,
+      "avgMs": 2.54,
+      "p95Ms": 4.06,
+      "maxMs": 4.06,
+      "checks": [
+        {
+          "id": "trust_revocation",
+          "label": "Trust & Revocation Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Not revoked in active trust store."
+        },
+        {
+          "id": "skill_integrity",
+          "label": "Skill Payload & Injection Scan",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "SKILL.md validated cleanly (210 chars, 0 injection hits)."
+        },
+        {
+          "id": "mcp_hygiene",
+          "label": "MCP Config & Secret Hygiene",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Active stdio MCP 'github' passed vault:// & lock checks."
+        },
+        {
+          "id": "ram_budget",
+          "label": "Host RAM Budget Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero idle RAM footprint (0 MB)."
+        },
+        {
+          "id": "api_key_hygiene",
+          "label": "API Key Hygiene Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero-key capability verified."
+        }
+      ],
+      "testedAt": "2026-12-10T13:08:23Z"
+    },
+    {
+      "canonicalId": "github.com/hkuds/cli-anything",
+      "name": "HKUDS/CLI-Anything",
+      "branch": "docs_web",
+      "integrationType": "skill",
+      "ramFootprintMb": 0,
+      "status": "pass",
+      "iterationsRun": 5,
+      "checksPassed": 6,
+      "checksWarned": 0,
+      "checksFailed": 0,
+      "minMs": 1.22,
+      "avgMs": 2.51,
+      "p95Ms": 4.01,
+      "maxMs": 4.01,
+      "checks": [
+        {
+          "id": "trust_revocation",
+          "label": "Trust & Revocation Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Not revoked in active trust store."
+        },
+        {
+          "id": "skill_integrity",
+          "label": "Skill Payload & Injection Scan",
+          "status": "pass",
+          "durationMs": 0.08,
+          "detail": "SKILL.md validated cleanly (687 chars, 0 injection hits)."
+        },
+        {
+          "id": "lockfile_pin",
+          "label": "Lockfile SHA-256 & Commit Pin",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Verified lockfile entry pinned at 34f519533b."
+        },
+        {
+          "id": "mcp_hygiene",
+          "label": "MCP Config & Secret Hygiene",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Active stdio MCP 'github' passed vault:// & lock checks."
+        },
+        {
+          "id": "ram_budget",
+          "label": "Host RAM Budget Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero idle RAM footprint (0 MB)."
+        },
+        {
+          "id": "api_key_hygiene",
+          "label": "API Key Hygiene Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero-key capability verified."
+        }
+      ],
+      "testedAt": "2026-12-10T13:08:23Z"
+    },
+    {
+      "canonicalId": "github.com/nickclyde/duckduckgo-mcp-server",
+      "name": "nickclyde/duckduckgo-mcp-server",
+      "branch": "docs",
+      "integrationType": "cli_wrapper",
+      "ramFootprintMb": 0,
+      "status": "pass",
+      "iterationsRun": 5,
+      "checksPassed": 5,
+      "checksWarned": 0,
+      "checksFailed": 0,
+      "minMs": 1.13,
+      "avgMs": 2.36,
+      "p95Ms": 3.91,
+      "maxMs": 3.91,
+      "checks": [
+        {
+          "id": "trust_revocation",
+          "label": "Trust & Revocation Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Not revoked in active trust store."
+        },
+        {
+          "id": "skill_integrity",
+          "label": "Skill Payload & Injection Scan",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "SKILL.md validated cleanly (399 chars, 0 injection hits)."
+        },
+        {
+          "id": "mcp_hygiene",
+          "label": "MCP Config & Secret Hygiene",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Active stdio MCP 'github' passed vault:// & lock checks."
+        },
+        {
+          "id": "ram_budget",
+          "label": "Host RAM Budget Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero idle RAM footprint (0 MB)."
+        },
+        {
+          "id": "api_key_hygiene",
+          "label": "API Key Hygiene Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero-key capability verified."
+        }
+      ],
+      "testedAt": "2026-12-10T13:08:23Z"
+    },
+    {
+      "canonicalId": "github.com/safishamsi/graphify",
+      "name": "safishamsi/graphify",
+      "branch": "code_intel",
+      "integrationType": "skill",
+      "ramFootprintMb": 0,
+      "status": "pass",
+      "iterationsRun": 5,
+      "checksPassed": 5,
+      "checksWarned": 0,
+      "checksFailed": 0,
+      "minMs": 0.95,
+      "avgMs": 1.65,
+      "p95Ms": 3.48,
+      "maxMs": 3.48,
+      "checks": [
+        {
+          "id": "trust_revocation",
+          "label": "Trust & Revocation Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Not revoked in active trust store."
+        },
+        {
+          "id": "skill_integrity",
+          "label": "Skill Payload & Injection Scan",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "SKILL.md validated cleanly (170 chars, 0 injection hits)."
+        },
+        {
+          "id": "mcp_hygiene",
+          "label": "MCP Config & Secret Hygiene",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Active stdio MCP 'github' passed vault:// & lock checks."
+        },
+        {
+          "id": "ram_budget",
+          "label": "Host RAM Budget Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero idle RAM footprint (0 MB)."
+        },
+        {
+          "id": "api_key_hygiene",
+          "label": "API Key Hygiene Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero-key capability verified."
+        }
+      ],
+      "testedAt": "2026-12-10T13:08:23Z"
+    },
+    {
+      "canonicalId": "github.com/blazickjp/arxiv-mcp-server",
+      "name": "blazickjp/arxiv-mcp-server",
+      "branch": "docs_web",
+      "integrationType": "skill",
+      "ramFootprintMb": 0,
+      "status": "pass",
+      "iterationsRun": 5,
+      "checksPassed": 6,
+      "checksWarned": 0,
+      "checksFailed": 0,
+      "minMs": 0.92,
+      "avgMs": 1.58,
+      "p95Ms": 3.15,
+      "maxMs": 3.15,
+      "checks": [
+        {
+          "id": "trust_revocation",
+          "label": "Trust & Revocation Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Not revoked in active trust store."
+        },
+        {
+          "id": "skill_integrity",
+          "label": "Skill Payload & Injection Scan",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "SKILL.md validated cleanly (302 chars, 0 injection hits)."
+        },
+        {
+          "id": "lockfile_pin",
+          "label": "Lockfile SHA-256 & Commit Pin",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Verified lockfile entry pinned at aeb82ecf0e."
+        },
+        {
+          "id": "mcp_hygiene",
+          "label": "MCP Config & Secret Hygiene",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Active stdio MCP 'github' passed vault:// & lock checks."
+        },
+        {
+          "id": "ram_budget",
+          "label": "Host RAM Budget Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero idle RAM footprint (0 MB)."
+        },
+        {
+          "id": "api_key_hygiene",
+          "label": "API Key Hygiene Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero-key capability verified."
+        }
+      ],
+      "testedAt": "2026-12-10T13:08:23Z"
+    },
+    {
+      "canonicalId": "plugin/modern-web-guidance",
+      "name": "Google modern-web-guidance",
+      "branch": "ui_frontend",
+      "integrationType": "plugin",
+      "ramFootprintMb": 0,
+      "status": "pass",
+      "iterationsRun": 5,
+      "checksPassed": 3,
+      "checksWarned": 0,
+      "checksFailed": 0,
+      "minMs": 0.72,
+      "avgMs": 1.72,
+      "p95Ms": 3.07,
+      "maxMs": 3.07,
+      "checks": [
+        {
+          "id": "trust_revocation",
+          "label": "Trust & Revocation Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Not revoked in active trust store."
+        },
+        {
+          "id": "ram_budget",
+          "label": "Host RAM Budget Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero idle RAM footprint (0 MB)."
+        },
+        {
+          "id": "api_key_hygiene",
+          "label": "API Key Hygiene Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero-key capability verified."
+        }
+      ],
+      "testedAt": "2026-12-10T13:08:23Z"
+    },
+    {
+      "canonicalId": "github.com/affaan-m/ecc",
+      "name": "affaan-m/ECC",
+      "branch": "docs_web",
+      "integrationType": "workspace_repo",
+      "ramFootprintMb": 2400,
+      "status": "pass",
+      "iterationsRun": 5,
+      "checksPassed": 4,
+      "checksWarned": 0,
+      "checksFailed": 0,
+      "minMs": 0.91,
+      "avgMs": 1.73,
+      "p95Ms": 3.05,
+      "maxMs": 3.05,
+      "checks": [
+        {
+          "id": "trust_revocation",
+          "label": "Trust & Revocation Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Not revoked in active trust store."
+        },
+        {
+          "id": "mcp_hygiene",
+          "label": "MCP Config & Secret Hygiene",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Active stdio MCP 'github' passed vault:// & lock checks."
+        },
+        {
+          "id": "ram_budget",
+          "label": "Host RAM Budget Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "2400 MB footprint fits within 4 GB host budget."
+        },
+        {
+          "id": "api_key_hygiene",
+          "label": "API Key Hygiene Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero-key capability verified."
+        }
+      ],
+      "testedAt": "2026-12-10T13:08:23Z"
+    },
+    {
+      "canonicalId": "plugin/agy-memory",
+      "name": "agy-memory + context-dock + agent-dock + mission-control",
+      "branch": "code_intel",
+      "integrationType": "plugin",
+      "ramFootprintMb": 60,
+      "status": "pass",
+      "iterationsRun": 5,
+      "checksPassed": 3,
+      "checksWarned": 0,
+      "checksFailed": 0,
+      "minMs": 0.62,
+      "avgMs": 1.11,
+      "p95Ms": 2.74,
+      "maxMs": 2.74,
+      "checks": [
+        {
+          "id": "trust_revocation",
+          "label": "Trust & Revocation Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Not revoked in active trust store."
+        },
+        {
+          "id": "ram_budget",
+          "label": "Host RAM Budget Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "60 MB footprint fits within 4 GB host budget."
+        },
+        {
+          "id": "api_key_hygiene",
+          "label": "API Key Hygiene Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero-key capability verified."
+        }
+      ],
+      "testedAt": "2026-12-10T13:08:23Z"
+    },
+    {
+      "canonicalId": "github.com/domush/antigravity-plugin-context-mode",
+      "name": "Domush/antigravity-plugin-context-mode",
+      "branch": "code_intel",
+      "integrationType": "plugin",
+      "ramFootprintMb": 45,
+      "status": "pass",
+      "iterationsRun": 5,
+      "checksPassed": 4,
+      "checksWarned": 0,
+      "checksFailed": 0,
+      "minMs": 0.63,
+      "avgMs": 1.04,
+      "p95Ms": 2.47,
+      "maxMs": 2.47,
+      "checks": [
+        {
+          "id": "trust_revocation",
+          "label": "Trust & Revocation Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Not revoked in active trust store."
+        },
+        {
+          "id": "mcp_hygiene",
+          "label": "MCP Config & Secret Hygiene",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Active stdio MCP 'github' passed vault:// & lock checks."
+        },
+        {
+          "id": "ram_budget",
+          "label": "Host RAM Budget Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "45 MB footprint fits within 4 GB host budget."
+        },
+        {
+          "id": "api_key_hygiene",
+          "label": "API Key Hygiene Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero-key capability verified."
+        }
+      ],
+      "testedAt": "2026-12-10T13:08:23Z"
+    },
+    {
+      "canonicalId": "github.com/modelcontextprotocol/python-sdk",
+      "name": "modelcontextprotocol/python-sdk",
+      "branch": "docs_web",
+      "integrationType": "skill",
+      "ramFootprintMb": 0,
+      "status": "pass",
+      "iterationsRun": 5,
+      "checksPassed": 6,
+      "checksWarned": 0,
+      "checksFailed": 0,
+      "minMs": 0.92,
+      "avgMs": 1.32,
+      "p95Ms": 1.91,
+      "maxMs": 1.91,
+      "checks": [
+        {
+          "id": "trust_revocation",
+          "label": "Trust & Revocation Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Not revoked in active trust store."
+        },
+        {
+          "id": "skill_integrity",
+          "label": "Skill Payload & Injection Scan",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "SKILL.md validated cleanly (322 chars, 0 injection hits)."
+        },
+        {
+          "id": "lockfile_pin",
+          "label": "Lockfile SHA-256 & Commit Pin",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Verified lockfile entry pinned at 77001c96f9."
+        },
+        {
+          "id": "mcp_hygiene",
+          "label": "MCP Config & Secret Hygiene",
+          "status": "pass",
+          "durationMs": 0.06,
+          "detail": "Active stdio MCP 'github' passed vault:// & lock checks."
+        },
+        {
+          "id": "ram_budget",
+          "label": "Host RAM Budget Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero idle RAM footprint (0 MB)."
+        },
+        {
+          "id": "api_key_hygiene",
+          "label": "API Key Hygiene Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero-key capability verified."
+        }
+      ],
+      "testedAt": "2026-12-10T13:08:23Z"
+    },
+    {
+      "canonicalId": "local/instabox-swarm",
+      "name": "Instabox Cloud Cluster (box1..box16 + cluster_swarm.py)",
+      "branch": "cloud_swarm",
+      "integrationType": "gateway",
+      "ramFootprintMb": 0,
+      "status": "pass",
+      "iterationsRun": 5,
+      "checksPassed": 3,
+      "checksWarned": 0,
+      "checksFailed": 0,
+      "minMs": 0.62,
+      "avgMs": 0.92,
+      "p95Ms": 1.81,
+      "maxMs": 1.81,
+      "checks": [
+        {
+          "id": "trust_revocation",
+          "label": "Trust & Revocation Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Not revoked in active trust store."
+        },
+        {
+          "id": "ram_budget",
+          "label": "Host RAM Budget Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero idle RAM footprint (0 MB)."
+        },
+        {
+          "id": "api_key_hygiene",
+          "label": "API Key Hygiene Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero-key capability verified."
+        }
+      ],
+      "testedAt": "2026-12-10T13:08:23Z"
+    },
+    {
+      "canonicalId": "github.com/smart-mcp-proxy/mcpproxy-go",
+      "name": "smart-mcp-proxy/mcpproxy-go",
+      "branch": "models_router",
+      "integrationType": "skill",
+      "ramFootprintMb": 0,
+      "status": "pass",
+      "iterationsRun": 5,
+      "checksPassed": 6,
+      "checksWarned": 0,
+      "checksFailed": 0,
+      "minMs": 0.9,
+      "avgMs": 1.33,
+      "p95Ms": 1.74,
+      "maxMs": 1.74,
+      "checks": [
+        {
+          "id": "trust_revocation",
+          "label": "Trust & Revocation Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Not revoked in active trust store."
+        },
+        {
+          "id": "skill_integrity",
+          "label": "Skill Payload & Injection Scan",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "SKILL.md validated cleanly (306 chars, 0 injection hits)."
+        },
+        {
+          "id": "lockfile_pin",
+          "label": "Lockfile SHA-256 & Commit Pin",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Verified lockfile entry pinned at 964fe194b4."
+        },
+        {
+          "id": "mcp_hygiene",
+          "label": "MCP Config & Secret Hygiene",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Active stdio MCP 'github' passed vault:// & lock checks."
+        },
+        {
+          "id": "ram_budget",
+          "label": "Host RAM Budget Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero idle RAM footprint (0 MB)."
+        },
+        {
+          "id": "api_key_hygiene",
+          "label": "API Key Hygiene Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero-key capability verified."
+        }
+      ],
+      "testedAt": "2026-12-10T13:08:23Z"
+    },
+    {
+      "canonicalId": "github.com/disler/durable-pi",
+      "name": "disler/durable-pi",
+      "branch": "agent_harness",
+      "integrationType": "cli_wrapper",
+      "ramFootprintMb": 0,
+      "status": "pass",
+      "iterationsRun": 5,
+      "checksPassed": 5,
+      "checksWarned": 0,
+      "checksFailed": 0,
+      "minMs": 1.01,
+      "avgMs": 1.32,
+      "p95Ms": 1.63,
+      "maxMs": 1.63,
+      "checks": [
+        {
+          "id": "trust_revocation",
+          "label": "Trust & Revocation Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Not revoked in active trust store."
+        },
+        {
+          "id": "skill_integrity",
+          "label": "Skill Payload & Injection Scan",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "SKILL.md validated cleanly (198 chars, 0 injection hits)."
+        },
+        {
+          "id": "mcp_hygiene",
+          "label": "MCP Config & Secret Hygiene",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Active stdio MCP 'github' passed vault:// & lock checks."
+        },
+        {
+          "id": "ram_budget",
+          "label": "Host RAM Budget Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero idle RAM footprint (0 MB)."
+        },
+        {
+          "id": "api_key_hygiene",
+          "label": "API Key Hygiene Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero-key capability verified."
+        }
+      ],
+      "testedAt": "2026-12-10T13:08:23Z"
+    },
+    {
+      "canonicalId": "github.com/ink-q/agy-fast",
+      "name": "INK-Q/agy-fast",
+      "branch": "docs_web",
+      "integrationType": "cli_wrapper",
+      "ramFootprintMb": 0,
+      "status": "pass",
+      "iterationsRun": 5,
+      "checksPassed": 5,
+      "checksWarned": 0,
+      "checksFailed": 0,
+      "minMs": 1.13,
+      "avgMs": 1.3,
+      "p95Ms": 1.63,
+      "maxMs": 1.63,
+      "checks": [
+        {
+          "id": "trust_revocation",
+          "label": "Trust & Revocation Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Not revoked in active trust store."
+        },
+        {
+          "id": "skill_integrity",
+          "label": "Skill Payload & Injection Scan",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "SKILL.md validated cleanly (187 chars, 0 injection hits)."
+        },
+        {
+          "id": "mcp_hygiene",
+          "label": "MCP Config & Secret Hygiene",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Active stdio MCP 'github' passed vault:// & lock checks."
+        },
+        {
+          "id": "ram_budget",
+          "label": "Host RAM Budget Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero idle RAM footprint (0 MB)."
+        },
+        {
+          "id": "api_key_hygiene",
+          "label": "API Key Hygiene Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero-key capability verified."
+        }
+      ],
+      "testedAt": "2026-12-10T13:08:23Z"
+    },
+    {
+      "canonicalId": "github.com/mattpocock/skills",
+      "name": "mattpocock/skills",
+      "branch": "agent_harness",
+      "integrationType": "skill",
+      "ramFootprintMb": 0,
+      "status": "pass",
+      "iterationsRun": 5,
+      "checksPassed": 5,
+      "checksWarned": 0,
+      "checksFailed": 0,
+      "minMs": 0.91,
+      "avgMs": 1.26,
+      "p95Ms": 1.62,
+      "maxMs": 1.62,
+      "checks": [
+        {
+          "id": "trust_revocation",
+          "label": "Trust & Revocation Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Not revoked in active trust store."
+        },
+        {
+          "id": "skill_integrity",
+          "label": "Skill Payload & Injection Scan",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "SKILL.md validated cleanly (197 chars, 0 injection hits)."
+        },
+        {
+          "id": "mcp_hygiene",
+          "label": "MCP Config & Secret Hygiene",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Active stdio MCP 'github' passed vault:// & lock checks."
+        },
+        {
+          "id": "ram_budget",
+          "label": "Host RAM Budget Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero idle RAM footprint (0 MB)."
+        },
+        {
+          "id": "api_key_hygiene",
+          "label": "API Key Hygiene Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero-key capability verified."
+        }
+      ],
+      "testedAt": "2026-12-10T13:08:23Z"
+    },
+    {
+      "canonicalId": "github.com/disler/ten-levels-of-jev",
+      "name": "disler/ten-levels-of-jev",
+      "branch": "agent_harness",
+      "integrationType": "skill",
+      "ramFootprintMb": 0,
+      "status": "pass",
+      "iterationsRun": 5,
+      "checksPassed": 5,
+      "checksWarned": 0,
+      "checksFailed": 0,
+      "minMs": 0.95,
+      "avgMs": 1.28,
+      "p95Ms": 1.61,
+      "maxMs": 1.61,
+      "checks": [
+        {
+          "id": "trust_revocation",
+          "label": "Trust & Revocation Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Not revoked in active trust store."
+        },
+        {
+          "id": "skill_integrity",
+          "label": "Skill Payload & Injection Scan",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "SKILL.md validated cleanly (226 chars, 0 injection hits)."
+        },
+        {
+          "id": "mcp_hygiene",
+          "label": "MCP Config & Secret Hygiene",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Active stdio MCP 'github' passed vault:// & lock checks."
+        },
+        {
+          "id": "ram_budget",
+          "label": "Host RAM Budget Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero idle RAM footprint (0 MB)."
+        },
+        {
+          "id": "api_key_hygiene",
+          "label": "API Key Hygiene Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero-key capability verified."
+        }
+      ],
+      "testedAt": "2026-12-10T13:08:23Z"
+    },
+    {
+      "canonicalId": "github.com/prismorsec/prismor",
+      "name": "PrismorSec/prismor",
+      "branch": "docs_web",
+      "integrationType": "skill",
+      "ramFootprintMb": 0,
+      "status": "pass",
+      "iterationsRun": 5,
+      "checksPassed": 6,
+      "checksWarned": 0,
+      "checksFailed": 0,
+      "minMs": 1.11,
+      "avgMs": 1.31,
+      "p95Ms": 1.59,
+      "maxMs": 1.59,
+      "checks": [
+        {
+          "id": "trust_revocation",
+          "label": "Trust & Revocation Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Not revoked in active trust store."
+        },
+        {
+          "id": "skill_integrity",
+          "label": "Skill Payload & Injection Scan",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "SKILL.md validated cleanly (690 chars, 0 injection hits)."
+        },
+        {
+          "id": "lockfile_pin",
+          "label": "Lockfile SHA-256 & Commit Pin",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Verified lockfile entry pinned at 3a1024c356."
+        },
+        {
+          "id": "mcp_hygiene",
+          "label": "MCP Config & Secret Hygiene",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Active stdio MCP 'github' passed vault:// & lock checks."
+        },
+        {
+          "id": "ram_budget",
+          "label": "Host RAM Budget Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero idle RAM footprint (0 MB)."
+        },
+        {
+          "id": "api_key_hygiene",
+          "label": "API Key Hygiene Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero-key capability verified."
+        }
+      ],
+      "testedAt": "2026-12-10T13:08:23Z"
+    },
+    {
+      "canonicalId": "github.com/coleam00/skills",
+      "name": "coleam00/skills",
+      "branch": "agent_harness",
+      "integrationType": "skill",
+      "ramFootprintMb": 0,
+      "status": "pass",
+      "iterationsRun": 5,
+      "checksPassed": 5,
+      "checksWarned": 0,
+      "checksFailed": 0,
+      "minMs": 0.98,
+      "avgMs": 1.32,
+      "p95Ms": 1.57,
+      "maxMs": 1.57,
+      "checks": [
+        {
+          "id": "trust_revocation",
+          "label": "Trust & Revocation Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Not revoked in active trust store."
+        },
+        {
+          "id": "skill_integrity",
+          "label": "Skill Payload & Injection Scan",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "SKILL.md validated cleanly (197 chars, 0 injection hits)."
+        },
+        {
+          "id": "mcp_hygiene",
+          "label": "MCP Config & Secret Hygiene",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Active stdio MCP 'github' passed vault:// & lock checks."
+        },
+        {
+          "id": "ram_budget",
+          "label": "Host RAM Budget Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero idle RAM footprint (0 MB)."
+        },
+        {
+          "id": "api_key_hygiene",
+          "label": "API Key Hygiene Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero-key capability verified."
+        }
+      ],
+      "testedAt": "2026-12-10T13:08:23Z"
+    },
+    {
+      "canonicalId": "github.com/nejib1/free-llm",
+      "name": "nejib1/Free-LLM",
+      "branch": "models_router",
+      "integrationType": "skill",
+      "ramFootprintMb": 0,
+      "status": "pass",
+      "iterationsRun": 5,
+      "checksPassed": 5,
+      "checksWarned": 0,
+      "checksFailed": 0,
+      "minMs": 1.09,
+      "avgMs": 1.31,
+      "p95Ms": 1.56,
+      "maxMs": 1.56,
+      "checks": [
+        {
+          "id": "trust_revocation",
+          "label": "Trust & Revocation Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Not revoked in active trust store."
+        },
+        {
+          "id": "skill_integrity",
+          "label": "Skill Payload & Injection Scan",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "SKILL.md validated cleanly (320 chars, 0 injection hits)."
+        },
+        {
+          "id": "mcp_hygiene",
+          "label": "MCP Config & Secret Hygiene",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Active stdio MCP 'github' passed vault:// & lock checks."
+        },
+        {
+          "id": "ram_budget",
+          "label": "Host RAM Budget Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero idle RAM footprint (0 MB)."
+        },
+        {
+          "id": "api_key_hygiene",
+          "label": "API Key Hygiene Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero-key capability verified."
+        }
+      ],
+      "testedAt": "2026-12-10T13:08:23Z"
+    },
+    {
+      "canonicalId": "github.com/davidhdev/react-bits",
+      "name": "davidhdev/react-bits",
+      "branch": "ui_frontend",
+      "integrationType": "cli_wrapper",
+      "ramFootprintMb": 0,
+      "status": "pass",
+      "iterationsRun": 5,
+      "checksPassed": 5,
+      "checksWarned": 0,
+      "checksFailed": 0,
+      "minMs": 1.06,
+      "avgMs": 1.31,
+      "p95Ms": 1.55,
+      "maxMs": 1.55,
+      "checks": [
+        {
+          "id": "trust_revocation",
+          "label": "Trust & Revocation Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Not revoked in active trust store."
+        },
+        {
+          "id": "skill_integrity",
+          "label": "Skill Payload & Injection Scan",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "SKILL.md validated cleanly (565 chars, 0 injection hits)."
+        },
+        {
+          "id": "mcp_hygiene",
+          "label": "MCP Config & Secret Hygiene",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Active stdio MCP 'github' passed vault:// & lock checks."
+        },
+        {
+          "id": "ram_budget",
+          "label": "Host RAM Budget Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero idle RAM footprint (0 MB)."
+        },
+        {
+          "id": "api_key_hygiene",
+          "label": "API Key Hygiene Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero-key capability verified."
+        }
+      ],
+      "testedAt": "2026-12-10T13:08:23Z"
+    },
+    {
+      "canonicalId": "github.com/stirling-tools/stirling-pdf",
+      "name": "Stirling-Tools/Stirling-PDF",
+      "branch": "docs_web",
+      "integrationType": "cli_wrapper",
+      "ramFootprintMb": 0,
+      "status": "pass",
+      "iterationsRun": 5,
+      "checksPassed": 5,
+      "checksWarned": 0,
+      "checksFailed": 0,
+      "minMs": 0.39,
+      "avgMs": 0.81,
+      "p95Ms": 1.55,
+      "maxMs": 1.55,
+      "checks": [
+        {
+          "id": "trust_revocation",
+          "label": "Trust & Revocation Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Not revoked in active trust store."
+        },
+        {
+          "id": "skill_integrity",
+          "label": "Skill Payload & Injection Scan",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "SKILL.md validated cleanly (248 chars, 0 injection hits)."
+        },
+        {
+          "id": "mcp_hygiene",
+          "label": "MCP Config & Secret Hygiene",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Active stdio MCP 'github' passed vault:// & lock checks."
+        },
+        {
+          "id": "ram_budget",
+          "label": "Host RAM Budget Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero idle RAM footprint (0 MB)."
+        },
+        {
+          "id": "api_key_hygiene",
+          "label": "API Key Hygiene Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero-key capability verified."
+        }
+      ],
+      "testedAt": "2026-12-10T13:08:23Z"
+    },
+    {
+      "canonicalId": "github.com/obsidianmd/obsidian-skills",
+      "name": "obsidianmd/obsidian-skills",
+      "branch": "automation_workflows",
+      "integrationType": "skill",
+      "ramFootprintMb": 0,
+      "status": "pass",
+      "iterationsRun": 5,
+      "checksPassed": 5,
+      "checksWarned": 0,
+      "checksFailed": 0,
+      "minMs": 1.01,
+      "avgMs": 1.31,
+      "p95Ms": 1.51,
+      "maxMs": 1.51,
+      "checks": [
+        {
+          "id": "trust_revocation",
+          "label": "Trust & Revocation Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Not revoked in active trust store."
+        },
+        {
+          "id": "skill_integrity",
+          "label": "Skill Payload & Injection Scan",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "SKILL.md validated cleanly (230 chars, 0 injection hits)."
+        },
+        {
+          "id": "mcp_hygiene",
+          "label": "MCP Config & Secret Hygiene",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Active stdio MCP 'github' passed vault:// & lock checks."
+        },
+        {
+          "id": "ram_budget",
+          "label": "Host RAM Budget Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero idle RAM footprint (0 MB)."
+        },
+        {
+          "id": "api_key_hygiene",
+          "label": "API Key Hygiene Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero-key capability verified."
+        }
+      ],
+      "testedAt": "2026-12-10T13:08:23Z"
+    },
+    {
+      "canonicalId": "github.com/open-free-llm-api/awesome-freellm-apis",
+      "name": "open-free-llm-api/awesome-freellm-apis",
+      "branch": "models_router",
+      "integrationType": "skill",
+      "ramFootprintMb": 0,
+      "status": "pass",
+      "iterationsRun": 5,
+      "checksPassed": 5,
+      "checksWarned": 0,
+      "checksFailed": 0,
+      "minMs": 1.15,
+      "avgMs": 1.26,
+      "p95Ms": 1.51,
+      "maxMs": 1.51,
+      "checks": [
+        {
+          "id": "trust_revocation",
+          "label": "Trust & Revocation Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Not revoked in active trust store."
+        },
+        {
+          "id": "skill_integrity",
+          "label": "Skill Payload & Injection Scan",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "SKILL.md validated cleanly (512 chars, 0 injection hits)."
+        },
+        {
+          "id": "mcp_hygiene",
+          "label": "MCP Config & Secret Hygiene",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Active stdio MCP 'github' passed vault:// & lock checks."
+        },
+        {
+          "id": "ram_budget",
+          "label": "Host RAM Budget Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero idle RAM footprint (0 MB)."
+        },
+        {
+          "id": "api_key_hygiene",
+          "label": "API Key Hygiene Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero-key capability verified."
+        }
+      ],
+      "testedAt": "2026-12-10T13:08:23Z"
+    },
+    {
+      "canonicalId": "github.com/agent-sh/agnix",
+      "name": "agent-sh/agnix",
+      "branch": "docs_web",
+      "integrationType": "skill",
+      "ramFootprintMb": 0,
+      "status": "pass",
+      "iterationsRun": 5,
+      "checksPassed": 5,
+      "checksWarned": 0,
+      "checksFailed": 0,
+      "minMs": 1.11,
+      "avgMs": 1.25,
+      "p95Ms": 1.5,
+      "maxMs": 1.5,
+      "checks": [
+        {
+          "id": "trust_revocation",
+          "label": "Trust & Revocation Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Not revoked in active trust store."
+        },
+        {
+          "id": "skill_integrity",
+          "label": "Skill Payload & Injection Scan",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "SKILL.md validated cleanly (191 chars, 0 injection hits)."
+        },
+        {
+          "id": "mcp_hygiene",
+          "label": "MCP Config & Secret Hygiene",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Active stdio MCP 'github' passed vault:// & lock checks."
+        },
+        {
+          "id": "ram_budget",
+          "label": "Host RAM Budget Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero idle RAM footprint (0 MB)."
+        },
+        {
+          "id": "api_key_hygiene",
+          "label": "API Key Hygiene Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero-key capability verified."
+        }
+      ],
+      "testedAt": "2026-12-10T13:08:23Z"
+    },
+    {
+      "canonicalId": "github.com/prefecthq/fastmcp",
+      "name": "PrefectHQ/fastmcp",
+      "branch": "agent_harness",
+      "integrationType": "skill",
+      "ramFootprintMb": 0,
+      "status": "pass",
+      "iterationsRun": 5,
+      "checksPassed": 6,
+      "checksWarned": 0,
+      "checksFailed": 0,
+      "minMs": 1.1,
+      "avgMs": 1.31,
+      "p95Ms": 1.5,
+      "maxMs": 1.5,
+      "checks": [
+        {
+          "id": "trust_revocation",
+          "label": "Trust & Revocation Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Not revoked in active trust store."
+        },
+        {
+          "id": "skill_integrity",
+          "label": "Skill Payload & Injection Scan",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "SKILL.md validated cleanly (266 chars, 0 injection hits)."
+        },
+        {
+          "id": "lockfile_pin",
+          "label": "Lockfile SHA-256 & Commit Pin",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Verified lockfile entry pinned at 789e5b88da."
+        },
+        {
+          "id": "mcp_hygiene",
+          "label": "MCP Config & Secret Hygiene",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Active stdio MCP 'github' passed vault:// & lock checks."
+        },
+        {
+          "id": "ram_budget",
+          "label": "Host RAM Budget Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero idle RAM footprint (0 MB)."
+        },
+        {
+          "id": "api_key_hygiene",
+          "label": "API Key Hygiene Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero-key capability verified."
+        }
+      ],
+      "testedAt": "2026-12-10T13:08:23Z"
+    },
+    {
+      "canonicalId": "github.com/cloudflare/security-audit-skill",
+      "name": "cloudflare/security-audit-skill",
+      "branch": "agent_harness",
+      "integrationType": "skill",
+      "ramFootprintMb": 0,
+      "status": "pass",
+      "iterationsRun": 5,
+      "checksPassed": 5,
+      "checksWarned": 0,
+      "checksFailed": 0,
+      "minMs": 0.83,
+      "avgMs": 1.24,
+      "p95Ms": 1.49,
+      "maxMs": 1.49,
+      "checks": [
+        {
+          "id": "trust_revocation",
+          "label": "Trust & Revocation Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Not revoked in active trust store."
+        },
+        {
+          "id": "skill_integrity",
+          "label": "Skill Payload & Injection Scan",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "SKILL.md validated cleanly (250 chars, 0 injection hits)."
+        },
+        {
+          "id": "mcp_hygiene",
+          "label": "MCP Config & Secret Hygiene",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Active stdio MCP 'github' passed vault:// & lock checks."
+        },
+        {
+          "id": "ram_budget",
+          "label": "Host RAM Budget Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero idle RAM footprint (0 MB)."
+        },
+        {
+          "id": "api_key_hygiene",
+          "label": "API Key Hygiene Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero-key capability verified."
+        }
+      ],
+      "testedAt": "2026-12-10T13:08:23Z"
+    },
+    {
+      "canonicalId": "github.com/dannymac180/skills",
+      "name": "DannyMac180/skills",
+      "branch": "agent_harness",
+      "integrationType": "skill",
+      "ramFootprintMb": 0,
+      "status": "pass",
+      "iterationsRun": 5,
+      "checksPassed": 5,
+      "checksWarned": 0,
+      "checksFailed": 0,
+      "minMs": 0.8,
+      "avgMs": 1.23,
+      "p95Ms": 1.48,
+      "maxMs": 1.48,
+      "checks": [
+        {
+          "id": "trust_revocation",
+          "label": "Trust & Revocation Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Not revoked in active trust store."
+        },
+        {
+          "id": "skill_integrity",
+          "label": "Skill Payload & Injection Scan",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "SKILL.md validated cleanly (197 chars, 0 injection hits)."
+        },
+        {
+          "id": "mcp_hygiene",
+          "label": "MCP Config & Secret Hygiene",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Active stdio MCP 'github' passed vault:// & lock checks."
+        },
+        {
+          "id": "ram_budget",
+          "label": "Host RAM Budget Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero idle RAM footprint (0 MB)."
+        },
+        {
+          "id": "api_key_hygiene",
+          "label": "API Key Hygiene Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero-key capability verified."
+        }
+      ],
+      "testedAt": "2026-12-10T13:08:23Z"
+    },
+    {
+      "canonicalId": "local/api-anything-cli",
+      "name": "API Anything (CLI)",
+      "branch": "docs_web",
+      "integrationType": "cli_wrapper",
+      "ramFootprintMb": 0,
+      "status": "pass",
+      "iterationsRun": 5,
+      "checksPassed": 4,
+      "checksWarned": 0,
+      "checksFailed": 0,
+      "minMs": 1.07,
+      "avgMs": 1.24,
+      "p95Ms": 1.47,
+      "maxMs": 1.47,
+      "checks": [
+        {
+          "id": "trust_revocation",
+          "label": "Trust & Revocation Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Not revoked in active trust store."
+        },
+        {
+          "id": "skill_integrity",
+          "label": "Skill Payload & Injection Scan",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "SKILL.md validated cleanly (424 chars, 0 injection hits)."
+        },
+        {
+          "id": "ram_budget",
+          "label": "Host RAM Budget Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero idle RAM footprint (0 MB)."
+        },
+        {
+          "id": "api_key_hygiene",
+          "label": "API Key Hygiene Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero-key capability verified."
+        }
+      ],
+      "testedAt": "2026-12-10T13:08:23Z"
+    },
+    {
+      "canonicalId": "github.com/jakeschincariol/instagram-agent-skill",
+      "name": "Jakeschincariol/instagram-agent-skill",
+      "branch": "code_intel",
+      "integrationType": "skill",
+      "ramFootprintMb": 0,
+      "status": "pass",
+      "iterationsRun": 5,
+      "checksPassed": 5,
+      "checksWarned": 0,
+      "checksFailed": 0,
+      "minMs": 0.77,
+      "avgMs": 1.22,
+      "p95Ms": 1.47,
+      "maxMs": 1.47,
+      "checks": [
+        {
+          "id": "trust_revocation",
+          "label": "Trust & Revocation Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Not revoked in active trust store."
+        },
+        {
+          "id": "skill_integrity",
+          "label": "Skill Payload & Injection Scan",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "SKILL.md validated cleanly (269 chars, 0 injection hits)."
+        },
+        {
+          "id": "mcp_hygiene",
+          "label": "MCP Config & Secret Hygiene",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Active stdio MCP 'github' passed vault:// & lock checks."
+        },
+        {
+          "id": "ram_budget",
+          "label": "Host RAM Budget Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero idle RAM footprint (0 MB)."
+        },
+        {
+          "id": "api_key_hygiene",
+          "label": "API Key Hygiene Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero-key capability verified."
+        }
+      ],
+      "testedAt": "2026-12-10T13:08:23Z"
+    },
+    {
+      "canonicalId": "github.com/jkawamoto/mcp-youtube-transcript",
+      "name": "jkawamoto/mcp-youtube-transcript",
+      "branch": "docs",
+      "integrationType": "cli_wrapper",
+      "ramFootprintMb": 0,
+      "status": "pass",
+      "iterationsRun": 5,
+      "checksPassed": 5,
+      "checksWarned": 0,
+      "checksFailed": 0,
+      "minMs": 0.98,
+      "avgMs": 1.21,
+      "p95Ms": 1.43,
+      "maxMs": 1.43,
+      "checks": [
+        {
+          "id": "trust_revocation",
+          "label": "Trust & Revocation Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Not revoked in active trust store."
+        },
+        {
+          "id": "skill_integrity",
+          "label": "Skill Payload & Injection Scan",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "SKILL.md validated cleanly (420 chars, 0 injection hits)."
+        },
+        {
+          "id": "mcp_hygiene",
+          "label": "MCP Config & Secret Hygiene",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Active stdio MCP 'github' passed vault:// & lock checks."
+        },
+        {
+          "id": "ram_budget",
+          "label": "Host RAM Budget Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero idle RAM footprint (0 MB)."
+        },
+        {
+          "id": "api_key_hygiene",
+          "label": "API Key Hygiene Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero-key capability verified."
+        }
+      ],
+      "testedAt": "2026-12-10T13:08:23Z"
+    },
+    {
+      "canonicalId": "github.com/allenjoseph05/pithio",
+      "name": "allenjoseph05/pithio",
+      "branch": "docs_web",
+      "integrationType": "cli_wrapper",
+      "ramFootprintMb": 0,
+      "status": "pass",
+      "iterationsRun": 5,
+      "checksPassed": 5,
+      "checksWarned": 0,
+      "checksFailed": 0,
+      "minMs": 1.11,
+      "avgMs": 1.27,
+      "p95Ms": 1.37,
+      "maxMs": 1.37,
+      "checks": [
+        {
+          "id": "trust_revocation",
+          "label": "Trust & Revocation Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Not revoked in active trust store."
+        },
+        {
+          "id": "skill_integrity",
+          "label": "Skill Payload & Injection Scan",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "SKILL.md validated cleanly (193 chars, 0 injection hits)."
+        },
+        {
+          "id": "mcp_hygiene",
+          "label": "MCP Config & Secret Hygiene",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Active stdio MCP 'github' passed vault:// & lock checks."
+        },
+        {
+          "id": "ram_budget",
+          "label": "Host RAM Budget Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero idle RAM footprint (0 MB)."
+        },
+        {
+          "id": "api_key_hygiene",
+          "label": "API Key Hygiene Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero-key capability verified."
+        }
+      ],
+      "testedAt": "2026-12-10T13:08:23Z"
+    },
+    {
+      "canonicalId": "github.com/whitebr1ck/agy-powertools",
+      "name": "WhiteBr1ck/agy-powertools",
+      "branch": "ui_frontend",
+      "integrationType": "plugin",
+      "ramFootprintMb": 65,
+      "status": "pass",
+      "iterationsRun": 5,
+      "checksPassed": 4,
+      "checksWarned": 0,
+      "checksFailed": 0,
+      "minMs": 0.61,
+      "avgMs": 0.79,
+      "p95Ms": 1.31,
+      "maxMs": 1.31,
+      "checks": [
+        {
+          "id": "trust_revocation",
+          "label": "Trust & Revocation Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Not revoked in active trust store."
+        },
+        {
+          "id": "mcp_hygiene",
+          "label": "MCP Config & Secret Hygiene",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Active stdio MCP 'github' passed vault:// & lock checks."
+        },
+        {
+          "id": "ram_budget",
+          "label": "Host RAM Budget Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "65 MB footprint fits within 4 GB host budget."
+        },
+        {
+          "id": "api_key_hygiene",
+          "label": "API Key Hygiene Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero-key capability verified."
+        }
+      ],
+      "testedAt": "2026-12-10T13:08:23Z"
+    },
+    {
+      "canonicalId": "local/ollama-engine",
+      "name": "Ollama Local Models (qwen3.5:0.8b, phi4-mini, gemma4:e2b)",
+      "branch": "models_router",
+      "integrationType": "local_model",
+      "ramFootprintMb": 2500,
+      "status": "pass",
+      "iterationsRun": 5,
+      "checksPassed": 3,
+      "checksWarned": 0,
+      "checksFailed": 0,
+      "minMs": 0.6,
+      "avgMs": 0.81,
+      "p95Ms": 1.3,
+      "maxMs": 1.3,
+      "checks": [
+        {
+          "id": "trust_revocation",
+          "label": "Trust & Revocation Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Not revoked in active trust store."
+        },
+        {
+          "id": "ram_budget",
+          "label": "Host RAM Budget Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "2500 MB footprint fits within 4 GB host budget."
+        },
+        {
+          "id": "api_key_hygiene",
+          "label": "API Key Hygiene Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero-key capability verified."
+        }
+      ],
+      "testedAt": "2026-12-10T13:08:23Z"
+    },
+    {
+      "canonicalId": "github.com/1jehuang/jcode",
+      "name": "1jehuang/jcode",
+      "branch": "agent_harness",
+      "integrationType": "plugin",
+      "ramFootprintMb": 75,
+      "status": "pass",
+      "iterationsRun": 5,
+      "checksPassed": 4,
+      "checksWarned": 0,
+      "checksFailed": 0,
+      "minMs": 0.62,
+      "avgMs": 0.81,
+      "p95Ms": 1.26,
+      "maxMs": 1.26,
+      "checks": [
+        {
+          "id": "trust_revocation",
+          "label": "Trust & Revocation Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Not revoked in active trust store."
+        },
+        {
+          "id": "mcp_hygiene",
+          "label": "MCP Config & Secret Hygiene",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Active stdio MCP 'github' passed vault:// & lock checks."
+        },
+        {
+          "id": "ram_budget",
+          "label": "Host RAM Budget Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "75 MB footprint fits within 4 GB host budget."
+        },
+        {
+          "id": "api_key_hygiene",
+          "label": "API Key Hygiene Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero-key capability verified."
+        }
+      ],
+      "testedAt": "2026-12-10T13:08:23Z"
+    },
+    {
+      "canonicalId": "github.com/dynamous-community/archon-software-factory",
+      "name": "dynamous-community/archon-software-factory",
+      "branch": "agent_harness",
+      "integrationType": "skill",
+      "ramFootprintMb": 0,
+      "status": "pass",
+      "iterationsRun": 5,
+      "checksPassed": 5,
+      "checksWarned": 0,
+      "checksFailed": 0,
+      "minMs": 0.36,
+      "avgMs": 0.7,
+      "p95Ms": 1.22,
+      "maxMs": 1.22,
+      "checks": [
+        {
+          "id": "trust_revocation",
+          "label": "Trust & Revocation Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Not revoked in active trust store."
+        },
+        {
+          "id": "skill_integrity",
+          "label": "Skill Payload & Injection Scan",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "SKILL.md validated cleanly (286 chars, 0 injection hits)."
+        },
+        {
+          "id": "mcp_hygiene",
+          "label": "MCP Config & Secret Hygiene",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Active stdio MCP 'github' passed vault:// & lock checks."
+        },
+        {
+          "id": "ram_budget",
+          "label": "Host RAM Budget Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero idle RAM footprint (0 MB)."
+        },
+        {
+          "id": "api_key_hygiene",
+          "label": "API Key Hygiene Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero-key capability verified."
+        }
+      ],
+      "testedAt": "2026-12-10T13:08:23Z"
+    },
+    {
+      "canonicalId": "github.com/sharkdp/bat",
+      "name": "sharkdp/bat",
+      "branch": "automation_workflows",
+      "integrationType": "cli_wrapper",
+      "ramFootprintMb": 0,
+      "status": "pass",
+      "iterationsRun": 5,
+      "checksPassed": 5,
+      "checksWarned": 0,
+      "checksFailed": 0,
+      "minMs": 0.21,
+      "avgMs": 0.58,
+      "p95Ms": 1.11,
+      "maxMs": 1.11,
+      "checks": [
+        {
+          "id": "trust_revocation",
+          "label": "Trust & Revocation Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Not revoked in active trust store."
+        },
+        {
+          "id": "skill_integrity",
+          "label": "Skill Payload & Injection Scan",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "SKILL.md validated cleanly (180 chars, 0 injection hits)."
+        },
+        {
+          "id": "mcp_hygiene",
+          "label": "MCP Config & Secret Hygiene",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Active stdio MCP 'github' passed vault:// & lock checks."
+        },
+        {
+          "id": "ram_budget",
+          "label": "Host RAM Budget Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero idle RAM footprint (0 MB)."
+        },
+        {
+          "id": "api_key_hygiene",
+          "label": "API Key Hygiene Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero-key capability verified."
+        }
+      ],
+      "testedAt": "2026-12-10T13:08:23Z"
+    },
+    {
+      "canonicalId": "github.com/kodelyx/free-gemini-api",
+      "name": "kodelyx/free-gemini-api (:8001)",
+      "branch": "models_router",
+      "integrationType": "gateway",
+      "ramFootprintMb": 45,
+      "status": "pass",
+      "iterationsRun": 5,
+      "checksPassed": 4,
+      "checksWarned": 0,
+      "checksFailed": 0,
+      "minMs": 0.56,
+      "avgMs": 0.65,
+      "p95Ms": 0.79,
+      "maxMs": 0.79,
+      "checks": [
+        {
+          "id": "trust_revocation",
+          "label": "Trust & Revocation Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Not revoked in active trust store."
+        },
+        {
+          "id": "mcp_hygiene",
+          "label": "MCP Config & Secret Hygiene",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Active stdio MCP 'github' passed vault:// & lock checks."
+        },
+        {
+          "id": "ram_budget",
+          "label": "Host RAM Budget Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "45 MB footprint fits within 4 GB host budget."
+        },
+        {
+          "id": "api_key_hygiene",
+          "label": "API Key Hygiene Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero-key capability verified."
+        }
+      ],
+      "testedAt": "2026-12-10T13:08:23Z"
+    },
+    {
+      "canonicalId": "github.com/upstash/context7",
+      "name": "upstash/context7 (Remote HTTPS MCP)",
+      "branch": "docs",
+      "integrationType": "remote_mcp",
+      "ramFootprintMb": 0,
+      "status": "pass",
+      "iterationsRun": 5,
+      "checksPassed": 4,
+      "checksWarned": 0,
+      "checksFailed": 0,
+      "minMs": 0.3,
+      "avgMs": 0.56,
+      "p95Ms": 0.76,
+      "maxMs": 0.76,
+      "checks": [
+        {
+          "id": "trust_revocation",
+          "label": "Trust & Revocation Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Not revoked in active trust store."
+        },
+        {
+          "id": "mcp_hygiene",
+          "label": "MCP Config & Secret Hygiene",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Active stdio MCP 'github' passed vault:// & lock checks."
+        },
+        {
+          "id": "ram_budget",
+          "label": "Host RAM Budget Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero idle RAM footprint (0 MB)."
+        },
+        {
+          "id": "api_key_hygiene",
+          "label": "API Key Hygiene Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero-key capability verified."
+        }
+      ],
+      "testedAt": "2026-12-10T13:08:23Z"
+    },
+    {
+      "canonicalId": "plugin/nightshift",
+      "name": "orwa-mahmoud/nightshift",
+      "branch": "agent_harness",
+      "integrationType": "plugin",
+      "ramFootprintMb": 0,
+      "status": "pass",
+      "iterationsRun": 5,
+      "checksPassed": 3,
+      "checksWarned": 0,
+      "checksFailed": 0,
+      "minMs": 0.48,
+      "avgMs": 0.62,
+      "p95Ms": 0.75,
+      "maxMs": 0.75,
+      "checks": [
+        {
+          "id": "trust_revocation",
+          "label": "Trust & Revocation Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Not revoked in active trust store."
+        },
+        {
+          "id": "ram_budget",
+          "label": "Host RAM Budget Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero idle RAM footprint (0 MB)."
+        },
+        {
+          "id": "api_key_hygiene",
+          "label": "API Key Hygiene Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero-key capability verified."
+        }
+      ],
+      "testedAt": "2026-12-10T13:08:23Z"
+    },
+    {
+      "canonicalId": "local/ollama-e-drive-and-router",
+      "name": "Ollama -> Unified Router (:8090) + E:/OllamaModels",
+      "branch": "models_router",
+      "integrationType": "router_backend",
+      "ramFootprintMb": 0,
+      "status": "pass",
+      "iterationsRun": 5,
+      "checksPassed": 3,
+      "checksWarned": 0,
+      "checksFailed": 0,
+      "minMs": 0.33,
+      "avgMs": 0.56,
+      "p95Ms": 0.71,
+      "maxMs": 0.71,
+      "checks": [
+        {
+          "id": "trust_revocation",
+          "label": "Trust & Revocation Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Not revoked in active trust store."
+        },
+        {
+          "id": "ram_budget",
+          "label": "Host RAM Budget Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero idle RAM footprint (0 MB)."
+        },
+        {
+          "id": "api_key_hygiene",
+          "label": "API Key Hygiene Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero-key capability verified."
+        }
+      ],
+      "testedAt": "2026-12-10T13:08:23Z"
+    },
+    {
+      "canonicalId": "github.com/youdotcom-oss/mcp",
+      "name": "youdotcom-oss/mcp (Free Profile)",
+      "branch": "docs",
+      "integrationType": "remote_mcp",
+      "ramFootprintMb": 0,
+      "status": "pass",
+      "iterationsRun": 5,
+      "checksPassed": 4,
+      "checksWarned": 0,
+      "checksFailed": 0,
+      "minMs": 0.51,
+      "avgMs": 0.6,
+      "p95Ms": 0.66,
+      "maxMs": 0.66,
+      "checks": [
+        {
+          "id": "trust_revocation",
+          "label": "Trust & Revocation Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Not revoked in active trust store."
+        },
+        {
+          "id": "mcp_hygiene",
+          "label": "MCP Config & Secret Hygiene",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Active stdio MCP 'github' passed vault:// & lock checks."
+        },
+        {
+          "id": "ram_budget",
+          "label": "Host RAM Budget Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero idle RAM footprint (0 MB)."
+        },
+        {
+          "id": "api_key_hygiene",
+          "label": "API Key Hygiene Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero-key capability verified."
+        }
+      ],
+      "testedAt": "2026-12-10T13:08:23Z"
+    },
+    {
+      "canonicalId": "mcp/21st",
+      "name": "21st.dev Magic Remote MCP",
+      "branch": "ui_frontend",
+      "integrationType": "remote_mcp",
+      "ramFootprintMb": 0,
+      "status": "pass",
+      "iterationsRun": 5,
+      "checksPassed": 4,
+      "checksWarned": 0,
+      "checksFailed": 0,
+      "minMs": 0.48,
+      "avgMs": 0.59,
+      "p95Ms": 0.65,
+      "maxMs": 0.65,
+      "checks": [
+        {
+          "id": "trust_revocation",
+          "label": "Trust & Revocation Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Not revoked in active trust store."
+        },
+        {
+          "id": "mcp_hygiene",
+          "label": "MCP Config & Secret Hygiene",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Active remote MCP '21st' passed vault:// & lock checks."
+        },
+        {
+          "id": "ram_budget",
+          "label": "Host RAM Budget Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero idle RAM footprint (0 MB)."
+        },
+        {
+          "id": "api_key_hygiene",
+          "label": "API Key Hygiene Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Necessary key scoped via vault://TWENTYFIRST_API_KEY."
+        }
+      ],
+      "testedAt": "2026-12-10T13:08:23Z"
+    },
+    {
+      "canonicalId": "github.com/anthropics/skills",
+      "name": "anthropics/skills",
+      "branch": "agent_harness",
+      "integrationType": "skill",
+      "ramFootprintMb": 0,
+      "status": "pass",
+      "iterationsRun": 5,
+      "checksPassed": 5,
+      "checksWarned": 0,
+      "checksFailed": 0,
+      "minMs": 0.1,
+      "avgMs": 0.29,
+      "p95Ms": 0.5,
+      "maxMs": 0.5,
+      "checks": [
+        {
+          "id": "trust_revocation",
+          "label": "Trust & Revocation Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Not revoked in active trust store."
+        },
+        {
+          "id": "skill_integrity",
+          "label": "Skill Payload & Injection Scan",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "SKILL.md validated cleanly (197 chars, 0 injection hits)."
+        },
+        {
+          "id": "mcp_hygiene",
+          "label": "MCP Config & Secret Hygiene",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Active stdio MCP 'github' passed vault:// & lock checks."
+        },
+        {
+          "id": "ram_budget",
+          "label": "Host RAM Budget Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero idle RAM footprint (0 MB)."
+        },
+        {
+          "id": "api_key_hygiene",
+          "label": "API Key Hygiene Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero-key capability verified."
+        }
+      ],
+      "testedAt": "2026-12-10T13:08:23Z"
+    },
+    {
+      "canonicalId": "github.com/nexu-io/opengame",
+      "name": "nexu-io/opengame",
+      "branch": "docs_web",
+      "integrationType": "workspace_repo",
+      "ramFootprintMb": 260,
+      "status": "pass",
+      "iterationsRun": 5,
+      "checksPassed": 4,
+      "checksWarned": 0,
+      "checksFailed": 0,
+      "minMs": 0.2,
+      "avgMs": 0.23,
+      "p95Ms": 0.27,
+      "maxMs": 0.27,
+      "checks": [
+        {
+          "id": "trust_revocation",
+          "label": "Trust & Revocation Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Not revoked in active trust store."
+        },
+        {
+          "id": "mcp_hygiene",
+          "label": "MCP Config & Secret Hygiene",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Active stdio MCP 'github' passed vault:// & lock checks."
+        },
+        {
+          "id": "ram_budget",
+          "label": "Host RAM Budget Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "260 MB footprint fits within 4 GB host budget."
+        },
+        {
+          "id": "api_key_hygiene",
+          "label": "API Key Hygiene Gate",
+          "status": "pass",
+          "durationMs": 0.05,
+          "detail": "Zero-key capability verified."
+        }
+      ],
+      "testedAt": "2026-12-10T13:08:23Z"
+    }
+  ]
+}

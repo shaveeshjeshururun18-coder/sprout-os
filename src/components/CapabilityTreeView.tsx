@@ -1,21 +1,33 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
+  Activity,
+  AlertTriangle,
   ArrowLeftRight,
   Ban,
   Check,
+  CheckCircle2,
   ExternalLink,
   FileCode2,
   GitBranch,
   KeyRound,
+  RefreshCw,
   RotateCcw,
   Search,
   Sparkles,
+  XCircle,
 } from 'lucide-react';
-import type { OverviewResponse } from '../api';
+import {
+  api,
+  type BatchStressTestReport,
+  type NodeStressTestResult,
+  type OverviewResponse,
+  type StressTestConfig,
+} from '../api';
 import type { ApiKeyPolicy } from '../lib/apiKeyHygiene';
 import { VERDICT_ORDER } from '../lib/capabilityTree';
 import type { RejectionReasonTag } from '../lib/governance';
 import type { TreeNode, Verdict } from '../lib/types';
+import { BatchCapabilityTestSuite } from './BatchCapabilityTestSuite';
 import { D3CapabilityTree } from './D3CapabilityTree';
 import { LiveCapabilityTreeSvg } from './LiveCapabilityTreeSvg';
 import { BRANCH_LABELS, VERDICT_LABELS, VERDICT_TEXT_CLASS } from './verdictStyles';
@@ -53,7 +65,7 @@ export function CapabilityTreeView({
   onPruneUnneededKeys,
   onRejectTaste,
 }: CapabilityTreeViewProps) {
-  const [subView, setSubView] = useState<'d3' | 'visual' | 'nodes' | 'receipts' | 'markdown'>('d3');
+  const [subView, setSubView] = useState<'d3' | 'visual' | 'nodes' | 'stress' | 'receipts' | 'markdown'>('d3');
   const [verdictFilter, setVerdictFilter] = useState<'ALL' | Verdict>('ALL');
   const [branchFilter, setBranchFilter] = useState<string>('ALL');
   const [keyFilter, setKeyFilter] = useState<'ALL' | ApiKeyPolicy>('ALL');
@@ -62,6 +74,75 @@ export function CapabilityTreeView({
     data.tree.nodes[0]?.canonical_id ?? null,
   );
   const [tasteTag, setTasteTag] = useState<RejectionReasonTag>('wrapper-spam');
+  const [stressReport, setStressReport] = useState<BatchStressTestReport | null>(null);
+  const [stressRunning, setStressRunning] = useState(false);
+  const [retestingNodeId, setRetestingNodeId] = useState<string | null>(null);
+  const [stressError, setStressError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    api
+      .getLatestBatchStressTest()
+      .then((res) => {
+        if (active && res.report) {
+          setStressReport(res.report);
+        }
+      })
+      .catch(() => {
+        // Ignore initial latest-report read error if no run exists yet.
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const activeNodes = useMemo(
+    () => data.tree.nodes.filter((n) => n.verdict === 'ALREADY_LIVE'),
+    [data.tree.nodes],
+  );
+
+  const stressByNodeId = useMemo(() => {
+    const map = new Map<string, NodeStressTestResult>();
+    if (stressReport) {
+      for (const row of stressReport.results) {
+        map.set(row.canonicalId, row);
+      }
+    }
+    return map;
+  }, [stressReport]);
+
+  const handleRunStressSuite = async (config: Partial<StressTestConfig> = {}) => {
+    setStressRunning(true);
+    setStressError(null);
+    try {
+      const res = await api.runBatchCapabilityStressTest(config);
+      setStressReport(res.report);
+    } catch (err) {
+      setStressError(err instanceof Error ? err.message : 'Batch stress test failed');
+    } finally {
+      setStressRunning(false);
+    }
+  };
+
+  const handleRetestSingleNode = async (
+    canonicalId: string,
+    config: Partial<StressTestConfig> = {},
+  ) => {
+    setRetestingNodeId(canonicalId);
+    setStressError(null);
+    try {
+      const res = await api.runBatchCapabilityStressTest({
+        ...config,
+        nodeIds: [canonicalId],
+        mergeIntoLatest: Boolean(stressReport),
+      });
+      setStressReport(res.report);
+    } catch (err) {
+      setStressError(err instanceof Error ? err.message : `Re-test failed for ${canonicalId}`);
+    } finally {
+      setRetestingNodeId(null);
+    }
+  };
 
   const branches = useMemo(() => {
     const set = new Set(data.tree.nodes.map((n) => n.branch));
@@ -111,14 +192,14 @@ export function CapabilityTreeView({
   return (
     <div className="space-y-5">
       {/* Sub-view selector and actions */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg" role="tablist" aria-label="Capability tree views">
+      <div className="flex flex-wrap items-center justify-between gap-2.5">
+        <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-lg" role="tablist" aria-label="Capability tree views">
           <button
             type="button"
             role="tab"
             aria-selected={subView === 'd3'}
             onClick={() => setSubView('d3')}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
               subView === 'd3' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
@@ -130,7 +211,7 @@ export function CapabilityTreeView({
             role="tab"
             aria-selected={subView === 'visual'}
             onClick={() => setSubView('visual')}
-            className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
+            className={`px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
               subView === 'visual' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
@@ -141,7 +222,7 @@ export function CapabilityTreeView({
             role="tab"
             aria-selected={subView === 'nodes'}
             onClick={() => setSubView('nodes')}
-            className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
+            className={`px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
               subView === 'nodes' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
@@ -150,9 +231,21 @@ export function CapabilityTreeView({
           <button
             type="button"
             role="tab"
+            aria-selected={subView === 'stress'}
+            onClick={() => setSubView('stress')}
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
+              subView === 'stress' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+            }`}
+          >
+            <Activity className="w-3.5 h-3.5 text-teal-700" aria-hidden="true" />
+            <span>Stress Test Suite ({activeNodes.length})</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
             aria-selected={subView === 'receipts'}
             onClick={() => setSubView('receipts')}
-            className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
+            className={`px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
               subView === 'receipts' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
@@ -163,7 +256,7 @@ export function CapabilityTreeView({
             role="tab"
             aria-selected={subView === 'markdown'}
             onClick={() => setSubView('markdown')}
-            className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
+            className={`px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
               subView === 'markdown' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
             }`}
           >
@@ -171,15 +264,38 @@ export function CapabilityTreeView({
           </button>
         </div>
 
-        <button
-          type="button"
-          disabled={busyAction !== null || data.tree.counts.AUTO_GRAFT === 0}
-          onClick={() => onRunAutoGraft()}
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-md bg-teal-700 text-white hover:bg-teal-800 disabled:opacity-45 transition-colors whitespace-nowrap shrink-0"
-        >
-          <Sparkles className="w-3.5 h-3.5" />
-          <span>Run Guarded Auto-Graft ({data.tree.counts.AUTO_GRAFT})</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          {subView !== 'stress' && (
+            <button
+              type="button"
+              disabled={stressRunning || activeNodes.length === 0}
+              onClick={() => {
+                setSubView('stress');
+                void handleRunStressSuite({
+                  profile: stressReport?.config.profile ?? 'standard',
+                  concurrency: stressReport?.config.concurrency ?? 8,
+                  iterations: stressReport?.config.iterations ?? 3,
+                  branch: 'ALL',
+                  includeNetworkProbes: false,
+                });
+              }}
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-md border border-slate-300 bg-white text-slate-800 hover:bg-slate-50 disabled:opacity-45 transition-colors whitespace-nowrap shrink-0"
+            >
+              <Activity className="w-3.5 h-3.5 text-teal-700" aria-hidden="true" />
+              <span>{stressRunning ? 'Stress Testing...' : `Stress-Test Active (${activeNodes.length})`}</span>
+            </button>
+          )}
+
+          <button
+            type="button"
+            disabled={busyAction !== null || data.tree.counts.AUTO_GRAFT === 0}
+            onClick={() => onRunAutoGraft()}
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-md bg-teal-700 text-white hover:bg-teal-800 disabled:opacity-45 transition-colors whitespace-nowrap shrink-0"
+          >
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Run Guarded Auto-Graft ({data.tree.counts.AUTO_GRAFT})</span>
+          </button>
+        </div>
       </div>
 
       {(subView === 'd3' || subView === 'visual' || subView === 'nodes') && (
@@ -304,6 +420,7 @@ export function CapabilityTreeView({
                             <th className="py-2.5 px-3 font-medium">Branch</th>
                             <th className="py-2.5 px-3 font-medium">API Key</th>
                             <th className="py-2.5 px-3 font-medium">Verdict</th>
+                            <th className="py-2.5 px-3 font-medium">Stress</th>
                             <th className="py-2.5 px-3 font-medium text-right">RAM</th>
                             <th className="py-2.5 px-4 font-medium text-right">Score</th>
                           </tr>
@@ -312,6 +429,7 @@ export function CapabilityTreeView({
                           {filteredNodes.map((node, rowIdx) => {
                             const isSelected = selectedNode?.canonical_id === node.canonical_id;
                             const keyPolicy = node.api_key_policy ?? 'zero_key';
+                            const nodeStress = stressByNodeId.get(node.canonical_id);
                             return (
                               <tr
                                 key={node.canonical_id}
@@ -357,6 +475,37 @@ export function CapabilityTreeView({
                                   <span className={`font-semibold ${VERDICT_TEXT_CLASS[node.verdict]}`}>
                                     {VERDICT_LABELS[node.verdict]}
                                   </span>
+                                </td>
+                                <td className="py-2.5 px-3 whitespace-nowrap font-mono tabular-nums">
+                                  {nodeStress ? (
+                                    <span
+                                      className={`inline-flex items-center gap-1 font-medium ${
+                                        nodeStress.status === 'fail'
+                                          ? 'text-rose-700'
+                                          : nodeStress.status === 'warn'
+                                            ? 'text-amber-700'
+                                            : 'text-emerald-700'
+                                      }`}
+                                    >
+                                      {nodeStress.status === 'fail' ? (
+                                        <XCircle className="w-3 h-3 shrink-0" aria-hidden="true" />
+                                      ) : nodeStress.status === 'warn' ? (
+                                        <AlertTriangle className="w-3 h-3 shrink-0" aria-hidden="true" />
+                                      ) : (
+                                        <CheckCircle2 className="w-3 h-3 shrink-0" aria-hidden="true" />
+                                      )}
+                                      <span>
+                                        {nodeStress.status === 'fail'
+                                          ? 'Fail'
+                                          : nodeStress.status === 'warn'
+                                            ? 'Warn'
+                                            : 'Pass'}{' '}
+                                        · {nodeStress.p95Ms}ms
+                                      </span>
+                                    </span>
+                                  ) : (
+                                    <span className="text-slate-400">—</span>
+                                  )}
                                 </td>
                                 <td className="py-2.5 px-3 text-right font-mono tabular-nums text-slate-700 whitespace-nowrap">
                                   {node.ram_footprint_mb} MB
@@ -435,6 +584,87 @@ export function CapabilityTreeView({
                       </p>
                     )}
                   </div>
+
+                  {/* Latest Stress Test summary for active nodes */}
+                  {selectedNode.verdict === 'ALREADY_LIVE' && (() => {
+                    const nodeStress = stressByNodeId.get(selectedNode.canonical_id);
+                    const isRetesting = retestingNodeId === selectedNode.canonical_id;
+                    return (
+                      <div className="p-3 rounded-md border border-slate-200 bg-slate-50/70 text-xs space-y-2">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-semibold text-slate-800 inline-flex items-center gap-1.5">
+                            <Activity className="w-3.5 h-3.5 text-teal-700 shrink-0" aria-hidden="true" />
+                            <span>Stress Test Status</span>
+                          </span>
+                          {nodeStress ? (
+                            <span
+                              className={`inline-flex items-center gap-1 font-semibold ${
+                                nodeStress.status === 'fail'
+                                  ? 'text-rose-700'
+                                  : nodeStress.status === 'warn'
+                                    ? 'text-amber-700'
+                                    : 'text-emerald-700'
+                              }`}
+                            >
+                              {nodeStress.status === 'fail' ? (
+                                <XCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                              ) : nodeStress.status === 'warn' ? (
+                                <AlertTriangle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                              ) : (
+                                <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                              )}
+                              <span>
+                                {nodeStress.status === 'fail'
+                                  ? 'Failed'
+                                  : nodeStress.status === 'warn'
+                                    ? 'Warning'
+                                    : 'Passed'}
+                              </span>
+                            </span>
+                          ) : (
+                            <span className="text-slate-500">Not run yet</span>
+                          )}
+                        </div>
+                        {nodeStress && (
+                          <div className="flex items-center justify-between gap-2 text-[11px] font-mono tabular-nums text-slate-600">
+                            <span>
+                              {nodeStress.checksPassed}/{nodeStress.checks.length} checks passed
+                            </span>
+                            <span>
+                              avg {nodeStress.avgMs}ms · p95 {nodeStress.p95Ms}ms
+                            </span>
+                          </div>
+                        )}
+                        <div className="flex items-center gap-2 pt-0.5">
+                          <button
+                            type="button"
+                            disabled={stressRunning || isRetesting}
+                            onClick={() =>
+                              void handleRetestSingleNode(selectedNode.canonical_id, {
+                                profile: stressReport?.config.profile ?? 'standard',
+                                concurrency: stressReport?.config.concurrency ?? 8,
+                                iterations: stressReport?.config.iterations ?? 3,
+                              })
+                            }
+                            className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-medium rounded border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-45"
+                          >
+                            <RefreshCw
+                              className={`w-3 h-3 ${isRetesting ? 'animate-spin' : ''}`}
+                              aria-hidden="true"
+                            />
+                            <span>{isRetesting ? 'Testing...' : 'Re-test node'}</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setSubView('stress')}
+                            className="text-[11px] font-medium text-teal-700 hover:underline"
+                          >
+                            Open Stress Suite
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })()}
 
                   {/* Upgrade-Swap side-by-side comparison */}
                   {selectedNode.verdict === 'REPLACE_CANDIDATE' && (
@@ -628,6 +858,23 @@ export function CapabilityTreeView({
             </aside>
           </div>
         </>
+      )}
+
+      {subView === 'stress' && (
+        <BatchCapabilityTestSuite
+          activeNodes={activeNodes}
+          report={stressReport}
+          running={stressRunning}
+          retestingNodeId={retestingNodeId}
+          error={stressError}
+          onDismissError={() => setStressError(null)}
+          onRunSuite={handleRunStressSuite}
+          onRetestNode={handleRetestSingleNode}
+          onJumpToNode={(id) => {
+            setSelectedId(id);
+            setSubView('d3');
+          }}
+        />
       )}
 
       {subView === 'receipts' && (

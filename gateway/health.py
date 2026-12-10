@@ -36,6 +36,7 @@ PROBE_TIMEOUT_S = 3.0
 CACHE_TTL_S = 30.0
 BREAKER_BASE_S = 15.0
 BREAKER_CAP_S = 300.0
+HALF_OPEN_PROBE_TIMEOUT_S = 30.0
 FAILURES_TO_OPEN = 3
 EMA_OLD_WEIGHT = 0.7
 EMA_NEW_WEIGHT = 0.3
@@ -68,6 +69,7 @@ class BackendHealth:
         breaker_cap: float = BREAKER_CAP_S,
         failures_to_open: int = FAILURES_TO_OPEN,
         probe_headers: Optional[Dict[str, str]] = None,
+        half_open_probe_timeout: float = HALF_OPEN_PROBE_TIMEOUT_S,
     ):
         self.name = name
         self.base_url = base_url.rstrip("/")
@@ -77,6 +79,7 @@ class BackendHealth:
         self.breaker_base = breaker_base
         self.breaker_cap = breaker_cap
         self.failures_to_open = failures_to_open
+        self.half_open_probe_timeout = max(0.05, float(half_open_probe_timeout))
 
         self.state = CLOSED
         self.consecutive_failures = 0
@@ -85,6 +88,8 @@ class BackendHealth:
         self.ema_latency_ms: Optional[float] = None
         self._cached_probe: Optional[ProbeResult] = None
         self._cached_at = 0.0
+        self._half_open_probe_in_flight = False
+        self._half_open_probe_started_at = 0.0
         self._lock = threading.Lock()
 
     # ------------------------------------------------------------------
@@ -148,7 +153,7 @@ class BackendHealth:
             return result
 
     # ------------------------------------------------------------------
-    # Circuit breaker
+    # Circuit breaker (strict single-trial HALF_OPEN admission)
     # ------------------------------------------------------------------
     def allow_request(self) -> bool:
         with self._lock:
@@ -156,14 +161,29 @@ class BackendHealth:
             if self.state == CLOSED:
                 return True
             if self.state == OPEN and now >= self.next_retry_at:
-                self.state = HALF_OPEN  # one trial request allowed
+                self.state = HALF_OPEN
+                self._half_open_probe_in_flight = True
+                self._half_open_probe_started_at = now
                 return True
-            return self.state == HALF_OPEN
+            if self.state == HALF_OPEN:
+                if self._half_open_probe_in_flight:
+                    # Safety lease: if a previous trial stalled/timed out without reporting back,
+                    # allow a fresh single trial once the lease expires.
+                    if now - self._half_open_probe_started_at >= self.half_open_probe_timeout:
+                        self._half_open_probe_started_at = now
+                        return True
+                    return False
+                self._half_open_probe_in_flight = True
+                self._half_open_probe_started_at = now
+                return True
+            return False
 
     def _on_success(self, latency_ms: float) -> None:
         self.consecutive_failures = 0
         self.open_count = 0
         self.state = CLOSED
+        self._half_open_probe_in_flight = False
+        self._half_open_probe_started_at = 0.0
         self.ema_latency_ms = (
             latency_ms if self.ema_latency_ms is None
             else EMA_OLD_WEIGHT * self.ema_latency_ms + EMA_NEW_WEIGHT * latency_ms
@@ -171,7 +191,10 @@ class BackendHealth:
 
     def _on_failure(self) -> None:
         self.consecutive_failures += 1
-        if self.state == HALF_OPEN or self.consecutive_failures >= self.failures_to_open:
+        was_half_open = self.state == HALF_OPEN
+        self._half_open_probe_in_flight = False
+        self._half_open_probe_started_at = 0.0
+        if was_half_open or self.consecutive_failures >= self.failures_to_open:
             self.state = OPEN
             self.open_count += 1
             backoff = min(
@@ -187,6 +210,13 @@ class BackendHealth:
         with self._lock:
             self._on_failure()
 
+    def release_probe(self) -> None:
+        """Release an in-flight HALF_OPEN trial slot on cancellation/abort without opening the breaker."""
+        with self._lock:
+            if self.state == HALF_OPEN and self._half_open_probe_in_flight:
+                self._half_open_probe_in_flight = False
+                self._half_open_probe_started_at = 0.0
+
     def snapshot(self) -> Dict:
         with self._lock:
             return {
@@ -194,6 +224,7 @@ class BackendHealth:
                 "base_url": self.base_url,
                 "state": self.state,
                 "consecutive_failures": self.consecutive_failures,
+                "half_open_probe_in_flight": self._half_open_probe_in_flight,
                 "ema_latency_ms": round(self.ema_latency_ms, 1) if self.ema_latency_ms else None,
                 "retry_in_s": max(0.0, round(self.next_retry_at - time.monotonic(), 1))
                 if self.state == OPEN else 0.0,
@@ -227,6 +258,11 @@ class HealthRegistry:
         bh = self._backends.get(name)
         if bh:
             bh.record_failure()
+
+    def release_probe(self, name: str) -> None:
+        bh = self._backends.get(name)
+        if bh:
+            bh.release_probe()
 
     def healthy_backends(self, force: bool = False) -> List[BackendHealth]:
         """Probe all backends; return healthy ones sorted by EMA latency."""

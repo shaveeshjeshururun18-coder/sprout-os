@@ -86,10 +86,18 @@ import type {
   SpecialistWorkflowRun,
 } from './lib/integrationFactory';
 
+import type {
+  BatchStressTestReport,
+  NodeStressTestResult,
+  StressTestConfig,
+} from './lib/batchCapabilityStressTest';
+
 export type OtelTracerSnapshot = ReturnType<SproutOtelTracer['getSnapshot']>;
 export type {
   ArchitectureDoctorReport,
+  BatchStressTestReport,
   McpServerHealthRow,
+  NodeStressTestResult,
   ResourceIntelligenceReport,
   RevocationEntry,
   RevocationStore,
@@ -98,6 +106,7 @@ export type {
   SecurityEventRecord,
   SecurityEventStore,
   ServerSandboxProfile,
+  StressTestConfig,
   SupplyChainReport,
 };
 
@@ -469,6 +478,17 @@ export const api = {
   evaluateTree: () =>
     requestJson<{ tree: TreeFile; treeMd: string }>('/api/tree/evaluate', {
       method: 'POST',
+    }),
+
+  getLatestBatchStressTest: () =>
+    requestJson<{ report: BatchStressTestReport | null }>('/api/tree/stress-test/latest'),
+
+  runBatchCapabilityStressTest: (
+    opts: Partial<StressTestConfig> & { mergeIntoLatest?: boolean } = {},
+  ) =>
+    requestJson<{ report: BatchStressTestReport }>('/api/tree/stress-test', {
+      method: 'POST',
+      body: JSON.stringify(opts),
     }),
 
   growTree: (opts: { dryRun?: boolean; onlyId?: string } = {}) =>
