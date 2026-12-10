@@ -507,7 +507,7 @@ export function D3CapabilityTree({
       })
       .attr('opacity', duration === 0 ? 1 : 0);
 
-    // Invisible hit-target rect so clicking anywhere between glyph & label always registers
+    // Invisible hit-target rect stays directly on outer group so hit area never shifts on hover
     nodeEnter
       .append('rect')
       .attr('class', 'd3-node-hit')
@@ -518,18 +518,38 @@ export function D3CapabilityTree({
       .attr('height', 24)
       .attr('rx', 4);
 
+    // Separate entrance wrapper so fill-mode: both never blocks inner hover scaling
+    const nodeEnterMotion = nodeEnter
+      .append('g')
+      .attr('class', 'd3-node-enter')
+      .style('animation-delay', (n, idx) =>
+        duration === 0 ? '0ms' : `${Math.min(n.depth * 42 + (idx % 8) * 16, 200)}ms`,
+      );
+
+    // Separate hover-scale wrapper around the geometric node glyph + halos
+    const nodeEnterHover = nodeEnterMotion.append('g').attr('class', 'd3-node-hover');
+
+    // Subtle hover focus halo ring (compositor opacity + scale transition)
+    nodeEnterHover
+      .append('circle')
+      .attr('class', 'd3-node-hover-ring')
+      .attr('fill', 'none')
+      .attr('stroke', '#0F766E')
+      .attr('stroke-width', 1.5)
+      .attr('pointer-events', 'none');
+
     // Subtle selection halo circle
-    nodeEnter
+    nodeEnterHover
       .append('circle')
       .attr('class', 'd3-node-halo')
       .attr('fill', 'none')
       .attr('pointer-events', 'none');
 
     // Primary crisp geometric glyph (hexagon for MCPs/branches, leaf for skills, diamond for groups)
-    nodeEnter.append('path').attr('class', 'd3-node-glyph');
+    nodeEnterHover.append('path').attr('class', 'd3-node-glyph');
 
     // Expand/collapse indicator or key warning dot
-    nodeEnter
+    nodeEnterHover
       .append('text')
       .attr('class', 'd3-node-inner-badge font-mono tabular-nums')
       .attr('text-anchor', 'middle')
@@ -538,8 +558,8 @@ export function D3CapabilityTree({
       .attr('font-weight', '700')
       .attr('pointer-events', 'none');
 
-    // Readable text label with subtle canvas stroke halo
-    nodeEnter
+    // Readable text label with subtle canvas stroke halo (outside hover scale so text stays crisp)
+    nodeEnterMotion
       .append('text')
       .attr('class', 'd3-node-label')
       .attr('paint-order', 'stroke')
@@ -548,7 +568,7 @@ export function D3CapabilityTree({
       .attr('stroke-linejoin', 'round');
 
     // Secondary metadata label (RAM / counts / key flag)
-    nodeEnter
+    nodeEnterMotion
       .append('text')
       .attr('class', 'd3-node-sublabel font-mono tabular-nums')
       .attr('paint-order', 'stroke')
@@ -569,6 +589,15 @@ export function D3CapabilityTree({
         toggleOriginRef.current = coords ?? null;
         setCollapsedIds((prev) => toggleCollapsedId(prev, n.data.id));
       }
+    };
+
+    const setHoveredLinks = (hoveredId: string | null) => {
+      linksGroup
+        .selectAll<SVGPathElement, LinkDatum>('path.d3-tree-link')
+        .classed(
+          'is-hovered',
+          (l) => Boolean(hoveredId && (l.source.data.id === hoveredId || l.target.data.id === hoveredId)),
+        );
     };
 
     nodeMerge
@@ -593,9 +622,19 @@ export function D3CapabilityTree({
       })
       .on('mouseenter', (_event: MouseEvent, n) => {
         setHoveredDatum(n.data);
+        setHoveredLinks(n.data.id);
       })
       .on('mouseleave', () => {
         setHoveredDatum(null);
+        setHoveredLinks(null);
+      })
+      .on('focus', (_event: FocusEvent, n) => {
+        setHoveredDatum(n.data);
+        setHoveredLinks(n.data.id);
+      })
+      .on('blur', () => {
+        setHoveredDatum(null);
+        setHoveredLinks(null);
       });
 
     // Style hit-targets, halos, glyphs, badges, and text
@@ -613,6 +652,18 @@ export function D3CapabilityTree({
         if ((n.data.kind === 'branch' || n.data.kind === 'group') && !n.data.collapsed) return 182;
         return 236;
       });
+
+    nodeMerge
+      .select<SVGCircleElement>('circle.d3-node-hover-ring')
+      .attr('r', (n) => {
+        if (n.data.kind === 'root') return 18.5;
+        if (n.data.kind === 'branch') return 14;
+        if (n.data.kind === 'group') return 12.5;
+        return 11.5;
+      })
+      .attr('stroke', (n) =>
+        n.data.apiKeyPolicy === 'unnecessary_key' ? '#E11D48' : '#0F766E',
+      );
 
     nodeMerge
       .select<SVGCircleElement>('circle.d3-node-halo')

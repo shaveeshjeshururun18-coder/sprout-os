@@ -309,14 +309,15 @@ export function CapabilityTreeView({
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-slate-100">
-                          {filteredNodes.map((node) => {
+                          {filteredNodes.map((node, rowIdx) => {
                             const isSelected = selectedNode?.canonical_id === node.canonical_id;
                             const keyPolicy = node.api_key_policy ?? 'zero_key';
                             return (
                               <tr
                                 key={node.canonical_id}
-                                className={`transition-colors ${
-                                  isSelected ? 'bg-teal-50/60' : 'hover:bg-slate-50/70'
+                                style={{ animationDelay: `${Math.min(rowIdx * 18, 180)}ms` }}
+                                className={`sprout-row-enter transition-colors duration-150 ${
+                                  isSelected ? 'bg-teal-50/60' : 'hover:bg-slate-50/80'
                                 }`}
                               >
                                 <td className="py-2.5 px-4">
@@ -380,7 +381,7 @@ export function CapabilityTreeView({
               className="lg:col-span-4 bg-white border border-slate-200 rounded-lg p-5 space-y-4 lg:sticky lg:top-20"
             >
               {selectedNode ? (
-                <>
+                <div key={selectedNode.canonical_id} className="sprout-inspector-enter space-y-4">
                   <div className="space-y-1">
                     <div className={`text-xs font-semibold ${VERDICT_TEXT_CLASS[selectedNode.verdict]}`}>
                       {VERDICT_LABELS[selectedNode.verdict]} · {selectedNode.verdict}
@@ -620,7 +621,7 @@ export function CapabilityTreeView({
                       </button>
                     </div>
                   </div>
-                </>
+                </div>
               ) : (
                 <p className="text-xs text-slate-500">Select a capability node to inspect details.</p>
               )}

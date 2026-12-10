@@ -98,6 +98,7 @@ import {
   buildStandaloneSyncPs1,
   type LastHostSyncManifest,
 } from './src/lib/hostSync.ts';
+import { registerBlueprintRoutes } from './src/routes/blueprintRoutes.ts';
 import { SqliteEtagCache, type GithubCacheRecord } from './src/lib/etagCache.ts';
 import {
   applyTasteExclusionsToQuery,
@@ -9519,6 +9520,9 @@ async function startServer() {
       res.status(500).json({ error: err instanceof Error ? err.message : String(err) });
     }
   });
+
+  // Modular domain router: Master Evolution & GitHub Integration Blueprint
+  registerBlueprintRoutes(app, { rootDir: __dirname, discoveryDir: DISCOVERY_DIR });
 
   const isProd = process.env.NODE_ENV === 'production';
   if (!isProd) {

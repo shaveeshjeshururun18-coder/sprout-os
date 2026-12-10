@@ -240,7 +240,7 @@ export function parseYoutubeChannelAtomFeed(
 }
 
 const HIGH_SIGNAL_AGENTIC_RE =
-  /\b(?:mcp|model\s+context\s+protocol|agentic|ai\s+agent|coding\s+agent|multi-?agent|langgraph|crewai|autogen|pydantic\s*ai|claude\s+code|gemini\s+cli|codex|cursor|windsurf|open-?source|github|ollama|local\s+llm|rag|vector\s+db|skill\.md|tool\s+calling|workflow|a2a|cli|sdk|framework|reasoning\s+model|qwen|deepseek|llama|benchmark|evals?|context\s+window|prompt\s+injection|sandbox)\b/gi;
+  /\b(?:mcp|model\s+context\s+protocol|obsidian|obsidian\s+mcp|knowledge\s+vault|free\s+api(?:\s+key)?s?|free\s+tier|zero-?key|no\s+api\s+key|free\s+mcp|free\s+(?:ai\s+)?agents?|agentic|ai\s+agent|coding\s+agent|multi-?agent|langgraph|crewai|autogen|pydantic\s*ai|claude\s+code|gemini\s+cli|codex|cursor|windsurf|open-?source|github|ollama|local\s+llm|rag|vector\s+db|skill\.md|tool\s+calling|workflow|a2a|cli|sdk|framework|reasoning\s+model|qwen|deepseek|llama|benchmark|evals?|context\s+window|prompt\s+injection|sandbox)\b/gi;
 
 const ENGINEERING_DEPTH_RE =
   /\b(?:repo|repository|tutorial|architecture|build|install|self-?host|docker|typescript|python|rust|api|server|plugin|automation|pipeline|production|codebase)\b/gi;

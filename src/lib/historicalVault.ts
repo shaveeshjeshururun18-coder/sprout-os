@@ -790,6 +790,28 @@ export const HISTORICAL_HARVEST_PACKS: HistoricalHarvestPack[] = [
       'best free open source AI tools github make money 2025 2026 shorts',
     ],
   },
+  {
+    id: 'obsidian_mcp_and_free_ecosystem',
+    label: 'All-Eras Omni Pack — Obsidian MCP, Free APIs, Free MCPs & Free Agents',
+    eraFocus: 'all_eras',
+    description:
+      'Harvests Obsidian MCP servers, free-tier LLM API indices, keyless MCP servers, and free open-source AI agents across historical and current GitHub repos, official docs, PDFs, YouTube videos & Shorts.',
+    githubQueries: [
+      'obsidian mcp OR "obsidian-mcp" OR "mcp-obsidian" stars:>=15',
+      '"free llm" OR "free ai api" OR "no api key" OR "free mcp" stars:>=25',
+      '"ai agent" OR "coding agent" license:mit stars:>=100',
+    ],
+    arxivQueries: [
+      'all:"model context protocol" OR all:"open source" AND all:"AI agent"',
+    ],
+    docAndPdfQueries: [
+      '"obsidian" "mcp" OR "free llm api" OR "free mcp server" docs github',
+    ],
+    youtubeQueries: [
+      'obsidian mcp server free AI API keys free agents github shorts',
+      'free MCP servers and open source AI agents full tutorial github',
+    ],
+  },
 ];
 
 export function buildSeededKnowledgeVault(nowIso?: string): KnowledgeVaultStore {

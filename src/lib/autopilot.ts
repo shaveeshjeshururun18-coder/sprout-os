@@ -149,6 +149,7 @@ export function buildInitialBoomQueue(opts: {
     { id: 'foundations_pdf_and_code', label: 'Harvest History Foundations (≤2021): PDFs, Docs & Timeless GitHub Pillars' },
     { id: 'modern_wave_2022_2024', label: 'Harvest Modern Wave (2022–2024): Local AI, RAG, ReAct/QLoRA PDFs & SaaS Kits' },
     { id: 'current_2025_2026_profitable', label: 'Harvest Current Era (2025–2026): MCP, Reasoning PDFs, Docs & Profitable Tools' },
+    { id: 'obsidian_mcp_and_free_ecosystem', label: 'Harvest All-Eras Omni Pack: Obsidian MCP, Free APIs, Free MCPs & Free Agents' },
   ]) {
     jobs.push({
       id: `boom-vault-${eraPack.id}`,
@@ -412,6 +413,7 @@ export function selectNextTrickleJob(
       'foundations_pdf_and_code',
       'modern_wave_2022_2024',
       'current_2025_2026_profitable',
+      'obsidian_mcp_and_free_ecosystem',
     ];
     const eraPackId = eraPackIds[Math.floor(cursor / 5) % eraPackIds.length];
     return {

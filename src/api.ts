@@ -18,6 +18,16 @@ import type {
   WatchlistItem,
   WorkspaceRuntimeState,
 } from './lib/types';
+import type {
+  AutonomyPolicyEnforcement,
+  EvolutionHistoryEvent,
+  GovernanceRuleItem,
+  MegaOmniSweepCoverage,
+} from './lib/evolutionHistory';
+import type {
+  SafeHandsFreeConfig,
+  SafeHandsFreeEligibilityDecision,
+} from './lib/safeHandsFree';
 import type { ApiKeyHygieneSummary } from './lib/apiKeyHygiene';
 import type {
   EfficiencyReport,
@@ -56,6 +66,27 @@ import type {
   McpServerHealthRow,
   ResourceIntelligenceReport,
 } from './lib/resourceAndMcpInfra';
+import type { ArchitectureManifest } from './lib/selfInspection';
+import type {
+  ArtifactSecretScanReport,
+  CycloneDxSbom,
+  LicenseGateResult,
+} from './lib/supplyChainGate';
+import type {
+  McpConformanceReport,
+  SproutOtelTracer,
+  VerificationEvalReport,
+} from './lib/verificationLab';
+import type {
+  BlueprintRepositoryEntry,
+  ExperimentMemoryRecord,
+  ExperimentMemoryStore,
+  IntegrationFactoryBundle,
+  SafeCliWrapperPlan,
+  SpecialistWorkflowRun,
+} from './lib/integrationFactory';
+
+export type OtelTracerSnapshot = ReturnType<SproutOtelTracer['getSnapshot']>;
 export type {
   ArchitectureDoctorReport,
   McpServerHealthRow,
@@ -1438,6 +1469,73 @@ export const api = {
       method: 'POST',
       body: JSON.stringify({ action }),
     }),
+
+  getBlueprintOverview: () =>
+    requestJson<BlueprintOverviewResponse>('/api/blueprint/overview'),
+
+  getBlueprintSbom: () =>
+    requestJson<CycloneDxSbom>('/api/blueprint/sbom'),
+
+  runBlueprintVerification: () =>
+    requestJson<BlueprintVerifyResponse>('/api/blueprint/verify', {
+      method: 'POST',
+    }),
+
+  toggleBlueprintOtel: (enabled: boolean, emitRedactionProbe = false) =>
+    requestJson<{ otel: OtelTracerSnapshot }>('/api/blueprint/otel/toggle', {
+      method: 'POST',
+      body: JSON.stringify({ enabled, emitRedactionProbe }),
+    }),
+
+  buildBlueprintFactoryPlan: (repoId: string) =>
+    requestJson<BlueprintFactoryPlanResponse>('/api/blueprint/factory/plan', {
+      method: 'POST',
+      body: JSON.stringify({ repoId }),
+    }),
+
+  runBlueprintSpecialistReview: (opts: {
+    repoId: string;
+    benchmarkBeatsBaseline?: boolean;
+    windowsCompatible?: boolean | 'unknown';
+    measuredRamMb?: number | null;
+    persistMemory?: boolean;
+  }) =>
+    requestJson<BlueprintSpecialistReviewResponse>('/api/blueprint/specialist-review', {
+      method: 'POST',
+      body: JSON.stringify(opts),
+    }),
+
+  checkBlueprintLicense: (spdx: string) =>
+    requestJson<{ result: LicenseGateResult }>('/api/blueprint/license-check', {
+      method: 'POST',
+      body: JSON.stringify({ spdx }),
+    }),
+
+  getEvolutionHistory: () =>
+    requestJson<EvolutionHistoryResponse>('/api/evolution/history'),
+
+  queueMegaOmniSweep: (focus?: string) =>
+    requestJson<MegaOmniSweepResponse>('/api/evolution/mega-omni-sweep', {
+      method: 'POST',
+      body: JSON.stringify({ focus: focus ?? '' }),
+    }),
+
+  updateSafeHandsFreeConfig: (patch: {
+    enabled?: boolean;
+    maxRamDeltaMb?: number;
+    autoApplyZeroRamSkillsAndMcps?: boolean;
+    autoApplyBenchmarkPassedSwaps?: boolean;
+  }) =>
+    requestJson<SafeHandsFreeUpdateResponse>('/api/evolution/safe-hands-free', {
+      method: 'POST',
+      body: JSON.stringify(patch),
+    }),
+
+  runSafeHandsFreeAutoApply: (opts?: { simulateRollbackDrill?: boolean }) =>
+    requestJson<SafeHandsFreeRunResponse>('/api/evolution/safe-hands-free/run', {
+      method: 'POST',
+      body: JSON.stringify(opts ?? {}),
+    }),
 };
 
 export type DiagnosticRoutineId =
@@ -1585,4 +1683,88 @@ export interface SelfHealingSnapshotResponse {
     zeroPaidApiKeys: true;
   };
 }
+
+export interface BlueprintOverviewResponse {
+  generatedAt: string;
+  manifest: ArchitectureManifest;
+  registry: BlueprintRepositoryEntry[];
+  sbomSummary: {
+    bomFormat: string;
+    specVersion: string;
+    componentCount: number;
+    manifestSha256: string;
+    timestamp: string;
+  };
+  otel: OtelTracerSnapshot;
+  experiments: ExperimentMemoryStore;
+}
+
+export interface BlueprintVerifyResponse {
+  evalReport: VerificationEvalReport;
+  mcpConformance: McpConformanceReport;
+  secretScan: ArtifactSecretScanReport;
+  otel: OtelTracerSnapshot;
+}
+
+export interface BlueprintFactoryPlanResponse {
+  bundle: IntegrationFactoryBundle;
+  cliPreview: SafeCliWrapperPlan | null;
+  otel: OtelTracerSnapshot;
+}
+
+export interface BlueprintSpecialistReviewResponse {
+  run: SpecialistWorkflowRun;
+  priorFailure: { repeated: boolean; lastFailure: ExperimentMemoryRecord | null };
+  experiments: ExperimentMemoryStore;
+  otel: OtelTracerSnapshot;
+}
+
+export interface SafeHandsFreePreview {
+  eligibleCount: number;
+  heldCount: number;
+  hardLockedCount: number;
+  freeRamGb: number;
+  decisions: SafeHandsFreeEligibilityDecision[];
+}
+
+export interface EvolutionHistoryResponse {
+  generatedAt: string;
+  policy: AutonomyPolicyEnforcement;
+  governanceRules: GovernanceRuleItem[];
+  safeHandsFree: SafeHandsFreeConfig;
+  safeHandsFreePreview: SafeHandsFreePreview;
+  megaCoverage: MegaOmniSweepCoverage;
+  events: EvolutionHistoryEvent[];
+  totals: {
+    totalEvents: number;
+    autonomousCount: number;
+    awaitingHumanApprovalCount: number;
+    humanApprovedCount: number;
+    rolledBackCount: number;
+  };
+}
+
+export interface SafeHandsFreeUpdateResponse {
+  config: SafeHandsFreeConfig;
+  history: EvolutionHistoryResponse;
+  message: string;
+}
+
+export interface SafeHandsFreeRunResponse {
+  applied: Array<{ proposalId: string; targetName: string; receiptId: string; checksPassed: string[] }>;
+  rolledBack: Array<{ proposalId: string; targetName: string; receiptId: string; reason: string }>;
+  held: SafeHandsFreeEligibilityDecision[];
+  config: SafeHandsFreeConfig;
+  history: EvolutionHistoryResponse;
+  message: string;
+}
+
+export interface MegaOmniSweepResponse {
+  queuedJobsCount: number;
+  event: EvolutionHistoryEvent;
+  autopilot: AutopilotState;
+  history: EvolutionHistoryResponse;
+  message: string;
+}
+
 

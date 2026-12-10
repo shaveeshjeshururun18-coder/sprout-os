@@ -112,9 +112,160 @@
   animation: sproutSelectedRing 2.2s ease-in-out infinite;
 }
 
+@keyframes sproutD3NodeEnter {
+  0% {
+    opacity: 0;
+    transform: scale(0.84);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes sproutHubEnter {
+  0% {
+    opacity: 0;
+    transform: scale(0.78);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes sproutRowEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sproutInspectorEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.d3-node-enter {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sproutD3NodeEnter 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.d3-node-hover {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+g.d3-tree-node:hover .d3-node-hover,
+g.d3-tree-node:focus-visible .d3-node-hover {
+  transform: scale(1.1);
+}
+
+g.d3-tree-node[data-node-kind="root"]:hover .d3-node-hover,
+g.d3-tree-node[data-node-kind="root"]:focus-visible .d3-node-hover {
+  transform: scale(1.05);
+}
+
+.d3-node-hover-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  transform: scale(0.82);
+  transition:
+    opacity 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+g.d3-tree-node:hover .d3-node-hover-ring,
+g.d3-tree-node:focus-visible .d3-node-hover-ring {
+  opacity: 0.72;
+  transform: scale(1);
+}
+
+.d3-node-label {
+  transition: fill 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+g.d3-tree-node:hover .d3-node-label,
+g.d3-tree-node:focus-visible .d3-node-label {
+  fill: #0f766e;
+}
+
+.d3-tree-link {
+  transition: stroke-opacity 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.d3-tree-link.is-hovered {
+  stroke-opacity: 0.96;
+}
+
+.sprout-hub-enter {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sproutHubEnter 340ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.sprout-node-hoverable {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+g.sprout-node-root:hover .sprout-node-hoverable,
+g.sprout-node-root:focus-visible .sprout-node-hoverable {
+  transform: scale(1.1);
+}
+
+.sprout-hover-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  transform: scale(0.82);
+  transition:
+    opacity 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+g.sprout-node-root:hover .sprout-hover-halo,
+g.sprout-node-root:focus-visible .sprout-hover-halo {
+  opacity: 0.75;
+  transform: scale(1);
+}
+
+.sprout-row-enter {
+  animation: sproutRowEnter 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.sprout-inspector-enter {
+  animation: sproutInspectorEnter 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 .sprout-motion-paused .sprout-leaf-sway,
-.sprout-motion-paused .sprout-selected-pulse {
+.sprout-motion-paused .sprout-selected-pulse,
+.sprout-motion-paused .sprout-hub-enter,
+.sprout-motion-paused .sprout-leaf-bloom {
   animation-play-state: paused;
+}
+
+[data-reduced-motion="true"] .d3-node-enter,
+[data-reduced-motion="true"] .d3-node-hover,
+[data-reduced-motion="true"] .d3-node-hover-ring,
+[data-reduced-motion="true"] .d3-node-label,
+[data-reduced-motion="true"] .d3-tree-link {
+  animation: none !important;
+  transition: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -122,8 +273,21 @@
   .sprout-twig-grow,
   .sprout-leaf-bloom,
   .sprout-leaf-sway,
-  .sprout-selected-pulse {
+  .sprout-selected-pulse,
+  .d3-node-enter,
+  .sprout-hub-enter,
+  .sprout-row-enter,
+  .sprout-inspector-enter {
     animation: none !important;
+  }
+
+  .d3-node-hover,
+  .d3-node-hover-ring,
+  .d3-node-label,
+  .d3-tree-link,
+  .sprout-node-hoverable,
+  .sprout-hover-halo {
+    transition: none !important;
   }
 }
 

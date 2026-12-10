@@ -8,7 +8,7 @@
     "build": "vite build",
     "start": "npx tsx server.ts",
     "lint": "tsc --noEmit",
-    "test": "tsx --test src/lib/sprout.test.ts src/lib/efficiencyAndPolicy.test.ts src/lib/secopsAndResourceInfra.test.ts src/lib/d3CapabilityHierarchy.test.ts src/lib/liveTreeAndKeyHygiene.test.ts src/lib/openEcosystemApis.test.ts src/lib/selfHealingEngine.test.ts src/lib/healthTelemetrySeries.test.ts src/lib/auditRemediationAcceptance.test.ts && node --test plugins/chikkom-mission-control/tests/server.test.mjs && python3 -m unittest discover -s tests -p 'test_*.py' -v"
+    "test": "tsx --test src/lib/sprout.test.ts src/lib/efficiencyAndPolicy.test.ts src/lib/secopsAndResourceInfra.test.ts src/lib/d3CapabilityHierarchy.test.ts src/lib/liveTreeAndKeyHygiene.test.ts src/lib/openEcosystemApis.test.ts src/lib/selfHealingEngine.test.ts src/lib/healthTelemetrySeries.test.ts src/lib/auditRemediationAcceptance.test.ts src/lib/masterBlueprint.test.ts src/lib/evolutionHistory.test.ts && node --test plugins/chikkom-mission-control/tests/server.test.mjs && python3 -m unittest discover -s tests -p 'test_*.py' -v"
   },
   "dependencies": {
     "@anthropic-ai/sandbox-runtime": "0.0.83",

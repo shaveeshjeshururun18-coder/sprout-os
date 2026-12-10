@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "updatedAt": "2026-12-09T16:06:55Z",
+  "experiments": [
+    {
+      "experimentId": "exp:9a4e627fe6",
+      "candidateRepo": "microsoft/markitdown",
+      "hypothesis": "Evaluate microsoft/markitdown via 7-role bounded specialist workflow",
+      "outcome": "rejected_noop",
+      "failureClass": "no_baseline_improvement",
+      "environment": "linux-node-v22.23.5",
+      "measuredRamDeltaMb": 0,
+      "measuredLatencyDeltaMs": null,
+      "lessons": "NO_OP_REJECTED: candidate has not proven measured gain over baseline (AT-26 no-op discipline).",
+      "nextHypothesis": "Run empirical baseline-vs-candidate benchmark in isolated worktree before re-proposing.",
+      "recordedAt": "2026-12-09T16:06:55Z"
+    }
+  ]
+}

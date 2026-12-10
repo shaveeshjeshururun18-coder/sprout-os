@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "enabled": false,
+  "enabled": true,
   "phase": "INITIAL_BOOM",
   "tickIntervalMinutes": 15,
   "boomIntervalMinutes": 3,
@@ -9,11 +9,30 @@
   "consecutiveFailures": 0,
   "backoffUntil": null,
   "lastTickAt": "2026-12-06T17:19:22Z",
-  "nextTickAt": "2026-12-06T17:22:22Z",
+  "nextTickAt": "2026-12-09T16:30:51Z",
   "boomCompletedAt": null,
-  "boomTotalJobs": 21,
-  "boomCompletedJobs": 2,
+  "boomTotalJobs": 31,
+  "boomCompletedJobs": 0,
   "initialBoomQueue": [
+    {
+      "id": "boom-free-addons",
+      "kind": "free_research_addons",
+      "label": "Install Free Research, YouTube & Free LLM API Addons Pack",
+      "params": {}
+    },
+    {
+      "id": "boom-yt-1",
+      "kind": "youtube_channel_batch",
+      "label": "Backfill YouTube Creator Radar batch 1 (4 channels)",
+      "params": {
+        "channelIds": [
+          "UCKWC82uauYyb1oqPGwC_hoQ",
+          "UC0DZj1PNa_Fp0MU6uPSKv5w",
+          "UCMwVTLZIRRUyyVrkjDpn4pA",
+          "UC_x36zCEGilGpB1m-V4gmjg"
+        ]
+      }
+    },
     {
       "id": "boom-yt-2",
       "kind": "youtube_channel_batch",
@@ -67,6 +86,18 @@
       }
     },
     {
+      "id": "boom-yt-6",
+      "kind": "youtube_channel_batch",
+      "label": "Backfill YouTube Creator Radar batch 6 (3 channels)",
+      "params": {
+        "channelIds": [
+          "UCE_2mSIvi_eCLKWG5nb5lyg",
+          "UCp72BWkj-Y3qUFUEW3G7UQg",
+          "UCyC03Zwy8Gq1xfwFeE1qpdw"
+        ]
+      }
+    },
+    {
       "id": "boom-gem-low-ram-models",
       "kind": "hidden_gem_pack",
       "label": "Hunt Hidden-Gem pack: low-ram-models",
@@ -88,6 +119,22 @@
       "label": "Hunt Hidden-Gem pack: free-apis-research",
       "params": {
         "packId": "free-apis-research"
+      }
+    },
+    {
+      "id": "boom-gem-obsidian-mcp-vault",
+      "kind": "hidden_gem_pack",
+      "label": "Hunt Hidden-Gem pack: obsidian-mcp-vault",
+      "params": {
+        "packId": "obsidian-mcp-vault"
+      }
+    },
+    {
+      "id": "boom-gem-free-ai-agents-everywhere",
+      "kind": "hidden_gem_pack",
+      "label": "Hunt Hidden-Gem pack: free-ai-agents-everywhere",
+      "params": {
+        "packId": "free-ai-agents-everywhere"
       }
     },
     {
@@ -181,10 +228,69 @@
     {
       "id": "boom-cat-80",
       "kind": "reverify_existing_catalogue",
-      "label": "Re-verify pre-existing Catalogue repos (81-88) via ETag",
+      "label": "Re-verify pre-existing Catalogue repos (81-90) via ETag",
       "params": {
         "catalogueOffset": 80,
         "catalogueLimit": 10
+      }
+    },
+    {
+      "id": "boom-cat-90",
+      "kind": "reverify_existing_catalogue",
+      "label": "Re-verify pre-existing Catalogue repos (91-100) via ETag",
+      "params": {
+        "catalogueOffset": 90,
+        "catalogueLimit": 10
+      }
+    },
+    {
+      "id": "boom-cat-100",
+      "kind": "reverify_existing_catalogue",
+      "label": "Re-verify pre-existing Catalogue repos (101-110) via ETag",
+      "params": {
+        "catalogueOffset": 100,
+        "catalogueLimit": 10
+      }
+    },
+    {
+      "id": "boom-cat-110",
+      "kind": "reverify_existing_catalogue",
+      "label": "Re-verify pre-existing Catalogue repos (111-120) via ETag",
+      "params": {
+        "catalogueOffset": 110,
+        "catalogueLimit": 10
+      }
+    },
+    {
+      "id": "boom-vault-foundations_pdf_and_code",
+      "kind": "historical_vault_harvest",
+      "label": "Harvest History Foundations (≤2021): PDFs, Docs & Timeless GitHub Pillars",
+      "params": {
+        "eraPackId": "foundations_pdf_and_code"
+      }
+    },
+    {
+      "id": "boom-vault-modern_wave_2022_2024",
+      "kind": "historical_vault_harvest",
+      "label": "Harvest Modern Wave (2022–2024): Local AI, RAG, ReAct/QLoRA PDFs & SaaS Kits",
+      "params": {
+        "eraPackId": "modern_wave_2022_2024"
+      }
+    },
+    {
+      "id": "boom-vault-current_2025_2026_profitable",
+      "kind": "historical_vault_harvest",
+      "label": "Harvest Current Era (2025–2026): MCP, Reasoning PDFs, Docs & Profitable Tools",
+      "params": {
+        "eraPackId": "current_2025_2026_profitable"
+      }
+    },
+    {
+      "id": "boom-vault-obsidian_mcp_and_free_ecosystem",
+      "kind": "historical_vault_harvest",
+      "label": "Harvest All-Eras Omni Pack: Obsidian MCP, Free APIs, Free MCPs & Free Agents",
+      "params": {
+        "eraPackId": "obsidian_mcp_and_free_ecosystem"
       }
     },
     {
@@ -197,6 +303,8 @@
   "trickleCursor": 0,
   "dynamicQueryCursor": 2,
   "customHuntQueries": [],
+  "completedJobKeys": [],
+  "lastCheckpoint": null,
   "totals": {
     "ticksRun": 2,
     "reposSaved": 45,

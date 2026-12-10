@@ -1154,7 +1154,7 @@ test('freeResearchAddons parses DuckDuckGo HTML redirects and provides valid zer
   const { FREE_RESEARCH_ADDONS, parseDuckDuckGoHtmlResults } = await import('./freeResearchAddons');
   const { lintSkillProgressiveDisclosure } = await import('./securityScanner');
 
-  assert.equal(FREE_RESEARCH_ADDONS.length, 8);
+  assert.ok(FREE_RESEARCH_ADDONS.length >= 12);
   for (const addon of FREE_RESEARCH_ADDONS) {
     assert.match(addon.url, /^https:\/\/github\.com\/[^/]+\/[^/]+$/);
     assert.ok(['MIT', 'Apache-2.0'].includes(addon.license));

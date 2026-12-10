@@ -654,7 +654,7 @@ export function LiveCapabilityTreeSvg({
             })}
 
             {/* Branch Hub Nodes (Clickable to Focus/Expand) */}
-            {layout.branches.map((branch) => {
+            {layout.branches.map((branch, branchIdx) => {
               const isFocused = focusedBranch === branch.branchId;
               const labelYOffset = mode === 'canopy' ? 24 : -14;
               const boxWidth = Math.max(82, Math.min(124, branch.label.length * 6.6 + 16));
@@ -675,42 +675,57 @@ export function LiveCapabilityTreeSvg({
                     }
                   }}
                   transform={`translate(${branch.x}, ${branch.y})`}
-                  className="cursor-pointer focus:outline-none"
+                  className="sprout-node-root cursor-pointer focus:outline-none"
                 >
-                  <circle
-                    r={isFocused ? 14 : 11}
-                    fill={isFocused ? '#0F766E' : '#FFFFFF'}
-                    stroke={isFocused ? '#0F172A' : '#0F766E'}
-                    strokeWidth={isFocused ? 2.2 : 1.8}
-                  />
-                  <text
-                    textAnchor="middle"
-                    y="3.5"
-                    className="font-mono tabular-nums text-[10px] font-semibold"
-                    fill={isFocused ? '#FFFFFF' : '#0F172A'}
+                  <g
+                    className="sprout-hub-enter"
+                    style={{ animationDelay: `${Math.min(branchIdx * 45, 220)}ms` }}
                   >
-                    {branch.totalNodes}
-                  </text>
-                  <g transform={`translate(0, ${labelYOffset})`}>
-                    <rect
-                      x={-(boxWidth / 2)}
-                      y={-9.5}
-                      width={boxWidth}
-                      height={18}
-                      rx={4}
-                      fill="#FFFFFF"
-                      fillOpacity="0.95"
-                      stroke={isFocused ? '#0F766E' : '#CBD5E1'}
-                      strokeWidth="1"
-                    />
-                    <text
-                      textAnchor="middle"
-                      y="3"
-                      className="text-[10.5px] font-semibold"
-                      fill="#0F172A"
-                    >
-                      {branch.label}
-                    </text>
+                    <g className="sprout-node-hoverable">
+                      <circle
+                        r={isFocused ? 18 : 15}
+                        fill="none"
+                        stroke="#0F766E"
+                        strokeWidth="1.5"
+                        pointerEvents="none"
+                        className="sprout-hover-halo"
+                      />
+                      <circle
+                        r={isFocused ? 14 : 11}
+                        fill={isFocused ? '#0F766E' : '#FFFFFF'}
+                        stroke={isFocused ? '#0F172A' : '#0F766E'}
+                        strokeWidth={isFocused ? 2.2 : 1.8}
+                      />
+                      <text
+                        textAnchor="middle"
+                        y="3.5"
+                        className="font-mono tabular-nums text-[10px] font-semibold"
+                        fill={isFocused ? '#FFFFFF' : '#0F172A'}
+                      >
+                        {branch.totalNodes}
+                      </text>
+                    </g>
+                    <g transform={`translate(0, ${labelYOffset})`}>
+                      <rect
+                        x={-(boxWidth / 2)}
+                        y={-9.5}
+                        width={boxWidth}
+                        height={18}
+                        rx={4}
+                        fill="#FFFFFF"
+                        fillOpacity="0.95"
+                        stroke={isFocused ? '#0F766E' : '#CBD5E1'}
+                        strokeWidth="1"
+                      />
+                      <text
+                        textAnchor="middle"
+                        y="3"
+                        className="text-[10.5px] font-semibold"
+                        fill="#0F172A"
+                      >
+                        {branch.label}
+                      </text>
+                    </g>
                   </g>
                 </g>
               );
@@ -734,6 +749,8 @@ export function LiveCapabilityTreeSvg({
                   onClick={() => onSelectNode(leaf.node.canonical_id)}
                   onMouseEnter={() => setHoveredLeaf(leaf)}
                   onMouseLeave={() => setHoveredLeaf((prev) => (prev?.node.canonical_id === leaf.node.canonical_id ? null : prev))}
+                  onFocus={() => setHoveredLeaf(leaf)}
+                  onBlur={() => setHoveredLeaf((prev) => (prev?.node.canonical_id === leaf.node.canonical_id ? null : prev))}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' || e.key === ' ') {
                       e.preventDefault();
@@ -741,9 +758,9 @@ export function LiveCapabilityTreeSvg({
                     }
                   }}
                   transform={`translate(${leaf.x}, ${leaf.y})`}
-                  className="cursor-pointer focus:outline-none"
+                  className="sprout-node-root cursor-pointer focus:outline-none"
                 >
-                  {/* Animated growth + gentle canopy breeze wrapper */}
+                  {/* Animated growth + gentle canopy breeze + crisp hover scale wrappers */}
                   <g
                     className="sprout-leaf-bloom"
                     style={{ animationDelay: `${leaf.staggerMs}ms` }}
@@ -752,49 +769,61 @@ export function LiveCapabilityTreeSvg({
                       className={mode === 'canopy' ? 'sprout-leaf-sway' : undefined}
                       style={{ animationDelay: `${(leaf.staggerMs % 2400)}ms` }}
                     >
-                      {/* Selection pulse ring */}
-                      {isSelected && (
+                      <g className="sprout-node-hoverable">
+                        {/* Subtle hover/focus halo ring */}
                         <circle
-                          r={leaf.radius + 7}
+                          r={leaf.radius + 5.5}
                           fill="none"
-                          stroke="#0F766E"
-                          strokeWidth="1.8"
-                          className="sprout-selected-pulse"
+                          stroke={isUnneededKey ? '#E11D48' : '#0F766E'}
+                          strokeWidth="1.4"
+                          pointerEvents="none"
+                          className="sprout-hover-halo"
                         />
-                      )}
 
-                      {/* Unnecessary API Key dashed warning halo */}
-                      {isUnneededKey && (
-                        <circle
-                          r={leaf.radius + 4.5}
-                          fill="none"
-                          stroke="#E11D48"
-                          strokeWidth="1.3"
-                          strokeDasharray="2.5 2.5"
-                        />
-                      )}
-
-                      {renderNodeShape(leaf, isSelected || isHovered)}
-
-                      {/* Compact Key Indicator dot ONLY when a key is involved (necessary or unneeded) */}
-                      {(isNecessaryKey || isUnneededKey) && (
-                        <g transform={`translate(${(leaf.radius * 0.78).toFixed(1)}, ${(-leaf.radius * 0.78).toFixed(1)})`}>
+                        {/* Selection pulse ring */}
+                        {isSelected && (
                           <circle
-                            r="3.8"
-                            fill={isUnneededKey ? '#E11D48' : '#0F766E'}
-                            stroke="#FFFFFF"
-                            strokeWidth="1"
+                            r={leaf.radius + 7}
+                            fill="none"
+                            stroke="#0F766E"
+                            strokeWidth="1.8"
+                            className="sprout-selected-pulse"
                           />
-                          <text
-                            textAnchor="middle"
-                            y="2.3"
-                            fill="#FFFFFF"
-                            className="font-mono text-[6.5px] font-bold"
-                          >
-                            {isUnneededKey ? '!' : 'K'}
-                          </text>
-                        </g>
-                      )}
+                        )}
+
+                        {/* Unnecessary API Key dashed warning halo */}
+                        {isUnneededKey && (
+                          <circle
+                            r={leaf.radius + 4.5}
+                            fill="none"
+                            stroke="#E11D48"
+                            strokeWidth="1.3"
+                            strokeDasharray="2.5 2.5"
+                          />
+                        )}
+
+                        {renderNodeShape(leaf, isSelected || isHovered)}
+
+                        {/* Compact Key Indicator dot ONLY when a key is involved (necessary or unneeded) */}
+                        {(isNecessaryKey || isUnneededKey) && (
+                          <g transform={`translate(${(leaf.radius * 0.78).toFixed(1)}, ${(-leaf.radius * 0.78).toFixed(1)})`}>
+                            <circle
+                              r="3.8"
+                              fill={isUnneededKey ? '#E11D48' : '#0F766E'}
+                              stroke="#FFFFFF"
+                              strokeWidth="1"
+                            />
+                            <text
+                              textAnchor="middle"
+                              y="2.3"
+                              fill="#FFFFFF"
+                              className="font-mono text-[6.5px] font-bold"
+                            >
+                              {isUnneededKey ? '!' : 'K'}
+                            </text>
+                          </g>
+                        )}
+                      </g>
                     </g>
                   </g>
 

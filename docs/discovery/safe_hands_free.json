@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "enabled": true,
+  "maxRamDeltaMb": 0,
+  "allowedLicenses": [
+    "MIT",
+    "Apache-2.0",
+    "BSD-3-Clause",
+    "BSD-2-Clause",
+    "ISC",
+    "CC0-1.0",
+    "Unlicense"
+  ],
+  "autoApplyZeroRamSkillsAndMcps": true,
+  "autoApplyBenchmarkPassedSwaps": true,
+  "autoRollbackOnHealthFailure": true,
+  "lockedBoundaries": {
+    "vaultSecretsRequireHuman": true,
+    "securityPolicyEditsRequireHuman": true,
+    "liveHostConfigSyncRequiresHuman": true,
+    "prMergeRequiresHuman": true,
+    "highRiskOrUnverifiedRequireHuman": true
+  },
+  "updatedAt": "2026-12-09T16:49:11Z",
+  "lastAutoApplyAt": null,
+  "totals": {
+    "autoAppliedCount": 0,
+    "autoRolledBackCount": 0,
+    "heldForHumanCount": 5
+  }
+}

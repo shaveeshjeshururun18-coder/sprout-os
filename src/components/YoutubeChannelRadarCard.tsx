@@ -695,7 +695,7 @@ export function YoutubeChannelRadarCard({
               <span>Zero-Key Web Research &amp; Free Research Addons Pack</span>
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
-              Live DuckDuckGo HTML web research + Jina Reader Markdown fallback built in (zero API keys), plus 8 verified MIT/Apache-2.0 free web research MCPs, YouTube transcript tools, and no-card Free LLM API directories.
+              Live DuckDuckGo HTML web research + Jina Reader Markdown fallback built in (zero API keys), plus {addons.length} verified MIT/Apache-2.0 free web research MCPs, Obsidian MCP &amp; vault skills, YouTube transcript tools, free AI agent indexes, and no-card Free LLM API directories.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3 shrink-0">

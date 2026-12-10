@@ -21,12 +21,14 @@ import type {
   KnowledgeGraphNode,
 } from '../lib/knowledgeGraph';
 import type { RepoIntelligenceReport } from '../lib/repoIntelligence';
+import { EvolutionBlueprintTab } from './EvolutionBlueprintTab';
+import { EvolutionHistoryPanel } from './EvolutionHistoryPanel';
 
 interface IntelligenceCoreViewProps {
   onRefreshOverview: () => Promise<void>;
 }
 
-type SubTab = 'evolution' | 'graph' | 'lab' | 'memory';
+type SubTab = 'evolution' | 'blueprint' | 'graph' | 'lab' | 'memory';
 
 const NODE_KIND_COLORS: Record<GraphNodeKind, { fill: string; stroke: string; text: string; label: string }> = {
   repo: { fill: '#0F766E', stroke: '#115E59', text: 'text-teal-800', label: 'GitHub Repo' },
@@ -280,6 +282,7 @@ export function IntelligenceCoreView({ onRefreshOverview }: IntelligenceCoreView
           {(
             [
               { id: 'evolution', label: 'Evolution & Proposals', icon: GitCompare },
+              { id: 'blueprint', label: 'Blueprint & Lab', icon: ShieldCheck },
               { id: 'graph', label: 'Global Knowledge Graph', icon: Layers },
               { id: 'lab', label: 'Repo Lab & Compatibility', icon: FlaskConical },
               { id: 'memory', label: 'Discovery Memory & Audit', icon: Cpu },
@@ -326,9 +329,12 @@ export function IntelligenceCoreView({ onRefreshOverview }: IntelligenceCoreView
         </div>
       )}
 
-      {/* TAB 1: EVOLUTION, AUTONOMOUS PROPOSALS & CAPABILITY GENOME */}
+      {/* TAB 1: EVOLUTION, AUTONOMOUS PROPOSALS, HISTORY & CAPABILITY GENOME */}
       {subTab === 'evolution' && (
         <div className="space-y-5">
+          {/* Self-Upgrade Governance, Mega Mode Omni-Sweep & Chronological Evolution History */}
+          <EvolutionHistoryPanel onRefreshOverview={onRefreshOverview} />
+
           {/* Autonomous Upgrade Proposals */}
           <section className="bg-white border border-slate-200 rounded-lg p-5 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -931,6 +937,9 @@ export function IntelligenceCoreView({ onRefreshOverview }: IntelligenceCoreView
           </section>
         </div>
       )}
+
+      {/* TAB 5: MASTER EVOLUTION BLUEPRINT, 32-REPO REGISTER & VERIFICATION LAB */}
+      {subTab === 'blueprint' && <EvolutionBlueprintTab />}
     </div>
   );
 }

@@ -47,19 +47,60 @@ export const HIDDEN_GEM_SEARCH_PACKS: readonly HiddenGemSearchPack[] = [
   },
   {
     id: 'free-apis-research',
-    label: 'Free AI APIs, Web Search & YouTube Tools',
+    label: 'Free API Keys, Free MCPs & Zero-Key Research Tools',
     description:
-      'Targets zero-API-key web search MCPs, free LLM API key aggregators (no card), and free YouTube/docs scrapers.',
+      'Targets legitimate free-tier LLM API providers (no card), zero-API-key MCP servers, and free YouTube/docs research scrapers across Shorts, videos, docs & GitHub.',
     youtubeQueries: [
       'free AI API keys no credit card github shorts',
+      'free MCP server no api key tutorial youtube',
       'free web search MCP server no api key github',
-      'free youtube transcript scraper MCP github',
+      'free youtube transcript scraper MCP github shorts',
     ],
     webQueries: [
       'github free llm api keys no credit card awesome list',
+      'official docs free mcp servers zero api key remote https',
     ],
     githubQueries: [
       '"free llm" OR "free ai api" OR "no api key" mcp OR openai stars:>=30',
+      '"mcp server" free OR keyless OR "zero api key" stars:>=20',
+    ],
+  },
+  {
+    id: 'obsidian-mcp-vault',
+    label: 'Obsidian MCP Servers & Knowledge Vault Automation',
+    description:
+      'Discovers Obsidian MCP servers, Markdown vault skills, Local REST API bridges, and PKM knowledge-graph agents across YouTube Shorts, videos, docs & GitHub.',
+    youtubeQueries: [
+      'obsidian mcp server claude gemini github shorts',
+      'obsidian mcp local vault AI agent setup tutorial',
+      'obsidian skills second brain AI automation github shorts',
+    ],
+    webQueries: [
+      'github obsidian mcp server local markdown vault rest api',
+      'obsidian official docs mcp plugin agent workflow',
+    ],
+    githubQueries: [
+      'obsidian mcp OR "obsidian-mcp" OR "mcp-obsidian" stars:>=15',
+      'obsidian "agent" OR "skills" OR "knowledge graph" markdown stars:>=30',
+    ],
+  },
+  {
+    id: 'free-ai-agents-everywhere',
+    label: 'Free Open-Source AI Agents & Zero-Cost Swarms',
+    description:
+      'Hunts free open-source coding agents, autonomous research agents, and zero-cost agent frameworks across YouTube Shorts, long-form tutorials, official docs & GitHub.',
+    youtubeQueries: [
+      'best free open source AI agent github shorts',
+      'free autonomous AI agent no subscription github tutorial',
+      'free coding agent CLI open source github shorts',
+    ],
+    webQueries: [
+      'github best free open source ai agents list docs',
+      'free local cloud ai agent framework mit apache',
+    ],
+    githubQueries: [
+      '"ai agent" OR "coding agent" free OR "open source" cli OR mcp stars:>=40',
+      '"awesome-ai-agents" OR "free agent" OR "local agent" stars:>=25',
     ],
   },
   {
@@ -206,6 +247,10 @@ const UNLIMITED_CAPABILITY_DOMAINS = [
   'multi-agent workflow orchestrator',
   'prompt injection security firewall',
   'UI component generator frontend agent',
+  'Obsidian MCP markdown knowledge vault agent',
+  'free AI API keys no credit card tier',
+  'free MCP server zero api key remote',
+  'free open source autonomous AI agent',
 ];
 
 const UNLIMITED_FORMAT_SUFFIXES = [
