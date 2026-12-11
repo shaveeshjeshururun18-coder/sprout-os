@@ -3,6 +3,8 @@ import path from 'node:path';
 import test from 'node:test';
 import {
   INTEGRATION_BLUEPRINT_REGISTRY,
+  auditIntegrationBlueprintRegistry,
+  findBlueprintRepositoryEntry,
   buildEmptyExperimentMemory,
   buildIntegrationFactoryBundle,
   buildMarkItDownCliPlan,
@@ -255,6 +257,19 @@ test('Master 32-Repo Register has 32 unique entries and zero always-on heavy inf
   for (const entry of INTEGRATION_BLUEPRINT_REGISTRY) {
     assert.equal(entry.idleRamMb, 0, `${entry.repo} must keep 0 MB idle RAM default`);
   }
+});
+
+test('Registry integrity: canonical identities are unique and unknown candidates fail closed', () => {
+  assert.deepEqual(auditIntegrationBlueprintRegistry(), []);
+  assert.equal(findBlueprintRepositoryEntry('24')?.repo, 'microsoft/markitdown');
+  assert.equal(findBlueprintRepositoryEntry('MICROSOFT/MARKITDOWN')?.id, '24');
+  assert.equal(findBlueprintRepositoryEntry('unknown/repository'), null);
+  assert.throws(() => buildIntegrationFactoryBundle('unknown/repository'), /Unknown integration blueprint candidate/);
+  assert.throws(() => runBoundedSpecialistReview({ repoIdOrSlug: 'unknown/repository' }), /Unknown integration blueprint candidate/);
+  const duplicated = [...INTEGRATION_BLUEPRINT_REGISTRY, { ...INTEGRATION_BLUEPRINT_REGISTRY[0] }];
+  const issues = auditIntegrationBlueprintRegistry(duplicated);
+  assert.ok(issues.some((issue) => issue.includes('Duplicate registry ID')));
+  assert.ok(issues.some((issue) => issue.includes('Duplicate repository slug')));
 });
 
 test('AT-19: On-demand MarkItDown CLI wrapper confines workspace paths and blocks traversal/disallowed extensions', () => {
