@@ -472,7 +472,7 @@ function isNonPublicIpLiteral(rawHost: string): boolean {
 }
 
 function isExactDomainOrSubdomain(hostname: string, domain: string): boolean {
-  const host = hostname.toLowerCase().replace(/\\.$/, '');
+  const host = hostname.toLowerCase().replace(/\.$/, '');
   const root = domain.toLowerCase();
   return host === root || host.endsWith(`.${root}`);
 }
@@ -532,7 +532,7 @@ export function normalizeResearchUrl(rawUrl: string): {
     };
   }
 
-  const host = parsed.hostname.toLowerCase().replace(/\\.$/, '');
+  const host = parsed.hostname.toLowerCase().replace(/\.$/, '');
   const hostnameWithoutBrackets = host.replace(/^\[|\]$/g, '');
   if (
     host === 'localhost' ||
