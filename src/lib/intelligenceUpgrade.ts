@@ -458,6 +458,7 @@ function isNonPublicIpLiteral(rawHost: string): boolean {
       host === '::1' ||
       host.startsWith('::ffff:') ||
       host.startsWith('2001:db8:') ||
+      host.startsWith('2001::') ||
       host.startsWith('2001:0:') ||
       host.startsWith('2001:2:') ||
       host.startsWith('2001:10:') ||
