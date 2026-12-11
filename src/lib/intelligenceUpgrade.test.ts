@@ -11,6 +11,7 @@ import {
   evaluateParameterLevelPolicy,
   evaluateUpgradeDefinitionOfDone,
   runResearchPipeline,
+  normalizeResearchUrl,
   scoreRepositoryWithEvidence,
   seedControlledEvolutionProposals,
   validateControlledProposal,
@@ -19,6 +20,45 @@ import {
 import type { RevocationStore } from './securityOpsEngine';
 import type { PendingApprovalRecord } from './runtimePolicyEngine';
 import type { TreeFile } from './types';
+
+test('Research URL admission: rejects non-public IPv4/IPv6, reserved ranges, and embedded credentials', () => {
+  const rejected = [
+    'http://127.0.0.1/admin',
+    'http://10.0.0.8/private',
+    'http://172.16.0.1/private',
+    'http://172.31.255.254/private',
+    'http://192.168.1.2/private',
+    'http://169.254.169.254/latest/meta-data',
+    'http://100.64.0.1/cgnat',
+    'http://192.0.2.1/documentation',
+    'http://198.51.100.2/documentation',
+    'http://203.0.113.9/documentation',
+    'http://224.0.0.1/multicast',
+    'http://[::1]/admin',
+    'http://[fc00::1]/private',
+    'http://[fe80::1]/link-local',
+    'http://[ff02::1]/multicast',
+    'http://[2001:db8::1]/documentation',
+    'https://user:password@example.com/private',
+    'http://printer.local/admin',
+    'http://host.localhost/admin',
+  ];
+
+  for (const url of rejected) {
+    const result = normalizeResearchUrl(url);
+    assert.equal(result.valid, false, `Expected URL to be rejected: ${url}`);
+  }
+
+  const accepted = [
+    'https://github.com/modelcontextprotocol/typescript-sdk',
+    'https://example.com/docs',
+    'https://[2606:4700:4700::1111]/',
+  ];
+  for (const url of accepted) {
+    const result = normalizeResearchUrl(url);
+    assert.equal(result.valid, true, `Expected public URL to be accepted: ${url}`);
+  }
+});
 
 // ── 1. DISCOVERY & RESEARCH VAULT TESTS (Spec §13) ──────────────────────────
 
