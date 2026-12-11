@@ -197,6 +197,31 @@ test('Discovery: deduplicates identical sources, preserves references, detects s
   assert.equal(heavy.store.records.length, 3);
 });
 
+test('Research freshness: only finite, non-negative verified ages affect maintenance score', () => {
+  const base = buildEmptyResearchVault('2026-12-11T00:00:00Z');
+  const intake = {
+    url: 'https://github.com/example/freshness-check',
+    title: 'Freshness Check',
+    license: 'MIT',
+    rawContent: 'A tested TypeScript library with security policy and integration docs.',
+    extractedCapabilities: ['Policy checks', 'Integration hooks'],
+    architectureAndTech: ['TypeScript adapter'],
+    estimatedRamMb: 40,
+    versionOrCommit: 'v1.0.0',
+    nowIso: '2026-12-11T00:00:00Z',
+  };
+  const fresh = runResearchPipeline(base, { ...intake, daysSinceLastUpdate: 12 });
+  const stale = runResearchPipeline(base, { ...intake, url: 'https://github.com/example/stale-check', daysSinceLastUpdate: 500 });
+  const unknown = runResearchPipeline(base, { ...intake, url: 'https://github.com/example/unknown-check' });
+  const invalid = runResearchPipeline(base, { ...intake, url: 'https://github.com/example/invalid-check', daysSinceLastUpdate: -1 });
+  const maintenance = (record: ResearchSourceRecord | null) => record?.evidenceScore;
+  assert.ok((maintenance(fresh.record) ?? 0) > (maintenance(stale.record) ?? 0));
+  assert.ok((maintenance(unknown.record) ?? 0) > (maintenance(stale.record) ?? 0));
+  assert.ok(invalid.record?.compatibilityFindings.some((finding) => finding.includes('age is invalid')));
+  assert.ok(invalid.record?.evidenceScore !== null);
+  assert.ok(invalid.record?.evidenceScore === unknown.record?.evidenceScore);
+});
+
 test('Repository Scoring & Knowledge Graph: never treats missing evidence as perfect score and emits typed edges', () => {
   const missingInfoScore = scoreRepositoryWithEvidence({
     name: 'unknown-repo',
