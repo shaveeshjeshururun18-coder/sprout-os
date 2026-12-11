@@ -332,6 +332,10 @@ export interface ResearchSourceRecord {
   license: string | null;
   dateDiscovered: string;
   dateLastChecked: string;
+  /** Verified upstream timestamp, when supplied by the discovery adapter. */
+  sourceUpdatedAt?: string | null;
+  /** Whole days between sourceUpdatedAt and intake time; null means unknown. */
+  daysSinceLastUpdate?: number | null;
   extractedCapabilities: string[];
   architectureAndTech: string[];
   hardwareRequirements: {
@@ -374,6 +378,8 @@ export interface ResearchIntakeInput {
   requiresDocker?: boolean;
   requiresGpu?: boolean;
   discoveryReference?: string;
+  /** Upstream last-updated timestamp from a trusted metadata adapter (not the fetch time). */
+  sourceUpdatedAt?: string;
   nowIso?: string;
 }
 
@@ -383,6 +389,37 @@ export interface ResearchPipelineResult {
   store: ResearchVaultStore;
   stages: ResearchPipelineStageTrace[];
   error?: string;
+}
+
+/**
+ * Derive maintenance age only from an explicit, valid upstream timestamp.
+ * Invalid, ambiguous, or future dates remain unknown rather than receiving a freshness bonus.
+ */
+function getResearchSourceFreshness(
+  sourceUpdatedAt: string | undefined,
+  nowIso: string,
+): { sourceUpdatedAt: string | null; daysSinceLastUpdate: number | null } {
+  const raw = String(sourceUpdatedAt ?? '').trim();
+  const isoPattern = /^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?(?:Z|[+-]\d{2}:\d{2}))?$/i;
+  if (!raw || !isoPattern.test(raw)) return { sourceUpdatedAt: null, daysSinceLastUpdate: null };
+  const [year, month, day] = raw.slice(0, 10).split('-').map(Number);
+  const calendarDate = new Date(Date.UTC(year, month - 1, day));
+  if (
+    calendarDate.getUTCFullYear() !== year ||
+    calendarDate.getUTCMonth() !== month - 1 ||
+    calendarDate.getUTCDate() !== day
+  ) {
+    return { sourceUpdatedAt: null, daysSinceLastUpdate: null };
+  }
+  const updatedMs = Date.parse(raw);
+  const nowMs = Date.parse(nowIso);
+  if (!Number.isFinite(updatedMs) || !Number.isFinite(nowMs) || updatedMs > nowMs) {
+    return { sourceUpdatedAt: null, daysSinceLastUpdate: null };
+  }
+  return {
+    sourceUpdatedAt: new Date(updatedMs).toISOString(),
+    daysSinceLastUpdate: Math.floor((nowMs - updatedMs) / 86_400_000),
+  };
 }
 
 const SECRET_REDACTION_PATTERNS: RegExp[] = [
@@ -864,6 +901,7 @@ export function runResearchPipeline(
   });
 
   // Stage 7: Evidence-based score (never treats missing info as perfect!)
+  const sourceFreshness = getResearchSourceFreshness(input.sourceUpdatedAt, now);
   const scoreResult = scoreRepositoryWithEvidence({
     name: title,
     license: input.license ?? null,
@@ -876,7 +914,7 @@ export function runResearchPipeline(
     estimatedRamMb: estRam,
     requiresDocker,
     requiresGpu,
-    daysSinceLastUpdate: null,
+    daysSinceLastUpdate: sourceFreshness.daysSinceLastUpdate,
     hasClearIntegrationPath: (input.architectureAndTech ?? []).length > 0,
   });
 
@@ -931,6 +969,8 @@ export function runResearchPipeline(
     license: input.license?.trim() || null,
     dateDiscovered: prev?.dateDiscovered ?? now,
     dateLastChecked: now,
+    sourceUpdatedAt: sourceFreshness.sourceUpdatedAt,
+    daysSinceLastUpdate: sourceFreshness.daysSinceLastUpdate,
     extractedCapabilities: Array.from(
       new Set((input.extractedCapabilities ?? []).map((s) => s.trim()).filter(Boolean)),
     ),

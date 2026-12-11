@@ -197,6 +197,59 @@ test('Discovery: deduplicates identical sources, preserves references, detects s
   assert.equal(heavy.store.records.length, 3);
 });
 
+test('Research freshness: scores only validated upstream update timestamps and never rewards invalid or future dates', () => {
+  const common = {
+    url: 'https://github.com/example/freshness-fixture',
+    title: 'Freshness Fixture',
+    versionOrCommit: 'abc123',
+    license: 'MIT',
+    rawContent: 'Security model, tests, CI, integration adapter, and clear capabilities.',
+    extractedCapabilities: ['capability one', 'capability two'],
+    architectureAndTech: ['TypeScript adapter'],
+    estimatedRamMb: 40,
+    nowIso: '2026-12-11T00:00:00Z',
+  };
+
+  const fresh = runResearchPipeline(buildEmptyResearchVault(common.nowIso), {
+    ...common,
+    sourceUpdatedAt: '2026-12-06T00:00:00Z',
+  });
+  assert.equal(fresh.record?.sourceUpdatedAt, '2026-12-06T00:00:00.000Z');
+  assert.equal(fresh.record?.daysSinceLastUpdate, 5);
+
+  const unknown = runResearchPipeline(buildEmptyResearchVault(common.nowIso), common);
+  const invalid = runResearchPipeline(buildEmptyResearchVault(common.nowIso), {
+    ...common,
+    sourceUpdatedAt: 'not-a-date',
+  });
+  const future = runResearchPipeline(buildEmptyResearchVault(common.nowIso), {
+    ...common,
+    sourceUpdatedAt: '2026-12-12T00:00:00Z',
+  });
+  const impossibleCalendarDate = runResearchPipeline(buildEmptyResearchVault(common.nowIso), {
+    ...common,
+    sourceUpdatedAt: '2026-02-31T00:00:00Z',
+  });
+  assert.equal(unknown.record?.daysSinceLastUpdate ?? null, null);
+  assert.equal(invalid.record?.sourceUpdatedAt ?? null, null);
+  assert.equal(invalid.record?.daysSinceLastUpdate ?? null, null);
+  assert.equal(future.record?.sourceUpdatedAt ?? null, null);
+  assert.equal(future.record?.daysSinceLastUpdate ?? null, null);
+  assert.equal(impossibleCalendarDate.record?.sourceUpdatedAt ?? null, null);
+  assert.equal(impossibleCalendarDate.record?.daysSinceLastUpdate ?? null, null);
+  assert.equal(impossibleCalendarDate.record?.evidenceScore, unknown.record?.evidenceScore);
+  assert.equal(invalid.record?.evidenceScore, unknown.record?.evidenceScore);
+  assert.equal(future.record?.evidenceScore, unknown.record?.evidenceScore);
+  assert.ok((fresh.record?.evidenceScore ?? 0) > (unknown.record?.evidenceScore ?? 0));
+
+  const stale = runResearchPipeline(buildEmptyResearchVault(common.nowIso), {
+    ...common,
+    sourceUpdatedAt: '2025-12-10T00:00:00Z',
+  });
+  assert.equal(stale.record?.daysSinceLastUpdate, 366);
+  assert.ok((stale.record?.evidenceScore ?? 0) < (unknown.record?.evidenceScore ?? 0));
+});
+
 test('Repository Scoring & Knowledge Graph: never treats missing evidence as perfect score and emits typed edges', () => {
   const missingInfoScore = scoreRepositoryWithEvidence({
     name: 'unknown-repo',
