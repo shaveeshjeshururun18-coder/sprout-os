@@ -3,6 +3,7 @@ import path from 'node:path';
 import test from 'node:test';
 import {
   INTEGRATION_BLUEPRINT_REGISTRY,
+  auditIntegrationBlueprintRegistry,
   buildEmptyExperimentMemory,
   buildIntegrationFactoryBundle,
   buildMarkItDownCliPlan,
@@ -255,6 +256,25 @@ test('Master 32-Repo Register has 32 unique entries and zero always-on heavy inf
   for (const entry of INTEGRATION_BLUEPRINT_REGISTRY) {
     assert.equal(entry.idleRamMb, 0, `${entry.repo} must keep 0 MB idle RAM default`);
   }
+});
+
+test('Integration registry audit detects duplicate identities and mismatched GitHub URLs', () => {
+  const clean = auditIntegrationBlueprintRegistry();
+  assert.equal(clean.healthy, true);
+  assert.equal(clean.entryCount, 32);
+  assert.deepEqual(clean.duplicateIds, []);
+  assert.deepEqual(clean.duplicateRepositories, []);
+  assert.deepEqual(clean.invalidRepositoryUrls, []);
+
+  const duplicate = auditIntegrationBlueprintRegistry([
+    INTEGRATION_BLUEPRINT_REGISTRY[0],
+    { ...INTEGRATION_BLUEPRINT_REGISTRY[1], id: INTEGRATION_BLUEPRINT_REGISTRY[0].id },
+    { ...INTEGRATION_BLUEPRINT_REGISTRY[2], repo: INTEGRATION_BLUEPRINT_REGISTRY[0].repo, url: 'https://github.com/attacker/not-the-same-repo' },
+  ]);
+  assert.equal(duplicate.healthy, false);
+  assert.ok(duplicate.duplicateIds.includes(INTEGRATION_BLUEPRINT_REGISTRY[0].id));
+  assert.ok(duplicate.duplicateRepositories.includes(INTEGRATION_BLUEPRINT_REGISTRY[0].repo));
+  assert.ok(duplicate.invalidRepositoryUrls.includes(INTEGRATION_BLUEPRINT_REGISTRY[2].id));
 });
 
 test('AT-19: On-demand MarkItDown CLI wrapper confines workspace paths and blocks traversal/disallowed extensions', () => {

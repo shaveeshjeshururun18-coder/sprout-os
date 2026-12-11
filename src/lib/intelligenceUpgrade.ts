@@ -374,6 +374,8 @@ export interface ResearchIntakeInput {
   requiresDocker?: boolean;
   requiresGpu?: boolean;
   discoveryReference?: string;
+  /** Verified upstream commit/release age; null/omitted means unknown, never assumed fresh. */
+  daysSinceLastUpdate?: number | null;
   nowIso?: string;
 }
 
@@ -841,6 +843,15 @@ export function runResearchPipeline(
   const requiresDocker = Boolean(input.requiresDocker || /\bdocker\b|\bpodman\b/i.test(safeContent));
   const requiresGpu = Boolean(input.requiresGpu || /\bcuda\b|\bvllm\b|\btorch\b/i.test(safeContent));
   const compatibilityFindings: string[] = [];
+  const suppliedAge = input.daysSinceLastUpdate;
+  const hasValidMaintenanceAge =
+    suppliedAge === null || suppliedAge === undefined ||
+    (Number.isFinite(suppliedAge) && suppliedAge >= 0 && suppliedAge <= 36500);
+  const daysSinceLastUpdate =
+    typeof suppliedAge === 'number' && hasValidMaintenanceAge ? suppliedAge : null;
+  if (suppliedAge !== null && suppliedAge !== undefined && !hasValidMaintenanceAge) {
+    compatibilityFindings.push('Upstream activity age is invalid; maintenance freshness remains unverified.');
+  }
   if (estRam !== null && estRam > 1500) {
     compatibilityFindings.push(`Estimated RAM (${estRam} MB) exceeds lightweight local slot budget.`);
   }
@@ -876,7 +887,7 @@ export function runResearchPipeline(
     estimatedRamMb: estRam,
     requiresDocker,
     requiresGpu,
-    daysSinceLastUpdate: null,
+    daysSinceLastUpdate,
     hasClearIntegrationPath: (input.architectureAndTech ?? []).length > 0,
   });
 

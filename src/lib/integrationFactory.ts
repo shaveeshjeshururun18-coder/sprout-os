@@ -522,6 +522,74 @@ export const INTEGRATION_BLUEPRINT_REGISTRY: readonly BlueprintRepositoryEntry[]
   },
 ]);
 
+// ── 1A. Deterministic integration-registry integrity audit ──
+
+export interface IntegrationRegistryAudit {
+  healthy: boolean;
+  entryCount: number;
+  duplicateIds: string[];
+  duplicateRepositories: string[];
+  invalidRepositoryUrls: string[];
+  sharedExtensionPoints: Array<{ extensionPoint: string; repoIds: string[] }>;
+  warnings: string[];
+}
+
+/**
+ * Audits registry metadata without fetching or executing candidate repositories.
+ * Shared extension points are reported as review warnings, not automatically
+ * rejected: several safe adapters may intentionally extend one module.
+ */
+export function auditIntegrationBlueprintRegistry(
+  entries: readonly BlueprintRepositoryEntry[] = INTEGRATION_BLUEPRINT_REGISTRY,
+): IntegrationRegistryAudit {
+  const ids = new Map<string, number>();
+  const repos = new Map<string, number>();
+  const extensionOwners = new Map<string, string[]>();
+  const invalidRepositoryUrls: string[] = [];
+
+  for (const entry of entries) {
+    const id = String(entry.id || '').trim().toLowerCase();
+    const repo = String(entry.repo || '').trim().toLowerCase();
+    ids.set(id, (ids.get(id) ?? 0) + 1);
+    repos.set(repo, (repos.get(repo) ?? 0) + 1);
+
+    const owners = extensionOwners.get(entry.extensionPoint) ?? [];
+    owners.push(entry.id);
+    extensionOwners.set(entry.extensionPoint, owners);
+
+    let parsed: URL | null = null;
+    try { parsed = new URL(entry.url); } catch { parsed = null; }
+    const urlParts = parsed?.pathname.split('/').filter(Boolean) ?? [];
+    const canonicalRepo = urlParts.length === 2 ? urlParts.join('/').toLowerCase() : '';
+    if (
+      !parsed || parsed.protocol !== 'https:' || parsed.hostname.toLowerCase() !== 'github.com' ||
+      canonicalRepo !== repo || parsed.search || parsed.hash || !repo.includes('/')
+    ) {
+      invalidRepositoryUrls.push(entry.id);
+    }
+  }
+
+  const duplicateIds = [...ids.entries()].filter(([, count]) => count > 1).map(([id]) => id).sort();
+  const duplicateRepositories = [...repos.entries()].filter(([, count]) => count > 1).map(([repo]) => repo).sort();
+  const sharedExtensionPoints = [...extensionOwners.entries()]
+    .filter(([, repoIds]) => repoIds.length > 1)
+    .map(([extensionPoint, repoIds]) => ({ extensionPoint, repoIds: [...repoIds].sort() }))
+    .sort((a, b) => a.extensionPoint.localeCompare(b.extensionPoint));
+  const warnings = sharedExtensionPoints.map(
+    (item) => `Shared extension point '${item.extensionPoint}' is referenced by registry IDs ${item.repoIds.join(', ')}; verify adapters do not duplicate responsibilities.`,
+  );
+
+  return {
+    healthy: duplicateIds.length === 0 && duplicateRepositories.length === 0 && invalidRepositoryUrls.length === 0,
+    entryCount: entries.length,
+    duplicateIds,
+    duplicateRepositories,
+    invalidRepositoryUrls: invalidRepositoryUrls.sort(),
+    sharedExtensionPoints,
+    warnings,
+  };
+}
+
 // ── 2. Safe On-Demand CLI Wrapper Contract (MarkItDown Example — Order 5 / AT-19) ──
 
 export interface SafeCliWrapperPlan {
