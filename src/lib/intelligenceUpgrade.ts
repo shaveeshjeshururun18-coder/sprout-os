@@ -471,6 +471,12 @@ function isNonPublicIpLiteral(rawHost: string): boolean {
   return false;
 }
 
+function isExactDomainOrSubdomain(hostname: string, domain: string): boolean {
+  const host = hostname.toLowerCase().replace(/\\.$/, '');
+  const root = domain.toLowerCase();
+  return host === root || host.endsWith(`.${root}`);
+}
+
 export function normalizeResearchUrl(rawUrl: string): {
   valid: boolean;
   normalizedUrl: string;
@@ -526,7 +532,7 @@ export function normalizeResearchUrl(rawUrl: string): {
     };
   }
 
-  const host = parsed.hostname.toLowerCase();
+  const host = parsed.hostname.toLowerCase().replace(/\\.$/, '');
   const hostnameWithoutBrackets = host.replace(/^\[|\]$/g, '');
   if (
     host === 'localhost' ||
@@ -559,13 +565,13 @@ export function normalizeResearchUrl(rawUrl: string): {
       authorOrOwner = segs[0];
       repositoryIdentifier = `${segs[0]}/${segs[1].replace(/\.git$/i, '')}`;
     }
-  } else if (host.includes('youtube.com') || host === 'youtu.be') {
+  } else if (isExactDomainOrSubdomain(host, 'youtube.com') || host === 'youtu.be') {
     sourceType = 'youtube';
     authorOrOwner = 'YouTube';
   } else if (
-    host.includes('arxiv.org') ||
-    host.includes('openalex.org') ||
-    host.includes('doi.org') ||
+    isExactDomainOrSubdomain(host, 'arxiv.org') ||
+    isExactDomainOrSubdomain(host, 'openalex.org') ||
+    isExactDomainOrSubdomain(host, 'doi.org') ||
     cleanPath.toLowerCase().endsWith('.pdf')
   ) {
     sourceType = 'research';
