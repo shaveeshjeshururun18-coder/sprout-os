@@ -8,36 +8,12 @@
   "running": false,
   "consecutiveFailures": 0,
   "backoffUntil": null,
-  "lastTickAt": "2026-12-10T13:07:39Z",
-  "nextTickAt": "2026-12-10T13:10:39Z",
+  "lastTickAt": "2026-12-11T14:36:39Z",
+  "nextTickAt": "2026-12-11T14:39:39Z",
   "boomCompletedAt": null,
   "boomTotalJobs": 31,
-  "boomCompletedJobs": 7,
+  "boomCompletedJobs": 10,
   "initialBoomQueue": [
-    {
-      "id": "boom-gem-low-ram-models",
-      "kind": "hidden_gem_pack",
-      "label": "Hunt Hidden-Gem pack: low-ram-models",
-      "params": {
-        "packId": "low-ram-models"
-      }
-    },
-    {
-      "id": "boom-gem-hidden-agent-mcps",
-      "kind": "hidden_gem_pack",
-      "label": "Hunt Hidden-Gem pack: hidden-agent-mcps",
-      "params": {
-        "packId": "hidden-agent-mcps"
-      }
-    },
-    {
-      "id": "boom-gem-free-apis-research",
-      "kind": "hidden_gem_pack",
-      "label": "Hunt Hidden-Gem pack: free-apis-research",
-      "params": {
-        "packId": "free-apis-research"
-      }
-    },
     {
       "id": "boom-gem-obsidian-mcp-vault",
       "kind": "hidden_gem_pack",
@@ -227,18 +203,92 @@
     "interactive:boom-yt-3",
     "interactive:boom-yt-4",
     "interactive:boom-yt-5",
-    "interactive:boom-yt-6"
+    "interactive:boom-yt-6",
+    "gh-48804084654:boom-gem-low-ram-models",
+    "gh-48804084654:boom-gem-hidden-agent-mcps",
+    "gh-48804084654:boom-gem-free-apis-research"
   ],
-  "lastCheckpoint": null,
+  "lastCheckpoint": {
+    "runId": "gh-48804084654",
+    "jobId": "boom-gem-free-apis-research",
+    "idempotencyKey": "gh-48804084654:boom-gem-free-apis-research",
+    "status": "completed",
+    "reconciled": true,
+    "completedAt": "2026-12-11T14:36:39Z",
+    "artifactManifestSha256": "5dda916615b51d8d3026dbf783691fd85a2f698c9047ae6fb80e23443211599b"
+  },
   "totals": {
-    "ticksRun": 9,
-    "reposSaved": 290,
-    "videosArchived": 204,
-    "watchlistAdded": 17,
+    "ticksRun": 12,
+    "reposSaved": 332,
+    "videosArchived": 233,
+    "watchlistAdded": 24,
     "grafted": 17,
     "etag304Hits": 4
   },
   "history": [
+    {
+      "tickId": "tick-1796999790879",
+      "startedAt": "2026-12-11T14:36:30Z",
+      "finishedAt": "2026-12-11T14:36:39Z",
+      "durationMs": 8823,
+      "phase": "INITIAL_BOOM",
+      "jobId": "boom-gem-free-apis-research",
+      "jobKind": "hidden_gem_pack",
+      "jobLabel": "Hunt Hidden-Gem pack: free-apis-research",
+      "source": "scheduled",
+      "runId": "gh-48804084654",
+      "idempotencyKey": "gh-48804084654:boom-gem-free-apis-research",
+      "forcedOverride": false,
+      "status": "ok",
+      "summary": "Hunted pack \"free-apis-research\": 9 Shorts/videos, 14 repos, 4 new creators tracked.",
+      "reposSaved": 14,
+      "videosArchived": 9,
+      "watchlistAdded": 4,
+      "grafted": 0,
+      "etag304Hits": 0
+    },
+    {
+      "tickId": "tick-1796999781345",
+      "startedAt": "2026-12-11T14:36:21Z",
+      "finishedAt": "2026-12-11T14:36:30Z",
+      "durationMs": 9530,
+      "phase": "INITIAL_BOOM",
+      "jobId": "boom-gem-hidden-agent-mcps",
+      "jobKind": "hidden_gem_pack",
+      "jobLabel": "Hunt Hidden-Gem pack: hidden-agent-mcps",
+      "source": "scheduled",
+      "runId": "gh-48804084654",
+      "idempotencyKey": "gh-48804084654:boom-gem-hidden-agent-mcps",
+      "forcedOverride": false,
+      "status": "ok",
+      "summary": "Hunted pack \"hidden-agent-mcps\": 12 Shorts/videos, 15 repos, 9 new creators tracked.",
+      "reposSaved": 15,
+      "videosArchived": 12,
+      "watchlistAdded": 2,
+      "grafted": 0,
+      "etag304Hits": 0
+    },
+    {
+      "tickId": "tick-1796999771720",
+      "startedAt": "2026-12-11T14:36:11Z",
+      "finishedAt": "2026-12-11T14:36:21Z",
+      "durationMs": 9619,
+      "phase": "INITIAL_BOOM",
+      "jobId": "boom-gem-low-ram-models",
+      "jobKind": "hidden_gem_pack",
+      "jobLabel": "Hunt Hidden-Gem pack: low-ram-models",
+      "source": "scheduled",
+      "runId": "gh-48804084654",
+      "idempotencyKey": "gh-48804084654:boom-gem-low-ram-models",
+      "forcedOverride": false,
+      "status": "ok",
+      "summary": "Hunted pack \"low-ram-models\": 8 Shorts/videos, 13 repos, 5 new creators tracked.",
+      "reposSaved": 13,
+      "videosArchived": 8,
+      "watchlistAdded": 1,
+      "grafted": 0,
+      "etag304Hits": 0
+    },
     {
       "tickId": "tick-1796908010516",
       "startedAt": "2026-12-10T13:06:50Z",

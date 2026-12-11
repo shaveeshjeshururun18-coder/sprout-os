@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06",
+  "updated_at": "2026-12-11",
   "items": {
     "jellysite": {
       "name": "Jellysite",
@@ -587,6 +587,76 @@
       "canonical_id": "dev.to/lycore/mcp-server-git-leaked-env-vars-through-its-errors-test-your-mcp-tools-1a8a",
       "first_seen": "2026-12-06",
       "last_checked": "2026-12-06"
+    },
+    "youtube.com/shorts/xvd81xlmhew": {
+      "name": "(YouTube Creator)",
+      "url": "https://www.youtube.com/shorts/XvD81XLMhEw",
+      "status": "watch",
+      "reason": "Hidden-Gem YouTube Shorts (50/100): Agentic/AI engineering signals (ollama, github, llama, qwen); Hands-on technical build/codebase focus",
+      "source_stream": "YouTube Shorts",
+      "canonical_id": "youtube.com/shorts/xvd81xlmhew",
+      "first_seen": "2026-12-11",
+      "last_checked": "2026-12-11"
+    },
+    "youtube.com/shorts/6b3mmzom54u": {
+      "name": "(YouTube Creator)",
+      "url": "https://www.youtube.com/shorts/6b3MMZoM54U",
+      "status": "watch",
+      "reason": "Hidden-Gem YouTube Shorts (70/100): Links 1 package/Hugging Face/MCP resource; Agentic/AI engineering signals (cursor, prompt injection, github, mcp); Hands-on technical build/codebase focus",
+      "source_stream": "YouTube Shorts",
+      "canonical_id": "youtube.com/shorts/6b3mmzom54u",
+      "first_seen": "2026-12-11",
+      "last_checked": "2026-12-11"
+    },
+    "youtube.com/shorts/fdchbyomihs": {
+      "name": "(YouTube Creator)",
+      "url": "https://www.youtube.com/shorts/fDcHbyOmihs",
+      "status": "watch",
+      "reason": "Hidden-Gem YouTube Shorts (50/100): Agentic/AI engineering signals (open-source, mcp, github, opensource); Hands-on technical build/codebase focus",
+      "source_stream": "YouTube Shorts",
+      "canonical_id": "youtube.com/shorts/fdchbyomihs",
+      "first_seen": "2026-12-11",
+      "last_checked": "2026-12-11"
+    },
+    "youtube.com/shorts/ys-5goth2ky": {
+      "name": "(YouTube Creator)",
+      "url": "https://www.youtube.com/shorts/ys-5GOtH2kY",
+      "status": "watch",
+      "reason": "Hidden-Gem YouTube Shorts (33/100): Agentic/AI engineering signals (mcp, github); Hands-on technical build/codebase focus",
+      "source_stream": "YouTube Shorts",
+      "canonical_id": "youtube.com/shorts/ys-5goth2ky",
+      "first_seen": "2026-12-11",
+      "last_checked": "2026-12-11"
+    },
+    "youtube.com/shorts/qezgjcpxwqg": {
+      "name": "(YouTube Creator)",
+      "url": "https://www.youtube.com/shorts/QeZgjcPXwqg",
+      "status": "watch",
+      "reason": "Hidden-Gem YouTube Shorts (42/100): Agentic/AI engineering signals (github, mcp, prompt injection); Hands-on technical build/codebase focus",
+      "source_stream": "YouTube Shorts",
+      "canonical_id": "youtube.com/shorts/qezgjcpxwqg",
+      "first_seen": "2026-12-11",
+      "last_checked": "2026-12-11"
+    },
+    "youtube.com/shorts/cs3rd4pi2nm": {
+      "name": "(YouTube Creator)",
+      "url": "https://www.youtube.com/shorts/cS3RD4Pi2nM",
+      "status": "watch",
+      "reason": "Hidden-Gem YouTube Shorts (62/100): Links 1 package/Hugging Face/MCP resource; Agentic/AI engineering signals (mcp, github, claude code); Hands-on technical build/codebase focus",
+      "source_stream": "YouTube Shorts",
+      "canonical_id": "youtube.com/shorts/cs3rd4pi2nm",
+      "first_seen": "2026-12-11",
+      "last_checked": "2026-12-11"
+    },
+    "youtube.com/shorts/vv4exvnc_ua": {
+      "name": "(YouTube Creator)",
+      "url": "https://www.youtube.com/shorts/vv4eXVnc_uA",
+      "status": "watch",
+      "reason": "Hidden-Gem YouTube Shorts (62/100): Links 1 package/Hugging Face/MCP resource; Agentic/AI engineering signals (ai agent, mcp, no api key); Hands-on technical build/codebase focus",
+      "source_stream": "YouTube Shorts",
+      "canonical_id": "youtube.com/shorts/vv4exvnc_ua",
+      "first_seen": "2026-12-11",
+      "last_checked": "2026-12-11"
     }
   }
 }
