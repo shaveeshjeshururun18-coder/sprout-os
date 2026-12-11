@@ -511,6 +511,17 @@ export function normalizeResearchUrl(rawUrl: string): {
     };
   }
 
+  if (parsed.username || parsed.password) {
+    return {
+      valid: false,
+      normalizedUrl: '',
+      sourceType: 'documentation',
+      authorOrOwner: '',
+      repositoryIdentifier: null,
+      error: 'URLs containing embedded credentials cannot enter the Research Vault.',
+    };
+  }
+
   const host = parsed.hostname.toLowerCase();
   const hostnameWithoutBrackets = host.replace(/^\\[|\\]$/g, '');
   if (
