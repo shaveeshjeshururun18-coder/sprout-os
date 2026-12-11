@@ -526,7 +526,7 @@ export function normalizeResearchUrl(rawUrl: string): {
   }
 
   const host = parsed.hostname.toLowerCase();
-  const hostnameWithoutBrackets = host.replace(/^\\[|\\]$/g, '');
+  const hostnameWithoutBrackets = host.replace(/^\[|\]$/g, '');
   if (
     host === 'localhost' ||
     host.endsWith('.localhost') ||
