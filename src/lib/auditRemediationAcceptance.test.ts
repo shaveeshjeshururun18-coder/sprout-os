@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import express from 'express';
 import {
   evaluateControlPlaneAuth,
@@ -688,7 +689,7 @@ test('NET-002: Remote MCP 302 redirect to private/metadata IP is blocked', async
 // ============================================================================
 
 test('WIN-001: Windows doctor-host and sync-host scripts exist, support -DryRun, and windows-latest CI job is configured', () => {
-  const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
+  const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
   const doctorPs1 = fs.readFileSync(path.join(root, 'scripts', 'doctor-host.ps1'), 'utf8');
   const syncPs1 = fs.readFileSync(path.join(root, 'scripts', 'sync-host.ps1'), 'utf8');
   const ciYml = fs.readFileSync(path.join(root, '.github', 'workflows', 'ci.yml'), 'utf8');

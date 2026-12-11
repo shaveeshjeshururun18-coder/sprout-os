@@ -11,4 +11,5 @@ _backups/
 *.db-wal
 docs/discovery/cache.db*
 node_modules/
+autopilot-stage/
 .DS_Store

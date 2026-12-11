@@ -86,7 +86,7 @@ jobs:
         run: npm run lint
 
       - name: Run TypeScript & Acceptance tests on Windows
-        run: npx tsx --test src/lib/secopsAndResourceInfra.test.ts src/lib/auditRemediationAcceptance.test.ts
+        run: npx tsx --test src/lib/secopsAndResourceInfra.test.ts src/lib/auditRemediationAcceptance.test.ts src/lib/intelligenceUpgrade.test.ts
 
       - name: Verify Windows PowerShell host scripts (syntax & dry-run, including path with spaces/Unicode)
         shell: pwsh

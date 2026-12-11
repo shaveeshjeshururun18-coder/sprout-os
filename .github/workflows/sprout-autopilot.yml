@@ -86,8 +86,8 @@ jobs:
         env:
           RUN_ID: ${{ github.run_id }}
         run: |
-          rm -rf .autopilot-stage
-          mkdir -p .autopilot-stage
+          rm -rf autopilot-stage
+          mkdir -p autopilot-stage
           node -e '
             const fs = require("node:fs");
             const path = require("node:path");
@@ -107,7 +107,7 @@ jobs:
               const src = path.join("docs", "discovery", name);
               if (fs.existsSync(src) && fs.statSync(src).isFile()) {
                 const buf = fs.readFileSync(src);
-                fs.writeFileSync(path.join(".autopilot-stage", name), buf);
+                fs.writeFileSync(path.join("autopilot-stage", name), buf);
                 files.push({
                   name,
                   bytes: buf.length,
@@ -128,7 +128,7 @@ jobs:
               ephemeralRunnerOnlyNote: "Runner-side skill/MCP mutations are ephemeral and NOT installed on any user host until synced locally.",
             };
             const manifestRaw = JSON.stringify(manifest, null, 2) + "\n";
-            fs.writeFileSync(path.join(".autopilot-stage", "manifest.json"), manifestRaw, "utf8");
+            fs.writeFileSync(path.join("autopilot-stage", "manifest.json"), manifestRaw, "utf8");
             const manifestSha = crypto.createHash("sha256").update(manifestRaw, "utf8").digest("hex");
             console.log("Staged discovery manifest (" + files.length + " files, sha256=" + manifestSha + "):");
             for (const f of files) {
@@ -145,7 +145,8 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: sprout-autopilot-discovery
-          path: .autopilot-stage/
+          path: autopilot-stage/
+          include-hidden-files: true
           if-no-files-found: error
           retention-days: 1
 
@@ -180,7 +181,7 @@ jobs:
         uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: sprout-autopilot-discovery
-          path: .autopilot-stage
+          path: autopilot-stage
 
       - name: Verify artifact manifest SHA-256 checksums before applying
         env:
@@ -190,7 +191,7 @@ jobs:
             const fs = require("node:fs");
             const path = require("node:path");
             const crypto = require("node:crypto");
-            const manifestPath = path.join(".autopilot-stage", "manifest.json");
+            const manifestPath = path.join("autopilot-stage", "manifest.json");
             if (!fs.existsSync(manifestPath)) {
               console.error("ERROR: Downloaded artifact is missing manifest.json");
               process.exit(1);
@@ -207,7 +208,7 @@ jobs:
               process.exit(1);
             }
             for (const entry of manifest.durableFiles) {
-              const p = path.join(".autopilot-stage", path.basename(entry.name));
+              const p = path.join("autopilot-stage", path.basename(entry.name));
               if (!fs.existsSync(p)) {
                 console.error("ERROR: Missing manifest file: " + entry.name);
                 process.exit(1);
@@ -240,8 +241,8 @@ jobs:
           )
           EXISTING=()
           for file in "${CANDIDATES[@]}"; do
-            if [ -f ".autopilot-stage/$file" ]; then
-              cp ".autopilot-stage/$file" "docs/discovery/$file"
+            if [ -f "autopilot-stage/$file" ]; then
+              cp "autopilot-stage/$file" "docs/discovery/$file"
               EXISTING+=("docs/discovery/$file")
             fi
           done
@@ -259,7 +260,7 @@ jobs:
               fs.writeFileSync(p, JSON.stringify(st, null, 2) + "\n", "utf8");
             }
           '
-          rm -rf .autopilot-stage
+          rm -rf autopilot-stage
 
           if [ "${#EXISTING[@]}" -gt 0 ]; then
             git add -- "${EXISTING[@]}"
