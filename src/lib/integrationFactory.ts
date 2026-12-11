@@ -522,6 +522,39 @@ export const INTEGRATION_BLUEPRINT_REGISTRY: readonly BlueprintRepositoryEntry[]
   },
 ]);
 
+/** Resolve only an explicit registry ID or canonical owner/repository slug. */
+export function findBlueprintRepositoryEntry(repoIdOrSlug: string): BlueprintRepositoryEntry | null {
+  const needle = String(repoIdOrSlug || '').trim().toLowerCase();
+  if (!needle) return null;
+  return INTEGRATION_BLUEPRINT_REGISTRY.find((entry) =>
+    entry.id.toLowerCase() === needle || entry.repo.toLowerCase() === needle,
+  ) ?? null;
+}
+
+/** Audit registry identity/provenance invariants before any factory action. */
+export function auditIntegrationBlueprintRegistry(
+  entries: readonly BlueprintRepositoryEntry[] = INTEGRATION_BLUEPRINT_REGISTRY,
+): string[] {
+  const issues: string[] = [];
+  const ids = new Set<string>(); const repos = new Set<string>(); const urls = new Set<string>();
+  for (const entry of entries) {
+    const id = entry.id.trim().toLowerCase(); const repo = entry.repo.trim().toLowerCase();
+    let parsed: URL | null = null;
+    try { parsed = new URL(entry.url.trim()); } catch { /* invalid URL is reported below */ }
+    if (!/^\\d{2}$/.test(id)) issues.push(`Invalid registry ID '${entry.id}'.`);
+    if (ids.has(id)) issues.push(`Duplicate registry ID '${entry.id}'.`); ids.add(id);
+    if (!/^[a-z0-9_.-]+\\/[a-z0-9_.-]+$/.test(repo)) issues.push(`Invalid repository slug '${entry.repo}'.`);
+    if (repos.has(repo)) issues.push(`Duplicate repository slug '${entry.repo}'.`); repos.add(repo);
+    if (!parsed || parsed.protocol !== 'https:' || parsed.hostname.toLowerCase() !== 'github.com' || parsed.username || parsed.password || parsed.pathname.replace(/\\/+$/, '').toLowerCase() !== `/${repo}`) {
+      issues.push(`Repository URL does not canonically match '${entry.repo}'.`);
+    }
+    const canonicalUrl = parsed ? parsed.href.replace(/\\/$/, '').toLowerCase() : entry.url.trim().toLowerCase();
+    if (urls.has(canonicalUrl)) issues.push(`Duplicate repository URL '${entry.url}'.`); urls.add(canonicalUrl);
+    if (!entry.extensionPoint.trim()) issues.push(`Missing extension point for '${entry.repo}'.`);
+  }
+  return issues;
+}
+
 // ── 2. Safe On-Demand CLI Wrapper Contract (MarkItDown Example — Order 5 / AT-19) ──
 
 export interface SafeCliWrapperPlan {
@@ -611,11 +644,10 @@ export function buildIntegrationFactoryBundle(
   opts: { rootDir?: string; nowIso?: string } = {},
 ): IntegrationFactoryBundle {
   const nowIso = opts.nowIso ?? new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
-  const needle = String(repoIdOrSlug || '').trim().toLowerCase();
-  const entry =
-    INTEGRATION_BLUEPRINT_REGISTRY.find(
-      (r) => r.id === needle || r.repo.toLowerCase() === needle,
-    ) ?? INTEGRATION_BLUEPRINT_REGISTRY[0];
+  const registryIssues = auditIntegrationBlueprintRegistry();
+  if (registryIssues.length) throw new Error(`Integration blueprint registry integrity check failed: ${registryIssues.join(' ')}`);
+  const entry = findBlueprintRepositoryEntry(repoIdOrSlug);
+  if (!entry) throw new Error(`Unknown integration blueprint candidate '${String(repoIdOrSlug)}'.`);
 
   const licenseGate = evaluateLicenseGate(entry.spdxCandidate);
   const sbom = generateCycloneDxSbom({
@@ -707,11 +739,10 @@ export function runBoundedSpecialistReview(input: {
   nowIso?: string;
 }): SpecialistWorkflowRun {
   const executedAt = input.nowIso ?? new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
-  const needle = String(input.repoIdOrSlug || '').trim().toLowerCase();
-  const entry =
-    INTEGRATION_BLUEPRINT_REGISTRY.find(
-      (r) => r.id === needle || r.repo.toLowerCase() === needle,
-    ) ?? INTEGRATION_BLUEPRINT_REGISTRY[0];
+  const registryIssues = auditIntegrationBlueprintRegistry();
+  if (registryIssues.length) throw new Error(`Integration blueprint registry integrity check failed: ${registryIssues.join(' ')}`);
+  const entry = findBlueprintRepositoryEntry(input.repoIdOrSlug);
+  if (!entry) throw new Error(`Unknown integration blueprint candidate '${String(input.repoIdOrSlug)}'.`);
 
   const admission = scoreCandidateAdmission(
     {
