@@ -426,7 +426,7 @@ export function redactSecretsForResearchVault(text: string): { sanitized: string
  * pin the validated address for the connection to prevent DNS-rebinding SSRF.
  */
 function isNonPublicIpLiteral(rawHost: string): boolean {
-  const host = String(rawHost || '').replace(/^\\[|\\]$/g, '').toLowerCase();
+  const host = String(rawHost || '').replace(/^\[|\]$/g, '').toLowerCase();
   const version = isIP(host);
 
   if (version === 4) {
