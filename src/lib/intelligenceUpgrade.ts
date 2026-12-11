@@ -402,6 +402,15 @@ function getResearchSourceFreshness(
   const raw = String(sourceUpdatedAt ?? '').trim();
   const isoPattern = /^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?(?:Z|[+-]\d{2}:\d{2}))?$/i;
   if (!raw || !isoPattern.test(raw)) return { sourceUpdatedAt: null, daysSinceLastUpdate: null };
+  const [year, month, day] = raw.slice(0, 10).split('-').map(Number);
+  const calendarDate = new Date(Date.UTC(year, month - 1, day));
+  if (
+    calendarDate.getUTCFullYear() !== year ||
+    calendarDate.getUTCMonth() !== month - 1 ||
+    calendarDate.getUTCDate() !== day
+  ) {
+    return { sourceUpdatedAt: null, daysSinceLastUpdate: null };
+  }
   const updatedMs = Date.parse(raw);
   const nowMs = Date.parse(nowIso);
   if (!Number.isFinite(updatedMs) || !Number.isFinite(nowMs) || updatedMs > nowMs) {
