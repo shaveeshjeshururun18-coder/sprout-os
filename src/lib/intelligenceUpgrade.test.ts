@@ -11,6 +11,7 @@ import {
   evaluateParameterLevelPolicy,
   evaluateUpgradeDefinitionOfDone,
   runResearchPipeline,
+  normalizeResearchUrl,
   scoreRepositoryWithEvidence,
   seedControlledEvolutionProposals,
   validateControlledProposal,
@@ -19,6 +20,80 @@ import {
 import type { RevocationStore } from './securityOpsEngine';
 import type { PendingApprovalRecord } from './runtimePolicyEngine';
 import type { TreeFile } from './types';
+
+test('Research URL admission: rejects non-public IPv4/IPv6, reserved ranges, and embedded credentials', () => {
+  const rejected = [
+    'http://127.0.0.1/admin',
+    'http://10.0.0.8/private',
+    'http://172.16.0.1/private',
+    'http://172.31.255.254/private',
+    'http://192.168.1.2/private',
+    'http://169.254.169.254/latest/meta-data',
+    'http://100.64.0.1/cgnat',
+    'http://192.0.2.1/documentation',
+    'http://198.51.100.2/documentation',
+    'http://203.0.113.9/documentation',
+    'http://224.0.0.1/multicast',
+    'http://[::1]/admin',
+    'http://[fc00::1]/private',
+    'http://[fe80::1]/link-local',
+    'http://[ff02::1]/multicast',
+    'http://[2001:db8::1]/documentation',
+    'http://[2001:0::1]/teredo',
+    'http://[2001:2::1]/benchmark',
+    'http://[2001:10::1]/orchid',
+    'https://user:password@example.com/private',
+    'http://printer.local/admin',
+    'http://host.localhost/admin',
+  ];
+
+  for (const url of rejected) {
+    const result = normalizeResearchUrl(url);
+    assert.equal(result.valid, false, `Expected URL to be rejected: ${url}`);
+  }
+
+  const accepted = [
+    'https://github.com/modelcontextprotocol/typescript-sdk',
+    'https://example.com/docs',
+    'https://[2606:4700:4700::1111]/',
+  ];
+  for (const url of accepted) {
+    const result = normalizeResearchUrl(url);
+    assert.equal(result.valid, true, `Expected public URL to be accepted: ${url}`);
+  }
+});
+
+test('Research source classification: accepts genuine provider domains and rejects lookalike suffixes', () => {
+  const legitimate: Array<[string, string]> = [
+    ['https://github.com/openai/openai', 'github'],
+    ['https://m.youtube.com/watch?v=abc123', 'youtube'],
+    ['https://youtu.be/abc123', 'youtube'],
+    ['https://export.arxiv.org/abs/1234.5678', 'research'],
+    ['https://api.openalex.org/works', 'research'],
+    ['https://dx.doi.org/10.1000/example', 'research'],
+    ['https://github.com./openai/openai', 'github'],
+  ];
+
+  for (const [url, expectedType] of legitimate) {
+    const result = normalizeResearchUrl(url);
+    assert.equal(result.valid, true, `Expected valid source URL: ${url}`);
+    assert.equal(result.sourceType, expectedType, `Unexpected classification for ${url}`);
+  }
+
+  const lookalikes = [
+    'https://youtube.com.attacker.example/watch?v=abc123',
+    'https://notyoutube.com/watch?v=abc123',
+    'https://arxiv.org.attacker.example/abs/1234.5678',
+    'https://openalex.org.attacker.example/works',
+    'https://doi.org.attacker.example/10.1000/example',
+  ];
+
+  for (const url of lookalikes) {
+    const result = normalizeResearchUrl(url);
+    assert.equal(result.valid, true, `Lookalike URL remains an ordinary public URL: ${url}`);
+    assert.equal(result.sourceType, 'documentation', `Lookalike domain was over-trusted: ${url}`);
+  }
+});
 
 // ── 1. DISCOVERY & RESEARCH VAULT TESTS (Spec §13) ──────────────────────────
 

@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { isIP } from 'node:net';
 import { scanUntrustedIntakeStatic } from './safeIntake';
 import {
   isTargetRevoked,
@@ -415,6 +416,67 @@ export function redactSecretsForResearchVault(text: string): { sanitized: string
   return { sanitized, redactedCount };
 }
 
+/**
+ * Reject non-public IP literals before research metadata is admitted.
+ *
+ * This is deliberately conservative: only globally routable IPv4 and IPv6
+ * literals are accepted. Hostnames are not DNS-resolved here because this
+ * function is synchronous and the research intake pipeline does not fetch URLs.
+ * Any future network fetcher MUST resolve once, reject non-public answers, and
+ * pin the validated address for the connection to prevent DNS-rebinding SSRF.
+ */
+function isNonPublicIpLiteral(rawHost: string): boolean {
+  const host = String(rawHost || '').replace(/^\[|\]$/g, '').toLowerCase();
+  const version = isIP(host);
+
+  if (version === 4) {
+    const octets = host.split('.').map(Number);
+    if (octets.length !== 4 || octets.some((n) => !Number.isInteger(n) || n < 0 || n > 255)) {
+      return true;
+    }
+    const [a, b, c] = octets;
+    return (
+      a === 0 ||
+      a === 10 ||
+      a === 127 ||
+      a >= 224 ||
+      (a === 100 && b >= 64 && b <= 127) ||
+      (a === 169 && b === 254) ||
+      (a === 172 && b >= 16 && b <= 31) ||
+      (a === 192 && (b === 0 && (c === 0 || c === 2) || b === 88 && c === 99 || b === 168)) ||
+      (a === 198 && (b === 18 || b === 19 || b === 51 && c === 100)) ||
+      (a === 203 && b === 0 && c === 113)
+    );
+  }
+
+  if (version === 6) {
+    // IPv6 global unicast is within 2000::/3. Reject special-use, private,
+    // link-local, multicast, mapped, transition and documentation ranges.
+    return (
+      !/^[23]/.test(host) ||
+      host === '::' ||
+      host === '::1' ||
+      host.startsWith('::ffff:') ||
+      host.startsWith('2001:db8:') ||
+      host.startsWith('2001::') ||
+      host.startsWith('2001:0:') ||
+      host.startsWith('2001:2:') ||
+      host.startsWith('2001:10:') ||
+      host.startsWith('2001:20:') ||
+      host.startsWith('2002:') ||
+      host.startsWith('3fff:')
+    );
+  }
+
+  return false;
+}
+
+function isExactDomainOrSubdomain(hostname: string, domain: string): boolean {
+  const host = hostname.toLowerCase().replace(/\.$/, '');
+  const root = domain.toLowerCase();
+  return host === root || host.endsWith(`.${root}`);
+}
+
 export function normalizeResearchUrl(rawUrl: string): {
   valid: boolean;
   normalizedUrl: string;
@@ -459,14 +521,24 @@ export function normalizeResearchUrl(rawUrl: string): {
     };
   }
 
-  const host = parsed.hostname.toLowerCase();
+  if (parsed.username || parsed.password) {
+    return {
+      valid: false,
+      normalizedUrl: '',
+      sourceType: 'documentation',
+      authorOrOwner: '',
+      repositoryIdentifier: null,
+      error: 'URLs containing embedded credentials cannot enter the Research Vault.',
+    };
+  }
+
+  const host = parsed.hostname.toLowerCase().replace(/\.$/, '');
+  const hostnameWithoutBrackets = host.replace(/^\[|\]$/g, '');
   if (
     host === 'localhost' ||
-    host === '127.0.0.1' ||
-    host === '::1' ||
-    host.startsWith('10.') ||
-    host.startsWith('192.168.') ||
-    host.startsWith('169.254.')
+    host.endsWith('.localhost') ||
+    host.endsWith('.local') ||
+    isNonPublicIpLiteral(hostnameWithoutBrackets)
   ) {
     return {
       valid: false,
@@ -474,7 +546,7 @@ export function normalizeResearchUrl(rawUrl: string): {
       sourceType: 'documentation',
       authorOrOwner: '',
       repositoryIdentifier: null,
-      error: 'Private, loopback, or link-local host URLs cannot enter the Research Vault.',
+      error: 'Private, loopback, link-local, reserved, or non-global IP hosts cannot enter the Research Vault.',
     };
   }
 
@@ -493,13 +565,13 @@ export function normalizeResearchUrl(rawUrl: string): {
       authorOrOwner = segs[0];
       repositoryIdentifier = `${segs[0]}/${segs[1].replace(/\.git$/i, '')}`;
     }
-  } else if (host.includes('youtube.com') || host === 'youtu.be') {
+  } else if (isExactDomainOrSubdomain(host, 'youtube.com') || host === 'youtu.be') {
     sourceType = 'youtube';
     authorOrOwner = 'YouTube';
   } else if (
-    host.includes('arxiv.org') ||
-    host.includes('openalex.org') ||
-    host.includes('doi.org') ||
+    isExactDomainOrSubdomain(host, 'arxiv.org') ||
+    isExactDomainOrSubdomain(host, 'openalex.org') ||
+    isExactDomainOrSubdomain(host, 'doi.org') ||
     cleanPath.toLowerCase().endsWith('.pdf')
   ) {
     sourceType = 'research';
