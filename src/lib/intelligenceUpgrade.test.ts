@@ -226,11 +226,18 @@ test('Research freshness: scores only validated upstream update timestamps and n
     ...common,
     sourceUpdatedAt: '2026-12-12T00:00:00Z',
   });
+  const impossibleCalendarDate = runResearchPipeline(buildEmptyResearchVault(common.nowIso), {
+    ...common,
+    sourceUpdatedAt: '2026-02-31T00:00:00Z',
+  });
   assert.equal(unknown.record?.daysSinceLastUpdate ?? null, null);
   assert.equal(invalid.record?.sourceUpdatedAt ?? null, null);
   assert.equal(invalid.record?.daysSinceLastUpdate ?? null, null);
   assert.equal(future.record?.sourceUpdatedAt ?? null, null);
   assert.equal(future.record?.daysSinceLastUpdate ?? null, null);
+  assert.equal(impossibleCalendarDate.record?.sourceUpdatedAt ?? null, null);
+  assert.equal(impossibleCalendarDate.record?.daysSinceLastUpdate ?? null, null);
+  assert.equal(impossibleCalendarDate.record?.evidenceScore, unknown.record?.evidenceScore);
   assert.equal(invalid.record?.evidenceScore, unknown.record?.evidenceScore);
   assert.equal(future.record?.evidenceScore, unknown.record?.evidenceScore);
   assert.ok((fresh.record?.evidenceScore ?? 0) > (unknown.record?.evidenceScore ?? 0));
