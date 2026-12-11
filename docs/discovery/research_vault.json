@@ -1,0 +1,1322 @@
+{
+  "schema_version": 1,
+  "updatedAt": "2026-12-11T02:27:40Z",
+  "lastPipelineRunAt": "2026-12-11T02:27:40Z",
+  "records": [
+    {
+      "sourceId": "src-ac9459a658f2",
+      "sourceType": "github",
+      "originalUrl": "https://github.com/example/sprout-mcp-verifier",
+      "normalizedUrl": "https://github.com/example/sprout-mcp-verifier",
+      "title": "Sprout MCP Verifier",
+      "authorOrOwner": "example",
+      "repositoryIdentifier": "example/sprout-mcp-verifier",
+      "versionOrCommit": "v1.4.0",
+      "contentSha256": "3e05c485dc817a86ee01fae266a8f47fde7925f84db46a024097092bde78b767",
+      "previousDigests": [],
+      "license": "Apache-2.0",
+      "dateDiscovered": "2026-12-11T02:27:40Z",
+      "dateLastChecked": "2026-12-11T02:27:40Z",
+      "extractedCapabilities": [
+        "Schema hashing",
+        "Drift guard"
+      ],
+      "architectureAndTech": [
+        "TypeScript",
+        "CLI"
+      ],
+      "hardwareRequirements": {
+        "estimatedRamMb": 30,
+        "requiresDocker": false,
+        "requiresGpu": false,
+        "summary": "30 MB estimated RAM"
+      },
+      "securityFindings": [
+        {
+          "severity": "warn",
+          "code": "missing_upstream_commit_pin",
+          "message": "Upstream commit identifier 'v1.4.0' is missing or floating (requires an exact 7–64 hex commit SHA before trusting)."
+        },
+        {
+          "severity": "warn",
+          "code": "secrets_redacted_at_intake",
+          "message": "Redacted 1 sensitive credential pattern(s) before persisting to Research Vault."
+        }
+      ],
+      "compatibilityFindings": [],
+      "evidenceReferences": [
+        "https://github.com/example/sprout-mcp-verifier"
+      ],
+      "discoveryReferences": [
+        "Mission Control Safe Intake"
+      ],
+      "status": "ANALYZED",
+      "decisionReason": "Analyzed via static safe-intake pipeline and stored with SHA-256 provenance.",
+      "evidenceScore": 68,
+      "evidenceConfidence": 90,
+      "secretsRedactedCount": 1,
+      "changeDetected": false
+    },
+    {
+      "sourceId": "src-8e24af85aec9",
+      "sourceType": "documentation",
+      "originalUrl": "https://github.com/nestjs/nest",
+      "normalizedUrl": "https://github.com/nestjs/nest",
+      "title": "nestjs/nest (77,334★)",
+      "authorOrOwner": "nestjs",
+      "repositoryIdentifier": "nestjs/nest",
+      "versionOrCommit": null,
+      "contentSha256": "5bcbd73758a1e2d4c9b73b08df81183a45c6a9a13545a62b91a93301ca9df3dc",
+      "previousDigests": [],
+      "license": null,
+      "dateDiscovered": "2026-12-11T02:27:29Z",
+      "dateLastChecked": "2026-12-11T02:27:29Z",
+      "extractedCapabilities": [
+        "agent_harness",
+        "workspace_repo",
+        "github",
+        "framework",
+        "hacktoberfest",
+        "javascript",
+        "javascript-framework",
+        "2017"
+      ],
+      "architectureAndTech": [
+        "current_2025_now",
+        "github"
+      ],
+      "hardwareRequirements": {
+        "estimatedRamMb": 0,
+        "requiresDocker": false,
+        "requiresGpu": false,
+        "summary": "0 MB estimated RAM"
+      },
+      "securityFindings": [
+        {
+          "severity": "warn",
+          "code": "missing_upstream_commit_pin",
+          "message": "Upstream commit identifier 'UNPINNED_REQUIRE_SHA' is missing or floating (requires an exact 7–64 hex commit SHA before trusting)."
+        }
+      ],
+      "compatibilityFindings": [
+        "License not verified yet; manual license review required before adoption."
+      ],
+      "evidenceReferences": [
+        "https://github.com/nestjs/nest"
+      ],
+      "discoveryReferences": [
+        "Historical Knowledge Vault"
+      ],
+      "status": "NEEDS_REVIEW",
+      "decisionReason": "Requires operator evidence review (unverified license, container cost, or incomplete evidence).",
+      "evidenceScore": 64,
+      "evidenceConfidence": 85,
+      "secretsRedactedCount": 0,
+      "changeDetected": false
+    },
+    {
+      "sourceId": "src-1bc6057646c2",
+      "sourceType": "documentation",
+      "originalUrl": "https://github.com/hoppscotch/hoppscotch",
+      "normalizedUrl": "https://github.com/hoppscotch/hoppscotch",
+      "title": "hoppscotch/hoppscotch (81,054★)",
+      "authorOrOwner": "hoppscotch",
+      "repositoryIdentifier": "hoppscotch/hoppscotch",
+      "versionOrCommit": null,
+      "contentSha256": "7fc1271ab68ce17ac1c2e8c1e115d585f1610a1526376a12cc3743711043dc93",
+      "previousDigests": [],
+      "license": null,
+      "dateDiscovered": "2026-12-11T02:27:29Z",
+      "dateLastChecked": "2026-12-11T02:27:29Z",
+      "extractedCapabilities": [
+        "automation_workflows",
+        "cli_wrapper",
+        "github",
+        "api",
+        "api-client",
+        "api-rest",
+        "api-testing",
+        "2019"
+      ],
+      "architectureAndTech": [
+        "current_2025_now",
+        "github"
+      ],
+      "hardwareRequirements": {
+        "estimatedRamMb": 0,
+        "requiresDocker": false,
+        "requiresGpu": false,
+        "summary": "0 MB estimated RAM"
+      },
+      "securityFindings": [
+        {
+          "severity": "warn",
+          "code": "missing_upstream_commit_pin",
+          "message": "Upstream commit identifier 'UNPINNED_REQUIRE_SHA' is missing or floating (requires an exact 7–64 hex commit SHA before trusting)."
+        }
+      ],
+      "compatibilityFindings": [
+        "License not verified yet; manual license review required before adoption."
+      ],
+      "evidenceReferences": [
+        "https://github.com/hoppscotch/hoppscotch"
+      ],
+      "discoveryReferences": [
+        "Historical Knowledge Vault"
+      ],
+      "status": "NEEDS_REVIEW",
+      "decisionReason": "Requires operator evidence review (unverified license, container cost, or incomplete evidence).",
+      "evidenceScore": 70,
+      "evidenceConfidence": 85,
+      "secretsRedactedCount": 0,
+      "changeDetected": false
+    },
+    {
+      "sourceId": "src-415cb2575966",
+      "sourceType": "documentation",
+      "originalUrl": "https://github.com/public-apis/public-apis",
+      "normalizedUrl": "https://github.com/public-apis/public-apis",
+      "title": "public-apis/public-apis (503,275★)",
+      "authorOrOwner": "public-apis",
+      "repositoryIdentifier": "public-apis/public-apis",
+      "versionOrCommit": null,
+      "contentSha256": "4419f5e1f964ea91d204f3761013abcd3de13f20d776ba51c874c013c761cb85",
+      "previousDigests": [],
+      "license": null,
+      "dateDiscovered": "2026-12-11T02:27:29Z",
+      "dateLastChecked": "2026-12-11T02:27:29Z",
+      "extractedCapabilities": [
+        "agent_harness",
+        "workspace_repo",
+        "github",
+        "api",
+        "apis",
+        "dataset",
+        "development",
+        "2016"
+      ],
+      "architectureAndTech": [
+        "current_2025_now",
+        "github"
+      ],
+      "hardwareRequirements": {
+        "estimatedRamMb": 0,
+        "requiresDocker": false,
+        "requiresGpu": false,
+        "summary": "0 MB estimated RAM"
+      },
+      "securityFindings": [
+        {
+          "severity": "warn",
+          "code": "missing_upstream_commit_pin",
+          "message": "Upstream commit identifier 'UNPINNED_REQUIRE_SHA' is missing or floating (requires an exact 7–64 hex commit SHA before trusting)."
+        }
+      ],
+      "compatibilityFindings": [
+        "License not verified yet; manual license review required before adoption."
+      ],
+      "evidenceReferences": [
+        "https://github.com/public-apis/public-apis"
+      ],
+      "discoveryReferences": [
+        "Historical Knowledge Vault"
+      ],
+      "status": "NEEDS_REVIEW",
+      "decisionReason": "Requires operator evidence review (unverified license, container cost, or incomplete evidence).",
+      "evidenceScore": 70,
+      "evidenceConfidence": 85,
+      "secretsRedactedCount": 0,
+      "changeDetected": false
+    },
+    {
+      "sourceId": "src-f9ecc9a5597b",
+      "sourceType": "documentation",
+      "originalUrl": "https://github.com/fastapi/fastapi",
+      "normalizedUrl": "https://github.com/fastapi/fastapi",
+      "title": "fastapi/fastapi (105,294★)",
+      "authorOrOwner": "fastapi",
+      "repositoryIdentifier": "fastapi/fastapi",
+      "versionOrCommit": null,
+      "contentSha256": "38dd8ca30523a36691b911b3a9e45939bd33722f9e0ca0126fdb192b02cd5186",
+      "previousDigests": [],
+      "license": null,
+      "dateDiscovered": "2026-12-11T02:27:29Z",
+      "dateLastChecked": "2026-12-11T02:27:29Z",
+      "extractedCapabilities": [
+        "automation_workflows",
+        "workspace_repo",
+        "github",
+        "api",
+        "async",
+        "fastapi",
+        "framework",
+        "2018"
+      ],
+      "architectureAndTech": [
+        "current_2025_now",
+        "github"
+      ],
+      "hardwareRequirements": {
+        "estimatedRamMb": 0,
+        "requiresDocker": false,
+        "requiresGpu": false,
+        "summary": "0 MB estimated RAM"
+      },
+      "securityFindings": [
+        {
+          "severity": "warn",
+          "code": "missing_upstream_commit_pin",
+          "message": "Upstream commit identifier 'UNPINNED_REQUIRE_SHA' is missing or floating (requires an exact 7–64 hex commit SHA before trusting)."
+        }
+      ],
+      "compatibilityFindings": [
+        "License not verified yet; manual license review required before adoption."
+      ],
+      "evidenceReferences": [
+        "https://github.com/fastapi/fastapi"
+      ],
+      "discoveryReferences": [
+        "Historical Knowledge Vault"
+      ],
+      "status": "NEEDS_REVIEW",
+      "decisionReason": "Requires operator evidence review (unverified license, container cost, or incomplete evidence).",
+      "evidenceScore": 64,
+      "evidenceConfidence": 85,
+      "secretsRedactedCount": 0,
+      "changeDetected": false
+    },
+    {
+      "sourceId": "src-02ad74cdb0c9",
+      "sourceType": "research",
+      "originalUrl": "https://arxiv.org/abs/2005.11401",
+      "normalizedUrl": "https://arxiv.org/abs/2005.11401",
+      "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (RAG PDF)",
+      "authorOrOwner": "Lewis et al. (Meta AI)",
+      "repositoryIdentifier": null,
+      "versionOrCommit": null,
+      "contentSha256": "5e1a3dcc7de087a40ec36d29cc2ad2a24090b364bc517d0a368d09fdd89179be",
+      "previousDigests": [],
+      "license": null,
+      "dateDiscovered": "2026-12-11T02:27:29Z",
+      "dateLastChecked": "2026-12-11T02:27:29Z",
+      "extractedCapabilities": [
+        "rag",
+        "retrieval",
+        "pdf",
+        "2020",
+        "arxiv"
+      ],
+      "architectureAndTech": [
+        "foundations_pre_2022",
+        "pdf"
+      ],
+      "hardwareRequirements": {
+        "estimatedRamMb": 0,
+        "requiresDocker": false,
+        "requiresGpu": false,
+        "summary": "0 MB estimated RAM"
+      },
+      "securityFindings": [],
+      "compatibilityFindings": [
+        "License not verified yet; manual license review required before adoption."
+      ],
+      "evidenceReferences": [
+        "https://arxiv.org/abs/2005.11401"
+      ],
+      "discoveryReferences": [
+        "Historical Knowledge Vault"
+      ],
+      "status": "NEEDS_REVIEW",
+      "decisionReason": "Requires operator evidence review (unverified license, container cost, or incomplete evidence).",
+      "evidenceScore": 79,
+      "evidenceConfidence": 85,
+      "secretsRedactedCount": 0,
+      "changeDetected": false
+    },
+    {
+      "sourceId": "src-4cd8fde22db0",
+      "sourceType": "research",
+      "originalUrl": "https://arxiv.org/abs/2501.12948",
+      "normalizedUrl": "https://arxiv.org/abs/2501.12948",
+      "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via RL (PDF)",
+      "authorOrOwner": "DeepSeek-AI",
+      "repositoryIdentifier": null,
+      "versionOrCommit": null,
+      "contentSha256": "39db1d3971915f6296f02cd17c03e5b3149d09b8abf77c3a270eceda0f891b82",
+      "previousDigests": [],
+      "license": null,
+      "dateDiscovered": "2026-12-11T02:27:29Z",
+      "dateLastChecked": "2026-12-11T02:27:29Z",
+      "extractedCapabilities": [
+        "deepseek-r1",
+        "reasoning",
+        "distillation",
+        "pdf",
+        "2025"
+      ],
+      "architectureAndTech": [
+        "current_2025_now",
+        "pdf"
+      ],
+      "hardwareRequirements": {
+        "estimatedRamMb": 0,
+        "requiresDocker": false,
+        "requiresGpu": false,
+        "summary": "0 MB estimated RAM"
+      },
+      "securityFindings": [],
+      "compatibilityFindings": [
+        "License not verified yet; manual license review required before adoption."
+      ],
+      "evidenceReferences": [
+        "https://arxiv.org/abs/2501.12948"
+      ],
+      "discoveryReferences": [
+        "Historical Knowledge Vault"
+      ],
+      "status": "NEEDS_REVIEW",
+      "decisionReason": "Requires operator evidence review (unverified license, container cost, or incomplete evidence).",
+      "evidenceScore": 79,
+      "evidenceConfidence": 85,
+      "secretsRedactedCount": 0,
+      "changeDetected": false
+    },
+    {
+      "sourceId": "src-2a7f0fddd2da",
+      "sourceType": "github",
+      "originalUrl": "https://github.com/1jehuang/jcode",
+      "normalizedUrl": "https://github.com/1jehuang/jcode",
+      "title": "1jehuang/jcode",
+      "authorOrOwner": "1jehuang",
+      "repositoryIdentifier": "1jehuang/jcode",
+      "versionOrCommit": null,
+      "contentSha256": "f5f975f9db4b6f3d8bcae76a6cea7824442e52312110b2f9f957ec76c893085f",
+      "previousDigests": [],
+      "license": "MIT",
+      "dateDiscovered": "2026-12-11T02:27:29Z",
+      "dateLastChecked": "2026-12-11T02:27:29Z",
+      "extractedCapabilities": [
+        "Agents and orchestration",
+        "plugin"
+      ],
+      "architectureAndTech": [
+        "agent_harness",
+        "plugin"
+      ],
+      "hardwareRequirements": {
+        "estimatedRamMb": 75,
+        "requiresDocker": false,
+        "requiresGpu": false,
+        "summary": "75 MB estimated RAM"
+      },
+      "securityFindings": [
+        {
+          "severity": "warn",
+          "code": "missing_upstream_commit_pin",
+          "message": "Upstream commit identifier 'UNPINNED_REQUIRE_SHA' is missing or floating (requires an exact 7–64 hex commit SHA before trusting)."
+        }
+      ],
+      "compatibilityFindings": [],
+      "evidenceReferences": [
+        "https://github.com/1jehuang/jcode"
+      ],
+      "discoveryReferences": [
+        "Sprout-OS Capability Catalogue"
+      ],
+      "status": "ANALYZED",
+      "decisionReason": "Analyzed via static safe-intake pipeline and stored with SHA-256 provenance.",
+      "evidenceScore": 62,
+      "evidenceConfidence": 90,
+      "secretsRedactedCount": 0,
+      "changeDetected": false
+    },
+    {
+      "sourceId": "src-c9b19a13fe76",
+      "sourceType": "github",
+      "originalUrl": "https://github.com/Domush/antigravity-plugin-context-mode",
+      "normalizedUrl": "https://github.com/Domush/antigravity-plugin-context-mode",
+      "title": "Domush/antigravity-plugin-context-mode",
+      "authorOrOwner": "Domush",
+      "repositoryIdentifier": "Domush/antigravity-plugin-context-mode",
+      "versionOrCommit": null,
+      "contentSha256": "2255dbfffc0f9417919815278d8708640ea032bf3fcd9afd888981848f03c86b",
+      "previousDigests": [],
+      "license": "MIT",
+      "dateDiscovered": "2026-12-11T02:27:29Z",
+      "dateLastChecked": "2026-12-11T02:27:29Z",
+      "extractedCapabilities": [
+        "Memory and knowledge",
+        "plugin"
+      ],
+      "architectureAndTech": [
+        "code_intel",
+        "plugin"
+      ],
+      "hardwareRequirements": {
+        "estimatedRamMb": 45,
+        "requiresDocker": false,
+        "requiresGpu": false,
+        "summary": "45 MB estimated RAM"
+      },
+      "securityFindings": [
+        {
+          "severity": "warn",
+          "code": "missing_upstream_commit_pin",
+          "message": "Upstream commit identifier 'UNPINNED_REQUIRE_SHA' is missing or floating (requires an exact 7–64 hex commit SHA before trusting)."
+        }
+      ],
+      "compatibilityFindings": [],
+      "evidenceReferences": [
+        "https://github.com/Domush/antigravity-plugin-context-mode"
+      ],
+      "discoveryReferences": [
+        "Sprout-OS Capability Catalogue"
+      ],
+      "status": "ANALYZED",
+      "decisionReason": "Analyzed via static safe-intake pipeline and stored with SHA-256 provenance.",
+      "evidenceScore": 68,
+      "evidenceConfidence": 90,
+      "secretsRedactedCount": 0,
+      "changeDetected": false
+    },
+    {
+      "sourceId": "src-c79a15623b2c",
+      "sourceType": "github",
+      "originalUrl": "https://github.com/WhiteBr1ck/agy-powertools",
+      "normalizedUrl": "https://github.com/WhiteBr1ck/agy-powertools",
+      "title": "WhiteBr1ck/agy-powertools",
+      "authorOrOwner": "WhiteBr1ck",
+      "repositoryIdentifier": "WhiteBr1ck/agy-powertools",
+      "versionOrCommit": null,
+      "contentSha256": "eb379f735b3ee343750b749afa67731a394474694d3bda3fb2c43d6d71d3e95d",
+      "previousDigests": [],
+      "license": "MIT",
+      "dateDiscovered": "2026-12-11T02:27:29Z",
+      "dateLastChecked": "2026-12-11T02:27:29Z",
+      "extractedCapabilities": [
+        "Engineering quality",
+        "plugin"
+      ],
+      "architectureAndTech": [
+        "ui_frontend",
+        "plugin"
+      ],
+      "hardwareRequirements": {
+        "estimatedRamMb": 65,
+        "requiresDocker": false,
+        "requiresGpu": false,
+        "summary": "65 MB estimated RAM"
+      },
+      "securityFindings": [
+        {
+          "severity": "warn",
+          "code": "missing_upstream_commit_pin",
+          "message": "Upstream commit identifier 'UNPINNED_REQUIRE_SHA' is missing or floating (requires an exact 7–64 hex commit SHA before trusting)."
+        }
+      ],
+      "compatibilityFindings": [],
+      "evidenceReferences": [
+        "https://github.com/WhiteBr1ck/agy-powertools"
+      ],
+      "discoveryReferences": [
+        "Sprout-OS Capability Catalogue"
+      ],
+      "status": "ANALYZED",
+      "decisionReason": "Analyzed via static safe-intake pipeline and stored with SHA-256 provenance.",
+      "evidenceScore": 62,
+      "evidenceConfidence": 90,
+      "secretsRedactedCount": 0,
+      "changeDetected": false
+    },
+    {
+      "sourceId": "src-9ced1f0f0d7b",
+      "sourceType": "github",
+      "originalUrl": "https://github.com/INK-Q/agy-fast",
+      "normalizedUrl": "https://github.com/INK-Q/agy-fast",
+      "title": "INK-Q/agy-fast",
+      "authorOrOwner": "INK-Q",
+      "repositoryIdentifier": "INK-Q/agy-fast",
+      "versionOrCommit": null,
+      "contentSha256": "5d9c96ab96c18447ade0774b22f9646e00ab19d6c060f4973ef90b3a2b6e1ce9",
+      "previousDigests": [],
+      "license": "MIT",
+      "dateDiscovered": "2026-12-11T02:27:29Z",
+      "dateLastChecked": "2026-12-11T02:27:29Z",
+      "extractedCapabilities": [
+        "MCP and tool ecosystems",
+        "cli_wrapper"
+      ],
+      "architectureAndTech": [
+        "docs_web",
+        "cli_wrapper"
+      ],
+      "hardwareRequirements": {
+        "estimatedRamMb": 0,
+        "requiresDocker": false,
+        "requiresGpu": false,
+        "summary": "0 MB estimated RAM"
+      },
+      "securityFindings": [
+        {
+          "severity": "warn",
+          "code": "missing_upstream_commit_pin",
+          "message": "Upstream commit identifier 'UNPINNED_REQUIRE_SHA' is missing or floating (requires an exact 7–64 hex commit SHA before trusting)."
+        }
+      ],
+      "compatibilityFindings": [],
+      "evidenceReferences": [
+        "https://github.com/INK-Q/agy-fast"
+      ],
+      "discoveryReferences": [
+        "Sprout-OS Capability Catalogue"
+      ],
+      "status": "APPROVED",
+      "decisionReason": "Passed static quarantine, hardware envelope, and evidence threshold for candidate comparison.",
+      "evidenceScore": 70,
+      "evidenceConfidence": 90,
+      "secretsRedactedCount": 0,
+      "changeDetected": false
+    },
+    {
+      "sourceId": "src-ad5e3b1d8018",
+      "sourceType": "github",
+      "originalUrl": "https://github.com/DayuanJiang/next-ai-draw-io",
+      "normalizedUrl": "https://github.com/DayuanJiang/next-ai-draw-io",
+      "title": "DayuanJiang/next-ai-draw-io",
+      "authorOrOwner": "DayuanJiang",
+      "repositoryIdentifier": "DayuanJiang/next-ai-draw-io",
+      "versionOrCommit": null,
+      "contentSha256": "79f2129a48a5f46e92bf4f6d1abfa900c3f0a1683eb1474623ddcf83f135c8e5",
+      "previousDigests": [],
+      "license": "Apache-2.0",
+      "dateDiscovered": "2026-12-11T02:27:29Z",
+      "dateLastChecked": "2026-12-11T02:27:29Z",
+      "extractedCapabilities": [
+        "Design and visual systems",
+        "stdio_mcp"
+      ],
+      "architectureAndTech": [
+        "ui_frontend",
+        "stdio_mcp"
+      ],
+      "hardwareRequirements": {
+        "estimatedRamMb": 120,
+        "requiresDocker": false,
+        "requiresGpu": false,
+        "summary": "120 MB estimated RAM"
+      },
+      "securityFindings": [
+        {
+          "severity": "warn",
+          "code": "missing_upstream_commit_pin",
+          "message": "Upstream commit identifier 'UNPINNED_REQUIRE_SHA' is missing or floating (requires an exact 7–64 hex commit SHA before trusting)."
+        }
+      ],
+      "compatibilityFindings": [],
+      "evidenceReferences": [
+        "https://github.com/DayuanJiang/next-ai-draw-io"
+      ],
+      "discoveryReferences": [
+        "Sprout-OS Capability Catalogue"
+      ],
+      "status": "ANALYZED",
+      "decisionReason": "Analyzed via static safe-intake pipeline and stored with SHA-256 provenance.",
+      "evidenceScore": 59,
+      "evidenceConfidence": 90,
+      "secretsRedactedCount": 0,
+      "changeDetected": false
+    },
+    {
+      "sourceId": "src-ba31bde2dfc2",
+      "sourceType": "github",
+      "originalUrl": "https://github.com/microsoft/playwright-mcp",
+      "normalizedUrl": "https://github.com/microsoft/playwright-mcp",
+      "title": "microsoft/playwright-mcp",
+      "authorOrOwner": "microsoft",
+      "repositoryIdentifier": "microsoft/playwright-mcp",
+      "versionOrCommit": null,
+      "contentSha256": "9a997f58c0166f39818bcad188f02466faf9131d1b9476a875cdbfd95e1829d9",
+      "previousDigests": [],
+      "license": "Apache-2.0",
+      "dateDiscovered": "2026-12-11T02:27:29Z",
+      "dateLastChecked": "2026-12-11T02:27:29Z",
+      "extractedCapabilities": [
+        "MCP and tool ecosystems",
+        "workspace_repo"
+      ],
+      "architectureAndTech": [
+        "docs_web",
+        "workspace_repo"
+      ],
+      "hardwareRequirements": {
+        "estimatedRamMb": 320,
+        "requiresDocker": false,
+        "requiresGpu": false,
+        "summary": "320 MB estimated RAM"
+      },
+      "securityFindings": [
+        {
+          "severity": "warn",
+          "code": "missing_upstream_commit_pin",
+          "message": "Upstream commit identifier 'UNPINNED_REQUIRE_SHA' is missing or floating (requires an exact 7–64 hex commit SHA before trusting)."
+        }
+      ],
+      "compatibilityFindings": [],
+      "evidenceReferences": [
+        "https://github.com/microsoft/playwright-mcp"
+      ],
+      "discoveryReferences": [
+        "Sprout-OS Capability Catalogue"
+      ],
+      "status": "ANALYZED",
+      "decisionReason": "Analyzed via static safe-intake pipeline and stored with SHA-256 provenance.",
+      "evidenceScore": 61,
+      "evidenceConfidence": 90,
+      "secretsRedactedCount": 0,
+      "changeDetected": false
+    },
+    {
+      "sourceId": "src-2bd11e9b6557",
+      "sourceType": "github",
+      "originalUrl": "https://github.com/PrefectHQ/fastmcp",
+      "normalizedUrl": "https://github.com/PrefectHQ/fastmcp",
+      "title": "PrefectHQ/fastmcp",
+      "authorOrOwner": "PrefectHQ",
+      "repositoryIdentifier": "PrefectHQ/fastmcp",
+      "versionOrCommit": "789e5b88daa368c92b588b12b8d80b724aa9705d",
+      "contentSha256": "6152f5d0bad8308e941592755eb7c9dc854b2515ca5ccf3cf66b5e220b4b39f5",
+      "previousDigests": [],
+      "license": "Apache-2.0",
+      "dateDiscovered": "2026-12-11T02:27:29Z",
+      "dateLastChecked": "2026-12-11T02:27:29Z",
+      "extractedCapabilities": [
+        "MCP and tool ecosystems",
+        "skill"
+      ],
+      "architectureAndTech": [
+        "agent_harness",
+        "skill"
+      ],
+      "hardwareRequirements": {
+        "estimatedRamMb": 0,
+        "requiresDocker": false,
+        "requiresGpu": false,
+        "summary": "0 MB estimated RAM"
+      },
+      "securityFindings": [],
+      "compatibilityFindings": [],
+      "evidenceReferences": [
+        "https://github.com/PrefectHQ/fastmcp"
+      ],
+      "discoveryReferences": [
+        "Sprout-OS Capability Catalogue"
+      ],
+      "status": "APPROVED",
+      "decisionReason": "Passed static quarantine, hardware envelope, and evidence threshold for candidate comparison.",
+      "evidenceScore": 83,
+      "evidenceConfidence": 90,
+      "secretsRedactedCount": 0,
+      "changeDetected": false
+    },
+    {
+      "sourceId": "src-b54ffbba091c",
+      "sourceType": "github",
+      "originalUrl": "https://github.com/czlonkowski/n8n-mcp",
+      "normalizedUrl": "https://github.com/czlonkowski/n8n-mcp",
+      "title": "czlonkowski/n8n-mcp",
+      "authorOrOwner": "czlonkowski",
+      "repositoryIdentifier": "czlonkowski/n8n-mcp",
+      "versionOrCommit": null,
+      "contentSha256": "7510bde6bd84e7df72474bdd1f12ca7a774fdbe223d46fcea64bdcd02c9fa4c8",
+      "previousDigests": [],
+      "license": "unknown",
+      "dateDiscovered": "2026-12-11T02:27:29Z",
+      "dateLastChecked": "2026-12-11T02:27:29Z",
+      "extractedCapabilities": [
+        "Agents and orchestration",
+        "stdio_mcp"
+      ],
+      "architectureAndTech": [
+        "automation_workflows",
+        "stdio_mcp"
+      ],
+      "hardwareRequirements": {
+        "estimatedRamMb": 140,
+        "requiresDocker": false,
+        "requiresGpu": false,
+        "summary": "140 MB estimated RAM"
+      },
+      "securityFindings": [
+        {
+          "severity": "warn",
+          "code": "missing_upstream_commit_pin",
+          "message": "Upstream commit identifier 'UNPINNED_REQUIRE_SHA' is missing or floating (requires an exact 7–64 hex commit SHA before trusting)."
+        }
+      ],
+      "compatibilityFindings": [],
+      "evidenceReferences": [
+        "https://github.com/czlonkowski/n8n-mcp"
+      ],
+      "discoveryReferences": [
+        "Sprout-OS Capability Catalogue"
+      ],
+      "status": "ANALYZED",
+      "decisionReason": "Analyzed via static safe-intake pipeline and stored with SHA-256 provenance.",
+      "evidenceScore": 55,
+      "evidenceConfidence": 85,
+      "secretsRedactedCount": 0,
+      "changeDetected": false
+    },
+    {
+      "sourceId": "src-dec36f96df8d",
+      "sourceType": "github",
+      "originalUrl": "https://github.com/microsoft/markitdown",
+      "normalizedUrl": "https://github.com/microsoft/markitdown",
+      "title": "microsoft/markitdown",
+      "authorOrOwner": "microsoft",
+      "repositoryIdentifier": "microsoft/markitdown",
+      "versionOrCommit": null,
+      "contentSha256": "cdf27e5e97f0804386c285b2c4af3dcf0e9de900955b9e3a27b3d31438e9372a",
+      "previousDigests": [],
+      "license": "MIT",
+      "dateDiscovered": "2026-12-11T02:27:29Z",
+      "dateLastChecked": "2026-12-11T02:27:29Z",
+      "extractedCapabilities": [
+        "Multimodal",
+        "workspace_repo"
+      ],
+      "architectureAndTech": [
+        "docs_web",
+        "workspace_repo"
+      ],
+      "hardwareRequirements": {
+        "estimatedRamMb": 80,
+        "requiresDocker": false,
+        "requiresGpu": false,
+        "summary": "80 MB estimated RAM"
+      },
+      "securityFindings": [
+        {
+          "severity": "warn",
+          "code": "missing_upstream_commit_pin",
+          "message": "Upstream commit identifier 'UNPINNED_REQUIRE_SHA' is missing or floating (requires an exact 7–64 hex commit SHA before trusting)."
+        }
+      ],
+      "compatibilityFindings": [],
+      "evidenceReferences": [
+        "https://github.com/microsoft/markitdown"
+      ],
+      "discoveryReferences": [
+        "Sprout-OS Capability Catalogue"
+      ],
+      "status": "ANALYZED",
+      "decisionReason": "Analyzed via static safe-intake pipeline and stored with SHA-256 provenance.",
+      "evidenceScore": 68,
+      "evidenceConfidence": 90,
+      "secretsRedactedCount": 0,
+      "changeDetected": false
+    },
+    {
+      "sourceId": "src-b88590c43555",
+      "sourceType": "github",
+      "originalUrl": "https://github.com/mvanhorn/last30days-skill",
+      "normalizedUrl": "https://github.com/mvanhorn/last30days-skill",
+      "title": "mvanhorn/last30days-skill",
+      "authorOrOwner": "mvanhorn",
+      "repositoryIdentifier": "mvanhorn/last30days-skill",
+      "versionOrCommit": null,
+      "contentSha256": "ab659ea5c08a2120e0b8e6535992a8a7839a126655c53df9e67d893e2409576e",
+      "previousDigests": [],
+      "license": "MIT",
+      "dateDiscovered": "2026-12-11T02:27:29Z",
+      "dateLastChecked": "2026-12-11T02:27:29Z",
+      "extractedCapabilities": [
+        "Agents and orchestration",
+        "skill"
+      ],
+      "architectureAndTech": [
+        "docs_web",
+        "skill"
+      ],
+      "hardwareRequirements": {
+        "estimatedRamMb": 0,
+        "requiresDocker": false,
+        "requiresGpu": false,
+        "summary": "0 MB estimated RAM"
+      },
+      "securityFindings": [
+        {
+          "severity": "block",
+          "code": "ssh_or_cloud_creds",
+          "message": "README.md: References sensitive local credential or SSH key path"
+        },
+        {
+          "severity": "warn",
+          "code": "missing_upstream_commit_pin",
+          "message": "Upstream commit identifier 'UNPINNED_REQUIRE_SHA' is missing or floating (requires an exact 7–64 hex commit SHA before trusting)."
+        }
+      ],
+      "compatibilityFindings": [],
+      "evidenceReferences": [
+        "https://github.com/mvanhorn/last30days-skill"
+      ],
+      "discoveryReferences": [
+        "Sprout-OS Capability Catalogue"
+      ],
+      "status": "QUARANTINED",
+      "decisionReason": "Quarantined due to blocking static intake finding: README.md: References sensitive local credential or SSH key path.",
+      "evidenceScore": 54,
+      "evidenceConfidence": 90,
+      "secretsRedactedCount": 0,
+      "changeDetected": false
+    },
+    {
+      "sourceId": "src-e89892834986",
+      "sourceType": "github",
+      "originalUrl": "https://github.com/decolua/9router",
+      "normalizedUrl": "https://github.com/decolua/9router",
+      "title": "decolua/9router",
+      "authorOrOwner": "decolua",
+      "repositoryIdentifier": "decolua/9router",
+      "versionOrCommit": null,
+      "contentSha256": "aad7059ebf30dc27e9c04cf8019a9a0fcc5902d4e16ed529d86188775ec9f1c7",
+      "previousDigests": [],
+      "license": "MIT",
+      "dateDiscovered": "2026-12-11T02:27:29Z",
+      "dateLastChecked": "2026-12-11T02:27:29Z",
+      "extractedCapabilities": [
+        "Models and data",
+        "gateway"
+      ],
+      "architectureAndTech": [
+        "models_router",
+        "gateway"
+      ],
+      "hardwareRequirements": {
+        "estimatedRamMb": 0,
+        "requiresDocker": false,
+        "requiresGpu": false,
+        "summary": "0 MB estimated RAM"
+      },
+      "securityFindings": [
+        {
+          "severity": "warn",
+          "code": "missing_upstream_commit_pin",
+          "message": "Upstream commit identifier 'UNPINNED_REQUIRE_SHA' is missing or floating (requires an exact 7–64 hex commit SHA before trusting)."
+        }
+      ],
+      "compatibilityFindings": [],
+      "evidenceReferences": [
+        "https://github.com/decolua/9router"
+      ],
+      "discoveryReferences": [
+        "Sprout-OS Capability Catalogue"
+      ],
+      "status": "ANALYZED",
+      "decisionReason": "Analyzed via static safe-intake pipeline and stored with SHA-256 provenance.",
+      "evidenceScore": 64,
+      "evidenceConfidence": 90,
+      "secretsRedactedCount": 0,
+      "changeDetected": false
+    },
+    {
+      "sourceId": "src-5dd922e14c0c",
+      "sourceType": "github",
+      "originalUrl": "https://github.com/HKUDS/CLI-Anything",
+      "normalizedUrl": "https://github.com/HKUDS/CLI-Anything",
+      "title": "HKUDS/CLI-Anything",
+      "authorOrOwner": "HKUDS",
+      "repositoryIdentifier": "HKUDS/CLI-Anything",
+      "versionOrCommit": null,
+      "contentSha256": "308c7dd83690dd60d8d7cb701eb0965f20deb8f919bac32129836babd0dd4d2c",
+      "previousDigests": [],
+      "license": "Apache-2.0",
+      "dateDiscovered": "2026-12-11T02:27:29Z",
+      "dateLastChecked": "2026-12-11T02:27:29Z",
+      "extractedCapabilities": [
+        "APIs and developer building blocks",
+        "skill"
+      ],
+      "architectureAndTech": [
+        "automation_workflows",
+        "skill"
+      ],
+      "hardwareRequirements": {
+        "estimatedRamMb": 0,
+        "requiresDocker": false,
+        "requiresGpu": false,
+        "summary": "0 MB estimated RAM"
+      },
+      "securityFindings": [
+        {
+          "severity": "warn",
+          "code": "missing_upstream_commit_pin",
+          "message": "Upstream commit identifier 'UNPINNED_REQUIRE_SHA' is missing or floating (requires an exact 7–64 hex commit SHA before trusting)."
+        }
+      ],
+      "compatibilityFindings": [],
+      "evidenceReferences": [
+        "https://github.com/HKUDS/CLI-Anything"
+      ],
+      "discoveryReferences": [
+        "Sprout-OS Capability Catalogue"
+      ],
+      "status": "APPROVED",
+      "decisionReason": "Passed static quarantine, hardware envelope, and evidence threshold for candidate comparison.",
+      "evidenceScore": 70,
+      "evidenceConfidence": 90,
+      "secretsRedactedCount": 0,
+      "changeDetected": false
+    },
+    {
+      "sourceId": "src-b7ba361e870c",
+      "sourceType": "github",
+      "originalUrl": "https://github.com/modelcontextprotocol",
+      "normalizedUrl": "https://github.com/modelcontextprotocol",
+      "title": "Model Context Protocol",
+      "authorOrOwner": "modelcontextprotocol",
+      "repositoryIdentifier": "modelcontextprotocol",
+      "versionOrCommit": null,
+      "contentSha256": "7bd01cfe8d9a9325db6ba2511f0c24a973c59a62dfad470464879b00c8ee0f63",
+      "previousDigests": [],
+      "license": "MIT",
+      "dateDiscovered": "2026-12-11T02:27:29Z",
+      "dateLastChecked": "2026-12-11T02:27:29Z",
+      "extractedCapabilities": [
+        "Protocol specification",
+        "Official SDKs",
+        "MCP Inspector",
+        "OAuth 2.1 RFC 8707/9207 resource indicators"
+      ],
+      "architectureAndTech": [
+        "TypeScript / Python / JSON Schema"
+      ],
+      "hardwareRequirements": {
+        "estimatedRamMb": 45,
+        "requiresDocker": false,
+        "requiresGpu": false,
+        "summary": "45 MB estimated RAM"
+      },
+      "securityFindings": [
+        {
+          "severity": "warn",
+          "code": "missing_upstream_commit_pin",
+          "message": "Upstream commit identifier 'UNPINNED_REQUIRE_SHA' is missing or floating (requires an exact 7–64 hex commit SHA before trusting)."
+        }
+      ],
+      "compatibilityFindings": [],
+      "evidenceReferences": [
+        "https://github.com/modelcontextprotocol"
+      ],
+      "discoveryReferences": [
+        "Spec §4 Competitive Research Matrix"
+      ],
+      "status": "APPROVED",
+      "decisionReason": "Passed static quarantine, hardware envelope, and evidence threshold for candidate comparison.",
+      "evidenceScore": 72,
+      "evidenceConfidence": 90,
+      "secretsRedactedCount": 0,
+      "changeDetected": false
+    },
+    {
+      "sourceId": "src-ff6a5b69f722",
+      "sourceType": "github",
+      "originalUrl": "https://github.com/OWASP/AISVS",
+      "normalizedUrl": "https://github.com/OWASP/AISVS",
+      "title": "OWASP AISVS",
+      "authorOrOwner": "OWASP",
+      "repositoryIdentifier": "OWASP/AISVS",
+      "versionOrCommit": null,
+      "contentSha256": "4d91484a5f60f2869ff2c5b90b351533a45a1f4bbadfd093551aaefeb0405415",
+      "previousDigests": [],
+      "license": "CC-BY-SA-4.0",
+      "dateDiscovered": "2026-12-11T02:27:29Z",
+      "dateLastChecked": "2026-12-11T02:27:29Z",
+      "extractedCapabilities": [
+        "AI security verification levels",
+        "Prompt injection & tool misuse controls",
+        "Supply-chain & audit criteria"
+      ],
+      "architectureAndTech": [
+        "Markdown / YAML standards"
+      ],
+      "hardwareRequirements": {
+        "estimatedRamMb": 0,
+        "requiresDocker": false,
+        "requiresGpu": false,
+        "summary": "0 MB estimated RAM"
+      },
+      "securityFindings": [
+        {
+          "severity": "warn",
+          "code": "missing_upstream_commit_pin",
+          "message": "Upstream commit identifier 'UNPINNED_REQUIRE_SHA' is missing or floating (requires an exact 7–64 hex commit SHA before trusting)."
+        }
+      ],
+      "compatibilityFindings": [],
+      "evidenceReferences": [
+        "https://github.com/OWASP/AISVS"
+      ],
+      "discoveryReferences": [
+        "Spec §4 Competitive Research Matrix"
+      ],
+      "status": "APPROVED",
+      "decisionReason": "Passed static quarantine, hardware envelope, and evidence threshold for candidate comparison.",
+      "evidenceScore": 73,
+      "evidenceConfidence": 90,
+      "secretsRedactedCount": 0,
+      "changeDetected": false
+    },
+    {
+      "sourceId": "src-1842104d79ff",
+      "sourceType": "github",
+      "originalUrl": "https://github.com/snyk/agent-scan",
+      "normalizedUrl": "https://github.com/snyk/agent-scan",
+      "title": "Snyk Agent Scan (formerly Invariant MCP Scan)",
+      "authorOrOwner": "snyk",
+      "repositoryIdentifier": "snyk/agent-scan",
+      "versionOrCommit": null,
+      "contentSha256": "2a7c8c3fb52ea3c31880ac299930e9898d51d01dba01406072acbee074b5a625",
+      "previousDigests": [],
+      "license": "Apache-2.0 CLI / SaaS API terms",
+      "dateDiscovered": "2026-12-11T02:27:29Z",
+      "dateLastChecked": "2026-12-11T02:27:29Z",
+      "extractedCapabilities": [
+        "Agent/MCP/skill scanning",
+        "Tool poisoning detection",
+        "Cross-server toxic flow checks"
+      ],
+      "architectureAndTech": [
+        "Python / CLI + Snyk API"
+      ],
+      "hardwareRequirements": {
+        "estimatedRamMb": 45,
+        "requiresDocker": false,
+        "requiresGpu": false,
+        "summary": "45 MB estimated RAM"
+      },
+      "securityFindings": [
+        {
+          "severity": "warn",
+          "code": "missing_upstream_commit_pin",
+          "message": "Upstream commit identifier 'UNPINNED_REQUIRE_SHA' is missing or floating (requires an exact 7–64 hex commit SHA before trusting)."
+        }
+      ],
+      "compatibilityFindings": [],
+      "evidenceReferences": [
+        "https://github.com/snyk/agent-scan"
+      ],
+      "discoveryReferences": [
+        "Spec §4 Competitive Research Matrix"
+      ],
+      "status": "APPROVED",
+      "decisionReason": "Passed static quarantine, hardware envelope, and evidence threshold for candidate comparison.",
+      "evidenceScore": 71,
+      "evidenceConfidence": 90,
+      "secretsRedactedCount": 0,
+      "changeDetected": false
+    },
+    {
+      "sourceId": "src-c84d080928cf",
+      "sourceType": "github",
+      "originalUrl": "https://github.com/stacklok/toolhive",
+      "normalizedUrl": "https://github.com/stacklok/toolhive",
+      "title": "ToolHive",
+      "authorOrOwner": "stacklok",
+      "repositoryIdentifier": "stacklok/toolhive",
+      "versionOrCommit": null,
+      "contentSha256": "705e726ccef3c53249950e1870913b7fc63a250d6b688f3af165daee290b06c9",
+      "previousDigests": [],
+      "license": "Apache-2.0",
+      "dateDiscovered": "2026-12-11T02:27:29Z",
+      "dateLastChecked": "2026-12-11T02:27:29Z",
+      "extractedCapabilities": [
+        "MCP lifecycle management",
+        "Container isolation",
+        "Scoped secrets & network policy"
+      ],
+      "architectureAndTech": [
+        "Go + Docker/Podman containers"
+      ],
+      "hardwareRequirements": {
+        "estimatedRamMb": 900,
+        "requiresDocker": true,
+        "requiresGpu": false,
+        "summary": "900 MB estimated RAM + Docker"
+      },
+      "securityFindings": [
+        {
+          "severity": "warn",
+          "code": "missing_upstream_commit_pin",
+          "message": "Upstream commit identifier 'UNPINNED_REQUIRE_SHA' is missing or floating (requires an exact 7–64 hex commit SHA before trusting)."
+        }
+      ],
+      "compatibilityFindings": [
+        "Requires Docker/Podman container runtime; benchmark memory overhead on 8 GB Windows host."
+      ],
+      "evidenceReferences": [
+        "https://github.com/stacklok/toolhive"
+      ],
+      "discoveryReferences": [
+        "Spec §4 Competitive Research Matrix"
+      ],
+      "status": "NEEDS_REVIEW",
+      "decisionReason": "Requires operator evidence review (unverified license, container cost, or incomplete evidence).",
+      "evidenceScore": 52,
+      "evidenceConfidence": 90,
+      "secretsRedactedCount": 0,
+      "changeDetected": false
+    },
+    {
+      "sourceId": "src-8f3fc029c4df",
+      "sourceType": "github",
+      "originalUrl": "https://github.com/samsgates/mcp-shield-runtime",
+      "normalizedUrl": "https://github.com/samsgates/mcp-shield-runtime",
+      "title": "MCP Shield Runtime",
+      "authorOrOwner": "samsgates",
+      "repositoryIdentifier": "samsgates/mcp-shield-runtime",
+      "versionOrCommit": null,
+      "contentSha256": "775e50825a336360d16629db5a6afa0b58f60dbbeacf8fb1eb01130a702ac480",
+      "previousDigests": [],
+      "license": "MIT (verify latest tag)",
+      "dateDiscovered": "2026-12-11T02:27:29Z",
+      "dateLastChecked": "2026-12-11T02:27:29Z",
+      "extractedCapabilities": [
+        "Parameter-level policies",
+        "Approval queues",
+        "Emergency deny rules",
+        "Tamper-evident logs",
+        "Secret redaction"
+      ],
+      "architectureAndTech": [
+        "TypeScript / Node.js"
+      ],
+      "hardwareRequirements": {
+        "estimatedRamMb": 45,
+        "requiresDocker": false,
+        "requiresGpu": false,
+        "summary": "45 MB estimated RAM"
+      },
+      "securityFindings": [
+        {
+          "severity": "warn",
+          "code": "missing_upstream_commit_pin",
+          "message": "Upstream commit identifier 'UNPINNED_REQUIRE_SHA' is missing or floating (requires an exact 7–64 hex commit SHA before trusting)."
+        }
+      ],
+      "compatibilityFindings": [],
+      "evidenceReferences": [
+        "https://github.com/samsgates/mcp-shield-runtime"
+      ],
+      "discoveryReferences": [
+        "Spec §4 Competitive Research Matrix"
+      ],
+      "status": "ANALYZED",
+      "decisionReason": "Analyzed via static safe-intake pipeline and stored with SHA-256 provenance.",
+      "evidenceScore": 66,
+      "evidenceConfidence": 90,
+      "secretsRedactedCount": 0,
+      "changeDetected": false
+    },
+    {
+      "sourceId": "src-8aed2d295010",
+      "sourceType": "github",
+      "originalUrl": "https://github.com/mcptrust/mcptrust",
+      "normalizedUrl": "https://github.com/mcptrust/mcptrust",
+      "title": "MCPTrust",
+      "authorOrOwner": "mcptrust",
+      "repositoryIdentifier": "mcptrust/mcptrust",
+      "versionOrCommit": null,
+      "contentSha256": "c4f6869e836cd43b953c1b05df69ca3d1e995d37b6c94aa41bbda8f29df91ded",
+      "previousDigests": [],
+      "license": "Apache-2.0 (verify latest tag)",
+      "dateDiscovered": "2026-12-11T02:27:29Z",
+      "dateLastChecked": "2026-12-11T02:27:29Z",
+      "extractedCapabilities": [
+        "Signed capability lockfiles",
+        "Contract drift detection",
+        "Artifact integrity",
+        "CI enforcement"
+      ],
+      "architectureAndTech": [
+        "Go / CLI"
+      ],
+      "hardwareRequirements": {
+        "estimatedRamMb": 45,
+        "requiresDocker": false,
+        "requiresGpu": false,
+        "summary": "45 MB estimated RAM"
+      },
+      "securityFindings": [
+        {
+          "severity": "warn",
+          "code": "missing_upstream_commit_pin",
+          "message": "Upstream commit identifier 'UNPINNED_REQUIRE_SHA' is missing or floating (requires an exact 7–64 hex commit SHA before trusting)."
+        }
+      ],
+      "compatibilityFindings": [],
+      "evidenceReferences": [
+        "https://github.com/mcptrust/mcptrust"
+      ],
+      "discoveryReferences": [
+        "Spec §4 Competitive Research Matrix"
+      ],
+      "status": "APPROVED",
+      "decisionReason": "Passed static quarantine, hardware envelope, and evidence threshold for candidate comparison.",
+      "evidenceScore": 72,
+      "evidenceConfidence": 90,
+      "secretsRedactedCount": 0,
+      "changeDetected": false
+    },
+    {
+      "sourceId": "src-fe0ea4a75433",
+      "sourceType": "github",
+      "originalUrl": "https://github.com/IBM/mcp-context-forge",
+      "normalizedUrl": "https://github.com/IBM/mcp-context-forge",
+      "title": "IBM ContextForge",
+      "authorOrOwner": "IBM",
+      "repositoryIdentifier": "IBM/mcp-context-forge",
+      "versionOrCommit": null,
+      "contentSha256": "47dcf71847919c2e9b27d6fcf0756ec7727a1efa72c29fb0820e7824803fad89",
+      "previousDigests": [],
+      "license": "Apache-2.0",
+      "dateDiscovered": "2026-12-11T02:27:29Z",
+      "dateLastChecked": "2026-12-11T02:27:29Z",
+      "extractedCapabilities": [
+        "Unified MCP registry",
+        "Protocol federation",
+        "Plugin middleware",
+        "Observability & caching"
+      ],
+      "architectureAndTech": [
+        "Python / FastAPI / Redis-optional"
+      ],
+      "hardwareRequirements": {
+        "estimatedRamMb": 45,
+        "requiresDocker": false,
+        "requiresGpu": false,
+        "summary": "45 MB estimated RAM"
+      },
+      "securityFindings": [
+        {
+          "severity": "warn",
+          "code": "missing_upstream_commit_pin",
+          "message": "Upstream commit identifier 'UNPINNED_REQUIRE_SHA' is missing or floating (requires an exact 7–64 hex commit SHA before trusting)."
+        }
+      ],
+      "compatibilityFindings": [],
+      "evidenceReferences": [
+        "https://github.com/IBM/mcp-context-forge"
+      ],
+      "discoveryReferences": [
+        "Spec §4 Competitive Research Matrix"
+      ],
+      "status": "ANALYZED",
+      "decisionReason": "Analyzed via static safe-intake pipeline and stored with SHA-256 provenance.",
+      "evidenceScore": 66,
+      "evidenceConfidence": 90,
+      "secretsRedactedCount": 0,
+      "changeDetected": false
+    }
+  ]
+}

@@ -91,6 +91,26 @@ import type {
   NodeStressTestResult,
   StressTestConfig,
 } from './lib/batchCapabilityStressTest';
+import type {
+  AdaptiveHardwareTelemetrySnapshot,
+  AdaptiveResourceDecisionResult,
+  AdaptiveResourceEvaluationInput,
+  AuditChainVerificationResult,
+  CompetitiveTargetRecord,
+  ControlledEvolutionProposal,
+  ControlledEvolutionStore,
+  DefinitionOfDoneCheck,
+  EvidenceRepositoryScoreResult,
+  EvidenceScoringInput,
+  ParameterPolicyDecision,
+  ReferenceLibraryItem,
+  ResearchIntakeInput,
+  ResearchPipelineResult,
+  ResearchVaultStore,
+  SafeIntakeToolReadiness,
+  TamperEvidentAuditStore,
+  TypedCapabilityGraphReport,
+} from './lib/intelligenceUpgrade';
 
 export type OtelTracerSnapshot = ReturnType<SproutOtelTracer['getSnapshot']>;
 export type {
@@ -1556,6 +1576,54 @@ export const api = {
       method: 'POST',
       body: JSON.stringify(opts ?? {}),
     }),
+
+  getIntelligenceUpgradeOverview: () =>
+    requestJson<IntelligenceUpgradeOverviewResponse>('/api/intelligence-upgrade/overview'),
+
+  ingestResearchSource: (payload: Omit<ResearchIntakeInput, 'nowIso'>) =>
+    requestJson<{
+      result: ResearchPipelineResult;
+      overview: IntelligenceUpgradeOverviewResponse;
+    }>('/api/intelligence-upgrade/ingest', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
+  scoreRepoEvidence: (payload: EvidenceScoringInput) =>
+    requestJson<{ score: EvidenceRepositoryScoreResult }>('/api/intelligence-upgrade/score-repo', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
+  evaluateHardwareDecision: (payload: Omit<AdaptiveResourceEvaluationInput, 'telemetry'>) =>
+    requestJson<{
+      decision: AdaptiveResourceDecisionResult;
+      telemetry: AdaptiveHardwareTelemetrySnapshot;
+    }>('/api/intelligence-upgrade/hardware-decide', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
+  actOnControlledProposal: (
+    proposalId: string,
+    action: 'verify_rollback' | 'approve' | 'reject' | 'merge',
+    actor = 'operator',
+  ) =>
+    requestJson<{
+      ok: boolean;
+      reason: string;
+      proposal: ControlledEvolutionProposal;
+      overview: IntelligenceUpgradeOverviewResponse;
+    }>(`/api/intelligence-upgrade/proposals/${encodeURIComponent(proposalId)}/action`, {
+      method: 'POST',
+      body: JSON.stringify({ action, actor }),
+    }),
+
+  verifyTamperEvidentAudit: (simulateTamperDrill = false) =>
+    requestJson<IntelligenceUpgradeAuditVerifyResponse>('/api/intelligence-upgrade/audit/verify', {
+      method: 'POST',
+      body: JSON.stringify({ simulateTamperDrill }),
+    }),
 };
 
 export type DiagnosticRoutineId =
@@ -1786,5 +1854,34 @@ export interface MegaOmniSweepResponse {
   history: EvolutionHistoryResponse;
   message: string;
 }
+
+export interface IntelligenceUpgradeOverviewResponse {
+  generatedAt: string;
+  vault: ResearchVaultStore;
+  statusCounts: Record<string, number>;
+  competitiveMatrix: readonly CompetitiveTargetRecord[];
+  referenceLibrary: readonly ReferenceLibraryItem[];
+  evolutionStages: readonly string[];
+  knowledgeGraph: TypedCapabilityGraphReport;
+  auditStore: TamperEvidentAuditStore;
+  auditVerification: AuditChainVerificationResult;
+  safeIntakeReadiness: SafeIntakeToolReadiness[];
+  hardwareTelemetry: AdaptiveHardwareTelemetrySnapshot;
+  hardwareDecisions: AdaptiveResourceDecisionResult[];
+  evolutionStore: ControlledEvolutionStore;
+  definitionOfDone: DefinitionOfDoneCheck[];
+  platformSummary: {
+    currentPlatform: string;
+    activeProfile: string;
+  };
+}
+
+export interface IntelligenceUpgradeAuditVerifyResponse {
+  verification: AuditChainVerificationResult;
+  drillResult: AuditChainVerificationResult | null;
+  policyProbe: ParameterPolicyDecision;
+  checkedAt: string;
+}
+
 
 

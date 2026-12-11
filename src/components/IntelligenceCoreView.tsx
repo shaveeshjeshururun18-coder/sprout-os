@@ -23,12 +23,13 @@ import type {
 import type { RepoIntelligenceReport } from '../lib/repoIntelligence';
 import { EvolutionBlueprintTab } from './EvolutionBlueprintTab';
 import { EvolutionHistoryPanel } from './EvolutionHistoryPanel';
+import { IntelligenceUpgradePanel } from './IntelligenceUpgradePanel';
 
 interface IntelligenceCoreViewProps {
   onRefreshOverview: () => Promise<void>;
 }
 
-type SubTab = 'evolution' | 'blueprint' | 'graph' | 'lab' | 'memory';
+type SubTab = 'upgrade' | 'evolution' | 'blueprint' | 'graph' | 'lab' | 'memory';
 
 const NODE_KIND_COLORS: Record<GraphNodeKind, { fill: string; stroke: string; text: string; label: string }> = {
   repo: { fill: '#0F766E', stroke: '#115E59', text: 'text-teal-800', label: 'GitHub Repo' },
@@ -48,7 +49,7 @@ const QUICK_LAB_REPOS = [
 ];
 
 export function IntelligenceCoreView({ onRefreshOverview }: IntelligenceCoreViewProps) {
-  const [subTab, setSubTab] = useState<SubTab>('evolution');
+  const [subTab, setSubTab] = useState<SubTab>('upgrade');
   const [intel, setIntel] = useState<IntelligenceOverviewResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -281,11 +282,12 @@ export function IntelligenceCoreView({ onRefreshOverview }: IntelligenceCoreView
         <div className="inline-flex flex-wrap items-center gap-1 bg-white border border-slate-200 rounded-lg p-1 text-xs">
           {(
             [
+              { id: 'upgrade', label: 'Upgrade Spec', icon: ShieldCheck },
               { id: 'evolution', label: 'Evolution & Proposals', icon: GitCompare },
               { id: 'blueprint', label: 'Blueprint & Lab', icon: ShieldCheck },
-              { id: 'graph', label: 'Global Knowledge Graph', icon: Layers },
-              { id: 'lab', label: 'Repo Lab & Compatibility', icon: FlaskConical },
-              { id: 'memory', label: 'Discovery Memory & Audit', icon: Cpu },
+              { id: 'graph', label: 'Knowledge Graph', icon: Layers },
+              { id: 'lab', label: 'Repo Lab', icon: FlaskConical },
+              { id: 'memory', label: 'Memory & Audit', icon: Cpu },
             ] as const
           ).map((t) => {
             const Icon = t.icon;
@@ -940,6 +942,9 @@ export function IntelligenceCoreView({ onRefreshOverview }: IntelligenceCoreView
 
       {/* TAB 5: MASTER EVOLUTION BLUEPRINT, 32-REPO REGISTER & VERIFICATION LAB */}
       {subTab === 'blueprint' && <EvolutionBlueprintTab />}
+
+      {/* TAB 6: WORLD-CLASS INTELLIGENCE UPGRADE (SPEC §§4–15) */}
+      {subTab === 'upgrade' && <IntelligenceUpgradePanel />}
     </div>
   );
 }

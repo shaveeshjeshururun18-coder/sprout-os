@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "updatedAt": "2026-12-11T02:30:17Z",
+  "records": [
+    {
+      "index": 0,
+      "id": "aud-1-8ddb3635",
+      "timestamp": "2026-12-11T02:27:29Z",
+      "actor": "system",
+      "action": "bootstrap_intelligence_upgrade",
+      "target": "docs/discovery/research_vault.json",
+      "outcome": "verified",
+      "detail": "Initialized tamper-evident SHA-256 audit chain and seeded Research Vault via static safe-intake.",
+      "previousHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "entryHash": "cb40cb264cd2e3878635bf3bf957c4bfabe6e0a972487852aeca267e864ce38b"
+    },
+    {
+      "index": 1,
+      "id": "aud-2-c8feb01c",
+      "timestamp": "2026-12-11T02:27:40Z",
+      "actor": "operator",
+      "action": "research_intake_created",
+      "target": "https://github.com/example/sprout-mcp-verifier",
+      "outcome": "verified",
+      "detail": "Status ANALYZED · SHA-256 3e05c485dc81 · Secrets redacted: 1",
+      "previousHash": "cb40cb264cd2e3878635bf3bf957c4bfabe6e0a972487852aeca267e864ce38b",
+      "entryHash": "076d16636da3494e01daa91466a7cfc244d3f4a796a0e32d79b41a8854d94237"
+    },
+    {
+      "index": 2,
+      "id": "aud-3-3a020d1e",
+      "timestamp": "2026-12-11T02:27:56Z",
+      "actor": "operator",
+      "action": "evolution_proposal_merge",
+      "target": "evo-prop-mcptrust-lock-sig",
+      "outcome": "blocked",
+      "detail": "HARD STOP: Merge blocked. Explicit human approval is required (no autonomous production deployment).",
+      "previousHash": "076d16636da3494e01daa91466a7cfc244d3f4a796a0e32d79b41a8854d94237",
+      "entryHash": "47f3e600b584c7459665a33368b10a64e596a3416c18fa1f9f49c9dbffdb7b3d"
+    },
+    {
+      "index": 3,
+      "id": "aud-4-fd3a848f",
+      "timestamp": "2026-12-11T02:30:17Z",
+      "actor": "operator",
+      "action": "evolution_proposal_merge",
+      "target": "evo-prop-mcptrust-lock-sig",
+      "outcome": "blocked",
+      "detail": "HARD STOP: Merge blocked. Explicit human approval is required (no autonomous production deployment).",
+      "previousHash": "47f3e600b584c7459665a33368b10a64e596a3416c18fa1f9f49c9dbffdb7b3d",
+      "entryHash": "e9acbd582c36ce3605f8bbaf131956cd49b569793c5095d55afef2ecf47d6d9f"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "updatedAt": "2026-12-11T02:27:29Z",
+  "proposals": [
+    {
+      "id": "evo-prop-mcptrust-lock-sig",
+      "title": "Strengthen MCP tool contract lockfile with SHA-256 drift receipts",
+      "currentStageIndex": 10,
+      "currentStage": "11. Review report",
+      "branchName": "sprout-evo/mcptrust-contract-pinning",
+      "problemStatement": "External MCP servers can silently mutate tool descriptions or input schemas after approval.",
+      "evidence": [
+        "https://github.com/mcptrust/mcptrust",
+        "Spec §4 Competitive Research Matrix (MCPTrust)",
+        "Spec §9.1 Capability contract verification"
+      ],
+      "proposedChange": "Pin tool schema SHA-256 digests in intake_lockfile.json and auto-lock servers on schema drift until re-approved.",
+      "filesAffected": [
+        "src/lib/safeIntake.ts",
+        "src/lib/runtimePolicyEngine.ts",
+        "server.ts"
+      ],
+      "expectedBenefit": "Eliminates silent post-approval MCP tool poisoning with zero idle RAM increase.",
+      "resourceImpact": "0 MB idle RAM; < 2 ms per verification pass.",
+      "securityImpact": "Prevents rug-pull tool definition drift; fails closed on mismatch.",
+      "testResults": {
+        "passed": true,
+        "summary": "All TypeScript unit tests + MCP sidecar drift lock tests passing."
+      },
+      "securityChecksPassed": true,
+      "rollbackProcedure": "Restore previous docs/discovery/intake_lockfile.json backup and verify SHA-256 receipt.",
+      "rollbackVerified": true,
+      "humanApproved": false,
+      "approvedBy": null,
+      "approvedAt": null,
+      "status": "awaiting_approval",
+      "createdAt": "2026-12-11T02:27:29Z",
+      "updatedAt": "2026-12-11T02:27:29Z"
+    },
+    {
+      "id": "evo-prop-shield-param-policy",
+      "title": "Add parameter-level runtime policy & tamper-evident audit hash chain",
+      "currentStageIndex": 10,
+      "currentStage": "11. Review report",
+      "branchName": "sprout-evo/shield-param-audit-chain",
+      "problemStatement": "Coarse tool-name allow/reject policies miss path traversal or credential arguments inside allowed tools.",
+      "evidence": [
+        "https://github.com/samsgates/mcp-shield-runtime",
+        "https://github.com/OWASP/AISVS",
+        "Spec §9.1 Tamper-evident audit records & approval expiry"
+      ],
+      "proposedChange": "Inspect tool arguments for workspace path containment and raw secrets; chain every security decision with SHA-256 previousHash links.",
+      "filesAffected": [
+        "src/lib/intelligenceUpgrade.ts",
+        "src/lib/runtimePolicyEngine.ts",
+        "server.ts"
+      ],
+      "expectedBenefit": "Finer-grained context-aware authorization and tamper-detectable local audit logs.",
+      "resourceImpact": "0 MB idle RAM; append-only JSON ledger < 50 KB.",
+      "securityImpact": "Closes parameter exfiltration vectors and detects log tampering immediately.",
+      "testResults": {
+        "passed": true,
+        "summary": "Parameter containment, expiry fail-closed, and tamper-detection tests passing."
+      },
+      "securityChecksPassed": true,
+      "rollbackProcedure": "Revert branch sprout-evo/shield-param-audit-chain and re-verify existing runtimePolicyEngine suite.",
+      "rollbackVerified": false,
+      "humanApproved": false,
+      "approvedBy": null,
+      "approvedAt": null,
+      "status": "awaiting_approval",
+      "createdAt": "2026-12-11T02:27:29Z",
+      "updatedAt": "2026-12-11T02:27:29Z"
+    }
+  ]
+}
