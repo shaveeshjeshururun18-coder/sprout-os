@@ -1,29 +1,29 @@
 {
-  "sweep_id": "sweep-20261208T124045Z",
-  "runId": "sweep-20261208T124045Z",
+  "sweep_id": "sweep-20261212T125411Z",
+  "runId": "sweep-20261212T125411Z",
   "category": "all",
   "query": "",
-  "started_at": "2026-12-08T12:40:45Z",
-  "updated_at": "2026-12-08T12:40:56Z",
-  "status": "in_progress",
+  "started_at": "2026-12-12T12:54:11Z",
+  "updated_at": "2026-12-12T12:54:36Z",
+  "status": "completed",
   "completed_stages": [
     "github_fresh",
     "github_evergreen",
-    "awesome_lists"
-  ],
-  "pending_stages": [
+    "awesome_lists",
     "web_news",
-    "youtube",
     "auto_graft"
   ],
-  "next_stage": "web_news",
+  "pending_stages": [
+    "youtube"
+  ],
+  "next_stage": null,
   "collectedIds": [],
   "partial_counts": {
-    "github_repos": 0,
-    "web_items": 0,
-    "ai_models": 0,
+    "github_repos": 18,
+    "web_items": 20,
+    "ai_models": 8,
     "youtube_videos": 0,
-    "saved_entries": 0,
+    "saved_entries": 11,
     "grafted": 0
   }
 }

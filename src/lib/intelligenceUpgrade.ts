@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { isIP } from 'node:net';
 import { scanUntrustedIntakeStatic } from './safeIntake';
 import {
   isTargetRevoked,
@@ -331,6 +332,10 @@ export interface ResearchSourceRecord {
   license: string | null;
   dateDiscovered: string;
   dateLastChecked: string;
+  /** Verified upstream timestamp, when supplied by the discovery adapter. */
+  sourceUpdatedAt?: string | null;
+  /** Whole days between sourceUpdatedAt and intake time (or verified numeric age); null means unknown. */
+  daysSinceLastUpdate?: number | null;
   extractedCapabilities: string[];
   architectureAndTech: string[];
   hardwareRequirements: {
@@ -373,6 +378,10 @@ export interface ResearchIntakeInput {
   requiresDocker?: boolean;
   requiresGpu?: boolean;
   discoveryReference?: string;
+  /** Upstream last-updated timestamp from a trusted metadata adapter (not the fetch time). */
+  sourceUpdatedAt?: string;
+  /** Verified upstream commit/release age in days; null/omitted means unknown, never assumed fresh. */
+  daysSinceLastUpdate?: number | null;
   nowIso?: string;
 }
 
@@ -413,6 +422,115 @@ export function redactSecretsForResearchVault(text: string): { sanitized: string
     }
   }
   return { sanitized, redactedCount };
+}
+
+/**
+ * Derive maintenance age only from an explicit, valid upstream timestamp.
+ * Invalid, ambiguous, or future dates remain unknown rather than receiving a freshness bonus.
+ */
+function getResearchSourceFreshness(
+  sourceUpdatedAt: string | undefined,
+  nowIso: string,
+): { sourceUpdatedAt: string | null; daysSinceLastUpdate: number | null } {
+  const raw = String(sourceUpdatedAt ?? '').trim();
+  const isoPattern = /^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?(?:Z|[+-]\d{2}:\d{2}))?$/i;
+  if (!raw || !isoPattern.test(raw)) return { sourceUpdatedAt: null, daysSinceLastUpdate: null };
+  const [year, month, day] = raw.slice(0, 10).split('-').map(Number);
+  const calendarDate = new Date(Date.UTC(year, month - 1, day));
+  if (
+    calendarDate.getUTCFullYear() !== year ||
+    calendarDate.getUTCMonth() !== month - 1 ||
+    calendarDate.getUTCDate() !== day
+  ) {
+    return { sourceUpdatedAt: null, daysSinceLastUpdate: null };
+  }
+  const updatedMs = Date.parse(raw);
+  const nowMs = Date.parse(nowIso);
+  if (!Number.isFinite(updatedMs) || !Number.isFinite(nowMs) || updatedMs > nowMs) {
+    return { sourceUpdatedAt: null, daysSinceLastUpdate: null };
+  }
+  return {
+    sourceUpdatedAt: new Date(updatedMs).toISOString(),
+    daysSinceLastUpdate: Math.floor((nowMs - updatedMs) / 86_400_000),
+  };
+}
+
+/** Expand an IPv6 literal into 8 16-bit hextets (or null if unparseable). */
+function parseIpv6Hextets(raw: string): number[] | null {
+  const ip = raw.toLowerCase();
+  if (ip.includes('.')) return null; // IPv4-embedded forms (e.g. ::ffff:127.0.0.1) are non-global
+  const parts = ip.split('::');
+  if (parts.length > 2) return null;
+  const left = parts[0] ? parts[0].split(':') : [];
+  const right = parts.length === 2 && parts[1] ? parts[1].split(':') : [];
+  const missing = 8 - (left.length + right.length);
+  if (parts.length === 1 && missing !== 0) return null;
+  if (parts.length === 2 && missing < 0) return null;
+  const full = [...left, ...Array(Math.max(0, missing)).fill('0'), ...right];
+  if (full.length !== 8) return null;
+  const nums = full.map((g) => (/^[0-9a-f]{1,4}$/.test(g) ? parseInt(g, 16) : NaN));
+  return nums.some((n) => !Number.isFinite(n)) ? null : nums;
+}
+
+/**
+ * Reject non-public IP literals before research metadata is admitted.
+ *
+ * This is deliberately conservative: only globally routable IPv4 and IPv6
+ * literals are accepted. Hostnames are not DNS-resolved here because this
+ * function is synchronous and the research intake pipeline does not fetch URLs.
+ * Any future network fetcher MUST resolve once, reject non-public answers, and
+ * pin the validated address for the connection to prevent DNS-rebinding SSRF.
+ */
+function isNonPublicIpLiteral(rawHost: string): boolean {
+  const host = String(rawHost || '').replace(/^\[|\]$/g, '').toLowerCase();
+  const version = isIP(host);
+
+  if (version === 4) {
+    const octets = host.split('.').map(Number);
+    if (octets.length !== 4 || octets.some((n) => !Number.isInteger(n) || n < 0 || n > 255)) {
+      return true;
+    }
+    const [a, b, c] = octets;
+    return (
+      a === 0 ||
+      a === 10 ||
+      a === 127 ||
+      a >= 224 ||
+      (a === 100 && b >= 64 && b <= 127) ||
+      (a === 169 && b === 254) ||
+      (a === 172 && b >= 16 && b <= 31) ||
+      (a === 192 && ((b === 0 && (c === 0 || c === 2)) || (b === 88 && c === 99) || b === 168)) ||
+      (a === 198 && (b === 18 || b === 19 || (b === 51 && c === 100))) ||
+      (a === 203 && b === 0 && c === 113)
+    );
+  }
+
+  if (version === 6) {
+    const h = parseIpv6Hextets(host);
+    if (!h) return true;
+    const [h0, h1, h2] = h;
+    // IPv6 global unicast is within 2000::/3; also reject special-use allocations inside 2000::/3
+    // (Teredo 2001::/32, Benchmarking 2001:2::/48, ORCHID 2001:10::/28, ORCHIDv2 2001:20::/28,
+    //  Documentation 2001:db8::/32 & 3fff::/20, 6to4 2002::/16).
+    return (
+      (h0 & 0xe000) !== 0x2000 ||
+      (h0 === 0x2001 && h1 === 0x0000) ||
+      (h0 === 0x2001 && h1 === 0x0002 && h2 === 0x0000) ||
+      (h0 === 0x2001 && (h1 & 0xfff0) === 0x0010) ||
+      (h0 === 0x2001 && (h1 & 0xfff0) === 0x0020) ||
+      (h0 === 0x2001 && h1 === 0x0db8) ||
+      h0 === 0x2002 ||
+      (h0 === 0x3fff && (h1 & 0xf000) === 0x0000)
+    );
+  }
+
+  return false;
+}
+
+function isExactDomainOrSubdomain(hostname: string, domain: string): boolean {
+  const host = hostname.toLowerCase().replace(/\.$/, '');
+  const root = domain.toLowerCase();
+  return host === root || host.endsWith(`.${root}`);
 }
 
 export function normalizeResearchUrl(rawUrl: string): {
@@ -459,14 +577,24 @@ export function normalizeResearchUrl(rawUrl: string): {
     };
   }
 
-  const host = parsed.hostname.toLowerCase();
+  if (parsed.username || parsed.password) {
+    return {
+      valid: false,
+      normalizedUrl: '',
+      sourceType: 'documentation',
+      authorOrOwner: '',
+      repositoryIdentifier: null,
+      error: 'URLs containing embedded credentials cannot enter the Research Vault.',
+    };
+  }
+
+  const host = parsed.hostname.toLowerCase().replace(/\.$/, '');
+  const hostnameWithoutBrackets = host.replace(/^\[|\]$/g, '');
   if (
     host === 'localhost' ||
-    host === '127.0.0.1' ||
-    host === '::1' ||
-    host.startsWith('10.') ||
-    host.startsWith('192.168.') ||
-    host.startsWith('169.254.')
+    host.endsWith('.localhost') ||
+    host.endsWith('.local') ||
+    isNonPublicIpLiteral(hostnameWithoutBrackets)
   ) {
     return {
       valid: false,
@@ -474,7 +602,7 @@ export function normalizeResearchUrl(rawUrl: string): {
       sourceType: 'documentation',
       authorOrOwner: '',
       repositoryIdentifier: null,
-      error: 'Private, loopback, or link-local host URLs cannot enter the Research Vault.',
+      error: 'Private, loopback, link-local, reserved, or non-global IP hosts cannot enter the Research Vault.',
     };
   }
 
@@ -493,13 +621,13 @@ export function normalizeResearchUrl(rawUrl: string): {
       authorOrOwner = segs[0];
       repositoryIdentifier = `${segs[0]}/${segs[1].replace(/\.git$/i, '')}`;
     }
-  } else if (host.includes('youtube.com') || host === 'youtu.be') {
+  } else if (isExactDomainOrSubdomain(host, 'youtube.com') || host === 'youtu.be') {
     sourceType = 'youtube';
     authorOrOwner = 'YouTube';
   } else if (
-    host.includes('arxiv.org') ||
-    host.includes('openalex.org') ||
-    host.includes('doi.org') ||
+    isExactDomainOrSubdomain(host, 'arxiv.org') ||
+    isExactDomainOrSubdomain(host, 'openalex.org') ||
+    isExactDomainOrSubdomain(host, 'doi.org') ||
     cleanPath.toLowerCase().endsWith('.pdf')
   ) {
     sourceType = 'research';
@@ -769,6 +897,22 @@ export function runResearchPipeline(
   const requiresDocker = Boolean(input.requiresDocker || /\bdocker\b|\bpodman\b/i.test(safeContent));
   const requiresGpu = Boolean(input.requiresGpu || /\bcuda\b|\bvllm\b|\btorch\b/i.test(safeContent));
   const compatibilityFindings: string[] = [];
+  const sourceFreshness = getResearchSourceFreshness(input.sourceUpdatedAt, now);
+  const suppliedAge = input.daysSinceLastUpdate;
+  const hasValidSuppliedAge =
+    suppliedAge === null ||
+    suppliedAge === undefined ||
+    (typeof suppliedAge === 'number' && Number.isFinite(suppliedAge) && suppliedAge >= 0 && suppliedAge <= 36_500);
+  if (suppliedAge !== null && suppliedAge !== undefined && !hasValidSuppliedAge) {
+    compatibilityFindings.push('Upstream activity age is invalid; maintenance freshness remains unverified.');
+  }
+  const validatedDaysSinceLastUpdate =
+    sourceFreshness.daysSinceLastUpdate !== null
+      ? sourceFreshness.daysSinceLastUpdate
+      : typeof suppliedAge === 'number' && hasValidSuppliedAge
+        ? Math.floor(suppliedAge)
+        : null;
+
   if (estRam !== null && estRam > 1500) {
     compatibilityFindings.push(`Estimated RAM (${estRam} MB) exceeds lightweight local slot budget.`);
   }
@@ -804,7 +948,7 @@ export function runResearchPipeline(
     estimatedRamMb: estRam,
     requiresDocker,
     requiresGpu,
-    daysSinceLastUpdate: null,
+    daysSinceLastUpdate: validatedDaysSinceLastUpdate,
     hasClearIntegrationPath: (input.architectureAndTech ?? []).length > 0,
   });
 
@@ -859,6 +1003,8 @@ export function runResearchPipeline(
     license: input.license?.trim() || null,
     dateDiscovered: prev?.dateDiscovered ?? now,
     dateLastChecked: now,
+    sourceUpdatedAt: sourceFreshness.sourceUpdatedAt,
+    daysSinceLastUpdate: validatedDaysSinceLastUpdate,
     extractedCapabilities: Array.from(
       new Set((input.extractedCapabilities ?? []).map((s) => s.trim()).filter(Boolean)),
     ),

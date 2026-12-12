@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updatedAt": "2026-12-10T13:07:39Z",
+  "updatedAt": "2026-12-12T12:54:36Z",
   "entries": [
     {
       "key": "youtube_radar:backfill youtube creator radar batch 5 (4 channels)",
@@ -39,6 +39,18 @@
       "lastRunAt": "2026-12-10T12:57:47Z"
     },
     {
+      "key": "daily_pipeline:daily full discovery (all)",
+      "query": "Daily Full Discovery (all)",
+      "source": "daily_pipeline",
+      "runs": 2,
+      "reposCaptured": 37,
+      "pdfsOrDocsCaptured": 56,
+      "videosCaptured": 0,
+      "highSignalHits": 21,
+      "efficiencyScore": 99,
+      "lastRunAt": "2026-12-12T12:54:36Z"
+    },
+    {
       "key": "youtube_radar:backfill youtube creator radar batch 1 (4 channels)",
       "query": "Backfill YouTube Creator Radar batch 1 (4 channels)",
       "source": "youtube_radar",
@@ -49,18 +61,6 @@
       "highSignalHits": 47,
       "efficiencyScore": 99,
       "lastRunAt": "2026-12-06T17:19:22Z"
-    },
-    {
-      "key": "daily_pipeline:daily full discovery (all)",
-      "query": "Daily Full Discovery (all)",
-      "source": "daily_pipeline",
-      "runs": 1,
-      "reposCaptured": 19,
-      "pdfsOrDocsCaptured": 28,
-      "videosCaptured": 0,
-      "highSignalHits": 10,
-      "efficiencyScore": 99,
-      "lastRunAt": "2026-12-10T12:54:46Z"
     },
     {
       "key": "daily_pipeline:24h full repository + web discovery pipeline",

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06",
+  "updated_at": "2026-12-12",
   "items": {
     "jellysite": {
       "name": "Jellysite",
@@ -158,7 +158,7 @@
       "source_stream": "Papers / Models / Datasets",
       "canonical_id": "huggingface.co/arcee-ai/arcee-agent",
       "first_seen": "2026-12-06",
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-12",
       "trigger": {
         "kind": "max_ram_gb",
         "thresholdGb": 1.5
@@ -172,7 +172,7 @@
       "source_stream": "Papers / Models / Datasets",
       "canonical_id": "huggingface.co/agentscope-ai/qwenpaw-flash-9b",
       "first_seen": "2026-12-06",
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-12",
       "trigger": {
         "kind": "max_ram_gb",
         "thresholdGb": 1.5
@@ -186,11 +186,11 @@
       "source_stream": "Papers / Models / Datasets",
       "canonical_id": "huggingface.co/huihui-ai/huihui-gemma-4-12b-agentic-fable5-abliterated-gguf",
       "first_seen": "2026-12-06",
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-12",
       "trigger": {
         "kind": "max_ram_gb",
         "thresholdGb": 1.5,
-        "promotedAt": "2026-12-06T17:36:39Z"
+        "promotedAt": "2026-12-12T12:54:36Z"
       }
     },
     "huggingface.co/aimeigaoshou/agent-jev": {
@@ -201,11 +201,11 @@
       "source_stream": "Papers / Models / Datasets",
       "canonical_id": "huggingface.co/aimeigaoshou/agent-jev",
       "first_seen": "2026-12-06",
-      "last_checked": "2026-12-06",
+      "last_checked": "2026-12-12",
       "trigger": {
         "kind": "max_ram_gb",
         "thresholdGb": 1.5,
-        "promotedAt": "2026-12-06T17:36:39Z"
+        "promotedAt": "2026-12-12T12:54:36Z"
       }
     },
     "dev.to/meshuoffice/i-ran-a-5-ai-relay-to-brainstorm-non-overlapping-mcp-use-cases-heres-how-llmstxt-each-ai-2d8i": {
@@ -587,6 +587,176 @@
       "canonical_id": "dev.to/lycore/mcp-server-git-leaked-env-vars-through-its-errors-test-your-mcp-tools-1a8a",
       "first_seen": "2026-12-06",
       "last_checked": "2026-12-06"
+    },
+    "merrai.co/manifesto": {
+      "name": "merrai.co/manifesto",
+      "url": "https://merrai.co/manifesto",
+      "status": "watch",
+      "reason": "Extracted (docs) during full discovery cycle",
+      "source_stream": "Official Docs",
+      "canonical_id": "merrai.co/manifesto",
+      "first_seen": "2026-12-12",
+      "last_checked": "2026-12-12"
+    },
+    "merrai.co/changelog": {
+      "name": "merrai.co/changelog",
+      "url": "https://merrai.co/changelog",
+      "status": "watch",
+      "reason": "Extracted (docs) during full discovery cycle",
+      "source_stream": "Official Docs",
+      "canonical_id": "merrai.co/changelog",
+      "first_seen": "2026-12-12",
+      "last_checked": "2026-12-12"
+    },
+    "merrai.co/learn": {
+      "name": "merrai.co/learn",
+      "url": "https://merrai.co/learn",
+      "status": "watch",
+      "reason": "Extracted (docs) during full discovery cycle",
+      "source_stream": "Official Docs",
+      "canonical_id": "merrai.co/learn",
+      "first_seen": "2026-12-12",
+      "last_checked": "2026-12-12"
+    },
+    "merrai.co/privacy": {
+      "name": "merrai.co/privacy",
+      "url": "https://merrai.co/privacy",
+      "status": "watch",
+      "reason": "Extracted (docs) during full discovery cycle",
+      "source_stream": "Official Docs",
+      "canonical_id": "merrai.co/privacy",
+      "first_seen": "2026-12-12",
+      "last_checked": "2026-12-12"
+    },
+    "merrai.co/terms": {
+      "name": "merrai.co/terms",
+      "url": "https://merrai.co/terms",
+      "status": "watch",
+      "reason": "Extracted (docs) during full discovery cycle",
+      "source_stream": "Official Docs",
+      "canonical_id": "merrai.co/terms",
+      "first_seen": "2026-12-12",
+      "last_checked": "2026-12-12"
+    },
+    "merrai.co/llms-full.txt": {
+      "name": "merrai.co/llms-full.txt",
+      "url": "https://merrai.co/llms-full.txt",
+      "status": "watch",
+      "reason": "Extracted (docs) during full discovery cycle",
+      "source_stream": "Official Docs",
+      "canonical_id": "merrai.co/llms-full.txt",
+      "first_seen": "2026-12-12",
+      "last_checked": "2026-12-12"
+    },
+    "merrai.co/learn/what-is-merrai": {
+      "name": "merrai.co/learn/what-is-merrai",
+      "url": "https://merrai.co/learn/what-is-merrai",
+      "status": "watch",
+      "reason": "Extracted (docs) during full discovery cycle",
+      "source_stream": "Official Docs",
+      "canonical_id": "merrai.co/learn/what-is-merrai",
+      "first_seen": "2026-12-12",
+      "last_checked": "2026-12-12"
+    },
+    "merrai.co/learn/where-merrai-runs": {
+      "name": "merrai.co/learn/where-merrai-runs",
+      "url": "https://merrai.co/learn/where-merrai-runs",
+      "status": "watch",
+      "reason": "Extracted (docs) during full discovery cycle",
+      "source_stream": "Official Docs",
+      "canonical_id": "merrai.co/learn/where-merrai-runs",
+      "first_seen": "2026-12-12",
+      "last_checked": "2026-12-12"
+    },
+    "merrai.co/learn/get-access-and-sign-in": {
+      "name": "merrai.co/learn/get-access-and-sign-in",
+      "url": "https://merrai.co/learn/get-access-and-sign-in",
+      "status": "watch",
+      "reason": "Extracted (docs) during full discovery cycle",
+      "source_stream": "Official Docs",
+      "canonical_id": "merrai.co/learn/get-access-and-sign-in",
+      "first_seen": "2026-12-12",
+      "last_checked": "2026-12-12"
+    },
+    "merrai.co/learn/how-memory-works": {
+      "name": "merrai.co/learn/how-memory-works",
+      "url": "https://merrai.co/learn/how-memory-works",
+      "status": "watch",
+      "reason": "Extracted (docs) during full discovery cycle",
+      "source_stream": "Official Docs",
+      "canonical_id": "merrai.co/learn/how-memory-works",
+      "first_seen": "2026-12-12",
+      "last_checked": "2026-12-12"
+    },
+    "merrai.co/learn/bring-your-chats": {
+      "name": "merrai.co/learn/bring-your-chats",
+      "url": "https://merrai.co/learn/bring-your-chats",
+      "status": "watch",
+      "reason": "Extracted (docs) during full discovery cycle",
+      "source_stream": "Official Docs",
+      "canonical_id": "merrai.co/learn/bring-your-chats",
+      "first_seen": "2026-12-12",
+      "last_checked": "2026-12-12"
+    },
+    "merrai.co/learn/library": {
+      "name": "merrai.co/learn/library",
+      "url": "https://merrai.co/learn/library",
+      "status": "watch",
+      "reason": "Extracted (docs) during full discovery cycle",
+      "source_stream": "Official Docs",
+      "canonical_id": "merrai.co/learn/library",
+      "first_seen": "2026-12-12",
+      "last_checked": "2026-12-12"
+    },
+    "dev.to/blanketbyte/letting-claude-edit-someones-shopping-list-6-guardrails-in-a-consumer-mcp-server-4abf": {
+      "name": "Letting Claude edit someone's shopping list: 6 guardrails in a consumer MCP server",
+      "url": "https://dev.to/blanketbyte/letting-claude-edit-someones-shopping-list-6-guardrails-in-a-consumer-mcp-server-4abf",
+      "status": "watch",
+      "reason": "Dev.to (2026-12-12) — Dev.to (BLANKET BYTE) · 0 reactions",
+      "source_stream": "Developer Communities",
+      "canonical_id": "dev.to/blanketbyte/letting-claude-edit-someones-shopping-list-6-guardrails-in-a-consumer-mcp-server-4abf",
+      "first_seen": "2026-12-12",
+      "last_checked": "2026-12-12"
+    },
+    "dev.to/kestreldevtools/my-mcp-security-agent-burned-87297-tokens-and-missed-33-bugs-sentry-agent-tracing-exposed-all-4-h76": {
+      "name": "My MCP Security Agent Burned 87,297 Tokens and Missed 3/3 Bugs — Sentry Agent Tracing Exposed All 4 Culprits",
+      "url": "https://dev.to/kestreldevtools/my-mcp-security-agent-burned-87297-tokens-and-missed-33-bugs-sentry-agent-tracing-exposed-all-4-h76",
+      "status": "watch",
+      "reason": "Dev.to (2026-12-12) — Dev.to (Kestrel DevTools) · 0 reactions",
+      "source_stream": "Developer Communities",
+      "canonical_id": "dev.to/kestreldevtools/my-mcp-security-agent-burned-87297-tokens-and-missed-33-bugs-sentry-agent-tracing-exposed-all-4-h76",
+      "first_seen": "2026-12-12",
+      "last_checked": "2026-12-12"
+    },
+    "dev.to/kanukkr/what-claude-reads-before-it-uses-your-tools-the-62901-characters-you-never-see-3p6d": {
+      "name": "What Claude reads before it uses your tools: the 62,901 characters you never see",
+      "url": "https://dev.to/kanukkr/what-claude-reads-before-it-uses-your-tools-the-62901-characters-you-never-see-3p6d",
+      "status": "watch",
+      "reason": "Dev.to (2026-12-12) — Dev.to (Kunal ) · 0 reactions",
+      "source_stream": "Developer Communities",
+      "canonical_id": "dev.to/kanukkr/what-claude-reads-before-it-uses-your-tools-the-62901-characters-you-never-see-3p6d",
+      "first_seen": "2026-12-12",
+      "last_checked": "2026-12-12"
+    },
+    "dev.to/enjoy_kumawat/mcpserver-instead-of-fastmcp-what-the-mcp-2x-rename-actually-costs-a-tools-caller-50b3": {
+      "name": "\"MCPServer Instead of FastMCP: What the mcp 2.x Rename Actually Costs a Tool's Caller\"",
+      "url": "https://dev.to/enjoy_kumawat/mcpserver-instead-of-fastmcp-what-the-mcp-2x-rename-actually-costs-a-tools-caller-50b3",
+      "status": "watch",
+      "reason": "Dev.to (2026-12-12) — Dev.to (Enjoy Kumawat) · 0 reactions",
+      "source_stream": "Developer Communities",
+      "canonical_id": "dev.to/enjoy_kumawat/mcpserver-instead-of-fastmcp-what-the-mcp-2x-rename-actually-costs-a-tools-caller-50b3",
+      "first_seen": "2026-12-12",
+      "last_checked": "2026-12-12"
+    },
+    "github.com/mksglu/context-mode": {
+      "name": "mksglu/context-mode",
+      "url": "https://github.com/mksglu/context-mode",
+      "status": "watch",
+      "reason": "GitHub Trending (2026-12-12) — GitHub Trending (JavaScript) · 1,273 stars today",
+      "source_stream": "Developer Communities",
+      "canonical_id": "github.com/mksglu/context-mode",
+      "first_seen": "2026-12-12",
+      "last_checked": "2026-12-12"
     }
   }
 }

@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-10T13:08:23Z",
+  "updated_at": "2026-12-12T12:54:36Z",
   "env": {
     "total_ram_gb": 4,
-    "free_ram_gb": 2.55,
+    "free_ram_gb": 3.28,
     "vram_gb": 2,
     "disk_e_free_gb": 119.9,
     "active_mcps_count": 6,
@@ -14,9 +14,9 @@
     "ALREADY_LIVE": 59,
     "REPLACE_CANDIDATE": 0,
     "AUTO_GRAFT": 0,
-    "STAGE_ON_DEMAND": 243,
+    "STAGE_ON_DEMAND": 253,
     "SKIP_OVERLAP": 5,
-    "REJECT_HW_OR_RISK": 53
+    "REJECT_HW_OR_RISK": 54
   },
   "nodes": [
     {
@@ -1369,6 +1369,27 @@
       "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
     },
     {
+      "canonical_id": "github.com/shirenchuang/agentbro",
+      "name": "shirenchuang/agentbro",
+      "url": "https://github.com/shirenchuang/agentbro",
+      "branch": "docs_web",
+      "integration_type": "skill",
+      "ram_footprint_mb": 0,
+      "total_score": 93,
+      "license": "Apache-2.0",
+      "verdict": "STAGE_ON_DEMAND",
+      "verdict_reason": "Auto-graft disabled — quarantined for offline never-execute scan and human diff review before installation.",
+      "action_hint": "Inspect diff & approve: github.com/shirenchuang/agentbro",
+      "graft": {
+        "kind": "cli_wrapper",
+        "slug": "agentbro",
+        "repo_url": "https://github.com/shirenchuang/agentbro",
+        "skill_md": "---\nname: sprout/agentbro\ndescription: Guarded zero-RAM skill reference for shirenchuang/agentbro.\n---\n\n# shirenchuang/agentbro\n\nSource: https://github.com/shirenchuang/agentbro\nCommit: unpinned\nLicense: Apache-2.0\n"
+      },
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
+    },
+    {
       "canonical_id": "github.com/simpsoka/zigzag",
       "name": "simpsoka/zigzag",
       "url": "https://github.com/simpsoka/zigzag",
@@ -1495,6 +1516,22 @@
       },
       "api_key_policy": "zero_key",
       "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
+    },
+    {
+      "canonical_id": "github.com/copilotkit/openbot",
+      "name": "CopilotKit/OpenBot",
+      "url": "https://github.com/CopilotKit/OpenBot",
+      "branch": "docs_web",
+      "integration_type": "workspace_repo",
+      "ram_footprint_mb": 280,
+      "total_score": 92,
+      "license": "MIT",
+      "verdict": "STAGE_ON_DEMAND",
+      "verdict_reason": "Usable (workspace_repo, ~280 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
+      "action_hint": "Approve on demand: github.com/copilotkit/openbot",
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
     },
     {
       "canonical_id": "github.com/didroai/sap-ui-mcp",
@@ -1988,6 +2025,27 @@
       "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
     },
     {
+      "canonical_id": "github.com/papersgpt/papersgpt-for-zotero",
+      "name": "papersgpt/papersgpt-for-zotero",
+      "url": "https://github.com/papersgpt/papersgpt-for-zotero",
+      "branch": "docs_web",
+      "integration_type": "skill",
+      "ram_footprint_mb": 0,
+      "total_score": 90,
+      "license": "AGPL-3.0",
+      "verdict": "STAGE_ON_DEMAND",
+      "verdict_reason": "Usable (skill, ~0 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
+      "action_hint": "Approve on demand: github.com/papersgpt/papersgpt-for-zotero",
+      "graft": {
+        "kind": "cli_wrapper",
+        "slug": "papersgpt-for-zotero",
+        "repo_url": "https://github.com/papersgpt/papersgpt-for-zotero",
+        "skill_md": "---\nname: sprout/papersgpt-for-zotero\ndescription: Guarded zero-RAM skill reference for papersgpt/papersgpt-for-zotero.\n---\n\n# papersgpt/papersgpt-for-zotero\n\nSource: https://github.com/papersgpt/papersgpt-for-zotero\nCommit: unpinned\nLicense: AGPL-3.0\n"
+      },
+      "api_key_policy": "zero_key",
+      "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
+    },
+    {
       "canonical_id": "github.com/pathwaycom/serviette",
       "name": "pathwaycom/serviette",
       "url": "https://github.com/pathwaycom/serviette",
@@ -2149,6 +2207,22 @@
       "verdict": "STAGE_ON_DEMAND",
       "verdict_reason": "Usable (workspace_repo, ~2400 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
       "action_hint": "Approve on demand: github.com/huggingface/diffusers",
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
+    },
+    {
+      "canonical_id": "github.com/jbexta/agentpilot",
+      "name": "jbexta/AgentPilot",
+      "url": "https://github.com/jbexta/AgentPilot",
+      "branch": "agent_harness",
+      "integration_type": "workspace_repo",
+      "ram_footprint_mb": 260,
+      "total_score": 89,
+      "license": "AGPL-3.0",
+      "verdict": "STAGE_ON_DEMAND",
+      "verdict_reason": "Usable (workspace_repo, ~260 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
+      "action_hint": "Approve on demand: github.com/jbexta/agentpilot",
       "graft": null,
       "api_key_policy": "zero_key",
       "api_key_reason": "No external API key required."
@@ -2452,6 +2526,22 @@
       "verdict": "STAGE_ON_DEMAND",
       "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
       "action_hint": "Approve on demand: github.com/kestra-io/kestra",
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
+    },
+    {
+      "canonical_id": "github.com/koala73/worldmonitor",
+      "name": "koala73/worldmonitor",
+      "url": "https://github.com/koala73/worldmonitor",
+      "branch": "docs_web",
+      "integration_type": "workspace_repo",
+      "ram_footprint_mb": 2200,
+      "total_score": 88,
+      "license": "AGPL-3.0",
+      "verdict": "STAGE_ON_DEMAND",
+      "verdict_reason": "Usable (workspace_repo, ~2200 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
+      "action_hint": "Approve on demand: github.com/koala73/worldmonitor",
       "graft": null,
       "api_key_policy": "zero_key",
       "api_key_reason": "No external API key required."
@@ -2792,6 +2882,22 @@
       "verdict": "STAGE_ON_DEMAND",
       "verdict_reason": "Usable (workspace_repo, ~900 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
       "action_hint": "Approve on demand: github.com/vercel-labs/agent-browser",
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
+    },
+    {
+      "canonical_id": "github.com/yushui2022/moltskin-browser",
+      "name": "yushui2022/Moltskin-Browser",
+      "url": "https://github.com/yushui2022/Moltskin-Browser",
+      "branch": "docs_web",
+      "integration_type": "workspace_repo",
+      "ram_footprint_mb": 320,
+      "total_score": 87,
+      "license": "MIT",
+      "verdict": "STAGE_ON_DEMAND",
+      "verdict_reason": "Usable (workspace_repo, ~320 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
+      "action_hint": "Approve on demand: github.com/yushui2022/moltskin-browser",
       "graft": null,
       "api_key_policy": "zero_key",
       "api_key_reason": "No external API key required."
@@ -3664,6 +3770,22 @@
       "api_key_reason": "Local skill, CLI wrapper, plugin, or model runs with zero API keys."
     },
     {
+      "canonical_id": "github.com/olegzhr/altprobe",
+      "name": "olegzhr/altprobe",
+      "url": "https://github.com/olegzhr/altprobe",
+      "branch": "docs_web",
+      "integration_type": "workspace_repo",
+      "ram_footprint_mb": 80,
+      "total_score": 81,
+      "license": "Apache-2.0",
+      "verdict": "STAGE_ON_DEMAND",
+      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
+      "action_hint": "Approve on demand: github.com/olegzhr/altprobe",
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
+    },
+    {
       "canonical_id": "github.com/tashfeenahmed/freellmapi",
       "name": "tashfeenahmed/freellmapi",
       "url": "https://github.com/tashfeenahmed/freellmapi",
@@ -4299,6 +4421,22 @@
       "verdict": "STAGE_ON_DEMAND",
       "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
       "action_hint": "Approve on demand: github.com/ente/ente",
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
+    },
+    {
+      "canonical_id": "github.com/epfl-vilab/omnidimm",
+      "name": "EPFL-VILAB/omnidimm",
+      "url": "https://github.com/EPFL-VILAB/omnidimm",
+      "branch": "docs_web",
+      "integration_type": "workspace_repo",
+      "ram_footprint_mb": 3072,
+      "total_score": 77,
+      "license": "Apache-2.0",
+      "verdict": "STAGE_ON_DEMAND",
+      "verdict_reason": "Usable (workspace_repo, ~3072 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
+      "action_hint": "Approve on demand: github.com/epfl-vilab/omnidimm",
       "graft": null,
       "api_key_policy": "zero_key",
       "api_key_reason": "No external API key required."
@@ -5023,6 +5161,22 @@
       "api_key_reason": "No external API key required."
     },
     {
+      "canonical_id": "github.com/yurunsheng1/rgsp",
+      "name": "yurunsheng1/RGSP",
+      "url": "https://github.com/yurunsheng1/RGSP",
+      "branch": "agent_harness",
+      "integration_type": "workspace_repo",
+      "ram_footprint_mb": 80,
+      "total_score": 69,
+      "license": "no license identified",
+      "verdict": "STAGE_ON_DEMAND",
+      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
+      "action_hint": "Approve on demand: github.com/yurunsheng1/rgsp",
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
+    },
+    {
       "canonical_id": "github.com/huami1314/wclab",
       "name": "huami1314/WCLab",
       "url": "https://github.com/huami1314/WCLab",
@@ -5146,6 +5300,22 @@
       "verdict": "STAGE_ON_DEMAND",
       "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
       "action_hint": "Approve on demand: github.com/awesomeguy2323/keep-warm",
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
+    },
+    {
+      "canonical_id": "github.com/gmum/aot-cheat",
+      "name": "gmum/aot-cheat",
+      "url": "https://github.com/gmum/aot-cheat",
+      "branch": "docs_web",
+      "integration_type": "workspace_repo",
+      "ram_footprint_mb": 80,
+      "total_score": 65,
+      "license": "no license identified",
+      "verdict": "STAGE_ON_DEMAND",
+      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — quarantined & staged to protect 4 GB RAM until human diff approval.",
+      "action_hint": "Approve on demand: github.com/gmum/aot-cheat",
       "graft": null,
       "api_key_policy": "zero_key",
       "api_key_reason": "No external API key required."
@@ -6120,6 +6290,22 @@
       "ram_footprint_mb": 4800,
       "total_score": 69,
       "license": "Apache-2.0",
+      "verdict": "REJECT_HW_OR_RISK",
+      "verdict_reason": "Requires 6 GB RAM > 4 GB host.",
+      "action_hint": "Incompatible",
+      "graft": null,
+      "api_key_policy": "zero_key",
+      "api_key_reason": "No external API key required."
+    },
+    {
+      "canonical_id": "github.com/holayan/effimem_code",
+      "name": "HolaYan/EffiMem_Code",
+      "url": "https://github.com/HolaYan/EffiMem_Code",
+      "branch": "agent_harness",
+      "integration_type": "workspace_repo",
+      "ram_footprint_mb": 4800,
+      "total_score": 69,
+      "license": "MIT",
       "verdict": "REJECT_HW_OR_RISK",
       "verdict_reason": "Requires 6 GB RAM > 4 GB host.",
       "action_hint": "Incompatible",

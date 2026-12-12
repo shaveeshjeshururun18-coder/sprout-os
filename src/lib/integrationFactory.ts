@@ -522,6 +522,137 @@ export const INTEGRATION_BLUEPRINT_REGISTRY: readonly BlueprintRepositoryEntry[]
   },
 ]);
 
+export interface IntegrationRegistryAudit {
+  healthy: boolean;
+  entryCount: number;
+  duplicateIds: string[];
+  duplicateRepositories: string[];
+  duplicateUrls: string[];
+  invalidRepositoryUrls: string[];
+  sharedExtensionPoints: Array<{ extensionPoint: string; repoIds: string[] }>;
+  warnings: string[];
+  issues: string[];
+}
+
+/** Resolve only an explicit registry ID or canonical owner/repository slug. */
+export function findBlueprintRepositoryEntry(repoIdOrSlug: string): BlueprintRepositoryEntry | null {
+  const needle = String(repoIdOrSlug || '').trim().toLowerCase();
+  if (!needle) return null;
+  return (
+    INTEGRATION_BLUEPRINT_REGISTRY.find(
+      (entry) => entry.id.toLowerCase() === needle || entry.repo.toLowerCase() === needle,
+    ) ?? null
+  );
+}
+
+/**
+ * Audit registry identity/provenance invariants before any factory or specialist action.
+ * Shared extension points are reported as review warnings, not automatic failures.
+ */
+export function auditIntegrationBlueprintRegistry(
+  entries: readonly BlueprintRepositoryEntry[] = INTEGRATION_BLUEPRINT_REGISTRY,
+): IntegrationRegistryAudit {
+  const issues: string[] = [];
+  const ids = new Map<string, number>();
+  const repos = new Map<string, number>();
+  const urls = new Map<string, number>();
+  const extensionOwners = new Map<string, string[]>();
+  const invalidRepositoryUrls: string[] = [];
+
+  for (const entry of entries) {
+    const id = String(entry.id || '').trim().toLowerCase();
+    const repo = String(entry.repo || '').trim().toLowerCase();
+    ids.set(id, (ids.get(id) ?? 0) + 1);
+    repos.set(repo, (repos.get(repo) ?? 0) + 1);
+
+    if (!/^\d{2}$/.test(id)) {
+      issues.push(`Invalid registry ID '${entry.id}'.`);
+    }
+    if ((ids.get(id) ?? 0) > 1) {
+      issues.push(`Duplicate registry ID '${entry.id}'.`);
+    }
+    if (!/^[a-z0-9_.-]+\/[a-z0-9_.-]+$/.test(repo)) {
+      issues.push(`Invalid repository slug '${entry.repo}'.`);
+    }
+    if ((repos.get(repo) ?? 0) > 1) {
+      issues.push(`Duplicate repository slug '${entry.repo}'.`);
+    }
+
+    let parsed: URL | null = null;
+    try {
+      parsed = new URL(String(entry.url || '').trim());
+    } catch {
+      parsed = null;
+    }
+    const urlParts = parsed?.pathname.split('/').filter(Boolean) ?? [];
+    const canonicalRepo = urlParts.length === 2 ? urlParts.join('/').toLowerCase() : '';
+    if (
+      !parsed ||
+      parsed.protocol !== 'https:' ||
+      parsed.hostname.toLowerCase() !== 'github.com' ||
+      Boolean(parsed.username) ||
+      Boolean(parsed.password) ||
+      Boolean(parsed.search) ||
+      Boolean(parsed.hash) ||
+      canonicalRepo !== repo ||
+      !repo.includes('/')
+    ) {
+      invalidRepositoryUrls.push(entry.id);
+      issues.push(`Repository URL does not canonically match '${entry.repo}'.`);
+    }
+
+    const canonicalUrl = parsed
+      ? parsed.href.replace(/\/+$/, '').toLowerCase()
+      : String(entry.url || '').trim().toLowerCase();
+    urls.set(canonicalUrl, (urls.get(canonicalUrl) ?? 0) + 1);
+    if ((urls.get(canonicalUrl) ?? 0) > 1) {
+      issues.push(`Duplicate repository URL '${entry.url}'.`);
+    }
+
+    const extPoint = String(entry.extensionPoint || '').trim();
+    if (!extPoint) {
+      issues.push(`Missing extension point for '${entry.repo}'.`);
+    } else {
+      const owners = extensionOwners.get(extPoint) ?? [];
+      owners.push(entry.id);
+      extensionOwners.set(extPoint, owners);
+    }
+  }
+
+  const duplicateIds = [...ids.entries()]
+    .filter(([, count]) => count > 1)
+    .map(([id]) => id)
+    .sort();
+  const duplicateRepositories = [...repos.entries()]
+    .filter(([, count]) => count > 1)
+    .map(([repo]) => repo)
+    .sort();
+  const duplicateUrls = [...urls.entries()]
+    .filter(([, count]) => count > 1)
+    .map(([url]) => url)
+    .sort();
+  const sharedExtensionPoints = [...extensionOwners.entries()]
+    .filter(([, repoIds]) => repoIds.length > 1)
+    .map(([extensionPoint, repoIds]) => ({ extensionPoint, repoIds: [...repoIds].sort() }))
+    .sort((a, b) => a.extensionPoint.localeCompare(b.extensionPoint));
+  const warnings = sharedExtensionPoints.map(
+    (item) =>
+      `Shared extension point '${item.extensionPoint}' is referenced by registry IDs ${item.repoIds.join(', ')}; verify adapters do not duplicate responsibilities.`,
+  );
+
+  return {
+    healthy: issues.length === 0,
+    entryCount: entries.length,
+    duplicateIds,
+    duplicateRepositories,
+    duplicateUrls,
+    invalidRepositoryUrls: Array.from(new Set(invalidRepositoryUrls)).sort(),
+    sharedExtensionPoints,
+    warnings,
+    issues,
+  };
+}
+
 // ── 2. Safe On-Demand CLI Wrapper Contract (MarkItDown Example — Order 5 / AT-19) ──
 
 export interface SafeCliWrapperPlan {
@@ -611,11 +742,14 @@ export function buildIntegrationFactoryBundle(
   opts: { rootDir?: string; nowIso?: string } = {},
 ): IntegrationFactoryBundle {
   const nowIso = opts.nowIso ?? new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
-  const needle = String(repoIdOrSlug || '').trim().toLowerCase();
-  const entry =
-    INTEGRATION_BLUEPRINT_REGISTRY.find(
-      (r) => r.id === needle || r.repo.toLowerCase() === needle,
-    ) ?? INTEGRATION_BLUEPRINT_REGISTRY[0];
+  const registryAudit = auditIntegrationBlueprintRegistry();
+  if (!registryAudit.healthy) {
+    throw new Error(`Integration blueprint registry integrity check failed: ${registryAudit.issues.join(' ')}`);
+  }
+  const entry = findBlueprintRepositoryEntry(repoIdOrSlug);
+  if (!entry) {
+    throw new Error(`Unknown integration blueprint candidate '${String(repoIdOrSlug)}'.`);
+  }
 
   const licenseGate = evaluateLicenseGate(entry.spdxCandidate);
   const sbom = generateCycloneDxSbom({
@@ -707,11 +841,14 @@ export function runBoundedSpecialistReview(input: {
   nowIso?: string;
 }): SpecialistWorkflowRun {
   const executedAt = input.nowIso ?? new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
-  const needle = String(input.repoIdOrSlug || '').trim().toLowerCase();
-  const entry =
-    INTEGRATION_BLUEPRINT_REGISTRY.find(
-      (r) => r.id === needle || r.repo.toLowerCase() === needle,
-    ) ?? INTEGRATION_BLUEPRINT_REGISTRY[0];
+  const registryAudit = auditIntegrationBlueprintRegistry();
+  if (!registryAudit.healthy) {
+    throw new Error(`Integration blueprint registry integrity check failed: ${registryAudit.issues.join(' ')}`);
+  }
+  const entry = findBlueprintRepositoryEntry(input.repoIdOrSlug);
+  if (!entry) {
+    throw new Error(`Unknown integration blueprint candidate '${String(input.repoIdOrSlug)}'.`);
+  }
 
   const admission = scoreCandidateAdmission(
     {

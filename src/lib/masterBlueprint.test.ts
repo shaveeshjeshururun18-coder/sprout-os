@@ -3,9 +3,11 @@ import path from 'node:path';
 import test from 'node:test';
 import {
   INTEGRATION_BLUEPRINT_REGISTRY,
+  auditIntegrationBlueprintRegistry,
   buildEmptyExperimentMemory,
   buildIntegrationFactoryBundle,
   buildMarkItDownCliPlan,
+  findBlueprintRepositoryEntry,
   hasPriorFailedExperiment,
   recordExperimentOutcome,
   runBoundedSpecialistReview,
@@ -255,6 +257,41 @@ test('Master 32-Repo Register has 32 unique entries and zero always-on heavy inf
   for (const entry of INTEGRATION_BLUEPRINT_REGISTRY) {
     assert.equal(entry.idleRamMb, 0, `${entry.repo} must keep 0 MB idle RAM default`);
   }
+});
+
+test('Registry integrity: canonical identities are unique, corrupted entries detected, and unknown candidates fail closed', () => {
+  const clean = auditIntegrationBlueprintRegistry();
+  assert.equal(clean.healthy, true);
+  assert.equal(clean.entryCount, 32);
+  assert.deepEqual(clean.duplicateIds, []);
+  assert.deepEqual(clean.duplicateRepositories, []);
+  assert.deepEqual(clean.invalidRepositoryUrls, []);
+  assert.deepEqual(clean.issues, []);
+
+  assert.equal(findBlueprintRepositoryEntry('24')?.repo, 'microsoft/markitdown');
+  assert.equal(findBlueprintRepositoryEntry('MICROSOFT/MARKITDOWN')?.id, '24');
+  assert.equal(findBlueprintRepositoryEntry('unknown/repository'), null);
+  assert.throws(() => buildIntegrationFactoryBundle('unknown/repository'), /Unknown integration blueprint candidate/);
+  assert.throws(
+    () => runBoundedSpecialistReview({ repoIdOrSlug: 'unknown/repository' }),
+    /Unknown integration blueprint candidate/,
+  );
+
+  const corrupted = auditIntegrationBlueprintRegistry([
+    INTEGRATION_BLUEPRINT_REGISTRY[0],
+    { ...INTEGRATION_BLUEPRINT_REGISTRY[1], id: INTEGRATION_BLUEPRINT_REGISTRY[0].id },
+    {
+      ...INTEGRATION_BLUEPRINT_REGISTRY[2],
+      repo: INTEGRATION_BLUEPRINT_REGISTRY[0].repo,
+      url: 'https://github.com/attacker/not-the-same-repo',
+    },
+  ]);
+  assert.equal(corrupted.healthy, false);
+  assert.ok(corrupted.duplicateIds.includes(INTEGRATION_BLUEPRINT_REGISTRY[0].id));
+  assert.ok(corrupted.duplicateRepositories.includes(INTEGRATION_BLUEPRINT_REGISTRY[0].repo));
+  assert.ok(corrupted.invalidRepositoryUrls.includes(INTEGRATION_BLUEPRINT_REGISTRY[2].id));
+  assert.ok(corrupted.issues.some((issue) => issue.includes('Duplicate registry ID')));
+  assert.ok(corrupted.issues.some((issue) => issue.includes('Duplicate repository slug')));
 });
 
 test('AT-19: On-demand MarkItDown CLI wrapper confines workspace paths and blocks traversal/disallowed extensions', () => {

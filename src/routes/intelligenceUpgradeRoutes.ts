@@ -380,6 +380,14 @@ export function registerIntelligenceUpgradeRoutes(
           typeof body.discoveryReference === 'string' && body.discoveryReference.trim()
             ? body.discoveryReference.trim().slice(0, 160)
             : 'Mission Control Safe Intake',
+        sourceUpdatedAt:
+          typeof body.sourceUpdatedAt === 'string' && body.sourceUpdatedAt.trim()
+            ? body.sourceUpdatedAt.trim().slice(0, 40)
+            : undefined,
+        daysSinceLastUpdate:
+          typeof body.daysSinceLastUpdate === 'number'
+            ? body.daysSinceLastUpdate
+            : undefined,
         nowIso,
       };
 

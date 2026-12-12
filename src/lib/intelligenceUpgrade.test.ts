@@ -10,11 +10,13 @@ import {
   evaluateAdaptiveHardwareDecision,
   evaluateParameterLevelPolicy,
   evaluateUpgradeDefinitionOfDone,
+  normalizeResearchUrl,
   runResearchPipeline,
   scoreRepositoryWithEvidence,
   seedControlledEvolutionProposals,
   validateControlledProposal,
   verifyAuditChainIntegrity,
+  type ResearchSourceRecord,
 } from './intelligenceUpgrade';
 import type { RevocationStore } from './securityOpsEngine';
 import type { PendingApprovalRecord } from './runtimePolicyEngine';
@@ -120,6 +122,154 @@ test('Discovery: deduplicates identical sources, preserves references, detects s
   });
   assert.equal(heavy.record?.status, 'REJECTED');
   assert.equal(heavy.store.records.length, 3);
+});
+
+test('Research URL admission: rejects non-public IPv4/IPv6, reserved ranges, local hosts, and embedded credentials', () => {
+  const rejected = [
+    'http://127.0.0.1/admin',
+    'http://10.0.0.8/private',
+    'http://172.16.0.1/private',
+    'http://172.31.255.254/private',
+    'http://192.168.1.2/private',
+    'http://169.254.169.254/latest/meta-data',
+    'http://100.64.0.1/cgnat',
+    'http://192.0.2.1/documentation',
+    'http://198.51.100.2/documentation',
+    'http://203.0.113.9/documentation',
+    'http://224.0.0.1/multicast',
+    'http://[::1]/admin',
+    'http://[fc00::1]/private',
+    'http://[fe80::1]/link-local',
+    'http://[ff02::1]/multicast',
+    'http://[2001:db8::1]/documentation',
+    'http://[2001:0::1]/teredo',
+    'http://[2001:0000::1]/teredo-expanded',
+    'http://[2001:2::1]/benchmark',
+    'http://[2001:10::1]/orchid',
+    'http://[2001:20::1]/orchid2',
+    'http://[2002:c000:0201::1]/6to4',
+    'http://[3fff::1]/rfc9637-doc',
+    'http://[::ffff:127.0.0.1]/ipv4-mapped',
+    'https://user:password@example.com/private',
+    'http://printer.local/admin',
+    'http://host.localhost/admin',
+  ];
+
+  for (const url of rejected) {
+    const result = normalizeResearchUrl(url);
+    assert.equal(result.valid, false, `Expected URL to be rejected: ${url}`);
+  }
+
+  const accepted = [
+    'https://github.com/modelcontextprotocol/typescript-sdk',
+    'https://example.com/docs',
+    'https://[2606:4700:4700::1111]/',
+  ];
+  for (const url of accepted) {
+    const result = normalizeResearchUrl(url);
+    assert.equal(result.valid, true, `Expected public URL to be accepted: ${url}`);
+  }
+});
+
+test('Research source classification: accepts genuine provider domains and rejects lookalike suffixes', () => {
+  const legitimate: Array<[string, string]> = [
+    ['https://github.com/openai/openai', 'github'],
+    ['https://m.youtube.com/watch?v=abc123', 'youtube'],
+    ['https://youtu.be/abc123', 'youtube'],
+    ['https://export.arxiv.org/abs/1234.5678', 'research'],
+    ['https://api.openalex.org/works', 'research'],
+    ['https://dx.doi.org/10.1000/example', 'research'],
+    ['https://github.com./openai/openai', 'github'],
+  ];
+
+  for (const [url, expectedType] of legitimate) {
+    const result = normalizeResearchUrl(url);
+    assert.equal(result.valid, true, `Expected valid source URL: ${url}`);
+    assert.equal(result.sourceType, expectedType, `Unexpected classification for ${url}`);
+  }
+
+  const lookalikes = [
+    'https://youtube.com.attacker.example/watch?v=abc123',
+    'https://notyoutube.com/watch?v=abc123',
+    'https://arxiv.org.attacker.example/abs/1234.5678',
+    'https://openalex.org.attacker.example/works',
+    'https://doi.org.attacker.example/10.1000/example',
+  ];
+
+  for (const url of lookalikes) {
+    const result = normalizeResearchUrl(url);
+    assert.equal(result.valid, true, `Lookalike URL remains an ordinary public URL: ${url}`);
+    assert.equal(result.sourceType, 'documentation', `Lookalike domain was over-trusted: ${url}`);
+  }
+});
+
+test('Research freshness: scores only validated upstream timestamps/ages and never rewards invalid or future dates', () => {
+  const common = {
+    url: 'https://github.com/example/freshness-fixture',
+    title: 'Freshness Fixture',
+    versionOrCommit: 'abc123',
+    license: 'MIT',
+    rawContent: 'Security model, tests, CI, integration adapter, and clear capabilities.',
+    extractedCapabilities: ['capability one', 'capability two'],
+    architectureAndTech: ['TypeScript adapter'],
+    estimatedRamMb: 40,
+    nowIso: '2026-12-11T00:00:00Z',
+  };
+
+  const fresh = runResearchPipeline(buildEmptyResearchVault(common.nowIso), {
+    ...common,
+    sourceUpdatedAt: '2026-12-06T00:00:00Z',
+  });
+  assert.equal(fresh.record?.sourceUpdatedAt, '2026-12-06T00:00:00.000Z');
+  assert.equal(fresh.record?.daysSinceLastUpdate, 5);
+
+  const unknown = runResearchPipeline(buildEmptyResearchVault(common.nowIso), common);
+  const invalid = runResearchPipeline(buildEmptyResearchVault(common.nowIso), {
+    ...common,
+    sourceUpdatedAt: 'not-a-date',
+  });
+  const future = runResearchPipeline(buildEmptyResearchVault(common.nowIso), {
+    ...common,
+    sourceUpdatedAt: '2026-12-12T00:00:00Z',
+  });
+  const impossibleCalendarDate = runResearchPipeline(buildEmptyResearchVault(common.nowIso), {
+    ...common,
+    sourceUpdatedAt: '2026-02-31T00:00:00Z',
+  });
+  const negativeAge = runResearchPipeline(buildEmptyResearchVault(common.nowIso), {
+    ...common,
+    url: 'https://github.com/example/invalid-age-check',
+    daysSinceLastUpdate: -1,
+  });
+
+  assert.equal(unknown.record?.daysSinceLastUpdate ?? null, null);
+  assert.equal(invalid.record?.sourceUpdatedAt ?? null, null);
+  assert.equal(invalid.record?.daysSinceLastUpdate ?? null, null);
+  assert.equal(future.record?.sourceUpdatedAt ?? null, null);
+  assert.equal(future.record?.daysSinceLastUpdate ?? null, null);
+  assert.equal(impossibleCalendarDate.record?.sourceUpdatedAt ?? null, null);
+  assert.equal(impossibleCalendarDate.record?.daysSinceLastUpdate ?? null, null);
+  assert.equal(impossibleCalendarDate.record?.evidenceScore, unknown.record?.evidenceScore);
+  assert.equal(invalid.record?.evidenceScore, unknown.record?.evidenceScore);
+  assert.equal(future.record?.evidenceScore, unknown.record?.evidenceScore);
+  assert.ok(negativeAge.record?.compatibilityFindings.some((f) => f.includes('age is invalid')));
+  assert.equal(negativeAge.record?.evidenceScore, unknown.record?.evidenceScore);
+  assert.ok((fresh.record?.evidenceScore ?? 0) > (unknown.record?.evidenceScore ?? 0));
+
+  const stale = runResearchPipeline(buildEmptyResearchVault(common.nowIso), {
+    ...common,
+    sourceUpdatedAt: '2025-12-10T00:00:00Z',
+  });
+  assert.equal(stale.record?.daysSinceLastUpdate, 366);
+  assert.ok((stale.record?.evidenceScore ?? 0) < (unknown.record?.evidenceScore ?? 0));
+
+  const numericFresh = runResearchPipeline(buildEmptyResearchVault(common.nowIso), {
+    ...common,
+    url: 'https://github.com/example/numeric-fresh',
+    daysSinceLastUpdate: 12,
+  });
+  const scoreOf = (record: ResearchSourceRecord | null) => record?.evidenceScore ?? 0;
+  assert.ok(scoreOf(numericFresh.record) > scoreOf(stale.record));
 });
 
 test('Repository Scoring & Knowledge Graph: never treats missing evidence as perfect score and emits typed edges', () => {
