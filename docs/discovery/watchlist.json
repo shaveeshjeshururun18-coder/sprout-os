@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-12",
+  "updated_at": "2026-12-14",
   "items": {
     "jellysite": {
       "name": "Jellysite",
@@ -757,6 +757,116 @@
       "canonical_id": "github.com/mksglu/context-mode",
       "first_seen": "2026-12-12",
       "last_checked": "2026-12-12"
+    },
+    "youtube.com/shorts/yk_sr--r-sm": {
+      "name": "Trending on GitHub right now: keli-wen/cospan. Unified coding agent orch (Everything For AI)",
+      "url": "https://www.youtube.com/shorts/yk_SR--R-sM",
+      "status": "watch",
+      "reason": "Hidden-Gem YouTube Shorts (50/100): Agentic/AI engineering signals (github, coding agent, cli, agentic); Hands-on technical build/codebase focus",
+      "source_stream": "YouTube Shorts",
+      "canonical_id": "youtube.com/shorts/yk_sr--r-sm",
+      "first_seen": "2026-12-14",
+      "last_checked": "2026-12-14"
+    },
+    "youtube.com/shorts/wh2gpwqqhis": {
+      "name": "Trending on GitHub right now: ConnectChats/ConnectChats. Open-source MCP (Everything For AI)",
+      "url": "https://www.youtube.com/shorts/wh2GPwqQHis",
+      "status": "watch",
+      "reason": "Hidden-Gem YouTube Shorts (50/100): Agentic/AI engineering signals (github, open-source, mcp, opensource); Hands-on technical build/codebase focus",
+      "source_stream": "YouTube Shorts",
+      "canonical_id": "youtube.com/shorts/wh2gpwqqhis",
+      "first_seen": "2026-12-14",
+      "last_checked": "2026-12-14"
+    },
+    "youtube.com/shorts/-nghcty-pjk": {
+      "name": "Top 10 GitHub MCP Servers Ranked (Part 1: #10–#6) (Prompts backlog)",
+      "url": "https://www.youtube.com/shorts/-ngHCTy-Pjk",
+      "status": "watch",
+      "reason": "Hidden-Gem YouTube Shorts (50/100): Agentic/AI engineering signals (github, mcp, claude code, opensource); Hands-on technical build/codebase focus",
+      "source_stream": "YouTube Shorts",
+      "canonical_id": "youtube.com/shorts/-nghcty-pjk",
+      "first_seen": "2026-12-14",
+      "last_checked": "2026-12-14"
+    },
+    "youtube.com/shorts/j5uvn3igupo": {
+      "name": "Context7, GitHub MCP, Chrome DevTools: 210K stars of MCP servers (RepoVsRepo)",
+      "url": "https://www.youtube.com/shorts/J5UVn3igUPo",
+      "status": "watch",
+      "reason": "Hidden-Gem YouTube Shorts (42/100): Agentic/AI engineering signals (github, mcp, opensource); Hands-on technical build/codebase focus",
+      "source_stream": "YouTube Shorts",
+      "canonical_id": "youtube.com/shorts/j5uvn3igupo",
+      "first_seen": "2026-12-14",
+      "last_checked": "2026-12-14"
+    },
+    "youtube.com/shorts/cs3rd4pi2nm": {
+      "name": "Free Claude MCP Server, No API Key: GitDiagram (KitScout)",
+      "url": "https://www.youtube.com/shorts/cS3RD4Pi2nM",
+      "status": "watch",
+      "reason": "Hidden-Gem YouTube Shorts (70/100): Links 1 package/Hugging Face/MCP resource; Agentic/AI engineering signals (mcp, no api key, github, claude code); Hands-on technical build/codebase focus",
+      "source_stream": "YouTube Shorts",
+      "canonical_id": "youtube.com/shorts/cs3rd4pi2nm",
+      "first_seen": "2026-12-14",
+      "last_checked": "2026-12-14"
+    },
+    "youtube.com/shorts/ir20nnuyj-4": {
+      "name": "Run Free Uncensored AI Every Single Day on These 3 Websites (Nick Automates)",
+      "url": "https://www.youtube.com/shorts/ir20nnuyj-4",
+      "status": "watch",
+      "reason": "Hidden-Gem YouTube Shorts (35/100): Agentic/AI engineering signals (deepseek, qwen, github, claude code)",
+      "source_stream": "YouTube Shorts",
+      "canonical_id": "youtube.com/shorts/ir20nnuyj-4",
+      "first_seen": "2026-12-14",
+      "last_checked": "2026-12-14"
+    },
+    "youtube.com/shorts/gvr4elpin38": {
+      "name": "3 free MCP servers that give Claude new tools #shorts (Dex Drops)",
+      "url": "https://www.youtube.com/shorts/gVR4elpIN38",
+      "status": "watch",
+      "reason": "Hidden-Gem YouTube Shorts (50/100): Agentic/AI engineering signals (free mcp, free api key, open-source, github); Hands-on technical build/codebase focus",
+      "source_stream": "YouTube Shorts",
+      "canonical_id": "youtube.com/shorts/gvr4elpin38",
+      "first_seen": "2026-12-14",
+      "last_checked": "2026-12-14"
+    },
+    "youtube.com/shorts/5r_y_r6ybdu": {
+      "name": "3 New Free AI Agent APIs No Credit Card! — Auction LLM MCP, $30 Cloud Br (AI API Radar)",
+      "url": "https://www.youtube.com/shorts/5R_Y_r6ybDU",
+      "status": "watch",
+      "reason": "Hidden-Gem YouTube Shorts (50/100): Agentic/AI engineering signals (free ai agent, mcp, claude code, cursor); Hands-on technical build/codebase focus",
+      "source_stream": "YouTube Shorts",
+      "canonical_id": "youtube.com/shorts/5r_y_r6ybdu",
+      "first_seen": "2026-12-14",
+      "last_checked": "2026-12-14"
+    },
+    "youtube.com/shorts/vv4exvnc_ua": {
+      "name": "Your AI agent's free data source: Signal Lab MCP server (Signal Lab)",
+      "url": "https://www.youtube.com/shorts/vv4eXVnc_uA",
+      "status": "watch",
+      "reason": "Hidden-Gem YouTube Shorts (62/100): Links 1 package/Hugging Face/MCP resource; Agentic/AI engineering signals (ai agent, mcp, no api key); Hands-on technical build/codebase focus",
+      "source_stream": "YouTube Shorts",
+      "canonical_id": "youtube.com/shorts/vv4exvnc_ua",
+      "first_seen": "2026-12-14",
+      "last_checked": "2026-12-14"
+    },
+    "youtube.com/shorts/ngcuchi3uuu": {
+      "name": "3 Ways Your AI Agent Can Read YouTube Videos (API, Library, MCP) (TubeTranscript-io)",
+      "url": "https://www.youtube.com/shorts/NGcucHI3uuU",
+      "status": "watch",
+      "reason": "Hidden-Gem YouTube Shorts (42/100): Agentic/AI engineering signals (ai agent, mcp, open-source); Hands-on technical build/codebase focus",
+      "source_stream": "YouTube Shorts",
+      "canonical_id": "youtube.com/shorts/ngcuchi3uuu",
+      "first_seen": "2026-12-14",
+      "last_checked": "2026-12-14"
+    },
+    "youtube.com/shorts/n38u7hzqzjg": {
+      "name": "Goose with YouTube Transcript MCP (goose OSS)",
+      "url": "https://www.youtube.com/shorts/N38u7hZqZJg",
+      "status": "watch",
+      "reason": "Hidden-Gem YouTube Shorts (42/100): Agentic/AI engineering signals (mcp, ai agent, github); Hands-on technical build/codebase focus",
+      "source_stream": "YouTube Shorts",
+      "canonical_id": "youtube.com/shorts/n38u7hzqzjg",
+      "first_seen": "2026-12-14",
+      "last_checked": "2026-12-14"
     }
   }
 }
