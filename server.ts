@@ -100,6 +100,11 @@ import {
 } from './src/lib/hostSync.ts';
 import { registerBlueprintRoutes } from './src/routes/blueprintRoutes.ts';
 import { registerIntelligenceUpgradeRoutes } from './src/routes/intelligenceUpgradeRoutes.ts';
+import { registerAccelerationRoutes } from './src/routes/accelerationRoutes.ts';
+import { registerFrontierRoutes } from './src/routes/frontierRoutes.ts';
+import { registerGenesisRoutes } from './src/routes/genesisRoutes.ts';
+import { registerOmniMeshRoutes } from './src/routes/omniMeshRoutes.ts';
+import { registerVeritasWorldRoutes } from './src/routes/veritasWorldRoutes.ts';
 import { SqliteEtagCache, type GithubCacheRecord } from './src/lib/etagCache.ts';
 import {
   applyTasteExclusionsToQuery,
@@ -9723,6 +9728,15 @@ async function startServer() {
   registerBlueprintRoutes(app, { rootDir: __dirname, discoveryDir: DISCOVERY_DIR });
   // Modular domain router: World-Class Intelligence Upgrade (Spec §§4–15)
   registerIntelligenceUpgradeRoutes(app, { rootDir: __dirname, discoveryDir: DISCOVERY_DIR });
+  // Modular domain router: 5-Step Efficiency & Autonomy Acceleration Suite
+  registerAccelerationRoutes(app, { rootDir: __dirname, discoveryDir: DISCOVERY_DIR });
+  // Modular domain router: Intelligence 3.0 Frontier Shield, Memory & Efficiency Suite
+  registerFrontierRoutes(app, { rootDir: __dirname, discoveryDir: DISCOVERY_DIR });
+  // Modular domain router: Intelligence 4.0 Autonomous Genesis (Self-Evolving OS)
+  registerGenesisRoutes(app, { rootDir: __dirname, discoveryDir: DISCOVERY_DIR });
+  // Modular domain router: Sprout-OS 5.0 Universal Meta-Intelligence Mesh & Federated MCP Card
+  registerOmniMeshRoutes(app, { rootDir: __dirname, discoveryDir: DISCOVERY_DIR });
+  registerVeritasWorldRoutes(app, { rootDir: __dirname, discoveryDir: DISCOVERY_DIR });
 
   const isProd = process.env.NODE_ENV === 'production';
   if (!isProd) {

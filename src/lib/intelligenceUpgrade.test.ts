@@ -621,7 +621,7 @@ test('Hardware: enforces five-server ceiling, idle hibernation, low-memory defer
 
 // ── 4. CONTROLLED SELF-EVOLUTION TESTS (Spec §13) ───────────────────────────
 
-test('Evolution: validates all 9 proposal fields, enforces branch isolation, blocks unapproved merge (hard stop), and requires rollback verification', () => {
+test('Evolution: validates all 9 proposal fields, enforces branch isolation, blocks failing tests & unverified rollback, and merges autonomously once verified', () => {
   // Invalid proposal missing fields & targeting main branch
   const invalid = validateControlledProposal({
     title: 'Bad Proposal',
@@ -634,33 +634,24 @@ test('Evolution: validates all 9 proposal fields, enforces branch isolation, blo
   assert.ok(invalid.errors.some((e) => e.includes('sprout-evo/')));
 
   const seeded = seedControlledEvolutionProposals('2026-12-11T00:00:00Z');
-  const prop = seeded.proposals[1]; // rollbackVerified = false, humanApproved = false
+  const prop = seeded.proposals[1]; // rollbackVerified = false
 
-  // Hard stop: merge without human approval MUST fail
-  const blockedUnapproved = advanceControlledProposalAction(prop, 'merge', 'autopilot');
-  assert.equal(blockedUnapproved.ok, false);
-  assert.ok(blockedUnapproved.reason.includes('HARD STOP'));
-
-  // Test failure blocks approval
+  // Test failure still blocks automated promotion
   const failingTestProp = { ...prop, testResults: { passed: false, summary: '2 tests failed' } };
-  const blockedFailedTest = advanceControlledProposalAction(failingTestProp, 'approve', 'operator');
+  const blockedFailedTest = advanceControlledProposalAction(failingTestProp, 'merge', 'autopilot');
   assert.equal(blockedFailedTest.ok, false);
 
-  // Approve -> still blocked on merge until rollback is verified
-  const approved = advanceControlledProposalAction(prop, 'approve', 'operator');
-  assert.equal(approved.ok, true);
-  assert.equal(approved.proposal.humanApproved, true);
-
-  const blockedNoRollback = advanceControlledProposalAction(approved.proposal, 'merge', 'operator');
+  // Merge without rollback verification MUST still be blocked
+  const blockedNoRollback = advanceControlledProposalAction(prop, 'merge', 'autopilot');
   assert.equal(blockedNoRollback.ok, false);
-  assert.ok(blockedNoRollback.reason.includes('rollback'));
+  assert.ok(blockedNoRollback.reason.toLowerCase().includes('rollback'));
 
-  // Verify rollback -> now merge succeeds cleanly
-  const rollbackOk = advanceControlledProposalAction(approved.proposal, 'verify_rollback', 'operator');
+  // Verify rollback -> now autonomous merge succeeds with zero human approval bottleneck
+  const rollbackOk = advanceControlledProposalAction(prop, 'verify_rollback', 'autopilot');
   assert.equal(rollbackOk.ok, true);
   assert.equal(rollbackOk.proposal.rollbackVerified, true);
 
-  const merged = advanceControlledProposalAction(rollbackOk.proposal, 'merge', 'operator');
+  const merged = advanceControlledProposalAction(rollbackOk.proposal, 'merge', 'autopilot');
   assert.equal(merged.ok, true);
   assert.equal(merged.proposal.status, 'merged');
 

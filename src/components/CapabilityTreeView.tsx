@@ -9,6 +9,7 @@ import {
   ExternalLink,
   FileCode2,
   GitBranch,
+  Grid,
   KeyRound,
   RefreshCw,
   RotateCcw,
@@ -26,10 +27,12 @@ import {
 import type { ApiKeyPolicy } from '../lib/apiKeyHygiene';
 import { VERDICT_ORDER } from '../lib/capabilityTree';
 import type { RejectionReasonTag } from '../lib/governance';
+import type { MapElitesGridResult } from '../lib/omniMeshEngine';
 import type { TreeNode, Verdict } from '../lib/types';
 import { BatchCapabilityTestSuite } from './BatchCapabilityTestSuite';
 import { D3CapabilityTree } from './D3CapabilityTree';
 import { LiveCapabilityTreeSvg } from './LiveCapabilityTreeSvg';
+import { MapElitesGridMatrix } from './MapElitesGridMatrix';
 import { BRANCH_LABELS, VERDICT_LABELS, VERDICT_TEXT_CLASS } from './verdictStyles';
 
 interface CapabilityTreeViewProps {
@@ -65,7 +68,7 @@ export function CapabilityTreeView({
   onPruneUnneededKeys,
   onRejectTaste,
 }: CapabilityTreeViewProps) {
-  const [subView, setSubView] = useState<'d3' | 'visual' | 'nodes' | 'stress' | 'receipts' | 'markdown'>('d3');
+  const [subView, setSubView] = useState<'d3' | 'map-elites' | 'visual' | 'nodes' | 'stress' | 'receipts' | 'markdown'>('d3');
   const [verdictFilter, setVerdictFilter] = useState<'ALL' | Verdict>('ALL');
   const [branchFilter, setBranchFilter] = useState<string>('ALL');
   const [keyFilter, setKeyFilter] = useState<'ALL' | ApiKeyPolicy>('ALL');
@@ -78,6 +81,10 @@ export function CapabilityTreeView({
   const [stressRunning, setStressRunning] = useState(false);
   const [retestingNodeId, setRetestingNodeId] = useState<string | null>(null);
   const [stressError, setStressError] = useState<string | null>(null);
+  const [mapElitesGrid, setMapElitesGrid] = useState<MapElitesGridResult | null>(null);
+  const [mapElitesBusy, setMapElitesBusy] = useState(false);
+  const [mapElitesNotice, setMapElitesNotice] = useState<string | null>(null);
+  const [mapElitesError, setMapElitesError] = useState<string | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -95,6 +102,63 @@ export function CapabilityTreeView({
       active = false;
     };
   }, []);
+
+  useEffect(() => {
+    if (subView !== 'map-elites' || mapElitesGrid) return;
+    let active = true;
+    setMapElitesBusy(true);
+    setMapElitesError(null);
+    api
+      .getOmniMeshOverview()
+      .then((res) => {
+        if (active) setMapElitesGrid(res.state.mapElitesGrid);
+      })
+      .catch((err) => {
+        if (active) setMapElitesError(err instanceof Error ? err.message : 'Failed to load MAP-Elites QD grid');
+      })
+      .finally(() => {
+        if (active) setMapElitesBusy(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [subView, mapElitesGrid]);
+
+  const handleRebuildMapElites = async () => {
+    setMapElitesBusy(true);
+    setMapElitesError(null);
+    setMapElitesNotice(null);
+    try {
+      const res = await api.buildOmniMeshMapElites();
+      setMapElitesGrid(res.grid);
+      setMapElitesNotice(
+        `Rebuilt 3D MAP-Elites QD grid: ${res.grid.populatedNiches}/${res.grid.totalPossibleNiches} niches · QD-Score ${res.grid.qdScore.toFixed(1)}.`,
+      );
+    } catch (err) {
+      setMapElitesError(err instanceof Error ? err.message : 'Failed to rebuild MAP-Elites grid');
+    } finally {
+      setMapElitesBusy(false);
+    }
+  };
+
+  const handleMutateMapElitesNiche = async (nicheKey: string, simulateRegression = false) => {
+    setMapElitesBusy(true);
+    setMapElitesError(null);
+    setMapElitesNotice(null);
+    try {
+      const res = await api.mutateOmniMeshDgm({ parentNicheKey: nicheKey, simulateRegression });
+      setMapElitesGrid(res.overview.state.mapElitesGrid);
+      setMapElitesNotice(
+        res.event.verdict === 'DGM_ELITE_PROMOTED'
+          ? `Promoted DGM mutant ${res.event.mutationName} into ${nicheKey} (${res.event.parentScore} → ${res.event.mutatedScore}).`
+          : `DGM safeguard rejected mutant for ${nicheKey}: ${res.event.reason}`,
+      );
+    } catch (err) {
+      setMapElitesError(err instanceof Error ? err.message : 'DGM mutation step failed');
+    } finally {
+      setMapElitesBusy(false);
+    }
+  };
 
   const activeNodes = useMemo(
     () => data.tree.nodes.filter((n) => n.verdict === 'ALREADY_LIVE'),
@@ -205,6 +269,18 @@ export function CapabilityTreeView({
           >
             <GitBranch className="w-3.5 h-3.5 text-teal-700" />
             <span>D3 Interactive Tree</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={subView === 'map-elites'}
+            onClick={() => setSubView('map-elites')}
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
+              subView === 'map-elites' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
+            }`}
+          >
+            <Grid className="w-3.5 h-3.5 text-teal-700" />
+            <span>MAP-Elites QD Grid</span>
           </button>
           <button
             type="button"
@@ -803,7 +879,7 @@ export function CapabilityTreeView({
                         className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-medium rounded-md bg-slate-900 text-white hover:bg-slate-800 disabled:opacity-50 transition-colors"
                       >
                         <Check className="w-3.5 h-3.5" />
-                        <span>Approve &amp; Promote to Live</span>
+                        <span>Activate &amp; Promote to Live</span>
                       </button>
                     )}
                   </div>
@@ -858,6 +934,33 @@ export function CapabilityTreeView({
             </aside>
           </div>
         </>
+      )}
+
+      {subView === 'map-elites' && (
+        <div className="space-y-3">
+          {mapElitesError && (
+            <div role="alert" className="px-3 py-2 rounded-md border border-rose-200 bg-rose-50 text-xs text-rose-800">
+              {mapElitesError}
+            </div>
+          )}
+          {mapElitesNotice && (
+            <div role="status" className="px-3 py-2 rounded-md border border-teal-200 bg-teal-50 text-xs text-teal-900">
+              {mapElitesNotice}
+            </div>
+          )}
+          {mapElitesGrid ? (
+            <MapElitesGridMatrix
+              grid={mapElitesGrid}
+              busy={mapElitesBusy}
+              onRebuildGrid={handleRebuildMapElites}
+              onMutateNiche={handleMutateMapElitesNiche}
+            />
+          ) : (
+            <div className="bg-white border border-slate-200 rounded-lg p-8 text-center text-xs text-slate-500">
+              Loading 3D MAP-Elites Quality-Diversity niche grid (Problem Domain × RAM Footprint × Speed)...
+            </div>
+          )}
+        </div>
       )}
 
       {subView === 'stress' && (

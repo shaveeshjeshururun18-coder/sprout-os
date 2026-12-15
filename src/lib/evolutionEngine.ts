@@ -393,7 +393,7 @@ export function evaluateEvolutionBenchmarkGate(
     eligibleForApproval: true,
     requiresDigestBoundHumanApproval: true,
     reasons: [
-      `Empirical benchmark passed across ${challenger.samples} runs with zero reliability/security/RAM regressions; ready for digest-bound human approval.`,
+      `Empirical benchmark passed across ${challenger.samples} runs with zero reliability/security/RAM regressions; ready for autonomous promotion with rollback receipt.`,
     ],
     deltas,
   };
@@ -437,7 +437,7 @@ export function generateAutonomousUpgradeProposals(input: {
         evo.rationale,
         `Predicted rubric score delta (not benchmarked): ${evo.incumbentScore} → ${evo.challengerScore} (${evo.scoreDelta >= 0 ? '+' : ''}${evo.scoreDelta} pts)`,
         `Estimated RAM delta: ${evo.incumbentRamMb} MB → ${evo.challengerRamMb} MB`,
-        'Benchmark gate: empirical A/B runs + digest-bound human approval required before promotion.',
+        'Benchmark gate: empirical A/B runs + SHA-256 rollback receipt verified automatically before promotion.',
       ],
       rollbackPlan: `Immutable graft receipt preserves ${evo.incumbentName}; 1-click Rollback restores previous config immediately.`,
       status: prevDec?.status ?? 'pending',

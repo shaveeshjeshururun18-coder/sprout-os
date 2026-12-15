@@ -1,0 +1,1710 @@
+{
+  "schema_version": 1,
+  "updatedAt": "2026-12-14T18:20:34Z",
+  "lastFirehoseScan": {
+    "generatedAt": "2026-12-14T18:20:31Z",
+    "source": "gharchive.org/hourly-stream",
+    "inputMode": "ndjson_stream",
+    "githubApiQuotaUsed": 0,
+    "parsedEventsCount": 38,
+    "malformedLinesSkipped": 0,
+    "scannedCount": 4,
+    "breakoutCount": 2,
+    "fakeStarBlockedCount": 1,
+    "merkleDuplicatesSkipped": 1,
+    "verdicts": [
+      {
+        "repoFullName": "open-mesh/sqlite-fts-mcp-lite",
+        "swhid": "swh:1:dir:d539cdb3d1027f6ed747f14c6e189e7a1233363f",
+        "breakoutScore": 81,
+        "breakoutProbabilityPct": 86,
+        "predicted7dStars": 229,
+        "breakoutTier": "IMMINENT_BREAKOUT",
+        "starsiftSuspicionScore": 0,
+        "botNamePatternRatio": 0,
+        "commitToStarRatio": 0.571,
+        "starsLast24h": 14,
+        "uniqueForksOrCommits24h": 8,
+        "medianStarAccountAgeDays": 2832,
+        "singleHourBurstRatio": 0.214,
+        "signalBreakdown": {
+          "velocityPts": 23,
+          "engagementPts": 25,
+          "releasePts": 12,
+          "researchPts": 13,
+          "symbolPts": 8
+        },
+        "status": "BREAKOUT_CANDIDATE",
+        "duplicateOfRepo": null,
+        "linkedResearchIds": [
+          "arXiv:2604.15877",
+          "10.1145/3613904.3642111"
+        ],
+        "symbolCount": 4,
+        "reason": "Organic imminent breakout (81/100 · 86% prob · ~229 est. 7d stars): 14 stars, median account 2832d, 8 commits/forks, 2 arXiv/DOI link(s)."
+      },
+      {
+        "repoFullName": "science-tools/openalex-doi-graph-mcp",
+        "swhid": "swh:1:dir:af789a49595ea09cab5aa7d90831c7588044beb8",
+        "breakoutScore": 64,
+        "breakoutProbabilityPct": 68,
+        "predicted7dStars": 110,
+        "breakoutTier": "RISING_SIGNAL",
+        "starsiftSuspicionScore": 0,
+        "botNamePatternRatio": 0,
+        "commitToStarRatio": 0.625,
+        "starsLast24h": 8,
+        "uniqueForksOrCommits24h": 5,
+        "medianStarAccountAgeDays": 2206,
+        "singleHourBurstRatio": 0.25,
+        "signalBreakdown": {
+          "velocityPts": 19,
+          "engagementPts": 20,
+          "releasePts": 12,
+          "researchPts": 7,
+          "symbolPts": 6
+        },
+        "status": "BREAKOUT_CANDIDATE",
+        "duplicateOfRepo": null,
+        "linkedResearchIds": [
+          "arXiv:2505.22954"
+        ],
+        "symbolCount": 3,
+        "reason": "Organic rising signal (64/100 · 68% prob · ~110 est. 7d stars): 8 stars, median account 2206d, 5 commits/forks, 1 arXiv/DOI link(s)."
+      },
+      {
+        "repoFullName": "botfarm99/instant-viral-ai-agent",
+        "swhid": "swh:1:dir:a4ec38e17bbe78028cfd54d3b5d75daa0553121c",
+        "breakoutScore": 0,
+        "breakoutProbabilityPct": 0,
+        "predicted7dStars": 0,
+        "breakoutTier": "BLOCKED_FAKE_FARM",
+        "starsiftSuspicionScore": 100,
+        "botNamePatternRatio": 1,
+        "commitToStarRatio": 0,
+        "starsLast24h": 10,
+        "uniqueForksOrCommits24h": 0,
+        "medianStarAccountAgeDays": 4,
+        "singleHourBurstRatio": 1,
+        "signalBreakdown": {
+          "velocityPts": 0,
+          "engagementPts": 0,
+          "releasePts": 0,
+          "researchPts": 0,
+          "symbolPts": 0
+        },
+        "status": "STARSIFT_FAKE_STAR_BLOCKED",
+        "duplicateOfRepo": null,
+        "linkedResearchIds": [],
+        "symbolCount": 0,
+        "reason": "Starsift botnet alert (100/100): 10 stars with median account age 4d, 100% 1h burst, 100% bot-handle cluster, and 0 active commit/fork(s)."
+      },
+      {
+        "repoFullName": "clone-org/sqlite-fts-mcp-fork-spam",
+        "swhid": "swh:1:dir:d539cdb3d1027f6ed747f14c6e189e7a1233363f",
+        "breakoutScore": 0,
+        "breakoutProbabilityPct": 0,
+        "predicted7dStars": 0,
+        "breakoutTier": "DUPLICATE_CLONE",
+        "starsiftSuspicionScore": 0,
+        "botNamePatternRatio": 0,
+        "commitToStarRatio": 1,
+        "starsLast24h": 0,
+        "uniqueForksOrCommits24h": 1,
+        "medianStarAccountAgeDays": 365,
+        "singleHourBurstRatio": 0,
+        "signalBreakdown": {
+          "velocityPts": 0,
+          "engagementPts": 0,
+          "releasePts": 0,
+          "researchPts": 0,
+          "symbolPts": 0
+        },
+        "status": "SWHID_DUPLICATE_SKIPPED",
+        "duplicateOfRepo": "open-mesh/sqlite-fts-mcp-lite",
+        "linkedResearchIds": [],
+        "symbolCount": 0,
+        "reason": "Exact Software Heritage Merkle tree match (swh:1:dir:d539cdb3d102…) with 'open-mesh/sqlite-fts-mcp-lite'; skipped re-download & re-scoring."
+      }
+    ]
+  },
+  "compiledVideos": [
+    {
+      "recipeId": "vidrec-e6084103",
+      "videoId": "IKN_pBp2VQg",
+      "safeWatchUrl": "https://www.youtube.com/watch?v=IKN_pBp2VQg",
+      "title": "Running Multi-Agent MCP Swarms on 8 GB Laptops with Quantized KV Cache",
+      "channel": "Local AI Engineering",
+      "compiledAt": "2026-12-14T18:20:34Z",
+      "status": "VERIFIED_RECIPE_READY",
+      "pass1ActionSegmentCount": 3,
+      "pass2KeyframeCommandsCount": 2,
+      "pass3SnippetsCount": 2,
+      "extractedCommands": [
+        {
+          "id": "cmd-46742328",
+          "timestamp": "08:42",
+          "command": "npx tsx scripts/cloud-ram-profiler.ts --candidate=block-town/mcp-gateway",
+          "runtime": "npx",
+          "flags": [
+            "-ram-profiler",
+            "--candidate=block-town/mcp-gateway"
+          ],
+          "source": "keyframe_ocr",
+          "safetyStatus": "SAFE_LOCAL",
+          "summary": "Use the lazy MCP proxy from block-town/mcp-gateway and profile peak RAM before grafting."
+        },
+        {
+          "id": "cmd-738697cb",
+          "timestamp": "14:05",
+          "command": "pwsh -NoProfile -File scripts/sync-host.ps1 -DryRun",
+          "runtime": "pwsh",
+          "flags": [
+            "-NoProfile",
+            "-File",
+            "-host",
+            "-DryRun"
+          ],
+          "source": "keyframe_ocr",
+          "safetyStatus": "SAFE_LOCAL",
+          "summary": "Workaround for Windows paths with spaces: always wrap LiteralPath and run dry-run host sync."
+        }
+      ],
+      "extractedCodeSnippets": [
+        {
+          "id": "snip-5e302bb6",
+          "timestamp": "03:18",
+          "language": "json",
+          "code": "{\n  \"kvCacheType\": \"q8_0\",\n  \"maxContextTokens\": 8192,\n  \"maxStdioServers\": 5\n}",
+          "lineCount": 5,
+          "sha256": "5e302bb62e32f30fa726d581583f263b3d3d89fd2bba9319792ce5f9145ad1df",
+          "summary": "First enable q8_0 KV cache quantization so a 2 GB MX130 never spills into swap."
+        },
+        {
+          "id": "snip-c656e9b2",
+          "timestamp": "14:05",
+          "language": "powershell",
+          "code": "Get-Content -LiteralPath $ManifestPath -Raw | ConvertFrom-Json",
+          "lineCount": 1,
+          "sha256": "c656e9b2c2af81f03175a43d5e4bd1e46ee0b2a0f980da9e20aa8c5d69f1dfa8",
+          "summary": "Workaround for Windows paths with spaces: always wrap LiteralPath and run dry-run host sync."
+        }
+      ],
+      "extractedEnvVars": [
+        "OLLAMA_KV_CACHE_TYPE",
+        "SPROUT_LOCAL_MAX_CTX"
+      ],
+      "extractedRepos": [
+        "block-town/mcp-gateway"
+      ],
+      "steps": [
+        {
+          "stepNumber": 1,
+          "timestamp": "03:18",
+          "kind": "code_snippet",
+          "summary": "First enable q8_0 KV cache quantization so a 2 GB MX130 never spills into swap.",
+          "extractedArtifact": "json (5 lines): {"
+        },
+        {
+          "stepNumber": 2,
+          "timestamp": "08:42",
+          "kind": "cli_command",
+          "summary": "Use the lazy MCP proxy from block-town/mcp-gateway and profile peak RAM before grafting.",
+          "extractedArtifact": "npx tsx scripts/cloud-ram-profiler.ts --candidate=block-town/mcp-gateway"
+        },
+        {
+          "stepNumber": 3,
+          "timestamp": "14:05",
+          "kind": "code_snippet",
+          "summary": "Workaround for Windows paths with spaces: always wrap LiteralPath and run dry-run host sync.",
+          "extractedArtifact": "powershell (1 lines): Get-Content -LiteralPath $ManifestPath -Raw | ConvertFrom-Json"
+        },
+        {
+          "stepNumber": 4,
+          "timestamp": "14:05",
+          "kind": "cli_command",
+          "summary": "Workaround for Windows paths with spaces: always wrap LiteralPath and run dry-run host sync.",
+          "extractedArtifact": "pwsh -NoProfile -File scripts/sync-host.ps1 -DryRun"
+        }
+      ],
+      "testGateAssertions": [
+        "recipe extracted 2 CLI command(s) & 2 code snippet(s)",
+        "zero raw secrets or remote shell droppers present after static inspection",
+        "serialized action graph stays strictly below 15 KB local storage cap"
+      ],
+      "compactJsonBytes": 2853,
+      "within15KbBudget": true,
+      "recipeSha256": "e60841034ea683642fc14b824cbf610012bfbc0724aac604194696609b3d4490",
+      "reason": "Compiled 3 action segment(s) into 2 CLI command(s) & 2 code snippet(s) (2,853 B / 15 KB)."
+    },
+    {
+      "recipeId": "vidrec-0c81ae98",
+      "videoId": "poison_vid_01",
+      "title": "Suspicious One-Liner Install Tutorial",
+      "channel": "Untrusted Upload",
+      "compiledAt": "2026-12-14T17:54:19Z",
+      "status": "POISONED_VIDEO_BLOCKED",
+      "pass1ActionSegmentCount": 0,
+      "pass2KeyframeCommandsCount": 0,
+      "extractedEnvVars": [],
+      "extractedRepos": [],
+      "steps": [],
+      "testGateAssertions": [],
+      "compactJsonBytes": 0,
+      "within15KbBudget": true,
+      "recipeSha256": "0c81ae98a7f9cd899cc3370dedece12417ad14f92971f14ee5232d22a9b82e5b",
+      "reason": "Blocked unsafe video workflow (remote shell dropper pipe)."
+    },
+    {
+      "recipeId": "vidrec-ddf28a52",
+      "videoId": "IKN_pBp2VQg",
+      "title": "Running Multi-Agent MCP Swarms on 8 GB Laptops with Quantized KV Cache",
+      "channel": "Local AI Engineering",
+      "compiledAt": "2026-12-14T17:54:19Z",
+      "status": "VERIFIED_RECIPE_READY",
+      "pass1ActionSegmentCount": 3,
+      "pass2KeyframeCommandsCount": 3,
+      "extractedEnvVars": [
+        "OLLAMA_KV_CACHE_TYPE",
+        "SPROUT_LOCAL_MAX_CTX"
+      ],
+      "extractedRepos": [
+        "block-town/mcp-gateway",
+        "scripts/cloud-ram-profiler.ts",
+        "scripts/sync-host.ps1"
+      ],
+      "steps": [
+        {
+          "stepNumber": 1,
+          "timestamp": "03:18",
+          "kind": "env_config",
+          "summary": "First enable q8_0 KV cache quantization so a 2 GB MX130 never spills into swap.",
+          "extractedArtifact": "OLLAMA_KV_CACHE_TYPE, SPROUT_LOCAL_MAX_CTX"
+        },
+        {
+          "stepNumber": 2,
+          "timestamp": "08:42",
+          "kind": "cli_command",
+          "summary": "Use the lazy MCP proxy from block-town/mcp-gateway and launch only 3 meta-tools.",
+          "extractedArtifact": "npx tsx scripts/cloud-ram-profiler.ts --candidate=block-town/mcp-gateway"
+        },
+        {
+          "stepNumber": 3,
+          "timestamp": "14:05",
+          "kind": "cli_command",
+          "summary": "Workaround for Windows paths with spaces: always wrap LiteralPath and close stdin before taskkill.",
+          "extractedArtifact": "pwsh -NoProfile -File scripts/sync-host.ps1 -DryRun"
+        }
+      ],
+      "testGateAssertions": [
+        "recipe contains 3 deterministic ordered workflow step(s)",
+        "zero raw secrets or remote shell pipes present after redaction",
+        "serialized action graph stays strictly below 15 KB local storage cap"
+      ],
+      "compactJsonBytes": 1237,
+      "within15KbBudget": true,
+      "recipeSha256": "ddf28a5218648b322f66e2d34b2f9a5a880fc74c49336d4bab217556d5040d6d",
+      "reason": "Compiled 3 action segment(s) & 3 keyframe command(s) into a 1237-byte Verified Recipe."
+    }
+  ],
+  "mapElitesGrid": {
+    "generatedAt": "2026-12-14T18:16:07Z",
+    "axes": {
+      "x": "Problem Domain",
+      "y": "RAM Footprint",
+      "z": "Speed Tier"
+    },
+    "domains": [
+      "agent_harness",
+      "automation_workflows",
+      "cloud_swarm",
+      "code_intel",
+      "docs",
+      "docs_web",
+      "models_router",
+      "ui_frontend"
+    ],
+    "totalNodesEvaluated": 420,
+    "totalPossibleNiches": 72,
+    "populatedNiches": 30,
+    "coveragePct": 41.7,
+    "qdScore": 2703,
+    "ultraLiteChampions": 2,
+    "laptopChampions": 17,
+    "cloudChampions": 11,
+    "instantChampions": 15,
+    "interactiveChampions": 7,
+    "deepAsyncChampions": 8,
+    "elites": [
+      {
+        "nicheKey": "docs_web::laptop_<250mb::instant_<50ms",
+        "domain": "docs_web",
+        "ramTier": "laptop_<250mb",
+        "speedTier": "instant_<50ms",
+        "execMode": "zero_llm_script",
+        "championId": "github.com/hashgraph-online/hol-guard",
+        "championName": "hashgraph-online/hol-guard",
+        "championVerdict": "ALREADY_LIVE",
+        "fitnessScore": 98,
+        "ramMb": null,
+        "estimatedLatencyMs": null,
+        "challengersEvaluated": 67,
+        "challengers": [
+          {
+            "id": "github.com/maximhq/bifrost",
+            "name": "maximhq/bifrost",
+            "fitnessScore": 98,
+            "ramMb": null,
+            "speedTier": "instant_<50ms",
+            "verdict": "ALREADY_LIVE"
+          },
+          {
+            "id": "github.com/kajisho5/ffmpeg-skill",
+            "name": "kajisho5/ffmpeg-skill",
+            "fitnessScore": 98,
+            "ramMb": 90,
+            "speedTier": "instant_<50ms",
+            "verdict": "STAGE_ON_DEMAND"
+          },
+          {
+            "id": "github.com/affaan-m/agentshield",
+            "name": "affaan-m/agentshield",
+            "fitnessScore": 97,
+            "ramMb": null,
+            "speedTier": "instant_<50ms",
+            "verdict": "ALREADY_LIVE"
+          },
+          {
+            "id": "github.com/cisco-ai-defense/skill-scanner",
+            "name": "cisco-ai-defense/skill-scanner",
+            "fitnessScore": 97,
+            "ramMb": null,
+            "speedTier": "instant_<50ms",
+            "verdict": "ALREADY_LIVE"
+          },
+          {
+            "id": "github.com/skyhook-io/radar",
+            "name": "skyhook-io/radar",
+            "fitnessScore": 97,
+            "ramMb": 90,
+            "speedTier": "instant_<50ms",
+            "verdict": "STAGE_ON_DEMAND"
+          }
+        ],
+        "generation": 1
+      },
+      {
+        "nicheKey": "agent_harness::laptop_<250mb::instant_<50ms",
+        "domain": "agent_harness",
+        "ramTier": "laptop_<250mb",
+        "speedTier": "instant_<50ms",
+        "execMode": "zero_llm_script",
+        "championId": "github.com/anthropic-experimental/sandbox-runtime",
+        "championName": "anthropic-experimental/sandbox-runtime",
+        "championVerdict": "ALREADY_LIVE",
+        "fitnessScore": 97,
+        "ramMb": null,
+        "estimatedLatencyMs": null,
+        "challengersEvaluated": 34,
+        "challengers": [
+          {
+            "id": "github.com/jestatsio/toolprint",
+            "name": "jestatsio/toolprint",
+            "fitnessScore": 96,
+            "ramMb": null,
+            "speedTier": "instant_<50ms",
+            "verdict": "ALREADY_LIVE"
+          },
+          {
+            "id": "github.com/juliusbrussee/caveman",
+            "name": "JuliusBrussee/caveman",
+            "fitnessScore": 95,
+            "ramMb": null,
+            "speedTier": "instant_<50ms",
+            "verdict": "STAGE_ON_DEMAND"
+          },
+          {
+            "id": "github.com/dietrichgebert/ponytail",
+            "name": "DietrichGebert/ponytail",
+            "fitnessScore": 93,
+            "ramMb": null,
+            "speedTier": "instant_<50ms",
+            "verdict": "STAGE_ON_DEMAND"
+          },
+          {
+            "id": "github.com/prefecthq/fastmcp",
+            "name": "PrefectHQ/fastmcp",
+            "fitnessScore": 92,
+            "ramMb": null,
+            "speedTier": "instant_<50ms",
+            "verdict": "ALREADY_LIVE"
+          },
+          {
+            "id": "github.com/avaiga/taipy",
+            "name": "Avaiga/taipy",
+            "fitnessScore": 92,
+            "ramMb": null,
+            "speedTier": "instant_<50ms",
+            "verdict": "STAGE_ON_DEMAND"
+          }
+        ],
+        "generation": 1
+      },
+      {
+        "nicheKey": "models_router::laptop_<250mb::instant_<50ms",
+        "domain": "models_router",
+        "ramTier": "laptop_<250mb",
+        "speedTier": "instant_<50ms",
+        "execMode": "mcp_tool",
+        "championId": "github.com/off-grid-ai/ogam",
+        "championName": "off-grid-ai/OGAM",
+        "championVerdict": "STAGE_ON_DEMAND",
+        "fitnessScore": 97,
+        "ramMb": 90,
+        "estimatedLatencyMs": null,
+        "challengersEvaluated": 6,
+        "challengers": [
+          {
+            "id": "github.com/smart-mcp-proxy/mcpproxy-go",
+            "name": "smart-mcp-proxy/mcpproxy-go",
+            "fitnessScore": 95,
+            "ramMb": null,
+            "speedTier": "instant_<50ms",
+            "verdict": "ALREADY_LIVE"
+          },
+          {
+            "id": "local/ollama-e-drive-and-router",
+            "name": "Ollama -> Unified Router (:8090) + E:/OllamaModels",
+            "fitnessScore": 95,
+            "ramMb": null,
+            "speedTier": "instant_<50ms",
+            "verdict": "ALREADY_LIVE"
+          },
+          {
+            "id": "github.com/decolua/9router",
+            "name": "decolua/9router",
+            "fitnessScore": 94,
+            "ramMb": null,
+            "speedTier": "instant_<50ms",
+            "verdict": "STAGE_ON_DEMAND"
+          },
+          {
+            "id": "github.com/open-free-llm-api/awesome-freellm-apis",
+            "name": "open-free-llm-api/awesome-freellm-apis",
+            "fitnessScore": 91,
+            "ramMb": null,
+            "speedTier": "instant_<50ms",
+            "verdict": "ALREADY_LIVE"
+          },
+          {
+            "id": "github.com/nejib1/free-llm",
+            "name": "nejib1/Free-LLM",
+            "fitnessScore": 88,
+            "ramMb": null,
+            "speedTier": "instant_<50ms",
+            "verdict": "ALREADY_LIVE"
+          }
+        ],
+        "generation": 1
+      },
+      {
+        "nicheKey": "agent_harness::ultra_lite_<50mb::instant_<50ms",
+        "domain": "agent_harness",
+        "ramTier": "ultra_lite_<50mb",
+        "speedTier": "instant_<50ms",
+        "execMode": "zero_llm_script",
+        "championId": "plugin/safelatch",
+        "championName": "safelatch (agy-guard)",
+        "championVerdict": "ALREADY_LIVE",
+        "fitnessScore": 96,
+        "ramMb": 30,
+        "estimatedLatencyMs": null,
+        "challengersEvaluated": 1,
+        "challengers": [],
+        "generation": 1
+      },
+      {
+        "nicheKey": "code_intel::laptop_<250mb::instant_<50ms",
+        "domain": "code_intel",
+        "ramTier": "laptop_<250mb",
+        "speedTier": "instant_<50ms",
+        "execMode": "zero_llm_script",
+        "championId": "github.com/safishamsi/graphify",
+        "championName": "safishamsi/graphify",
+        "championVerdict": "ALREADY_LIVE",
+        "fitnessScore": 96,
+        "ramMb": null,
+        "estimatedLatencyMs": null,
+        "challengersEvaluated": 9,
+        "challengers": [
+          {
+            "id": "plugin/agy-memory",
+            "name": "agy-memory + context-dock + agent-dock + mission-control",
+            "fitnessScore": 95,
+            "ramMb": 60,
+            "speedTier": "instant_<50ms",
+            "verdict": "ALREADY_LIVE"
+          },
+          {
+            "id": "github.com/alibaba/zvec",
+            "name": "alibaba/zvec",
+            "fitnessScore": 92,
+            "ramMb": null,
+            "speedTier": "instant_<50ms",
+            "verdict": "STAGE_ON_DEMAND"
+          },
+          {
+            "id": "github.com/domush/antigravity-plugin-context-mode",
+            "name": "Domush/antigravity-plugin-context-mode",
+            "fitnessScore": 91,
+            "ramMb": null,
+            "speedTier": "instant_<50ms",
+            "verdict": "ALREADY_LIVE"
+          },
+          {
+            "id": "mcp/context7",
+            "name": "context7 MCP (On-Demand Preset: ui-21st)",
+            "fitnessScore": 89,
+            "ramMb": 110,
+            "speedTier": "instant_<50ms",
+            "verdict": "STAGE_ON_DEMAND"
+          },
+          {
+            "id": "github.com/google/artemis",
+            "name": "google/artemis",
+            "fitnessScore": 87,
+            "ramMb": null,
+            "speedTier": "instant_<50ms",
+            "verdict": "STAGE_ON_DEMAND"
+          }
+        ],
+        "generation": 1
+      },
+      {
+        "nicheKey": "cloud_swarm::laptop_<250mb::instant_<50ms",
+        "domain": "cloud_swarm",
+        "ramTier": "laptop_<250mb",
+        "speedTier": "instant_<50ms",
+        "execMode": "zero_llm_script",
+        "championId": "local/instabox-swarm",
+        "championName": "Instabox Cloud Cluster (box1..box16 + cluster_swarm.py)",
+        "championVerdict": "ALREADY_LIVE",
+        "fitnessScore": 95,
+        "ramMb": null,
+        "estimatedLatencyMs": null,
+        "challengersEvaluated": 2,
+        "challengers": [
+          {
+            "id": "mcp/ruflo",
+            "name": "RuFlow Swarm MCP (On-Demand Preset: swarm-ruflo)",
+            "fitnessScore": 87,
+            "ramMb": 160,
+            "speedTier": "instant_<50ms",
+            "verdict": "STAGE_ON_DEMAND"
+          }
+        ],
+        "generation": 1
+      },
+      {
+        "nicheKey": "docs_web::cloud_heavy::async_deep_>500ms",
+        "domain": "docs_web",
+        "ramTier": "cloud_heavy",
+        "speedTier": "async_deep_>500ms",
+        "execMode": "mcp_tool",
+        "championId": "github.com/ibm/mcp-context-forge",
+        "championName": "IBM/mcp-context-forge",
+        "championVerdict": "STAGE_ON_DEMAND",
+        "fitnessScore": 94,
+        "ramMb": 320,
+        "estimatedLatencyMs": null,
+        "challengersEvaluated": 29,
+        "challengers": [
+          {
+            "id": "github.com/copilotkit/openbot",
+            "name": "CopilotKit/OpenBot",
+            "fitnessScore": 92,
+            "ramMb": 280,
+            "speedTier": "async_deep_>500ms",
+            "verdict": "STAGE_ON_DEMAND"
+          },
+          {
+            "id": "github.com/morluto/rea",
+            "name": "morluto/rea",
+            "fitnessScore": 92,
+            "ramMb": 280,
+            "speedTier": "async_deep_>500ms",
+            "verdict": "STAGE_ON_DEMAND"
+          },
+          {
+            "id": "github.com/seleniumbase/seleniumbase",
+            "name": "seleniumbase/SeleniumBase",
+            "fitnessScore": 92,
+            "ramMb": 260,
+            "speedTier": "async_deep_>500ms",
+            "verdict": "STAGE_ON_DEMAND"
+          },
+          {
+            "id": "github.com/gitroomhq/postiz-app",
+            "name": "gitroomhq/postiz-app",
+            "fitnessScore": 91,
+            "ramMb": 900,
+            "speedTier": "async_deep_>500ms",
+            "verdict": "STAGE_ON_DEMAND"
+          },
+          {
+            "id": "github.com/nimbleway/webrouter",
+            "name": "Nimbleway/webrouter",
+            "fitnessScore": 91,
+            "ramMb": 280,
+            "speedTier": "async_deep_>500ms",
+            "verdict": "STAGE_ON_DEMAND"
+          }
+        ],
+        "generation": 1
+      },
+      {
+        "nicheKey": "docs::laptop_<250mb::instant_<50ms",
+        "domain": "docs",
+        "ramTier": "laptop_<250mb",
+        "speedTier": "instant_<50ms",
+        "execMode": "zero_llm_script",
+        "championId": "github.com/jina-ai/reader",
+        "championName": "jina-ai/reader",
+        "championVerdict": "ALREADY_LIVE",
+        "fitnessScore": 94,
+        "ramMb": null,
+        "estimatedLatencyMs": null,
+        "challengersEvaluated": 4,
+        "challengers": [
+          {
+            "id": "github.com/nickclyde/duckduckgo-mcp-server",
+            "name": "nickclyde/duckduckgo-mcp-server",
+            "fitnessScore": 92,
+            "ramMb": null,
+            "speedTier": "instant_<50ms",
+            "verdict": "ALREADY_LIVE"
+          },
+          {
+            "id": "github.com/jkawamoto/mcp-youtube-transcript",
+            "name": "jkawamoto/mcp-youtube-transcript",
+            "fitnessScore": 90,
+            "ramMb": null,
+            "speedTier": "instant_<50ms",
+            "verdict": "ALREADY_LIVE"
+          },
+          {
+            "id": "github.com/youdotcom-oss/mcp",
+            "name": "youdotcom-oss/mcp (Free Profile)",
+            "fitnessScore": 89,
+            "ramMb": null,
+            "speedTier": "instant_<50ms",
+            "verdict": "ALREADY_LIVE"
+          }
+        ],
+        "generation": 1
+      },
+      {
+        "nicheKey": "models_router::cloud_heavy::instant_<50ms",
+        "domain": "models_router",
+        "ramTier": "cloud_heavy",
+        "speedTier": "instant_<50ms",
+        "execMode": "zero_llm_script",
+        "championId": "local/ollama-engine",
+        "championName": "Ollama Local Models (qwen3.5:0.8b, phi4-mini, gemma4:e2b)",
+        "championVerdict": "ALREADY_LIVE",
+        "fitnessScore": 94,
+        "ramMb": 2500,
+        "estimatedLatencyMs": null,
+        "challengersEvaluated": 1,
+        "challengers": [],
+        "generation": 1
+      },
+      {
+        "nicheKey": "automation_workflows::laptop_<250mb::instant_<50ms",
+        "domain": "automation_workflows",
+        "ramTier": "laptop_<250mb",
+        "speedTier": "instant_<50ms",
+        "execMode": "zero_llm_script",
+        "championId": "github.com/coleam00/archon",
+        "championName": "coleam00/Archon",
+        "championVerdict": "ALREADY_LIVE",
+        "fitnessScore": 93,
+        "ramMb": null,
+        "estimatedLatencyMs": null,
+        "challengersEvaluated": 16,
+        "challengers": [
+          {
+            "id": "github.com/fengshao1227/ccg-workflow",
+            "name": "fengshao1227/ccg-workflow",
+            "fitnessScore": 93,
+            "ramMb": null,
+            "speedTier": "instant_<50ms",
+            "verdict": "ALREADY_LIVE"
+          },
+          {
+            "id": "github.com/hoppscotch/hoppscotch",
+            "name": "hoppscotch/hoppscotch",
+            "fitnessScore": 93,
+            "ramMb": null,
+            "speedTier": "instant_<50ms",
+            "verdict": "ALREADY_LIVE"
+          },
+          {
+            "id": "github.com/citrolabs/ego-lite",
+            "name": "citrolabs/ego-lite",
+            "fitnessScore": 92,
+            "ramMb": null,
+            "speedTier": "instant_<50ms",
+            "verdict": "STAGE_ON_DEMAND"
+          },
+          {
+            "id": "github.com/httpie/cli",
+            "name": "httpie/cli",
+            "fitnessScore": 92,
+            "ramMb": null,
+            "speedTier": "instant_<50ms",
+            "verdict": "STAGE_ON_DEMAND"
+          },
+          {
+            "id": "github.com/httpie/http-prompt",
+            "name": "httpie/http-prompt",
+            "fitnessScore": 91,
+            "ramMb": null,
+            "speedTier": "instant_<50ms",
+            "verdict": "STAGE_ON_DEMAND"
+          }
+        ],
+        "generation": 1
+      },
+      {
+        "nicheKey": "code_intel::cloud_heavy::async_deep_>500ms",
+        "domain": "code_intel",
+        "ramTier": "cloud_heavy",
+        "speedTier": "async_deep_>500ms",
+        "execMode": "mcp_tool",
+        "championId": "github.com/thedotmack/claude-mem",
+        "championName": "thedotmack/claude-mem",
+        "championVerdict": "STAGE_ON_DEMAND",
+        "fitnessScore": 93,
+        "ramMb": 2200,
+        "estimatedLatencyMs": null,
+        "challengersEvaluated": 6,
+        "challengers": [
+          {
+            "id": "github.com/feyninc/chonkie",
+            "name": "feyninc/chonkie",
+            "fitnessScore": 92,
+            "ramMb": 2400,
+            "speedTier": "async_deep_>500ms",
+            "verdict": "STAGE_ON_DEMAND"
+          },
+          {
+            "id": "github.com/pathwaycom/serviette",
+            "name": "pathwaycom/serviette",
+            "fitnessScore": 90,
+            "ramMb": 2200,
+            "speedTier": "async_deep_>500ms",
+            "verdict": "STAGE_ON_DEMAND"
+          },
+          {
+            "id": "github.com/internlm/huixiangdou",
+            "name": "InternLM/HuixiangDou",
+            "fitnessScore": 88,
+            "ramMb": 2400,
+            "speedTier": "async_deep_>500ms",
+            "verdict": "STAGE_ON_DEMAND"
+          },
+          {
+            "id": "github.com/khoj-ai/khoj",
+            "name": "khoj-ai/khoj",
+            "fitnessScore": 87,
+            "ramMb": 2400,
+            "speedTier": "async_deep_>500ms",
+            "verdict": "STAGE_ON_DEMAND"
+          },
+          {
+            "id": "github.com/answerdotai/ragatouille",
+            "name": "AnswerDotAI/RAGatouille",
+            "fitnessScore": 78,
+            "ramMb": 2400,
+            "speedTier": "async_deep_>500ms",
+            "verdict": "STAGE_ON_DEMAND"
+          }
+        ],
+        "generation": 1
+      },
+      {
+        "nicheKey": "code_intel::laptop_<250mb::interactive_<500ms",
+        "domain": "code_intel",
+        "ramTier": "laptop_<250mb",
+        "speedTier": "interactive_<500ms",
+        "execMode": "mcp_tool",
+        "championId": "github.com/memvid/memvid",
+        "championName": "memvid/memvid",
+        "championVerdict": "SKIP_OVERLAP",
+        "fitnessScore": 93,
+        "ramMb": 80,
+        "estimatedLatencyMs": null,
+        "challengersEvaluated": 8,
+        "challengers": [
+          {
+            "id": "github.com/pingcap/tidb",
+            "name": "pingcap/tidb",
+            "fitnessScore": 91,
+            "ramMb": 80,
+            "speedTier": "interactive_<500ms",
+            "verdict": "STAGE_ON_DEMAND"
+          },
+          {
+            "id": "github.com/milvus-io/milvus",
+            "name": "milvus-io/milvus",
+            "fitnessScore": 90,
+            "ramMb": 80,
+            "speedTier": "interactive_<500ms",
+            "verdict": "STAGE_ON_DEMAND"
+          },
+          {
+            "id": "github.com/simstudioai/sim",
+            "name": "simstudioai/sim",
+            "fitnessScore": 89,
+            "ramMb": 80,
+            "speedTier": "interactive_<500ms",
+            "verdict": "STAGE_ON_DEMAND"
+          },
+          {
+            "id": "github.com/the-vibe-company/quivr",
+            "name": "The-Vibe-Company/quivr",
+            "fitnessScore": 89,
+            "ramMb": 80,
+            "speedTier": "interactive_<500ms",
+            "verdict": "STAGE_ON_DEMAND"
+          },
+          {
+            "id": "github.com/langchain-ai/langchain",
+            "name": "langchain-ai/langchain",
+            "fitnessScore": 87,
+            "ramMb": null,
+            "speedTier": "interactive_<500ms",
+            "verdict": "STAGE_ON_DEMAND"
+          }
+        ],
+        "generation": 1
+      },
+      {
+        "nicheKey": "docs_web::cloud_heavy::instant_<50ms",
+        "domain": "docs_web",
+        "ramTier": "cloud_heavy",
+        "speedTier": "instant_<50ms",
+        "execMode": "zero_llm_script",
+        "championId": "github.com/clickhouse/loom",
+        "championName": "ClickHouse/loom",
+        "championVerdict": "STAGE_ON_DEMAND",
+        "fitnessScore": 93,
+        "ramMb": 900,
+        "estimatedLatencyMs": null,
+        "challengersEvaluated": 5,
+        "challengers": [
+          {
+            "id": "github.com/affaan-m/ecc",
+            "name": "affaan-m/ECC",
+            "fitnessScore": 92,
+            "ramMb": 2400,
+            "speedTier": "instant_<50ms",
+            "verdict": "ALREADY_LIVE"
+          },
+          {
+            "id": "github.com/jackwener/opencli",
+            "name": "jackwener/OpenCLI",
+            "fitnessScore": 92,
+            "ramMb": 280,
+            "speedTier": "instant_<50ms",
+            "verdict": "STAGE_ON_DEMAND"
+          },
+          {
+            "id": "github.com/nexu-io/opengame",
+            "name": "nexu-io/opengame",
+            "fitnessScore": 80,
+            "ramMb": 260,
+            "speedTier": "instant_<50ms",
+            "verdict": "ALREADY_LIVE"
+          },
+          {
+            "id": "github.com/sakuraoxo-clio/weiyu-vibevideo-skills",
+            "name": "sakuraoxo-clio/weiyu-vibevideo-skills",
+            "fitnessScore": 73,
+            "ramMb": 320,
+            "speedTier": "instant_<50ms",
+            "verdict": "STAGE_ON_DEMAND"
+          }
+        ],
+        "generation": 1
+      },
+      {
+        "nicheKey": "models_router::laptop_<250mb::interactive_<500ms",
+        "domain": "models_router",
+        "ramTier": "laptop_<250mb",
+        "speedTier": "interactive_<500ms",
+        "execMode": "mcp_tool",
+        "championId": "github.com/huggingface/transformers",
+        "championName": "huggingface/transformers",
+        "championVerdict": "STAGE_ON_DEMAND",
+        "fitnessScore": 93,
+        "ramMb": 80,
+        "estimatedLatencyMs": null,
+        "challengersEvaluated": 7,
+        "challengers": [
+          {
+            "id": "github.com/kubeai-project/kubeai",
+            "name": "kubeai-project/kubeai",
+            "fitnessScore": 91,
+            "ramMb": 80,
+            "speedTier": "interactive_<500ms",
+            "verdict": "STAGE_ON_DEMAND"
+          },
+          {
+            "id": "github.com/comfy-org/comfyui",
+            "name": "Comfy-Org/ComfyUI",
+            "fitnessScore": 85,
+            "ramMb": 80,
+            "speedTier": "interactive_<500ms",
+            "verdict": "STAGE_ON_DEMAND"
+          },
+          {
+            "id": "github.com/hyperionaidev/smolmaxxing",
+            "name": "hyperionaidev/smolmaxxing",
+            "fitnessScore": 85,
+            "ramMb": 80,
+            "speedTier": "interactive_<500ms",
+            "verdict": "STAGE_ON_DEMAND"
+          },
+          {
+            "id": "github.com/robitx/gp.nvim",
+            "name": "Robitx/gp.nvim",
+            "fitnessScore": 82,
+            "ramMb": 80,
+            "speedTier": "interactive_<500ms",
+            "verdict": "STAGE_ON_DEMAND"
+          },
+          {
+            "id": "github.com/ggml-org/llama.cpp",
+            "name": "ggml-org/llama.cpp",
+            "fitnessScore": 79,
+            "ramMb": 80,
+            "speedTier": "interactive_<500ms",
+            "verdict": "STAGE_ON_DEMAND"
+          }
+        ],
+        "generation": 1
+      },
+      {
+        "nicheKey": "agent_harness::cloud_heavy::async_deep_>500ms",
+        "domain": "agent_harness",
+        "ramTier": "cloud_heavy",
+        "speedTier": "async_deep_>500ms",
+        "execMode": "mcp_tool",
+        "championId": "github.com/stablyai/orca",
+        "championName": "stablyai/orca",
+        "championVerdict": "STAGE_ON_DEMAND",
+        "fitnessScore": 92,
+        "ramMb": 280,
+        "estimatedLatencyMs": null,
+        "challengersEvaluated": 22,
+        "challengers": [
+          {
+            "id": "github.com/jbexta/agentpilot",
+            "name": "jbexta/AgentPilot",
+            "fitnessScore": 89,
+            "ramMb": 260,
+            "speedTier": "async_deep_>500ms",
+            "verdict": "STAGE_ON_DEMAND"
+          },
+          {
+            "id": "github.com/apache/airflow",
+            "name": "apache/airflow",
+            "fitnessScore": 88,
+            "ramMb": 900,
+            "speedTier": "async_deep_>500ms",
+            "verdict": "STAGE_ON_DEMAND"
+          },
+          {
+            "id": "github.com/ethanplusai/sellbird",
+            "name": "ethanplusai/sellbird",
+            "fitnessScore": 84,
+            "ramMb": 280,
+            "speedTier": "async_deep_>500ms",
+            "verdict": "STAGE_ON_DEMAND"
+          },
+          {
+            "id": "github.com/louislam/uptime-kuma",
+            "name": "louislam/uptime-kuma",
+            "fitnessScore": 84,
+            "ramMb": 900,
+            "speedTier": "async_deep_>500ms",
+            "verdict": "STAGE_ON_DEMAND"
+          },
+          {
+            "id": "github.com/go-gitea/gitea",
+            "name": "go-gitea/gitea",
+            "fitnessScore": 83,
+            "ramMb": 280,
+            "speedTier": "async_deep_>500ms",
+            "verdict": "STAGE_ON_DEMAND"
+          }
+        ],
+        "generation": 1
+      },
+      {
+        "nicheKey": "automation_workflows::cloud_heavy::async_deep_>500ms",
+        "domain": "automation_workflows",
+        "ramTier": "cloud_heavy",
+        "speedTier": "async_deep_>500ms",
+        "execMode": "mcp_tool",
+        "championId": "github.com/nanobrowser/nanobrowser",
+        "championName": "nanobrowser/nanobrowser",
+        "championVerdict": "STAGE_ON_DEMAND",
+        "fitnessScore": 92,
+        "ramMb": 260,
+        "estimatedLatencyMs": null,
+        "challengersEvaluated": 7,
+        "challengers": [
+          {
+            "id": "github.com/cypress-io/cypress",
+            "name": "cypress-io/cypress",
+            "fitnessScore": 90,
+            "ramMb": 280,
+            "speedTier": "async_deep_>500ms",
+            "verdict": "STAGE_ON_DEMAND"
+          },
+          {
+            "id": "github.com/aider-ai/aider",
+            "name": "Aider-AI/aider",
+            "fitnessScore": 87,
+            "ramMb": 280,
+            "speedTier": "async_deep_>500ms",
+            "verdict": "STAGE_ON_DEMAND"
+          },
+          {
+            "id": "github.com/vercel-labs/agent-browser",
+            "name": "vercel-labs/agent-browser",
+            "fitnessScore": 87,
+            "ramMb": 900,
+            "speedTier": "async_deep_>500ms",
+            "verdict": "STAGE_ON_DEMAND"
+          },
+          {
+            "id": "github.com/seleniumhq/selenium",
+            "name": "SeleniumHQ/selenium",
+            "fitnessScore": 85,
+            "ramMb": 260,
+            "speedTier": "async_deep_>500ms",
+            "verdict": "STAGE_ON_DEMAND"
+          },
+          {
+            "id": "github.com/corentinth/it-tools",
+            "name": "CorentinTh/it-tools",
+            "fitnessScore": 84,
+            "ramMb": 280,
+            "speedTier": "async_deep_>500ms",
+            "verdict": "STAGE_ON_DEMAND"
+          }
+        ],
+        "generation": 1
+      },
+      {
+        "nicheKey": "automation_workflows::cloud_heavy::instant_<50ms",
+        "domain": "automation_workflows",
+        "ramTier": "cloud_heavy",
+        "speedTier": "instant_<50ms",
+        "execMode": "zero_llm_script",
+        "championId": "github.com/apify/crawlee-python",
+        "championName": "apify/crawlee-python",
+        "championVerdict": "STAGE_ON_DEMAND",
+        "fitnessScore": 92,
+        "ramMb": 280,
+        "estimatedLatencyMs": null,
+        "challengersEvaluated": 1,
+        "challengers": [],
+        "generation": 1
+      },
+      {
+        "nicheKey": "automation_workflows::laptop_<250mb::interactive_<500ms",
+        "domain": "automation_workflows",
+        "ramTier": "laptop_<250mb",
+        "speedTier": "interactive_<500ms",
+        "execMode": "mcp_tool",
+        "championId": "github.com/h4ckf0r0day/obscura",
+        "championName": "h4ckf0r0day/obscura",
+        "championVerdict": "STAGE_ON_DEMAND",
+        "fitnessScore": 92,
+        "ramMb": 80,
+        "estimatedLatencyMs": null,
+        "challengersEvaluated": 10,
+        "challengers": [
+          {
+            "id": "github.com/outcrawlai/scout",
+            "name": "outcrawlai/scout",
+            "fitnessScore": 92,
+            "ramMb": 80,
+            "speedTier": "interactive_<500ms",
+            "verdict": "STAGE_ON_DEMAND"
+          },
+          {
+            "id": "github.com/chromedp/chromedp",
+            "name": "chromedp/chromedp",
+            "fitnessScore": 90,
+            "ramMb": 80,
+            "speedTier": "interactive_<500ms",
+            "verdict": "STAGE_ON_DEMAND"
+          },
+          {
+            "id": "github.com/goadesign/goa",
+            "name": "goadesign/goa",
+            "fitnessScore": 87,
+            "ramMb": 80,
+            "speedTier": "interactive_<500ms",
+            "verdict": "STAGE_ON_DEMAND"
+          },
+          {
+            "id": "github.com/fastapi/fastapi",
+            "name": "fastapi/fastapi",
+            "fitnessScore": 86,
+            "ramMb": 80,
+            "speedTier": "interactive_<500ms",
+            "verdict": "STAGE_ON_DEMAND"
+          },
+          {
+            "id": "github.com/aditya1404sal/wasmdroid",
+            "name": "Aditya1404Sal/wasmdroid",
+            "fitnessScore": 84,
+            "ramMb": 80,
+            "speedTier": "interactive_<500ms",
+            "verdict": "STAGE_ON_DEMAND"
+          }
+        ],
+        "generation": 1
+      },
+      {
+        "nicheKey": "docs_web::laptop_<250mb::interactive_<500ms",
+        "domain": "docs_web",
+        "ramTier": "laptop_<250mb",
+        "speedTier": "interactive_<500ms",
+        "execMode": "mcp_tool",
+        "championId": "github.com/yourappspace/yourappspace-mcp",
+        "championName": "yourappspace/yourappspace-mcp",
+        "championVerdict": "STAGE_ON_DEMAND",
+        "fitnessScore": 92,
+        "ramMb": null,
+        "estimatedLatencyMs": null,
+        "challengersEvaluated": 28,
+        "challengers": [
+          {
+            "id": "github.com/junelegency/ai-elements-kotlin",
+            "name": "JuneLeGency/ai-elements-kotlin",
+            "fitnessScore": 91,
+            "ramMb": 80,
+            "speedTier": "interactive_<500ms",
+            "verdict": "STAGE_ON_DEMAND"
+          },
+          {
+            "id": "github.com/macro-inc/macro",
+            "name": "macro-inc/macro",
+            "fitnessScore": 90,
+            "ramMb": null,
+            "speedTier": "interactive_<500ms",
+            "verdict": "STAGE_ON_DEMAND"
+          },
+          {
+            "id": "github.com/slothflowlabs/duckle",
+            "name": "slothflowlabs/duckle",
+            "fitnessScore": 90,
+            "ramMb": 80,
+            "speedTier": "interactive_<500ms",
+            "verdict": "STAGE_ON_DEMAND"
+          },
+          {
+            "id": "github.com/jekajeka2/crosswalk.to",
+            "name": "jekajeka2/crosswalk.to",
+            "fitnessScore": 89,
+            "ramMb": null,
+            "speedTier": "interactive_<500ms",
+            "verdict": "STAGE_ON_DEMAND"
+          },
+          {
+            "id": "github.com/openmontageinc/openmontage",
+            "name": "OpenMontageInc/OpenMontage",
+            "fitnessScore": 89,
+            "ramMb": 80,
+            "speedTier": "interactive_<500ms",
+            "verdict": "STAGE_ON_DEMAND"
+          }
+        ],
+        "generation": 1
+      },
+      {
+        "nicheKey": "ui_frontend::laptop_<250mb::instant_<50ms",
+        "domain": "ui_frontend",
+        "ramTier": "laptop_<250mb",
+        "speedTier": "instant_<50ms",
+        "execMode": "zero_llm_script",
+        "championId": "plugin/modern-web-guidance",
+        "championName": "Google modern-web-guidance",
+        "championVerdict": "ALREADY_LIVE",
+        "fitnessScore": 92,
+        "ramMb": null,
+        "estimatedLatencyMs": null,
+        "challengersEvaluated": 3,
+        "challengers": [
+          {
+            "id": "github.com/wheresryan22/anatomy",
+            "name": "wheresryan22/anatomy",
+            "fitnessScore": 89,
+            "ramMb": null,
+            "speedTier": "instant_<50ms",
+            "verdict": "STAGE_ON_DEMAND"
+          },
+          {
+            "id": "mcp/21st",
+            "name": "21st.dev Magic Remote MCP",
+            "fitnessScore": 88,
+            "ramMb": null,
+            "speedTier": "instant_<50ms",
+            "verdict": "ALREADY_LIVE"
+          }
+        ],
+        "generation": 1
+      },
+      {
+        "nicheKey": "models_router::cloud_heavy::async_deep_>500ms",
+        "domain": "models_router",
+        "ramTier": "cloud_heavy",
+        "speedTier": "async_deep_>500ms",
+        "execMode": "mcp_tool",
+        "championId": "github.com/unslothai/unsloth",
+        "championName": "unslothai/unsloth",
+        "championVerdict": "STAGE_ON_DEMAND",
+        "fitnessScore": 91,
+        "ramMb": 2400,
+        "estimatedLatencyMs": null,
+        "challengersEvaluated": 9,
+        "challengers": [
+          {
+            "id": "ollama/qwen3.5:2b",
+            "name": "Ollama qwen3.5:2b / qwen3.5:4b / nomic-embed-text (E:\\ pull)",
+            "fitnessScore": 90,
+            "ramMb": 3400,
+            "speedTier": "async_deep_>500ms",
+            "verdict": "STAGE_ON_DEMAND"
+          },
+          {
+            "id": "github.com/helldez/bigmoeonedge",
+            "name": "Helldez/BigMoeOnEdge",
+            "fitnessScore": 86,
+            "ramMb": 2400,
+            "speedTier": "async_deep_>500ms",
+            "verdict": "STAGE_ON_DEMAND"
+          },
+          {
+            "id": "github.com/purpledoubled/locally-uncensored",
+            "name": "PurpleDoubleD/locally-uncensored",
+            "fitnessScore": 85,
+            "ramMb": 450,
+            "speedTier": "async_deep_>500ms",
+            "verdict": "STAGE_ON_DEMAND"
+          },
+          {
+            "id": "colibri/bonsai-4b",
+            "name": "Colibri Ternary-Bonsai-2-4B / 9B (E:\\colibri-models)",
+            "fitnessScore": 84,
+            "ramMb": 3072,
+            "speedTier": "async_deep_>500ms",
+            "verdict": "STAGE_ON_DEMAND"
+          },
+          {
+            "id": "github.com/lyogavin/airllm",
+            "name": "lyogavin/airllm",
+            "fitnessScore": 84,
+            "ramMb": 2200,
+            "speedTier": "async_deep_>500ms",
+            "verdict": "STAGE_ON_DEMAND"
+          }
+        ],
+        "generation": 1
+      },
+      {
+        "nicheKey": "models_router::laptop_<250mb::async_deep_>500ms",
+        "domain": "models_router",
+        "ramTier": "laptop_<250mb",
+        "speedTier": "async_deep_>500ms",
+        "execMode": "mcp_tool",
+        "championId": "github.com/ollama/ollama",
+        "championName": "ollama/ollama",
+        "championVerdict": "STAGE_ON_DEMAND",
+        "fitnessScore": 91,
+        "ramMb": 80,
+        "estimatedLatencyMs": null,
+        "challengersEvaluated": 2,
+        "challengers": [
+          {
+            "id": "github.com/xiongjiedai/gpu-benchmarks-on-llm-inference",
+            "name": "XiongjieDai/GPU-Benchmarks-on-LLM-Inference",
+            "fitnessScore": 77,
+            "ramMb": 80,
+            "speedTier": "async_deep_>500ms",
+            "verdict": "STAGE_ON_DEMAND"
+          }
+        ],
+        "generation": 1
+      },
+      {
+        "nicheKey": "models_router::ultra_lite_<50mb::instant_<50ms",
+        "domain": "models_router",
+        "ramTier": "ultra_lite_<50mb",
+        "speedTier": "instant_<50ms",
+        "execMode": "zero_llm_script",
+        "championId": "github.com/kodelyx/free-gemini-api",
+        "championName": "kodelyx/free-gemini-api (:8001)",
+        "championVerdict": "ALREADY_LIVE",
+        "fitnessScore": 91,
+        "ramMb": 45,
+        "estimatedLatencyMs": null,
+        "challengersEvaluated": 1,
+        "challengers": [],
+        "generation": 1
+      },
+      {
+        "nicheKey": "code_intel::cloud_heavy::instant_<50ms",
+        "domain": "code_intel",
+        "ramTier": "cloud_heavy",
+        "speedTier": "instant_<50ms",
+        "execMode": "zero_llm_script",
+        "championId": "github.com/apify/crawlee",
+        "championName": "apify/crawlee",
+        "championVerdict": "STAGE_ON_DEMAND",
+        "fitnessScore": 89,
+        "ramMb": 320,
+        "estimatedLatencyMs": null,
+        "challengersEvaluated": 1,
+        "challengers": [],
+        "generation": 1
+      },
+      {
+        "nicheKey": "agent_harness::laptop_<250mb::interactive_<500ms",
+        "domain": "agent_harness",
+        "ramTier": "laptop_<250mb",
+        "speedTier": "interactive_<500ms",
+        "execMode": "mcp_tool",
+        "championId": "github.com/e2b-dev/e2b",
+        "championName": "e2b-dev/E2B",
+        "championVerdict": "STAGE_ON_DEMAND",
+        "fitnessScore": 88,
+        "ramMb": 80,
+        "estimatedLatencyMs": null,
+        "challengersEvaluated": 73,
+        "challengers": [
+          {
+            "id": "github.com/kestra-io/kestra",
+            "name": "kestra-io/kestra",
+            "fitnessScore": 88,
+            "ramMb": 80,
+            "speedTier": "interactive_<500ms",
+            "verdict": "STAGE_ON_DEMAND"
+          },
+          {
+            "id": "github.com/streamlit/streamlit",
+            "name": "streamlit/streamlit",
+            "fitnessScore": 88,
+            "ramMb": 80,
+            "speedTier": "interactive_<500ms",
+            "verdict": "STAGE_ON_DEMAND"
+          },
+          {
+            "id": "github.com/thesysdev/openui",
+            "name": "thesysdev/openui",
+            "fitnessScore": 88,
+            "ramMb": 80,
+            "speedTier": "interactive_<500ms",
+            "verdict": "STAGE_ON_DEMAND"
+          },
+          {
+            "id": "github.com/docmost/docmost",
+            "name": "docmost/docmost",
+            "fitnessScore": 86,
+            "ramMb": 80,
+            "speedTier": "interactive_<500ms",
+            "verdict": "STAGE_ON_DEMAND"
+          },
+          {
+            "id": "github.com/nestjs/nest",
+            "name": "nestjs/nest",
+            "fitnessScore": 85,
+            "ramMb": 80,
+            "speedTier": "interactive_<500ms",
+            "verdict": "STAGE_ON_DEMAND"
+          }
+        ],
+        "generation": 1
+      },
+      {
+        "nicheKey": "ui_frontend::laptop_<250mb::interactive_<500ms",
+        "domain": "ui_frontend",
+        "ramTier": "laptop_<250mb",
+        "speedTier": "interactive_<500ms",
+        "execMode": "mcp_tool",
+        "championId": "github.com/voltagent/awesome-design-md",
+        "championName": "VoltAgent/awesome-design-md",
+        "championVerdict": "STAGE_ON_DEMAND",
+        "fitnessScore": 84,
+        "ramMb": 80,
+        "estimatedLatencyMs": null,
+        "challengersEvaluated": 4,
+        "challengers": [
+          {
+            "id": "github.com/davidhdev/react-bits",
+            "name": "DavidHDev/react-bits",
+            "fitnessScore": 83,
+            "ramMb": 80,
+            "speedTier": "interactive_<500ms",
+            "verdict": "STAGE_ON_DEMAND"
+          },
+          {
+            "id": "github.com/rmvdesi/obsidian-prism",
+            "name": "RMvdesi/obsidian-prism",
+            "fitnessScore": 75,
+            "ramMb": null,
+            "speedTier": "interactive_<500ms",
+            "verdict": "SKIP_OVERLAP"
+          },
+          {
+            "id": "github.com/deqwreew-oss/haruko-waits",
+            "name": "deqwreew-oss/haruko-waits",
+            "fitnessScore": 69,
+            "ramMb": 80,
+            "speedTier": "interactive_<500ms",
+            "verdict": "STAGE_ON_DEMAND"
+          }
+        ],
+        "generation": 1
+      },
+      {
+        "nicheKey": "ui_frontend::cloud_heavy::async_deep_>500ms",
+        "domain": "ui_frontend",
+        "ramTier": "cloud_heavy",
+        "speedTier": "async_deep_>500ms",
+        "execMode": "mcp_tool",
+        "championId": "github.com/abi/screenshot-to-code",
+        "championName": "abi/screenshot-to-code",
+        "championVerdict": "STAGE_ON_DEMAND",
+        "fitnessScore": 82,
+        "ramMb": 320,
+        "estimatedLatencyMs": null,
+        "challengersEvaluated": 1,
+        "challengers": [],
+        "generation": 1
+      },
+      {
+        "nicheKey": "cloud_swarm::laptop_<250mb::interactive_<500ms",
+        "domain": "cloud_swarm",
+        "ramTier": "laptop_<250mb",
+        "speedTier": "interactive_<500ms",
+        "execMode": "mcp_tool",
+        "championId": "saas/boxes.dev",
+        "championName": "Boxes.dev (Commercial Devboxes)",
+        "championVerdict": "SKIP_OVERLAP",
+        "fitnessScore": 74,
+        "ramMb": null,
+        "estimatedLatencyMs": null,
+        "challengersEvaluated": 1,
+        "challengers": [],
+        "generation": 1
+      },
+      {
+        "nicheKey": "agent_harness::cloud_heavy::instant_<50ms",
+        "domain": "agent_harness",
+        "ramTier": "cloud_heavy",
+        "speedTier": "instant_<50ms",
+        "execMode": "zero_llm_script",
+        "championId": "github.com/loreanxavier/wincompositorguard",
+        "championName": "LoreanXavier/WinCompositorGuard",
+        "championVerdict": "STAGE_ON_DEMAND",
+        "fitnessScore": 68,
+        "ramMb": 3072,
+        "estimatedLatencyMs": null,
+        "challengersEvaluated": 1,
+        "challengers": [],
+        "generation": 1
+      },
+      {
+        "nicheKey": "agent_harness::laptop_<250mb::async_deep_>500ms",
+        "domain": "agent_harness",
+        "ramTier": "laptop_<250mb",
+        "speedTier": "async_deep_>500ms",
+        "execMode": "mcp_tool",
+        "championId": "github.com/leonardo-alegria/garlic-llm",
+        "championName": "leonardo-alegria/garlic-llm",
+        "championVerdict": "STAGE_ON_DEMAND",
+        "fitnessScore": 67,
+        "ramMb": 80,
+        "estimatedLatencyMs": null,
+        "challengersEvaluated": 1,
+        "challengers": [],
+        "generation": 1
+      }
+    ]
+  },
+  "dgmHistory": [
+    {
+      "eventId": "dgm-ab9084bb",
+      "timestamp": "2026-12-14T17:54:25Z",
+      "nicheKey": "docs_web::laptop_<250mb::mcp_tool",
+      "parentChampion": "skyhook-io/radar",
+      "mutationName": "bloated_context_regression",
+      "strategy": "context_folding",
+      "parentScore": 97,
+      "mutatedScore": 88,
+      "verdict": "DGM_DISCARDED_REGRESSION",
+      "archiveSha256": "ab9084bbedcd077bc501fa979a59e29f52b44b244117c273d49c7717fcb363ff",
+      "reason": "Discarded: measured 310 MB violates niche RAM tier 'laptop_<250mb'."
+    },
+    {
+      "eventId": "dgm-d4c68318",
+      "timestamp": "2026-12-14T17:54:25Z",
+      "nicheKey": "agent_harness::laptop_<250mb::zero_llm_script",
+      "parentChampion": "anthropic-experimental/sandbox-runtime",
+      "mutationName": "context_fold_peer_gate",
+      "strategy": "context_folding",
+      "parentScore": 97,
+      "mutatedScore": 100,
+      "verdict": "DGM_ELITE_PROMOTED",
+      "archiveSha256": "d4c683182bdef3703362a0defbcc994fd8287c510dde2cd3d9d28403eae5ccf1",
+      "reason": "Empirically beat niche champion (97 -> 100) within laptop_<250mb RAM tier (78 MB); promoted to Gen 2."
+    }
+  ],
+  "lastHarnessBundle": {
+    "generatedAt": "2026-12-14T18:16:07Z",
+    "totalVerifiedSkills": 24,
+    "exports": [
+      {
+        "harness": "claude_code",
+        "outputPath": ".claude/skills/INDEX.md",
+        "skillCount": 24,
+        "listingChars": 1189,
+        "budgetLimit": "<= 1,536 chars",
+        "withinBudget": true,
+        "manifestSha256": "21bf02e71529aed097e7dab80cd6c05ed07179debc74ccc1541b1f4c3fa22882",
+        "preview": "- hashgraph-online/hol-guard [docs_web, 98/100]\n- anthropic-experimental/sandbox-runtime [agent_harness, 97/100]\n- off-grid-ai/OGAM [models_router, 97/100]\n- safelatch (agy-guard) [agent_harness, 96/100]\n- safishamsi/graphify [code_intel, 96/100]\n- Instabox Cloud Cluster (box1..box16 + cluster_swarm.py) [cloud_swarm, 9"
+      },
+      {
+        "harness": "codex_antigravity_copilot",
+        "outputPath": ".agents/skills/sprout-manifest.json",
+        "skillCount": 24,
+        "listingChars": 6162,
+        "budgetLimit": "symlinked zero-dup",
+        "withinBudget": true,
+        "manifestSha256": "a9f13b13ead90ef4d9b271b19a883bd149d98d1161222803c98626c0352ea5e7",
+        "preview": "{\n  \"schema\": \"agents-skills-v1\",\n  \"skills\": [\n    {\n      \"id\": \"github.com/hashgraph-online/hol-guard\",\n      \"name\": \"hashgraph-online/hol-guard\",\n      \"domain\": \"docs_web\",\n      \"ramTier\": \"laptop_<250mb\",\n      \"speedTier\": \"instant_<50ms\",\n      \"execMode\": \"zero_llm_script\",\n      \"score\": 98\n    },\n    {\n   "
+      },
+      {
+        "harness": "cursor_grok_build",
+        "outputPath": ".cursor/rules/sprout-elites.mdc",
+        "skillCount": 24,
+        "listingChars": 575,
+        "budgetLimit": "<= 25,000 tokens",
+        "withinBudget": true,
+        "manifestSha256": "908ee082ce2e95b58a1267523e3287c6fa6311af3cfe95cfbc30367fb3ad4680",
+        "preview": "## hashgraph-online/hol-guard\nNiche: docs_web::laptop_<250mb::instant_<50ms | Score: 98/100\n\n## anthropic-experimental/sandbox-runtime\nNiche: agent_harness::laptop_<250mb::instant_<50ms | Score: 97/100\n\n## off-grid-ai/OGAM\nNiche: models_router::laptop_<250mb::instant_<50ms | Score: 97/100\n\n## safelatch (agy-guard)\nNich"
+      },
+      {
+        "harness": "federated_mcp_card",
+        "outputPath": ".well-known/mcp-server-card.json",
+        "skillCount": 24,
+        "listingChars": 629,
+        "budgetLimit": "Federated MCP v2026",
+        "withinBudget": true,
+        "manifestSha256": "b9a6633ee4e4772332e0a9239774f6aac15d721586193de3211ac26e22bee3e5",
+        "preview": "{\n  \"schema_version\": \"2026-07-28\",\n  \"name\": \"sprout-os-omni-mesh\",\n  \"description\": \"Universal Meta-Intelligence Mesh & Verified Capability Registry (8 GB RAM safe)\",\n  \"endpoint\": \"http://127.0.0.1:3000/mcp\",\n  \"wellKnownPath\": \"/.well-known/mcp-server-card.json\",\n  \"transport\": \"stdio+streamable-http\",\n  \"security\""
+      }
+    ],
+    "federatedServerCard": {
+      "schema_version": "2026-07-28",
+      "name": "sprout-os-omni-mesh",
+      "description": "Universal Meta-Intelligence Mesh & Verified Capability Registry (8 GB RAM safe)",
+      "endpoint": "http://127.0.0.1:3000/mcp",
+      "wellKnownPath": "/.well-known/mcp-server-card.json",
+      "transport": "stdio+streamable-http",
+      "security": {
+        "defaultDeny": true,
+        "rfc8707AudienceRequired": true,
+        "schemaPinningSha256": true,
+        "zeroRawSecrets": true
+      },
+      "metaTools": [
+        "sprout_search_tools",
+        "sprout_inspect_schema",
+        "sprout_call_tool",
+        "ctx_search"
+      ],
+      "eliteCount": 24,
+      "updatedAt": "2026-12-14T18:16:07Z"
+    },
+    "swarmRoutes": [
+      {
+        "taskKind": "fast_local_triage",
+        "assignedHarness": "Local Ollama (qwen3.5 / q8_0 KV)",
+        "fallbackHarness": "Kilo Keyless Gateway",
+        "estimatedCostUsd": 0,
+        "reason": "Zero-cost local 2 GB MX130 path with byte-locked KV prefix cache."
+      },
+      {
+        "taskKind": "deep_code_synthesis",
+        "assignedHarness": "Google Antigravity / Claude Code (.agents/skills)",
+        "fallbackHarness": "OpenAI Codex CLI",
+        "estimatedCostUsd": 0,
+        "reason": "Dispatches verified Sprout-OS skill cards over federated MCP with Thompson Bandit ranking."
+      },
+      {
+        "taskKind": "multimodal_video_parse",
+        "assignedHarness": "Cloud GitHub Actions Multimodal Extractor",
+        "fallbackHarness": "Transcript-Only Local Extractor",
+        "estimatedCostUsd": 0,
+        "reason": "Offloads keyframe vision parsing to cloud CI so local laptop uses 0 MB VRAM."
+      },
+      {
+        "taskKind": "security_audit",
+        "assignedHarness": "Local Zero-Dep MCPTox + RFC 8707 Firewall",
+        "fallbackHarness": "Never-Execute Static Quarantine",
+        "estimatedCostUsd": 0,
+        "reason": "Fail-closed local deterministic verification with zero external telemetry leak."
+      }
+    ]
+  },
+  "federatedPatches": [
+    {
+      "patchId": "fed-e7f2a387",
+      "timestamp": "2026-12-14T17:54:25Z",
+      "contributorAlias": "laptop-node-01",
+      "skillName": "windows_sync_adapter",
+      "operation": "repair",
+      "status": "REJECTED_PRIVACY_OR_TEST_FAIL",
+      "privacyScrubbedCount": 1,
+      "sanitizedDiffSummary": "user prompt: help me fix my private chat log at C:\\Users\\[REDACTED_USER]\\secrets",
+      "proofRatio": "4/4",
+      "patchSha256": "e7f2a3879fff0a97954351d94ddc59238b7dcf13bbb1763ca7edffac9db91b34",
+      "registryTarget": "github-pages-static-atlas",
+      "reason": "Rejected: raw private chat logs must never enter the federated skill patch registry."
+    },
+    {
+      "patchId": "fed-2a5cb4da",
+      "timestamp": "2026-12-14T17:54:25Z",
+      "contributorAlias": "sprout-laptop-mx130",
+      "skillName": "windows_literal_path_guard",
+      "operation": "repair",
+      "status": "FEDERATED_PATCH_READY",
+      "privacyScrubbedCount": 2,
+      "sanitizedDiffSummary": "Patched sync-host.ps1 LiteralPath quoting for spaces/Unicode (verified on C:\\Users\\[REDACTED_USER]\\Sprout Test Café; contact [REDACTED_EMAIL] scrubbed automatically).",
+      "proofRatio": "5/5",
+      "patchSha256": "2a5cb4da38f031a3a57d62187d1f7a3c2d0863a5dfb76c804f6ef77cad91a53a",
+      "registryTarget": "github-pages-static-atlas",
+      "reason": "Signed semantic diff ready for zero-cost GitHub Pages Public Atlas (2 secret/PII token(s) scrubbed)."
+    }
+  ]
+}

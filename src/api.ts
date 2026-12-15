@@ -111,6 +111,67 @@ import type {
   TamperEvidentAuditStore,
   TypedCapabilityGraphReport,
 } from './lib/intelligenceUpgrade';
+import type {
+  AcademicCitationEnrichment,
+  CloudRamProfileRecord,
+  CrystallizedSkillRecord,
+  ToolTraceStep,
+  VirtualMcpPoolSnapshot,
+  VirtualToolDescriptor,
+} from './lib/accelerationEngine';
+import type {
+  ContextSandboxIngestResult,
+  ContextSandboxStats,
+  ContextSearchHit,
+} from './lib/contextSandbox';
+import type {
+  ExperienceMemoryState,
+  ForensicBlastDecision,
+  McpToolDefinitionLike,
+  Mx130InferenceAuditInput,
+  Mx130InferenceAuditResult,
+  PackageAuditResult,
+  PackageRegistryKind,
+  SchemaPinRecord,
+  SchemaPinVerification,
+  SuccessiveHalvingResult,
+  TokenFoldResult,
+  ToolMetadataScanReport,
+} from './lib/frontierShieldEngine';
+import type {
+  BanditArmStats,
+  BranchFailureTelemetry,
+  CdseEvolutionDiff,
+  CdseFailureEvent,
+  CdseSkillPackage,
+  CuriosityGapHuntResult,
+  EvoMapEvaluationResult,
+  FrozenBenchmarkBaseline,
+  GenesisEvolutionState,
+  MetabolicPruningReport,
+  SelfHealingRepairReceipt,
+  SynthesizedSkillArtifact,
+} from './lib/genesisEvolutionEngine';
+import type {
+  CompiledVideoWorkflow,
+  DgmEvolutionEvent,
+  FederatedSkillPatchReceipt,
+  MapElitesGridResult,
+  OmniHarnessBundleResult,
+  OmniMeshState,
+  PlanetaryFirehoseScanResult,
+  SAMPLE_VIDEO_PRESETS,
+} from './lib/omniMeshEngine';
+import type {
+  CausalDiscoveryReport,
+  EpistemicGateDecision,
+  NeurosymbolicPlanResult,
+  ProofCarryingAuditResult,
+  VeritasWorldState,
+  WasmMicroIsolateResult,
+  WorldForesightPrediction,
+  WorldMismatchRevisionResult,
+} from './lib/veritasWorldEngine';
 
 export type OtelTracerSnapshot = ReturnType<SproutOtelTracer['getSnapshot']>;
 export type {
@@ -1624,7 +1685,449 @@ export const api = {
       method: 'POST',
       body: JSON.stringify({ simulateTamperDrill }),
     }),
+
+  getAccelerationOverview: () =>
+    requestJson<AccelerationOverviewResponse>('/api/acceleration/overview'),
+
+  searchVirtualMcpTools: (payload: { query?: string; branch?: string; limit?: number }) =>
+    requestJson<{
+      query: string;
+      totalMatches: number;
+      results: Array<{
+        toolId: string;
+        serverId: string;
+        serverName: string;
+        branch: string;
+        verdict: string;
+        score: number;
+        estimatedRamMb: number;
+        isWarm: boolean;
+        description: string;
+      }>;
+      pool: VirtualMcpPoolSnapshot;
+    }>('/api/acceleration/virtual-mcp/search', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
+  inspectVirtualMcpSchema: (toolId: string) =>
+    requestJson<{ schema: VirtualToolDescriptor }>('/api/acceleration/virtual-mcp/inspect', {
+      method: 'POST',
+      body: JSON.stringify({ toolId }),
+    }),
+
+  dispatchVirtualMcpTool: (toolId: string, args: Record<string, unknown> = {}) =>
+    requestJson<{
+      outcome: {
+        ok: boolean;
+        toolId: string;
+        serverId: string;
+        spawned: boolean;
+        evictedServerId: string | null;
+        output: string;
+      };
+      pool: VirtualMcpPoolSnapshot;
+    }>('/api/acceleration/virtual-mcp/dispatch', {
+      method: 'POST',
+      body: JSON.stringify({ toolId, arguments: args }),
+    }),
+
+  hibernateVirtualMcpSlot: (payload: { mode?: 'lru' | 'sweep_idle'; serverId?: string } = {}) =>
+    requestJson<{
+      hibernated: string[];
+      reclaimedRamMb: number;
+      pool: VirtualMcpPoolSnapshot;
+    }>('/api/acceleration/virtual-mcp/hibernate', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
+  ingestContextSandbox: (payload: {
+    sourceTool: string;
+    content: string;
+    contentType?: 'text' | 'json' | 'log' | 'markdown';
+    thresholdBytes?: number;
+  }) =>
+    requestJson<{
+      result: ContextSandboxIngestResult;
+      stats: ContextSandboxStats;
+    }>('/api/acceleration/context-sandbox/ingest', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
+  searchContextSandbox: (payload: { query: string; handle?: string; limit?: number }) =>
+    requestJson<{
+      query: string;
+      handle: string | null;
+      hits: ContextSearchHit[];
+      stats: ContextSandboxStats;
+    }>('/api/acceleration/context-sandbox/search', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
+  enrichOpenAlexResearch: (payload: { query: string; limit?: number; mailto?: string }) =>
+    requestJson<{
+      query: string;
+      politePoolActive: boolean;
+      enrichments: AcademicCitationEnrichment[];
+      linkedRepos: string[];
+      errors: string[];
+      storedCount: number;
+      overview: AccelerationOverviewResponse;
+    }>('/api/acceleration/openalex/enrich', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
+  evaluateFrozenRamProfile: (payload: {
+    repo: string;
+    image?: string;
+    coldStartMs: number;
+    peakRssMb: number;
+    exitCode?: number;
+  }) =>
+    requestJson<{
+      profile: CloudRamProfileRecord;
+      overview: AccelerationOverviewResponse;
+    }>('/api/acceleration/profiler/evaluate', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
+  crystallizeSkillWorkflow: (payload: {
+    name: string;
+    description?: string;
+    language?: 'typescript' | 'python';
+    steps: ToolTraceStep[];
+  }) =>
+    requestJson<{
+      skill: CrystallizedSkillRecord;
+      overview: AccelerationOverviewResponse;
+    }>('/api/acceleration/crystallizer/create', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
+  getFrontierOverview: () => requestJson<FrontierOverviewResponse>('/api/frontier/overview'),
+
+  scanFrontierMcpTools: (payload: {
+    serverId: string;
+    tools: McpToolDefinitionLike[];
+    serverInstructions?: string;
+    mode?: 'scan_and_verify' | 'pin';
+  }) =>
+    requestJson<{
+      scan: ToolMetadataScanReport;
+      rugPullCheck: SchemaPinVerification | null;
+      overview: FrontierOverviewResponse;
+    }>('/api/frontier/firewall/scan-tools', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
+  checkFrontierPackages: (payload: {
+    packages: Array<{ name: string; registry: PackageRegistryKind }>;
+    onlineLookup?: boolean;
+  }) =>
+    requestJson<{
+      audits: PackageAuditResult[];
+      overview: FrontierOverviewResponse;
+    }>('/api/frontier/firewall/check-packages', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
+  recordFrontierExperience: (payload: {
+    sessionId?: string;
+    outcome: 'success' | 'failure';
+    toolSequence: string[];
+    rawTranscript: string;
+    rootCauseSignature?: string | null;
+    repeatCount?: number;
+  }) =>
+    requestJson<{
+      trace?: unknown;
+      promotedSkill?: unknown;
+      promotedRule?: unknown;
+      overview: FrontierOverviewResponse;
+    }>('/api/frontier/memory/record', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
+  compressFrontierTokenFold: (payload: { content: string; resetBlockCache?: boolean }) =>
+    requestJson<{
+      folded: TokenFoldResult;
+      overview: FrontierOverviewResponse;
+    }>('/api/frontier/tokenfold/compress', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
+  evaluateFrontierMx130: (payload: Mx130InferenceAuditInput) =>
+    requestJson<{ audit: Mx130InferenceAuditResult }>('/api/frontier/hardware/evaluate-mx130', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
+  runFrontierSuccessiveHalving: () =>
+    requestJson<{
+      funnel: SuccessiveHalvingResult;
+      overview: FrontierOverviewResponse;
+    }>('/api/frontier/funnel/run', {
+      method: 'POST',
+      body: JSON.stringify({}),
+    }),
+
+  evaluateFrontierBlastRadius: (payload: {
+    actorTool: string;
+    actionKind: 'file_read' | 'file_write' | 'shell_exec' | 'network_egress' | 'mcp_config_mutate';
+    target: string;
+    tokenAudience?: string;
+    expectedResourceUri?: string;
+  }) =>
+    requestJson<{
+      decision: ForensicBlastDecision;
+      overview: FrontierOverviewResponse;
+    }>('/api/frontier/blast-radius/evaluate', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
+  // Intelligence 4.0 — Autonomous Genesis (Self-Evolving OS)
+  getGenesisOverview: () => requestJson<GenesisOverviewResponse>('/api/genesis/overview'),
+
+  huntGenesisGaps: (payload?: { failureTelemetry?: BranchFailureTelemetry[]; minLivePerBranch?: number }) =>
+    requestJson<{ gapHunt: CuriosityGapHuntResult; overview: GenesisOverviewResponse }>('/api/genesis/gaps/hunt', {
+      method: 'POST',
+      body: JSON.stringify(payload ?? {}),
+    }),
+
+  synthesizeGenesisSkill: (payload: {
+    branch: string;
+    skillName: string;
+    docSpecExcerpt?: string;
+    expectedInputs?: string[];
+    expectedOutputKeys?: string[];
+  }) =>
+    requestJson<{ artifact: SynthesizedSkillArtifact; overview: GenesisOverviewResponse }>(
+      '/api/genesis/gaps/synthesize',
+      {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      },
+    ),
+
+  evolveGenesisCdseSkill: (payload: {
+    skillId?: string;
+    category: CdseFailureEvent['category'];
+    stderr: string;
+    contextNote?: string;
+  }) =>
+    requestJson<{ skill: CdseSkillPackage; diff: CdseEvolutionDiff; overview: GenesisOverviewResponse }>(
+      '/api/genesis/cdse/evolve',
+      {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      },
+    ),
+
+  healGenesisCdseSkill: (payload: {
+    skillId?: string;
+    stderr: string;
+    upstreamDiff: string;
+    proposedPatchCode?: string;
+    simulateBrokenPatch?: boolean;
+  }) =>
+    requestJson<{ receipt: SelfHealingRepairReceipt; overview: GenesisOverviewResponse }>('/api/genesis/cdse/heal', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
+  recordGenesisBanditFeedback: (payload: {
+    contextKey: string;
+    toolId: string;
+    taskSuccess: boolean;
+    latencyMs: number;
+    peakRamMb: number;
+    tokensUsed: number;
+  }) =>
+    requestJson<{ arm: BanditArmStats; reward: number; overview: GenesisOverviewResponse }>(
+      '/api/genesis/bandit/feedback',
+      {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      },
+    ),
+
+  runGenesisMetabolicPruner: () =>
+    requestJson<{ report: MetabolicPruningReport; overview: GenesisOverviewResponse }>('/api/genesis/pruner/run', {
+      method: 'POST',
+      body: JSON.stringify({}),
+    }),
+
+  evaluateGenesisEvoMapCapsule: (payload: {
+    geneId?: string;
+    title: string;
+    targetFiles: string[];
+    promptDiffSummary: string;
+    measuredAccuracyPct: number;
+    measuredAvgTokens: number;
+    measuredPeakRamMb: number;
+  }) =>
+    requestJson<{ evaluation: EvoMapEvaluationResult; overview: GenesisOverviewResponse }>(
+      '/api/genesis/evomap/evaluate',
+      {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      },
+    ),
+
+  // Sprout-OS 5.0 — Universal Meta-Intelligence Mesh
+  getOmniMeshOverview: () => requestJson<OmniMeshOverviewResponse>('/api/mesh/overview'),
+
+  scanOmniMeshFirehose: (payload?: { ndjson?: string; mode?: 'ndjson' | 'aggregated' }) =>
+    requestJson<{ scan: PlanetaryFirehoseScanResult; overview: OmniMeshOverviewResponse }>('/api/mesh/firehose/scan', {
+      method: 'POST',
+      body: JSON.stringify(payload ?? {}),
+    }),
+
+  compileOmniMeshVideo: (payload?: {
+    simulatePoisoned?: boolean;
+    preset?: keyof typeof SAMPLE_VIDEO_PRESETS;
+    videoUrl?: string;
+    title?: string;
+    channel?: string;
+    rawTranscript?: string;
+    rawKeyframeOcr?: string;
+  }) =>
+    requestJson<{ workflow: CompiledVideoWorkflow; overview: OmniMeshOverviewResponse }>('/api/mesh/video/compile', {
+      method: 'POST',
+      body: JSON.stringify(payload ?? {}),
+    }),
+
+  buildOmniMeshMapElites: () =>
+    requestJson<{ grid: MapElitesGridResult; overview: OmniMeshOverviewResponse }>('/api/mesh/map-elites/build', {
+      method: 'POST',
+      body: JSON.stringify({}),
+    }),
+
+  mutateOmniMeshDgm: (payload?: { parentNicheKey?: string; simulateRegression?: boolean }) =>
+    requestJson<{ event: DgmEvolutionEvent; overview: OmniMeshOverviewResponse }>('/api/mesh/dgm/mutate', {
+      method: 'POST',
+      body: JSON.stringify(payload ?? {}),
+    }),
+
+  exportOmniMeshHarness: () =>
+    requestJson<{ bundle: OmniHarnessBundleResult; overview: OmniMeshOverviewResponse }>('/api/mesh/harness/export', {
+      method: 'POST',
+      body: JSON.stringify({}),
+    }),
+
+  publishOmniMeshFederationPatch: (payload?: {
+    contributorAlias?: string;
+    skillName?: string;
+    semanticDiffSummary?: string;
+    simulatePrivateLeak?: boolean;
+  }) =>
+    requestJson<{ patch: FederatedSkillPatchReceipt; overview: OmniMeshOverviewResponse }>(
+      '/api/mesh/federation/publish',
+      {
+        method: 'POST',
+        body: JSON.stringify(payload ?? {}),
+      },
+    ),
+
+  // Sprout-OS 6.0 — Veritas & World-Model Engine
+  getVeritasOverview: () => requestJson<VeritasOverviewResponse>('/api/veritas/overview'),
+
+  predictVeritasForesight: (payload?: {
+    toolName?: string;
+    currentState?: string;
+    simulateLowConfidence?: boolean;
+  }) =>
+    requestJson<{ prediction: WorldForesightPrediction; overview: VeritasOverviewResponse }>(
+      '/api/veritas/foresight/predict',
+      {
+        method: 'POST',
+        body: JSON.stringify(payload ?? {}),
+      },
+    ),
+
+  reviseVeritasWorldModel: (payload?: {
+    toolName?: string;
+    preState?: string;
+    predictedOutcome?: string;
+    actualOutcome?: string;
+    errorSignature?: string;
+  }) =>
+    requestJson<{ revision: WorldMismatchRevisionResult; overview: VeritasOverviewResponse }>(
+      '/api/veritas/foresight/revise',
+      {
+        method: 'POST',
+        body: JSON.stringify(payload ?? {}),
+      },
+    ),
+
+  verifyVeritasProof: (payload?: { mode?: 'certified' | 'property_only' | 'reward_hack' }) =>
+    requestJson<{ audit: ProofCarryingAuditResult; overview: VeritasOverviewResponse }>('/api/veritas/proof/verify', {
+      method: 'POST',
+      body: JSON.stringify(payload ?? {}),
+    }),
+
+  runVeritasMctsPlanner: (payload?: { goalTitle?: string; simulateFidelityGap?: boolean }) =>
+    requestJson<{ plan: NeurosymbolicPlanResult; overview: VeritasOverviewResponse }>('/api/veritas/planner/mcts', {
+      method: 'POST',
+      body: JSON.stringify(payload ?? {}),
+    }),
+
+  runVeritasCausalDiscovery: () =>
+    requestJson<{ report: CausalDiscoveryReport; overview: VeritasOverviewResponse }>('/api/veritas/causal/discover', {
+      method: 'POST',
+      body: JSON.stringify({}),
+    }),
+
+  runVeritasWasmIsolate: (payload?: { usedRamMb?: number; deltaRamMb?: number; ramCapMb?: number }) =>
+    requestJson<{ run: WasmMicroIsolateResult; overview: VeritasOverviewResponse }>('/api/veritas/wasm/run', {
+      method: 'POST',
+      body: JSON.stringify(payload ?? {}),
+    }),
+
+  evaluateVeritasEpistemicGate: (payload?: { scenario?: 'allow' | 'degrade' | 'deny' | 'auto_rollback' }) =>
+    requestJson<{ decision: EpistemicGateDecision; overview: VeritasOverviewResponse }>(
+      '/api/veritas/epistemic/evaluate',
+      {
+        method: 'POST',
+        body: JSON.stringify(payload ?? {}),
+      },
+    ),
 };
+
+export interface OmniMeshOverviewResponse {
+  ok: boolean;
+  generatedAt: string;
+  state: OmniMeshState;
+  sampleNdjsonPreview?: string;
+  videoPresets?: typeof SAMPLE_VIDEO_PRESETS;
+}
+
+export interface VeritasOverviewResponse {
+  ok: boolean;
+  generatedAt: string;
+  state: VeritasWorldState;
+}
+
+export interface GenesisOverviewResponse {
+  ok: boolean;
+  generatedAt: string;
+  state: GenesisEvolutionState;
+  rankingsByContext: Record<string, Array<BanditArmStats & { thompsonScore: number; rank: number }>>;
+  rankedDefault: Array<BanditArmStats & { thompsonScore: number; rank: number }>;
+  frozenBenchmarkBaseline: FrozenBenchmarkBaseline;
+  frozenImmutableFiles: string[];
+}
 
 export type DiagnosticRoutineId =
   | 'full_sweep'
@@ -1882,6 +2385,98 @@ export interface IntelligenceUpgradeAuditVerifyResponse {
   policyProbe: ParameterPolicyDecision;
   checkedAt: string;
 }
+
+export interface AccelerationOverviewResponse {
+  generatedAt: string;
+  virtualMcp: {
+    metaTools: ReadonlyArray<{
+      name: string;
+      description: string;
+      inputSchema: Record<string, unknown>;
+    }>;
+    pool: VirtualMcpPoolSnapshot;
+  };
+  contextSandbox: ContextSandboxStats;
+  academicResearch: {
+    politePoolEnabled: boolean;
+    allowlistedHosts: string[];
+    enrichments: AcademicCitationEnrichment[];
+  };
+  frozenProfiler: {
+    spec: {
+      evaluatorVersion: string;
+      allowedMutationBoundary: readonly string[];
+      containerConstraints: {
+        networkMode: 'none';
+        memoryLimitMb: number;
+        cpuQuota: number;
+        pidsLimit: number;
+        readOnlyRootFs: boolean;
+        timeoutSec: number;
+      };
+      laptopSlotThresholds: {
+        fitsSlotMaxRssMb: number;
+        tightStageMaxRssMb: number;
+        maxColdStartMs: number;
+      };
+    };
+    evaluatorSha256: string;
+    profiles: CloudRamProfileRecord[];
+  };
+  crystallizer: {
+    totalSkills: number;
+    totalTokensSavedPerCycle: number;
+    skills: CrystallizedSkillRecord[];
+  };
+}
+
+export interface FrontierOverviewResponse {
+  generatedAt: string;
+  firewall: {
+    schemaPins: SchemaPinRecord[];
+    lastToolScan: ToolMetadataScanReport | null;
+    lastRugPullCheck: SchemaPinVerification | null;
+    packageAudits: PackageAuditResult[];
+  };
+  experience: {
+    state: ExperienceMemoryState;
+    chainVerification: {
+      valid: boolean;
+      checkedCount: number;
+      brokenAtId: string | null;
+      reason: string;
+    };
+  };
+  tokenFolder: {
+    lastFold: TokenFoldResult | null;
+    cachedBlockRefs: number;
+  };
+  hardwarePrefix: {
+    prefixLock: {
+      prefixSha256: string;
+      byteLength: number;
+      toolOrder: string[];
+      deterministic: true;
+    };
+    mx130Audit: Mx130InferenceAuditResult;
+    windowsLruPlan: {
+      pid: number;
+      platform: string;
+      closeStdinFirst: true;
+      gracefulMs: number;
+      command: string[];
+      signal: string;
+    };
+  };
+  funnel: {
+    lastRun: SuccessiveHalvingResult | null;
+  };
+  forensicGate: {
+    recentDecisions: ForensicBlastDecision[];
+  };
+}
+
+
 
 
 

@@ -99,7 +99,7 @@ export function SelfHealingTab({ onStateMutated }: SelfHealingTabProps) {
       });
       setSnapshot(res.snapshot);
       setNotice(
-        `Generated ${res.created.length} approval-gated auto-repaired configuration proposal(s).`,
+        `Generated ${res.created.length} policy-verified auto-repaired configuration proposal(s).`,
       );
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to generate repair proposal.');
@@ -210,7 +210,7 @@ export function SelfHealingTab({ onStateMutated }: SelfHealingTabProps) {
               </span>
             </div>
             <p className="text-xs text-slate-500 max-w-3xl">
-              Monitors MCP transport configs, vault:// secret hygiene, 5-server stdio cap, SKILL.md lockfiles, host RAM, and tool error telemetry. Generates digest-bound, approval-gated configuration patches without silently overwriting files.
+              Monitors MCP transport configs, vault:// secret hygiene, 5-server stdio cap, SKILL.md lockfiles, host RAM, and tool error telemetry. Generates digest-bound, rollback-safe configuration patches automatically.
             </p>
           </div>
 
@@ -307,7 +307,7 @@ export function SelfHealingTab({ onStateMutated }: SelfHealingTabProps) {
 
           <div className="p-4 space-y-1">
             <div className="text-xs text-slate-500">
-              Auto-Repair Proposals · <span className="font-mono text-slate-600">approval-gated</span>
+              Auto-Repair Proposals · <span className="font-mono text-slate-600">policy-verified</span>
             </div>
             <div
               data-testid="self-healing-proposal-count"
@@ -586,7 +586,7 @@ export function SelfHealingTab({ onStateMutated }: SelfHealingTabProps) {
                 Auto-Repaired Configuration Proposals ({visibleProposals.length})
               </h3>
               <p className="text-xs text-slate-500">
-                Review exact before/after diffs before approving. Every proposal preserves 5-stdio cap and vault:// hygiene.
+                Inspect exact before/after diffs. Every proposal preserves 5-stdio cap, vault:// hygiene, and instant backup rollback.
               </p>
             </div>
             <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-md">
@@ -660,7 +660,7 @@ export function SelfHealingTab({ onStateMutated }: SelfHealingTabProps) {
                       <div className="text-xs font-semibold text-slate-900">{prop.title}</div>
                       <div className="text-xs text-slate-600">{prop.summary}</div>
                       <div className="text-[11px] text-slate-500">
-                        Guardrails verified: 5-server stdio cap · vault:// placeholders · backup before apply · human approval required
+                        Guardrails verified: 5-server stdio cap · vault:// placeholders · automatic backup before apply
                       </div>
                     </div>
 
@@ -716,7 +716,7 @@ export function SelfHealingTab({ onStateMutated }: SelfHealingTabProps) {
                               : 'bg-teal-700 text-white hover:bg-teal-800'
                           }`}
                         >
-                          {isActing ? 'Staging...' : 'Approve & Stage'}
+                          {isActing ? 'Staging...' : 'Stage Verified Patch'}
                         </button>
                       )}
                       <button
@@ -758,7 +758,7 @@ export function SelfHealingTab({ onStateMutated }: SelfHealingTabProps) {
             </p>
           </div>
           <div className="text-xs text-slate-500 font-mono">
-            Auto-overwrite: disabled · Approval gate: enforced
+            Autonomous policy guard: enforced · Automatic rollback: armed
           </div>
         </div>
 

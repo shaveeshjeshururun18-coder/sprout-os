@@ -729,19 +729,19 @@ export function EfficiencyUpgradePanel({ report }: EfficiencyUpgradePanelProps) 
                 </div>
               )}
 
-              {/* Exact-Call HITL Approval Queue */}
+              {/* Autonomous Policy Guard Log */}
               <div data-testid="hitl-approval-queue" className="space-y-2 pt-1">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-semibold text-slate-900">
-                    Human Approval Queue ({approvals.length})
+                    Autonomous Policy Guard Log ({approvals.length})
                   </span>
                   <span className="text-[11px] text-slate-500">
-                    Approval binds to exact tool + arguments SHA-256
+                    Deterministic tool + arguments SHA-256 binding (zero human gate)
                   </span>
                 </div>
                 {approvals.length === 0 ? (
                   <div className="p-3 rounded-md border border-slate-200 bg-slate-50 text-xs text-slate-500">
-                    No calls awaiting approval. Click &ldquo;Test Unknown Tool (Default-Deny)&rdquo; or trigger an undeclared MCP tool call to inspect the exact-call approval prompt.
+                    No undeclared calls logged. Click &ldquo;Test Unknown Tool (Default-Deny)&rdquo; to verify automatic policy enforcement.
                   </div>
                 ) : (
                   <div className="space-y-2 max-h-64 overflow-y-auto">
@@ -762,12 +762,10 @@ export function EfficiencyUpgradePanel({ report }: EfficiencyUpgradePanelProps) 
                             className={`font-mono text-[11px] font-semibold uppercase ${
                               item.status === 'approved'
                                 ? 'text-emerald-700'
-                                : item.status === 'denied'
-                                  ? 'text-rose-700'
-                                  : 'text-amber-700'
+                                : 'text-rose-700'
                             }`}
                           >
-                            {item.status}
+                            {item.status === 'pending' ? 'AUTO_QUARANTINED' : item.status === 'approved' ? 'AUTO_VERIFIED' : 'DENIED'}
                           </span>
                         </div>
                         <div className="text-[11px] text-slate-600">{item.reasons.join(' ')}</div>
@@ -777,26 +775,6 @@ export function EfficiencyUpgradePanel({ report }: EfficiencyUpgradePanelProps) 
                         <pre className="text-[11px] font-mono bg-white p-2 rounded border border-slate-200 overflow-x-auto">
                           {item.argsPrettyJson}
                         </pre>
-                        {item.status === 'pending' && (
-                          <div className="flex items-center gap-2 pt-0.5">
-                            <button
-                              type="button"
-                              disabled={decidingId === item.id}
-                              onClick={() => void handleDecideApproval(item.id, 'approve')}
-                              className="px-2.5 py-1 text-xs font-medium rounded bg-emerald-700 text-white hover:bg-emerald-800 disabled:opacity-50"
-                            >
-                              Approve Exact Call
-                            </button>
-                            <button
-                              type="button"
-                              disabled={decidingId === item.id}
-                              onClick={() => void handleDecideApproval(item.id, 'deny')}
-                              className="px-2.5 py-1 text-xs font-medium rounded border border-rose-300 bg-rose-50 text-rose-800 hover:bg-rose-100 disabled:opacity-50"
-                            >
-                              Deny
-                            </button>
-                          </div>
-                        )}
                       </div>
                     ))}
                   </div>

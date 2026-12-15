@@ -4,15 +4,20 @@ import {
   ArrowRight,
   Check,
   CheckCircle2,
+  Compass,
   Cpu,
+  Dna,
   ExternalLink,
   FlaskConical,
   GitCompare,
+  Globe,
   Layers,
   RefreshCw,
   Search,
+  ShieldAlert,
   ShieldCheck,
   X,
+  Zap,
 } from 'lucide-react';
 import { api, type IntelligenceOverviewResponse } from '../api';
 import type {
@@ -21,15 +26,31 @@ import type {
   KnowledgeGraphNode,
 } from '../lib/knowledgeGraph';
 import type { RepoIntelligenceReport } from '../lib/repoIntelligence';
+import { AccelerationSuitePanel } from './AccelerationSuitePanel';
+import { AutonomousGenesisPanel } from './AutonomousGenesisPanel';
 import { EvolutionBlueprintTab } from './EvolutionBlueprintTab';
 import { EvolutionHistoryPanel } from './EvolutionHistoryPanel';
+import { FrontierShieldPanel } from './FrontierShieldPanel';
 import { IntelligenceUpgradePanel } from './IntelligenceUpgradePanel';
+import { OmniMeshPanel } from './OmniMeshPanel';
+import { VeritasWorldPanel } from './VeritasWorldPanel';
 
 interface IntelligenceCoreViewProps {
   onRefreshOverview: () => Promise<void>;
 }
 
-type SubTab = 'upgrade' | 'evolution' | 'blueprint' | 'graph' | 'lab' | 'memory';
+type SubTab =
+  | 'upgrade'
+  | 'acceleration'
+  | 'frontier'
+  | 'genesis'
+  | 'mesh'
+  | 'veritas'
+  | 'evolution'
+  | 'blueprint'
+  | 'graph'
+  | 'lab'
+  | 'memory';
 
 const NODE_KIND_COLORS: Record<GraphNodeKind, { fill: string; stroke: string; text: string; label: string }> = {
   repo: { fill: '#0F766E', stroke: '#115E59', text: 'text-teal-800', label: 'GitHub Repo' },
@@ -144,7 +165,7 @@ export function IntelligenceCoreView({ onRefreshOverview }: IntelligenceCoreView
       setIntel(res.intelligence);
       setStatusMsg(
         action === 'approve'
-          ? `Approved upgrade proposal (${proposalId}) with immutable rollback receipt.`
+          ? `Applied upgrade proposal (${proposalId}) with immutable rollback receipt.`
           : `Dismissed proposal (${proposalId}).`,
       );
       await onRefreshOverview();
@@ -263,7 +284,7 @@ export function IntelligenceCoreView({ onRefreshOverview }: IntelligenceCoreView
             {pendingProposals.length} pending
           </div>
           <div className="text-[11px] text-slate-500 mt-0.5">
-            Human-approved with rollback receipts
+            Policy-verified with rollback receipts
           </div>
         </div>
         <div className="bg-white border border-slate-200 rounded-lg p-4">
@@ -283,6 +304,11 @@ export function IntelligenceCoreView({ onRefreshOverview }: IntelligenceCoreView
           {(
             [
               { id: 'upgrade', label: 'Upgrade Spec', icon: ShieldCheck },
+              { id: 'acceleration', label: 'Acceleration (5x)', icon: Zap },
+              { id: 'frontier', label: 'Frontier Shield (3.0)', icon: ShieldAlert },
+              { id: 'genesis', label: 'Genesis (4.0)', icon: Dna },
+              { id: 'mesh', label: 'Omni Mesh (5.0)', icon: Globe },
+              { id: 'veritas', label: 'Veritas (6.0)', icon: Compass },
               { id: 'evolution', label: 'Evolution & Proposals', icon: GitCompare },
               { id: 'blueprint', label: 'Blueprint & Lab', icon: ShieldCheck },
               { id: 'graph', label: 'Knowledge Graph', icon: Layers },
@@ -342,10 +368,10 @@ export function IntelligenceCoreView({ onRefreshOverview }: IntelligenceCoreView
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 className="text-base font-semibold text-slate-900">
-                  Autonomous Upgrade Proposals (Human-in-the-Loop)
+                  Autonomous Upgrade Proposals
                 </h2>
                 <p className="text-xs text-slate-500 mt-0.5">
-                  Prepared automatically from Capability Tree scores, RAM deltas, blind-spot coverage gaps, and commercial license safety. Nothing applies without your approval.
+                  Prepared automatically from Capability Tree scores, RAM deltas, blind-spot coverage gaps, and commercial license safety. Verified by automated policy guards with immutable rollback receipts.
                 </p>
               </div>
               <span className="font-mono text-xs text-slate-600">
@@ -397,7 +423,7 @@ export function IntelligenceCoreView({ onRefreshOverview }: IntelligenceCoreView
                             className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium rounded-md bg-teal-700 text-white hover:bg-teal-800 disabled:opacity-50 whitespace-nowrap"
                           >
                             <Check className="w-3.5 h-3.5" />
-                            <span>Approve &amp; Apply</span>
+                            <span>Apply Upgrade</span>
                           </button>
                           <button
                             type="button"
@@ -945,6 +971,21 @@ export function IntelligenceCoreView({ onRefreshOverview }: IntelligenceCoreView
 
       {/* TAB 6: WORLD-CLASS INTELLIGENCE UPGRADE (SPEC §§4–15) */}
       {subTab === 'upgrade' && <IntelligenceUpgradePanel />}
+
+      {/* TAB 7: 5-STEP EFFICIENCY & AUTONOMY ACCELERATION SUITE */}
+      {subTab === 'acceleration' && <AccelerationSuitePanel />}
+
+      {/* TAB 8: INTELLIGENCE 3.0 FRONTIER SHIELD, MEMORY & TOKEN FOLDER */}
+      {subTab === 'frontier' && <FrontierShieldPanel />}
+
+      {/* TAB 9: INTELLIGENCE 4.0 AUTONOMOUS GENESIS (SELF-EVOLVING OS) */}
+      {subTab === 'genesis' && <AutonomousGenesisPanel />}
+
+      {/* TAB 10: SPROUT-OS 5.0 UNIVERSAL META-INTELLIGENCE MESH */}
+      {subTab === 'mesh' && <OmniMeshPanel />}
+
+      {/* TAB 11: SPROUT-OS 6.0 VERITAS & WORLD-MODEL ENGINE */}
+      {subTab === 'veritas' && <VeritasWorldPanel />}
     </div>
   );
 }

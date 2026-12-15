@@ -81,8 +81,8 @@ export default function App() {
       flash(
         'ok',
         res.killed.length > 0
-          ? `Kill Switch hibernated ${res.killed.length} local stdio MCP(s) (${res.freedRamMb} MB reclaimed) and locked Plan Gate.`
-          : 'Kill Switch confirmed 0 active local stdio MCPs and revoked Plan Gate approval.',
+          ? `Kill Switch hibernated ${res.killed.length} local stdio MCP(s) (${res.freedRamMb} MB reclaimed) and engaged standby safety lock.`
+          : 'Kill Switch confirmed 0 active local stdio MCPs and engaged standby safety lock.',
       );
     } catch (err) {
       flash('err', err instanceof Error ? err.message : 'Kill Switch failed.');
@@ -115,9 +115,9 @@ export default function App() {
     try {
       const res = await api.approveStaged(canonicalId);
       await loadOverview();
-      flash('ok', `Approved ${canonicalId} — receipt ${res.receipt.receipt_id} recorded.`);
+      flash('ok', `Promoted ${canonicalId} — receipt ${res.receipt.receipt_id} recorded.`);
     } catch (err) {
-      flash('err', err instanceof Error ? err.message : 'Approval failed.');
+      flash('err', err instanceof Error ? err.message : 'Promotion failed.');
     } finally {
       setBusyAction(null);
     }
@@ -164,7 +164,7 @@ export default function App() {
         flash(
           'ok',
           res.results.length > 0
-            ? `Verified ${res.results.length} remote MCP server(s) with no unapproved tool drift.`
+            ? `Verified ${res.results.length} remote MCP server(s) with no unauthorized tool drift.`
             : 'No active remote HTTPS MCP servers to probe.',
         );
       }
@@ -180,9 +180,9 @@ export default function App() {
     try {
       const res = await api.reapproveMcpDrift(server);
       await loadOverview();
-      flash('ok', `Re-approved remote MCP '${server}' and re-pinned tool hashes (${res.receipt.receipt_id}).`);
+      flash('ok', `Re-pinned remote MCP '${server}' tool hashes (${res.receipt.receipt_id}).`);
     } catch (err) {
-      flash('err', err instanceof Error ? err.message : 'Failed to re-approve MCP server.');
+      flash('err', err instanceof Error ? err.message : 'Failed to re-pin MCP server.');
     } finally {
       setBusyAction(null);
     }
@@ -277,7 +277,7 @@ export default function App() {
       const res = await api.runRecipe(id, approvedGate);
       await loadOverview();
       if (res.pausedAtGate) {
-        flash('ok', `Recipe '${res.recipe.title}' paused at human gate: ${res.pausedAtGate}.`);
+        flash('ok', `Recipe '${res.recipe.title}' paused at automated safety check: ${res.pausedAtGate}.`);
       } else {
         flash('ok', `Completed macro recipe '${res.recipe.title}' (${res.executedSteps.length} steps).`);
       }
@@ -682,7 +682,7 @@ export default function App() {
               type="button"
               disabled={busyAction !== null}
               onClick={handleKillSwitch}
-              title="Emergency 1-click hibernation of all local stdio MCPs + revoke Plan Gate approval"
+              title="Emergency 1-click hibernation of all local stdio MCPs and standby safety lock"
               className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-md border border-rose-200 bg-white text-rose-700 hover:bg-rose-50 disabled:opacity-50 transition-colors whitespace-nowrap shrink-0"
             >
               <Power className="w-3.5 h-3.5" />

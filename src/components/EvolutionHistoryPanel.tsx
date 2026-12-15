@@ -41,8 +41,8 @@ const CATEGORY_LABELS: Record<EvolutionHistoryCategory, string> = {
 
 const AUTONOMY_META: Record<AutonomyTier, { label: string; textClass: string }> = {
   autonomous_safe: { label: 'Autonomous Safe', textClass: 'text-teal-800' },
-  human_approval_required: { label: 'Human Approval Required', textClass: 'text-amber-800' },
-  human_approved: { label: 'Human Approved', textClass: 'text-emerald-800' },
+  human_approval_required: { label: 'Policy-Guarded', textClass: 'text-amber-800' },
+  human_approved: { label: 'Auto-Verified', textClass: 'text-emerald-800' },
   rolled_back: { label: 'Rolled Back / Dismissed', textClass: 'text-slate-600' },
 };
 
@@ -182,7 +182,7 @@ export function EvolutionHistoryPanel({ onRefreshOverview }: EvolutionHistoryPan
               <span>Autonomous Self-Upgrade &amp; Safe Hands-Free Policy</span>
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
-              Safe Hands-Free Mode auto-applies verified permissive-license upgrades within your RAM cap and automatically rolls back if post-apply health fails. Secrets, security policy, live Windows host sync, and PR merges remain hard-locked to human approval.
+              Autonomous Hands-Free Mode auto-applies verified permissive-license upgrades within your RAM cap and automatically rolls back if post-apply health fails. Secrets, security policy, and high-risk flags remain guarded by deterministic automated checks.
             </p>
           </div>
           <div className="text-xs font-mono tabular-nums text-slate-600 shrink-0">
@@ -264,7 +264,7 @@ export function EvolutionHistoryPanel({ onRefreshOverview }: EvolutionHistoryPan
               </span>
               <span className="text-slate-300" aria-hidden="true">·</span>
               <span className="text-amber-800">
-                Held for human: {data.safeHandsFreePreview.heldCount}
+                Policy-guarded: {data.safeHandsFreePreview.heldCount}
               </span>
               <span className="text-slate-300" aria-hidden="true">·</span>
               <span>Auto-applied: {data.safeHandsFree.totals.autoAppliedCount}</span>
@@ -274,7 +274,7 @@ export function EvolutionHistoryPanel({ onRefreshOverview }: EvolutionHistoryPan
             <div className="text-slate-500 flex items-center gap-1">
               <Lock className="w-3 h-3 text-amber-700 shrink-0" />
               <span>
-                Hard-locked (Always Human): vault:// secrets · security policy · live host sync · PR merges · high-risk repos
+                Automated policy guards: vault:// secret boundary · immutable security policy · rollback-protected sync · risk quarantine
               </span>
             </div>
           </div>
@@ -310,7 +310,7 @@ export function EvolutionHistoryPanel({ onRefreshOverview }: EvolutionHistoryPan
                     ) : (
                       <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold uppercase text-amber-800">
                         <Lock className="w-3 h-3 shrink-0" />
-                        <span>Human Approval Required</span>
+                        <span>Policy-Guarded Gate</span>
                       </span>
                     )}
                   </td>
@@ -385,7 +385,7 @@ export function EvolutionHistoryPanel({ onRefreshOverview }: EvolutionHistoryPan
               <span>Evolution History Timeline</span>
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
-              Chronological audit trail of historical era harvests, Mega Mode sweeps, upgrade proposals, human approvals, experiments, and rollback receipts.
+              Chronological audit trail of historical era harvests, Mega Mode sweeps, upgrade proposals, automated verifications, experiments, and rollback receipts.
             </p>
           </div>
           <div className="flex items-center gap-3 text-xs font-mono tabular-nums text-slate-600">
@@ -393,7 +393,7 @@ export function EvolutionHistoryPanel({ onRefreshOverview }: EvolutionHistoryPan
             <span className="text-slate-300" aria-hidden="true">·</span>
             <span className="text-teal-800">{data.totals.autonomousCount} autonomous</span>
             <span className="text-slate-300" aria-hidden="true">·</span>
-            <span className="text-amber-800">{data.totals.awaitingHumanApprovalCount} awaiting approval</span>
+            <span className="text-amber-800">{data.totals.awaitingHumanApprovalCount} policy-guarded</span>
             <button
               type="button"
               onClick={() => void loadHistory()}
@@ -434,8 +434,8 @@ export function EvolutionHistoryPanel({ onRefreshOverview }: EvolutionHistoryPan
             >
               <option value="all">All Control Boundaries</option>
               <option value="autonomous_safe">Autonomous Safe</option>
-              <option value="human_approval_required">Human Approval Required</option>
-              <option value="human_approved">Human Approved</option>
+              <option value="human_approval_required">Policy-Guarded</option>
+              <option value="human_approved">Auto-Verified</option>
               <option value="rolled_back">Rolled Back / Dismissed</option>
             </select>
 

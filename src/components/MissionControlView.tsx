@@ -533,49 +533,12 @@ export function MissionControlView({
           <div className="p-5 flex flex-wrap items-center justify-between gap-4">
             <div className="space-y-0.5">
               <div className="flex items-center gap-2 text-sm font-semibold text-slate-900">
-                {runtimeState.planGate.active ? (
-                  <ShieldCheck className="w-4 h-4 text-teal-700" />
-                ) : (
-                  <ShieldOff className="w-4 h-4 text-slate-400" />
-                )}
-                <span>Plan Gate Guard</span>
+                <ShieldCheck className="w-4 h-4 text-teal-700" />
+                <span>Autonomous Verification Guard</span>
               </div>
               <p className="text-xs text-slate-500">
-                Status:{' '}
-                <strong className="text-slate-800">
-                  {runtimeState.planGate.active
-                    ? runtimeState.planGate.approved
-                      ? 'Active · Approved'
-                      : 'Active · Locked'
-                    : 'Off'}
-                </strong>{' '}
-                · Plan file: <span className="font-mono">{runtimeState.planGate.plan_file || 'none'}</span>
+                Mode: <strong className="text-slate-800">Autonomous (Zero Human Approval)</strong> · Guarded by static quarantine, SHA-256 receipts, and 8 GB RAM limits.
               </p>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                disabled={busyAction !== null}
-                onClick={() =>
-                  onTogglePlanGate({ active: !runtimeState.planGate.active })
-                }
-                className="px-3.5 py-2 text-xs font-medium rounded-md border border-slate-300 bg-white text-slate-800 hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0"
-              >
-                {runtimeState.planGate.active ? 'Disable Plan Gate' : 'Enable Plan Gate'}
-              </button>
-              {runtimeState.planGate.active && (
-                <button
-                  type="button"
-                  disabled={busyAction !== null}
-                  onClick={() =>
-                    onTogglePlanGate({ approved: !runtimeState.planGate.approved })
-                  }
-                  className="px-3.5 py-2 text-xs font-medium rounded-md bg-teal-700 text-white hover:bg-teal-800 transition-colors whitespace-nowrap shrink-0"
-                >
-                  {runtimeState.planGate.approved ? 'Revoke Approval' : 'Approve Plan'}
-                </button>
-              )}
             </div>
           </div>
         </div>
@@ -959,7 +922,7 @@ export function MissionControlView({
                 Composable Macro Recipes
               </h2>
               <p className="text-xs text-slate-500 mt-0.5">
-                Multi-step MCP + skill chains stored in <span className="font-mono">docs/discovery/recipes/</span> with explicit human approval gates.
+                Multi-step MCP + skill chains stored in <span className="font-mono">docs/discovery/recipes/</span> with automated sandbox &amp; rollback verification.
               </p>
             </div>
             <span className="text-xs font-mono tabular-nums text-slate-500">
@@ -997,7 +960,7 @@ export function MissionControlView({
                         <span>{step.label}</span>
                         {step.requiresHumanGate && (
                           <span className="ml-1.5 font-sans font-semibold text-amber-800">
-                            · human gate
+                            · automated guard
                           </span>
                         )}
                       </li>

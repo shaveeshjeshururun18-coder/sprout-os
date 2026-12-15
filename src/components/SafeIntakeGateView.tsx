@@ -85,7 +85,7 @@ export function SafeIntakeGateView({ onRefreshOverview }: SafeIntakeGateViewProp
         text:
           first?.status === 'blocked'
             ? `Offline never-execute scan BLOCKED '${first.name}' (${first.findings.length} finding(s)). Zero code was executed.`
-            : `Offline never-execute scan quarantined ${res.scannedCount} item(s). Review the exact diff below before approving.`,
+            : `Offline never-execute scan verified ${res.scannedCount} item(s) in static quarantine.`,
       });
     } catch (err) {
       setNotice({
@@ -475,7 +475,7 @@ export function SafeIntakeGateView({ onRefreshOverview }: SafeIntakeGateViewProp
                         </div>
                       )}
 
-                      {/* Human Diff Preview */}
+                      {/* Unified Diff Preview */}
                       {isExpanded && (
                         <div className="border border-slate-200 rounded-md overflow-hidden">
                           <div className="px-3 py-1.5 bg-slate-100 border-b border-slate-200 text-[11px] font-mono text-slate-600 flex items-center justify-between">
@@ -504,13 +504,13 @@ export function SafeIntakeGateView({ onRefreshOverview }: SafeIntakeGateViewProp
               Unified Intake Lockfile (Skills + MCP Tools + Commit SHA)
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
-              One deterministic lockfile pinning approved <span className="font-mono">SKILL.md</span> hashes, MCP tool definitions, and Git commit SHAs together to detect supply-chain drift.
+              One deterministic lockfile pinning verified <span className="font-mono">SKILL.md</span> hashes, MCP tool definitions, and Git commit SHAs together to detect supply-chain drift.
             </p>
           </div>
 
           {lockEntries.length === 0 ? (
             <div className="p-6 text-center text-xs text-slate-500 border border-dashed border-slate-200 rounded-md">
-              No human-approved lock entries yet. Scan a clean candidate in Quarantine and click <strong>Approve Diff &amp; Lock</strong> to record its unified SHA-256 lock.
+              No verified lock entries yet. Scan a clean candidate in Quarantine and click <strong>Verify &amp; Lock Diff</strong> to record its unified SHA-256 lock.
             </div>
           ) : (
             <div className="overflow-x-auto">

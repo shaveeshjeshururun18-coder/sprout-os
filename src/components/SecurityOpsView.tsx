@@ -368,7 +368,7 @@ export function SecurityOpsView() {
               <div>
                 <h2 className="text-sm font-semibold text-slate-900">Security Event Timeline</h2>
                 <p className="text-xs text-slate-500">
-                  Append-only sanitized audit trail of firewall blocks, HITL approvals, secret leaks, and revocations.
+                  Append-only sanitized audit trail of firewall blocks, policy verdicts, secret leaks, and revocations.
                 </p>
               </div>
               <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-md">
@@ -377,7 +377,7 @@ export function SecurityOpsView() {
                     { id: 'all', label: 'All' },
                     { id: 'critical', label: 'Blocks & Leaks' },
                     { id: 'revocations', label: 'Revocations' },
-                    { id: 'approvals', label: 'HITL' },
+                    { id: 'approvals', label: 'Policy Gates' },
                   ] as const
                 ).map((f) => (
                   <button

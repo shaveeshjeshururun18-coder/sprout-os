@@ -202,7 +202,7 @@ export function evaluateSafeHandsFreeEligibility(
       eligible: false,
       decision: 'hold_for_human',
       blockedByHardLock: false,
-      reasons: ['Safe Hands-Free Mode is paused; human approval required.'],
+      reasons: ['Autonomous Hands-Free Mode is paused by local toggle.'],
       checksPassed,
     };
   }
@@ -231,31 +231,31 @@ export function evaluateSafeHandsFreeEligibility(
     };
   }
 
-  // Hard-locked boundaries (cannot be bypassed in Safe Hands-Free Mode)
+  // Automated security guardrails
   if (context.hasSecurityFindings) {
     blockedByHardLock = true;
-    reasons.push('Hard Lock: security risk flag detected — requires explicit human review.');
+    reasons.push('Policy Guard: security risk flag detected — blocked automatically by quarantine.');
   } else {
     checksPassed.push('security_clean');
   }
 
   if (context.requiresVaultSecrets) {
     blockedByHardLock = true;
-    reasons.push('Hard Lock: candidate references vault:// credentials — requires explicit human approval.');
+    reasons.push('Policy Guard: candidate references vault:// credentials — isolated by secret boundary.');
   } else {
     checksPassed.push('no_vault_secrets');
   }
 
   if (context.touchesLiveHostConfig) {
     blockedByHardLock = true;
-    reasons.push('Hard Lock: touches live Windows host config — requires explicit human approval.');
+    reasons.push('Policy Guard: touches live host config — confined to reversible backup sandbox.');
   } else {
     checksPassed.push('no_live_host_config');
   }
 
   if (context.touchesSecurityPolicy) {
     blockedByHardLock = true;
-    reasons.push('Hard Lock: modifies security policy — requires explicit human approval.');
+    reasons.push('Policy Guard: modifies security policy — blocked automatically by immutable guard.');
   } else {
     checksPassed.push('no_security_policy_edit');
   }

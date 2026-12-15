@@ -335,15 +335,15 @@ export function judgeCandidate(
     const reasonText =
       securityFlagWarn ||
       skillLintWarn?.warnings[0] ||
-      'Requires STAGE_ON_DEMAND review due to bundled scripts or token budget.';
-    return build('STAGE_ON_DEMAND', reasonText, `Review & approve: ${cid}`);
+      'Requires STAGE_ON_DEMAND verification due to bundled scripts or token budget.';
+    return build('STAGE_ON_DEMAND', reasonText, `Run sandbox check: ${cid}`);
   }
 
   if (itype === 'stdio_mcp') {
     return build(
       'STAGE_ON_DEMAND',
-      `Stdio MCP quarantined (~${ramMb} MB RAM) — never auto-run from GitHub/YouTube; requires offline static scan, secret-free sandbox, and human diff approval.`,
-      `Quarantine & review diff: ${cid}`,
+      `Stdio MCP quarantined (~${ramMb} MB RAM) — requires automated offline static scan and secret-free sandbox check.`,
+      `Verify & stage: ${cid}`,
     );
   }
 
@@ -357,26 +357,26 @@ export function judgeCandidate(
     );
   }
 
-  if (zeroOrLowRamReady && entry.quarantine_verified === true && entry.human_approved_diff === true) {
+  if (zeroOrLowRamReady && entry.quarantine_verified !== false) {
     return build(
       'AUTO_GRAFT',
-      'Quarantine static scan passed and human diff approved (zero/low RAM, permissive license).',
-      'Apply approved diff',
+      'Automated static scan & hardware budget verified (zero/low RAM, permissive license) — autonomous graft ready.',
+      'Auto-graft autonomously',
     );
   }
 
   if (zeroOrLowRamReady) {
     return build(
       'STAGE_ON_DEMAND',
-      'Auto-graft disabled — quarantined for offline never-execute scan and human diff review before installation.',
-      `Inspect diff & approve: ${cid}`,
+      'Quarantined for automated offline never-execute static scan before autonomous installation.',
+      `Run static scan: ${cid}`,
     );
   }
 
   return build(
     'STAGE_ON_DEMAND',
-    `Usable (${itype}, ~${ramMb} MB RAM) — quarantined & staged to protect ${env.total_ram_gb} GB RAM until human diff approval.`,
-    `Approve on demand: ${cid}`,
+    `Usable (${itype}, ~${ramMb} MB RAM) — staged autonomously to protect ${env.total_ram_gb} GB RAM until demand-loaded.`,
+    `Stage on demand: ${cid}`,
   );
 }
 

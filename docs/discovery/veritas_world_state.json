@@ -1,0 +1,537 @@
+{
+  "schema_version": 1,
+  "updatedAt": "2026-12-14T18:20:42Z",
+  "worldRules": [
+    {
+      "ruleId": "wrule-kv-q8",
+      "toolName": "ollama_local_infer",
+      "preStateSignature": "mx130_2gb, ctx_8192, kv_q8_0",
+      "predictedPostState": "stable_vram_1450mb_zero_swap",
+      "confidence": 0.91,
+      "observationCount": 18,
+      "mismatchCount": 0,
+      "source": "seed_prior",
+      "learnedHeuristic": "Keep OLLAMA_KV_CACHE_TYPE=q8_0 and disable separate draft model on 2 GB MX130.",
+      "updatedAt": "2026-12-14T18:16:10Z"
+    },
+    {
+      "ruleId": "wrule-gh-api",
+      "toolName": "github_rest_poll",
+      "preStateSignature": "unauthenticated, burst_65_req",
+      "predictedPostState": "http_429_rate_limit_blocked",
+      "confidence": 0.88,
+      "observationCount": 12,
+      "mismatchCount": 1,
+      "source": "single_observation_revision",
+      "learnedHeuristic": "Route planetary sweeps through zero-quota GH Archive NDJSON stream instead of REST polling.",
+      "updatedAt": "2026-12-14T18:16:10Z"
+    },
+    {
+      "ruleId": "wrule-untested-plugin",
+      "toolName": "unknown_community_mcp",
+      "preStateSignature": "unprofiled_ram, first_launch",
+      "predictedPostState": "possible_ram_spike_unverified",
+      "confidence": 0.54,
+      "observationCount": 2,
+      "mismatchCount": 1,
+      "source": "seed_prior",
+      "learnedHeuristic": "Low-confidence prior (<0.80); filtered out until cloud cgroup profiler runs.",
+      "updatedAt": "2026-12-14T18:16:10Z"
+    }
+  ],
+  "recentPredictions": [
+    {
+      "predictionId": "wf-30c8c0b5",
+      "timestamp": "2026-12-14T18:20:42Z",
+      "toolName": "ollama_local_infer",
+      "currentState": "mx130_2gb, ctx_8192, kv_q8_0",
+      "matchedRuleId": "wrule-kv-q8",
+      "predictedPostState": "stable_vram_1450mb_zero_swap",
+      "confidence": 0.91,
+      "confidenceThreshold": 0.8,
+      "injectedIntoPlan": true,
+      "verdict": "FORESIGHT_INJECTED",
+      "riskFlags": [],
+      "reason": "WorldEvolver confidence 91% >= 80% gate — injected transition 'stable_vram_1450mb_zero_swap' (Keep OLLAMA_KV_CACHE_TYPE=q8_0 and disable separate draft model on 2 GB MX130.)."
+    }
+  ],
+  "recentRevisions": [],
+  "proofAudits": [
+    {
+      "certificateId": "prf-245ec58f",
+      "timestamp": "2026-12-14T18:20:42Z",
+      "skillName": "ram_budget_gate_wasm",
+      "mutationId": "mut-lean4-01",
+      "verificationTier": "PROOF_CERTIFIED",
+      "verdict": "PROOF_PROMOTE_READY",
+      "rewardHackingSignals": [],
+      "boundaryPassCount": 3,
+      "boundaryTotalCount": 3,
+      "proverUsed": "lean4",
+      "certificateSha256": "245ec58fee48fff26e1cf71a69d3404d03ff5abd72aeb67a957131eca55e77ab",
+      "reason": "Mathematically certified via LEAN4 ('SproutOS.RamBudget.fits_equiv_monotonic') + 3/3 boundary invariants + 0 reward-hacking signals."
+    },
+    {
+      "certificateId": "prf-143d8fc2",
+      "timestamp": "2026-12-14T18:16:10Z",
+      "skillName": "ram_budget_gate_wasm",
+      "mutationId": "ci-veritas-01",
+      "verificationTier": "PROOF_CERTIFIED",
+      "verdict": "PROOF_PROMOTE_READY",
+      "rewardHackingSignals": [],
+      "boundaryPassCount": 2,
+      "boundaryTotalCount": 2,
+      "proverUsed": "lean4",
+      "certificateSha256": "143d8fc26ea6cf787b666680000260767862f98791ba25c6234a025335687443",
+      "reason": "Mathematically certified via LEAN4 ('SproutOS.RamBudget.fits_equiv_monotonic') + 2/2 boundary invariants + 0 reward-hacking signals."
+    }
+  ],
+  "recentPlans": [
+    {
+      "planId": "mcts-e7c6ed56",
+      "timestamp": "2026-12-14T18:20:42Z",
+      "goalTitle": "Verify, Wasm-isolate, proof-check, and promote candidate into MAP-Elites grid",
+      "validByConstruction": true,
+      "goalSatisfied": true,
+      "maskedInvalidOperatorsCount": 20,
+      "mctsIterations": 64,
+      "steps": [
+        {
+          "step": 1,
+          "operatorId": "op_static_quarantine",
+          "operatorName": "Never-Execute Static Quarantine Scan",
+          "ramMb": 4,
+          "addedPredicates": [
+            "quarantine_clean",
+            "swhid_verified"
+          ]
+        },
+        {
+          "step": 2,
+          "operatorId": "op_ram_profile",
+          "operatorName": "Cloud cgroup RAM & Latency Profiler",
+          "ramMb": 0,
+          "addedPredicates": [
+            "ram_budget_verified",
+            "speed_tier_profiled"
+          ]
+        },
+        {
+          "step": 3,
+          "operatorId": "op_wasm_compile",
+          "operatorName": "Compile Pure-Compute Wasm Micro-Isolate",
+          "ramMb": 2,
+          "addedPredicates": [
+            "wasm_isolate_ready",
+            "zero_host_io_proven"
+          ]
+        },
+        {
+          "step": 4,
+          "operatorId": "op_proof_gate",
+          "operatorName": "Faithful Boundary Equivalence & Anti-Reward-Hack Gate",
+          "ramMb": 6,
+          "addedPredicates": [
+            "proof_checked",
+            "rollback_receipt_signed"
+          ]
+        },
+        {
+          "step": 5,
+          "operatorId": "op_map_elites_promote",
+          "operatorName": "Promote Champion into MAP-Elites 3D Niche Grid",
+          "ramMb": 0,
+          "addedPredicates": [
+            "niche_champion_live",
+            "omni_harness_exported"
+          ]
+        }
+      ],
+      "finalState": [
+        "candidate_discovered",
+        "quarantine_clean",
+        "swhid_verified",
+        "ram_budget_verified",
+        "speed_tier_profiled",
+        "wasm_isolate_ready",
+        "zero_host_io_proven",
+        "proof_checked",
+        "rollback_receipt_signed",
+        "niche_champion_live",
+        "omni_harness_exported"
+      ],
+      "structuralFidelity": {
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "coveredEntities": [
+          "quarantine",
+          "ram_budget",
+          "wasm_isolate",
+          "proof",
+          "niche_champion"
+        ],
+        "missingEntities": [],
+        "status": "FIDELITY_PASS"
+      },
+      "estimatedSmallModelSuccessLift": "4B local model plan validity lifted from ~33% raw -> >95% PDDL+MCTS constrained",
+      "reason": "Valid-by-construction 5-step plan reached all 2 goal predicate(s) after masking 20 invalid actions (Structural F1=1.00)."
+    },
+    {
+      "planId": "mcts-f736f6c3",
+      "timestamp": "2026-12-14T18:16:10Z",
+      "goalTitle": "Cloud CI Verification: Quarantine -> Wasm Isolate -> Proof Gate -> MAP-Elites Promote",
+      "validByConstruction": true,
+      "goalSatisfied": true,
+      "maskedInvalidOperatorsCount": 20,
+      "mctsIterations": 64,
+      "steps": [
+        {
+          "step": 1,
+          "operatorId": "op_static_quarantine",
+          "operatorName": "Never-Execute Static Quarantine Scan",
+          "ramMb": 4,
+          "addedPredicates": [
+            "quarantine_clean",
+            "swhid_verified"
+          ]
+        },
+        {
+          "step": 2,
+          "operatorId": "op_ram_profile",
+          "operatorName": "Cloud cgroup RAM & Latency Profiler",
+          "ramMb": 0,
+          "addedPredicates": [
+            "ram_budget_verified",
+            "speed_tier_profiled"
+          ]
+        },
+        {
+          "step": 3,
+          "operatorId": "op_wasm_compile",
+          "operatorName": "Compile Pure-Compute Wasm Micro-Isolate",
+          "ramMb": 2,
+          "addedPredicates": [
+            "wasm_isolate_ready",
+            "zero_host_io_proven"
+          ]
+        },
+        {
+          "step": 4,
+          "operatorId": "op_proof_gate",
+          "operatorName": "Faithful Boundary Equivalence & Anti-Reward-Hack Gate",
+          "ramMb": 6,
+          "addedPredicates": [
+            "proof_checked",
+            "rollback_receipt_signed"
+          ]
+        },
+        {
+          "step": 5,
+          "operatorId": "op_map_elites_promote",
+          "operatorName": "Promote Champion into MAP-Elites 3D Niche Grid",
+          "ramMb": 0,
+          "addedPredicates": [
+            "niche_champion_live",
+            "omni_harness_exported"
+          ]
+        }
+      ],
+      "finalState": [
+        "candidate_discovered",
+        "quarantine_clean",
+        "swhid_verified",
+        "ram_budget_verified",
+        "speed_tier_profiled",
+        "wasm_isolate_ready",
+        "zero_host_io_proven",
+        "proof_checked",
+        "rollback_receipt_signed",
+        "niche_champion_live",
+        "omni_harness_exported"
+      ],
+      "structuralFidelity": {
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "coveredEntities": [
+          "quarantine",
+          "ram_budget",
+          "wasm_isolate",
+          "proof",
+          "niche_champion"
+        ],
+        "missingEntities": [],
+        "status": "FIDELITY_PASS"
+      },
+      "estimatedSmallModelSuccessLift": "4B local model plan validity lifted from ~33% raw -> >95% PDDL+MCTS constrained",
+      "reason": "Valid-by-construction 5-step plan reached all 2 goal predicate(s) after masking 20 invalid actions (Structural F1=1.00)."
+    },
+    {
+      "planId": "mcts-042a82a3",
+      "timestamp": "2026-12-14T18:16:10Z",
+      "goalTitle": "Autonomously verify, Wasm-sandbox, and promote a new capability on 8 GB laptop",
+      "validByConstruction": true,
+      "goalSatisfied": true,
+      "maskedInvalidOperatorsCount": 20,
+      "mctsIterations": 64,
+      "steps": [
+        {
+          "step": 1,
+          "operatorId": "op_static_quarantine",
+          "operatorName": "Never-Execute Static Quarantine Scan",
+          "ramMb": 4,
+          "addedPredicates": [
+            "quarantine_clean",
+            "swhid_verified"
+          ]
+        },
+        {
+          "step": 2,
+          "operatorId": "op_ram_profile",
+          "operatorName": "Cloud cgroup RAM & Latency Profiler",
+          "ramMb": 0,
+          "addedPredicates": [
+            "ram_budget_verified",
+            "speed_tier_profiled"
+          ]
+        },
+        {
+          "step": 3,
+          "operatorId": "op_wasm_compile",
+          "operatorName": "Compile Pure-Compute Wasm Micro-Isolate",
+          "ramMb": 2,
+          "addedPredicates": [
+            "wasm_isolate_ready",
+            "zero_host_io_proven"
+          ]
+        },
+        {
+          "step": 4,
+          "operatorId": "op_proof_gate",
+          "operatorName": "Faithful Boundary Equivalence & Anti-Reward-Hack Gate",
+          "ramMb": 6,
+          "addedPredicates": [
+            "proof_checked",
+            "rollback_receipt_signed"
+          ]
+        },
+        {
+          "step": 5,
+          "operatorId": "op_map_elites_promote",
+          "operatorName": "Promote Champion into MAP-Elites 3D Niche Grid",
+          "ramMb": 0,
+          "addedPredicates": [
+            "niche_champion_live",
+            "omni_harness_exported"
+          ]
+        }
+      ],
+      "finalState": [
+        "candidate_discovered",
+        "quarantine_clean",
+        "swhid_verified",
+        "ram_budget_verified",
+        "speed_tier_profiled",
+        "wasm_isolate_ready",
+        "zero_host_io_proven",
+        "proof_checked",
+        "rollback_receipt_signed",
+        "niche_champion_live",
+        "omni_harness_exported"
+      ],
+      "structuralFidelity": {
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "coveredEntities": [
+          "quarantine",
+          "ram_budget",
+          "wasm_isolate",
+          "proof",
+          "niche_champion"
+        ],
+        "missingEntities": [],
+        "status": "FIDELITY_PASS"
+      },
+      "estimatedSmallModelSuccessLift": "4B local model plan validity lifted from ~33% raw -> >95% PDDL+MCTS constrained",
+      "reason": "Valid-by-construction 5-step plan reached all 2 goal predicate(s) after masking 20 invalid actions (Structural F1=1.00)."
+    }
+  ],
+  "causalReport": {
+    "generatedAt": "2026-12-14T18:20:42Z",
+    "totalEdgesEvaluated": 5,
+    "verifiedEdgesCount": 4,
+    "rejectedUngroundedCount": 1,
+    "edges": [
+      {
+        "sourceNode": "SQLite FTS5 Tool Sandboxing",
+        "relation": "IMPROVES",
+        "targetNode": "8 GB Laptop Context Efficiency",
+        "statisticalMethod": "ab_counterfactual",
+        "pValue": 0.002,
+        "effectSize": 0.91,
+        "sampleSize": 48,
+        "citations": [
+          "arXiv:2604.15877",
+          "github:mksglu/context-mode"
+        ],
+        "edgeId": "ce-7fdb8d59",
+        "verifiedCausal": true
+      },
+      {
+        "sourceNode": "8 GB Laptop Context Efficiency",
+        "relation": "CAUSES",
+        "targetNode": "Zero-Swap 2 GB MX130 Stability",
+        "statisticalMethod": "granger_lag",
+        "pValue": 0.008,
+        "effectSize": 0.84,
+        "sampleSize": 64,
+        "citations": [
+          "arXiv:2606.30639",
+          "benchmark:sprout-mx130-kv-q8"
+        ],
+        "edgeId": "ce-4b17e0b7",
+        "verifiedCausal": true
+      },
+      {
+        "sourceNode": "PDDL Precondition Masking + MCTS",
+        "relation": "IMPROVES",
+        "targetNode": "4B Local Model Plan Validity",
+        "statisticalMethod": "pc_algorithm",
+        "pValue": 0.001,
+        "effectSize": 0.94,
+        "sampleSize": 120,
+        "citations": [
+          "arXiv:2608.16794",
+          "arXiv:2611.14419"
+        ],
+        "edgeId": "ce-c8c5c33d",
+        "verifiedCausal": true
+      },
+      {
+        "sourceNode": "4B Local Model Plan Validity",
+        "relation": "CAUSES",
+        "targetNode": "Autonomous Proof-Carrying Promotion",
+        "statisticalMethod": "ab_counterfactual",
+        "pValue": 0.014,
+        "effectSize": 0.79,
+        "sampleSize": 36,
+        "citations": [
+          "github:scasella/faithful",
+          "github:Formal-Verification-RSI"
+        ],
+        "edgeId": "ce-17131c6c",
+        "verifiedCausal": true
+      },
+      {
+        "sourceNode": "Viral Social Hype Thread",
+        "relation": "CAUSES",
+        "targetNode": "Production Reliability Gain",
+        "statisticalMethod": "llm_text_only",
+        "pValue": null,
+        "effectSize": null,
+        "sampleSize": 0,
+        "citations": [],
+        "edgeId": "ce-5533f13a",
+        "verifiedCausal": false,
+        "rejectionReason": "Rejected per arXiv:2606.23608: LLM text assertions cannot mint causal edges without formal statistical verification."
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesisId": "hyp-a4b1ec3e",
+        "title": "Composing 'SQLite FTS5 Tool Sandboxing' with 'Zero-Swap 2 GB MX130 Stability' via '8 GB Laptop Context Efficiency'",
+        "chain": [
+          "SQLite FTS5 Tool Sandboxing",
+          "8 GB Laptop Context Efficiency",
+          "Zero-Swap 2 GB MX130 Stability"
+        ],
+        "relations": [
+          "IMPROVES",
+          "CAUSES"
+        ],
+        "combinedEffectEstimate": 0.764,
+        "criticScore": 99,
+        "citations": [
+          "arXiv:2604.15877",
+          "github:mksglu/context-mode",
+          "arXiv:2606.30639",
+          "benchmark:sprout-mx130-kv-q8"
+        ],
+        "falsificationExperiment": "Run frozen A/B ablation toggling 'SQLite FTS5 Tool Sandboxing' while holding 'Zero-Swap 2 GB MX130 Stability' constant across n>=30 tasks; falsify if effect delta < 0.05.",
+        "hallucinationRisk": "LOW_VERIFIED_CAUSAL"
+      },
+      {
+        "hypothesisId": "hyp-cd610a61",
+        "title": "Composing 'PDDL Precondition Masking + MCTS' with 'Autonomous Proof-Carrying Promotion' via '4B Local Model Plan Validity'",
+        "chain": [
+          "PDDL Precondition Masking + MCTS",
+          "4B Local Model Plan Validity",
+          "Autonomous Proof-Carrying Promotion"
+        ],
+        "relations": [
+          "IMPROVES",
+          "CAUSES"
+        ],
+        "combinedEffectEstimate": 0.743,
+        "criticScore": 99,
+        "citations": [
+          "arXiv:2608.16794",
+          "arXiv:2611.14419",
+          "github:scasella/faithful",
+          "github:Formal-Verification-RSI"
+        ],
+        "falsificationExperiment": "Run frozen A/B ablation toggling 'PDDL Precondition Masking + MCTS' while holding 'Autonomous Proof-Carrying Promotion' constant across n>=30 tasks; falsify if effect delta < 0.05.",
+        "hallucinationRisk": "LOW_VERIFIED_CAUSAL"
+      }
+    ]
+  },
+  "wasmRuns": [
+    {
+      "runId": "wasm-8a45b5ad",
+      "timestamp": "2026-12-14T18:20:42Z",
+      "engine": "native_node_webassembly",
+      "moduleBytes": 85,
+      "moduleSha256": "6e52f7f50396295c470cb61e58a6ba847149478d8c0623e1e7f7e97be016b56a",
+      "hostImportsCount": 0,
+      "filesystemAccess": "DENIED_CAPABILITY_ISOLATED",
+      "networkAccess": "DENIED_CAPABILITY_ISOLATED",
+      "executionUs": 6843,
+      "dotScoreResult": 94,
+      "ramFitsResult": true,
+      "estimatedIsolateRamMb": 1.4,
+      "stdioSlotsConsumed": 0,
+      "summary": "Executed 85-byte native Wasm isolate in 6843 µs (0 host imports, 0 stdio MCP slots, score_dot=94, ram_fits=true)."
+    },
+    {
+      "runId": "wasm-6827db22",
+      "timestamp": "2026-12-14T18:16:10Z",
+      "engine": "native_node_webassembly",
+      "moduleBytes": 85,
+      "moduleSha256": "6e52f7f50396295c470cb61e58a6ba847149478d8c0623e1e7f7e97be016b56a",
+      "hostImportsCount": 0,
+      "filesystemAccess": "DENIED_CAPABILITY_ISOLATED",
+      "networkAccess": "DENIED_CAPABILITY_ISOLATED",
+      "executionUs": 10168,
+      "dotScoreResult": 94,
+      "ramFitsResult": true,
+      "estimatedIsolateRamMb": 1.4,
+      "stdioSlotsConsumed": 0,
+      "summary": "Executed 85-byte native Wasm isolate in 10168 µs (0 host imports, 0 stdio MCP slots, score_dot=94, ram_fits=true)."
+    }
+  ],
+  "epistemicDecisions": [
+    {
+      "decisionId": "epi-29f64112",
+      "timestamp": "2026-12-14T18:16:10Z",
+      "actionName": "ci_autonomous_promotion",
+      "state": "ALLOW",
+      "autonomousRecoveryPlan": "Proceed with verified tool execution under standard rollback receipt.",
+      "challengePacketSha256": "29f641123a792dcc62a402c4414178e3659fe2c72d20d3781a59cbc9faf00b77",
+      "reasons": [
+        "Verification tier PROOF_CERTIFIED, world-model confidence 91%, structural F1=1.00, RAM=2.20 GB free."
+      ]
+    }
+  ]
+}

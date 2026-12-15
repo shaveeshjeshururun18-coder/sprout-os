@@ -178,5 +178,54 @@ class TestFailoverPolicySingleSource(unittest.TestCase):
         self.assertEqual(tiered["selectedBackend"], "kilo")
 
 
+class TestPrefixCacheLockAndMx130Policy(unittest.TestCase):
+    def test_canonicalize_prefix_sorts_tools_for_byte_identical_kv_cache_key(self) -> None:
+        p1 = {
+            "model": "qwen3.5:0.8b",
+            "messages": [{"role": "system", "content": "Sprout-OS local router"}, {"role": "user", "content": "hi"}],
+            "tools": [
+                {"type": "function", "function": {"name": "sprout_search_tools", "parameters": {"type": "object"}}},
+                {"type": "function", "function": {"name": "ctx_search", "parameters": {"type": "object"}}},
+            ],
+        }
+        p2 = {
+            "model": "qwen3.5:0.8b",
+            "messages": [{"role": "system", "content": "Sprout-OS local router"}, {"role": "user", "content": "next turn"}],
+            "tools": list(reversed(p1["tools"])),
+        }
+        c1, k1 = gr.canonicalize_prefix_for_kv_cache(p1)
+        c2, k2 = gr.canonicalize_prefix_for_kv_cache(p2)
+        self.assertEqual(k1, k2)
+        self.assertEqual(c1["tools"][0]["function"]["name"], "ctx_search")
+        self.assertEqual(c2["tools"][0]["function"]["name"], "ctx_search")
+
+    def test_mx130_kv_hardware_policy_disables_separate_draft_model(self) -> None:
+        pol = gr.mx130_kv_hardware_policy()
+        self.assertFalse(pol["separate_draft_model_allowed"])
+        self.assertTrue(pol["prefix_cache_lock_enabled"])
+        self.assertIn(pol["kv_cache_quantization"], ("q8_0", "q4_0", "f16"))
+        self.assertLessEqual(pol["max_local_context"], 16384)
+
+
+class TestContextualBanditTracker(unittest.TestCase):
+    def test_bandit_composite_reward_promotes_fast_low_ram_backend(self):
+        tracker = gr.ContextualBanditTracker()
+        r_fast = tracker.compute_reward(True, latency_ms=150, peak_ram_mb=40, tokens_used=300)
+        r_heavy = tracker.compute_reward(False, latency_ms=2900, peak_ram_mb=240, tokens_used=3800)
+        self.assertGreater(r_fast, 0.8)
+        self.assertLess(r_heavy, 0.0)
+
+        tracker.record("code_gen", "gemini", True, latency_ms=160, peak_ram_mb=45, tokens_used=350)
+        tracker.record("code_gen", "gemini", True, latency_ms=180, peak_ram_mb=45, tokens_used=320)
+        tracker.record("code_gen", "ollama", False, latency_ms=2800, peak_ram_mb=230, tokens_used=3200)
+
+        ranked = tracker.rank("code_gen")
+        self.assertEqual(len(ranked), 2)
+        self.assertEqual(ranked[0]["backend"], "gemini")
+        self.assertGreater(ranked[0]["posterior_mean"], ranked[1]["posterior_mean"])
+
+
 if __name__ == "__main__":
     unittest.main()
+
+

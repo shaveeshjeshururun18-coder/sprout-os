@@ -81,6 +81,26 @@ jobs:
             --run-id="gh-$RUN_ID" \
             --allow-disabled-override="$ALLOW_OVERRIDE"
 
+      - name: Run Frozen-Evaluator Cloud Container RAM Profiler (--network=none)
+        continue-on-error: true
+        run: |
+          npx tsx scripts/cloud-ram-profiler.ts --candidate=modelcontextprotocol/servers --image=node:22-alpine || true
+
+      - name: Run Intelligence 4.0 Curiosity Gap-Hunter & Metabolic Pruner
+        continue-on-error: true
+        run: |
+          npx tsx scripts/genesis-gap-hunter.ts || true
+
+      - name: Run Sprout-OS 5.0 Planetary Omni-Mesh Worker (MAP-Elites & Federated MCP Card)
+        continue-on-error: true
+        run: |
+          npx tsx scripts/omni-mesh-worker.ts || true
+
+      - name: Run Sprout-OS 6.0 Veritas World-Model & Native Wasm Worker
+        continue-on-error: true
+        run: |
+          npx tsx scripts/veritas-world-worker.ts || true
+
       - name: Stage allowlisted discovery artifacts and generate SHA-256 manifest
         id: stage_artifacts
         env:
@@ -100,7 +120,12 @@ jobs:
               "knowledge_vault.json",
               "KNOWLEDGE_VAULT.md",
               "TREE.md",
-              "tree.json"
+              "tree.json",
+              "cloud_ram_profiles.json",
+              "genesis_state.json",
+              "omni_mesh_state.json",
+              "federated_mcp_card.json",
+              "veritas_world_state.json"
             ];
             const files = [];
             for (const name of allowlist) {
@@ -238,6 +263,11 @@ jobs:
             KNOWLEDGE_VAULT.md
             TREE.md
             tree.json
+            cloud_ram_profiles.json
+            genesis_state.json
+            omni_mesh_state.json
+            federated_mcp_card.json
+            veritas_world_state.json
           )
           EXISTING=()
           for file in "${CANDIDATES[@]}"; do

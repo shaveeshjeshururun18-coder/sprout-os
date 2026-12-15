@@ -1,0 +1,758 @@
+{
+  "schema_version": 1,
+  "updatedAt": "2026-12-14T17:44:51Z",
+  "lastGapHunt": {
+    "generatedAt": "2026-12-14T17:44:01Z",
+    "scannedNodeCount": 397,
+    "weakBranchCount": 9,
+    "gaps": [
+      {
+        "branch": "windows_automation",
+        "liveCount": 0,
+        "stagedCount": 0,
+        "failureRatePct": 0,
+        "gapSeverity": "critical",
+        "reason": "Zero live tools in 'windows_automation' branch; auto-queuing targeted cloud hunt + SkillFoundry synthesis fallback.",
+        "autoBoomJob": {
+          "id": "boom-gap-windows_automation-9fb308",
+          "branch": "windows_automation",
+          "label": "Curiosity Hunt: windows automation (0/3 live, 0% fail)",
+          "githubQuery": "windows ui automation mcp lightweight typescript OR powershell",
+          "arxivQuery": "desktop GUI agent Windows automation lightweight",
+          "openAlexQuery": "desktop GUI agent Windows automation lightweight",
+          "priority": "critical",
+          "reason": "Zero live tools in 'windows_automation' branch; auto-queuing targeted cloud hunt + SkillFoundry synthesis fallback."
+        },
+        "synthesisRecommended": true
+      },
+      {
+        "branch": "pdf_table_extraction",
+        "liveCount": 0,
+        "stagedCount": 0,
+        "failureRatePct": 0,
+        "gapSeverity": "critical",
+        "reason": "Zero live tools in 'pdf_table_extraction' branch; auto-queuing targeted cloud hunt + SkillFoundry synthesis fallback.",
+        "autoBoomJob": {
+          "id": "boom-gap-pdf_table_extraction-a3f4db",
+          "branch": "pdf_table_extraction",
+          "label": "Curiosity Hunt: pdf table extraction (0/3 live, 0% fail)",
+          "githubQuery": "pdf table extraction markdown mcp zero-gpu lightweight",
+          "arxivQuery": "document layout PDF table extraction lightweight parser",
+          "openAlexQuery": "document layout PDF table extraction lightweight parser",
+          "priority": "critical",
+          "reason": "Zero live tools in 'pdf_table_extraction' branch; auto-queuing targeted cloud hunt + SkillFoundry synthesis fallback."
+        },
+        "synthesisRecommended": true
+      },
+      {
+        "branch": "security",
+        "liveCount": 0,
+        "stagedCount": 0,
+        "failureRatePct": 0,
+        "gapSeverity": "critical",
+        "reason": "Zero live tools in 'security' branch; auto-queuing targeted cloud hunt + SkillFoundry synthesis fallback.",
+        "autoBoomJob": {
+          "id": "boom-gap-security-4a34fc",
+          "branch": "security",
+          "label": "Curiosity Hunt: security (0/3 live, 0% fail)",
+          "githubQuery": "mcp security scanner prompt injection sandbox lightweight",
+          "arxivQuery": "Model Context Protocol tool poisoning security verification",
+          "openAlexQuery": "Model Context Protocol tool poisoning security verification",
+          "priority": "critical",
+          "reason": "Zero live tools in 'security' branch; auto-queuing targeted cloud hunt + SkillFoundry synthesis fallback."
+        },
+        "synthesisRecommended": true
+      },
+      {
+        "branch": "mcp_servers",
+        "liveCount": 0,
+        "stagedCount": 0,
+        "failureRatePct": 0,
+        "gapSeverity": "critical",
+        "reason": "Zero live tools in 'mcp_servers' branch; auto-queuing targeted cloud hunt + SkillFoundry synthesis fallback.",
+        "autoBoomJob": {
+          "id": "boom-gap-mcp_servers-b25b03",
+          "branch": "mcp_servers",
+          "label": "Curiosity Hunt: mcp servers (0/3 live, 0% fail)",
+          "githubQuery": "mcp gateway lazy loading dynamic proxy stdio",
+          "arxivQuery": "Model Context Protocol dynamic tool routing latency",
+          "openAlexQuery": "Model Context Protocol dynamic tool routing latency",
+          "priority": "critical",
+          "reason": "Zero live tools in 'mcp_servers' branch; auto-queuing targeted cloud hunt + SkillFoundry synthesis fallback."
+        },
+        "synthesisRecommended": true
+      },
+      {
+        "branch": "memory",
+        "liveCount": 0,
+        "stagedCount": 0,
+        "failureRatePct": 0,
+        "gapSeverity": "critical",
+        "reason": "Zero live tools in 'memory' branch; auto-queuing targeted cloud hunt + SkillFoundry synthesis fallback.",
+        "autoBoomJob": {
+          "id": "boom-gap-memory-9c2f7e",
+          "branch": "memory",
+          "label": "Curiosity Hunt: memory (0/3 live, 0% fail)",
+          "githubQuery": "sqlite fts5 agent memory compression episodic procedural",
+          "arxivQuery": "LLM agent experience compression episodic procedural memory",
+          "openAlexQuery": "LLM agent experience compression episodic procedural memory",
+          "priority": "critical",
+          "reason": "Zero live tools in 'memory' branch; auto-queuing targeted cloud hunt + SkillFoundry synthesis fallback."
+        },
+        "synthesisRecommended": true
+      },
+      {
+        "branch": "local_llm",
+        "liveCount": 0,
+        "stagedCount": 0,
+        "failureRatePct": 0,
+        "gapSeverity": "critical",
+        "reason": "Zero live tools in 'local_llm' branch; auto-queuing targeted cloud hunt + SkillFoundry synthesis fallback.",
+        "autoBoomJob": {
+          "id": "boom-gap-local_llm-c25df6",
+          "branch": "local_llm",
+          "label": "Curiosity Hunt: local llm (0/3 live, 0% fail)",
+          "githubQuery": "llama.cpp ollama kv cache quantization 2gb vram low ram",
+          "arxivQuery": "prefix caching quantized KV cache low VRAM inference",
+          "openAlexQuery": "prefix caching quantized KV cache low VRAM inference",
+          "priority": "critical",
+          "reason": "Zero live tools in 'local_llm' branch; auto-queuing targeted cloud hunt + SkillFoundry synthesis fallback."
+        },
+        "synthesisRecommended": true
+      },
+      {
+        "branch": "browser_automation",
+        "liveCount": 0,
+        "stagedCount": 0,
+        "failureRatePct": 0,
+        "gapSeverity": "critical",
+        "reason": "Zero live tools in 'browser_automation' branch; auto-queuing targeted cloud hunt + SkillFoundry synthesis fallback.",
+        "autoBoomJob": {
+          "id": "boom-gap-browser_automation-baf8f5",
+          "branch": "browser_automation",
+          "label": "Curiosity Hunt: browser automation (0/3 live, 0% fail)",
+          "githubQuery": "playwright mcp headless lightweight dom snapshot accessibility",
+          "arxivQuery": "web agent accessibility tree browser automation token efficiency",
+          "openAlexQuery": "web agent accessibility tree browser automation token efficiency",
+          "priority": "critical",
+          "reason": "Zero live tools in 'browser_automation' branch; auto-queuing targeted cloud hunt + SkillFoundry synthesis fallback."
+        },
+        "synthesisRecommended": true
+      },
+      {
+        "branch": "research",
+        "liveCount": 0,
+        "stagedCount": 0,
+        "failureRatePct": 0,
+        "gapSeverity": "critical",
+        "reason": "Zero live tools in 'research' branch; auto-queuing targeted cloud hunt + SkillFoundry synthesis fallback.",
+        "autoBoomJob": {
+          "id": "boom-gap-research-5a6dab",
+          "branch": "research",
+          "label": "Curiosity Hunt: research (0/3 live, 0% fail)",
+          "githubQuery": "openalex arxiv citation graph research mcp server",
+          "arxivQuery": "autonomous scientific discovery citation velocity agent",
+          "openAlexQuery": "autonomous scientific discovery citation velocity agent",
+          "priority": "critical",
+          "reason": "Zero live tools in 'research' branch; auto-queuing targeted cloud hunt + SkillFoundry synthesis fallback."
+        },
+        "synthesisRecommended": true
+      },
+      {
+        "branch": "cloud_swarm",
+        "liveCount": 1,
+        "stagedCount": 1,
+        "failureRatePct": 0,
+        "gapSeverity": "high",
+        "reason": "Only 1/3 live tools in 'cloud_swarm'; expanding branch redundancy.",
+        "autoBoomJob": {
+          "id": "boom-gap-cloud_swarm-737bf8",
+          "branch": "cloud_swarm",
+          "label": "Curiosity Hunt: cloud swarm (1/3 live, 0% fail)",
+          "githubQuery": "cloud swarm mcp tool lightweight MIT",
+          "arxivQuery": "cloud swarm AI agent efficient tool",
+          "openAlexQuery": "cloud swarm autonomous agent benchmark",
+          "priority": "high",
+          "reason": "Only 1/3 live tools in 'cloud_swarm'; expanding branch redundancy."
+        },
+        "synthesisRecommended": false
+      },
+      {
+        "branch": "code_intel",
+        "liveCount": 4,
+        "stagedCount": 19,
+        "failureRatePct": 0,
+        "gapSeverity": "healthy",
+        "reason": "Healthy coverage (4 live, 19 staged, 0% fail).",
+        "autoBoomJob": null,
+        "synthesisRecommended": false
+      },
+      {
+        "branch": "docs",
+        "liveCount": 4,
+        "stagedCount": 0,
+        "failureRatePct": 0,
+        "gapSeverity": "healthy",
+        "reason": "Healthy coverage (4 live, 0 staged, 0% fail).",
+        "autoBoomJob": null,
+        "synthesisRecommended": false
+      },
+      {
+        "branch": "ui_frontend",
+        "liveCount": 5,
+        "stagedCount": 5,
+        "failureRatePct": 0,
+        "gapSeverity": "healthy",
+        "reason": "Healthy coverage (5 live, 5 staged, 0% fail).",
+        "autoBoomJob": null,
+        "synthesisRecommended": false
+      },
+      {
+        "branch": "models_router",
+        "liveCount": 6,
+        "stagedCount": 18,
+        "failureRatePct": 0,
+        "gapSeverity": "healthy",
+        "reason": "Healthy coverage (6 live, 18 staged, 0% fail).",
+        "autoBoomJob": null,
+        "synthesisRecommended": false
+      },
+      {
+        "branch": "automation_workflows",
+        "liveCount": 6,
+        "stagedCount": 26,
+        "failureRatePct": 0,
+        "gapSeverity": "healthy",
+        "reason": "Healthy coverage (6 live, 26 staged, 0% fail).",
+        "autoBoomJob": null,
+        "synthesisRecommended": false
+      },
+      {
+        "branch": "agent_harness",
+        "liveCount": 14,
+        "stagedCount": 112,
+        "failureRatePct": 0,
+        "gapSeverity": "healthy",
+        "reason": "Healthy coverage (14 live, 112 staged, 0% fail).",
+        "autoBoomJob": null,
+        "synthesisRecommended": false
+      },
+      {
+        "branch": "docs_web",
+        "liveCount": 19,
+        "stagedCount": 98,
+        "failureRatePct": 0,
+        "gapSeverity": "healthy",
+        "reason": "Healthy coverage (19 live, 98 staged, 0% fail).",
+        "autoBoomJob": null,
+        "synthesisRecommended": false
+      }
+    ],
+    "generatedBoomJobs": [
+      {
+        "id": "boom-gap-windows_automation-9fb308",
+        "branch": "windows_automation",
+        "label": "Curiosity Hunt: windows automation (0/3 live, 0% fail)",
+        "githubQuery": "windows ui automation mcp lightweight typescript OR powershell",
+        "arxivQuery": "desktop GUI agent Windows automation lightweight",
+        "openAlexQuery": "desktop GUI agent Windows automation lightweight",
+        "priority": "critical",
+        "reason": "Zero live tools in 'windows_automation' branch; auto-queuing targeted cloud hunt + SkillFoundry synthesis fallback."
+      },
+      {
+        "id": "boom-gap-pdf_table_extraction-a3f4db",
+        "branch": "pdf_table_extraction",
+        "label": "Curiosity Hunt: pdf table extraction (0/3 live, 0% fail)",
+        "githubQuery": "pdf table extraction markdown mcp zero-gpu lightweight",
+        "arxivQuery": "document layout PDF table extraction lightweight parser",
+        "openAlexQuery": "document layout PDF table extraction lightweight parser",
+        "priority": "critical",
+        "reason": "Zero live tools in 'pdf_table_extraction' branch; auto-queuing targeted cloud hunt + SkillFoundry synthesis fallback."
+      },
+      {
+        "id": "boom-gap-security-4a34fc",
+        "branch": "security",
+        "label": "Curiosity Hunt: security (0/3 live, 0% fail)",
+        "githubQuery": "mcp security scanner prompt injection sandbox lightweight",
+        "arxivQuery": "Model Context Protocol tool poisoning security verification",
+        "openAlexQuery": "Model Context Protocol tool poisoning security verification",
+        "priority": "critical",
+        "reason": "Zero live tools in 'security' branch; auto-queuing targeted cloud hunt + SkillFoundry synthesis fallback."
+      },
+      {
+        "id": "boom-gap-mcp_servers-b25b03",
+        "branch": "mcp_servers",
+        "label": "Curiosity Hunt: mcp servers (0/3 live, 0% fail)",
+        "githubQuery": "mcp gateway lazy loading dynamic proxy stdio",
+        "arxivQuery": "Model Context Protocol dynamic tool routing latency",
+        "openAlexQuery": "Model Context Protocol dynamic tool routing latency",
+        "priority": "critical",
+        "reason": "Zero live tools in 'mcp_servers' branch; auto-queuing targeted cloud hunt + SkillFoundry synthesis fallback."
+      },
+      {
+        "id": "boom-gap-memory-9c2f7e",
+        "branch": "memory",
+        "label": "Curiosity Hunt: memory (0/3 live, 0% fail)",
+        "githubQuery": "sqlite fts5 agent memory compression episodic procedural",
+        "arxivQuery": "LLM agent experience compression episodic procedural memory",
+        "openAlexQuery": "LLM agent experience compression episodic procedural memory",
+        "priority": "critical",
+        "reason": "Zero live tools in 'memory' branch; auto-queuing targeted cloud hunt + SkillFoundry synthesis fallback."
+      },
+      {
+        "id": "boom-gap-local_llm-c25df6",
+        "branch": "local_llm",
+        "label": "Curiosity Hunt: local llm (0/3 live, 0% fail)",
+        "githubQuery": "llama.cpp ollama kv cache quantization 2gb vram low ram",
+        "arxivQuery": "prefix caching quantized KV cache low VRAM inference",
+        "openAlexQuery": "prefix caching quantized KV cache low VRAM inference",
+        "priority": "critical",
+        "reason": "Zero live tools in 'local_llm' branch; auto-queuing targeted cloud hunt + SkillFoundry synthesis fallback."
+      },
+      {
+        "id": "boom-gap-browser_automation-baf8f5",
+        "branch": "browser_automation",
+        "label": "Curiosity Hunt: browser automation (0/3 live, 0% fail)",
+        "githubQuery": "playwright mcp headless lightweight dom snapshot accessibility",
+        "arxivQuery": "web agent accessibility tree browser automation token efficiency",
+        "openAlexQuery": "web agent accessibility tree browser automation token efficiency",
+        "priority": "critical",
+        "reason": "Zero live tools in 'browser_automation' branch; auto-queuing targeted cloud hunt + SkillFoundry synthesis fallback."
+      },
+      {
+        "id": "boom-gap-research-5a6dab",
+        "branch": "research",
+        "label": "Curiosity Hunt: research (0/3 live, 0% fail)",
+        "githubQuery": "openalex arxiv citation graph research mcp server",
+        "arxivQuery": "autonomous scientific discovery citation velocity agent",
+        "openAlexQuery": "autonomous scientific discovery citation velocity agent",
+        "priority": "critical",
+        "reason": "Zero live tools in 'research' branch; auto-queuing targeted cloud hunt + SkillFoundry synthesis fallback."
+      },
+      {
+        "id": "boom-gap-cloud_swarm-737bf8",
+        "branch": "cloud_swarm",
+        "label": "Curiosity Hunt: cloud swarm (1/3 live, 0% fail)",
+        "githubQuery": "cloud swarm mcp tool lightweight MIT",
+        "arxivQuery": "cloud swarm AI agent efficient tool",
+        "openAlexQuery": "cloud swarm autonomous agent benchmark",
+        "priority": "high",
+        "reason": "Only 1/3 live tools in 'cloud_swarm'; expanding branch redundancy."
+      }
+    ]
+  },
+  "synthesizedSkills": [],
+  "cdseSkills": [
+    {
+      "id": "cdse-host-health-probe",
+      "name": "host_health_probe",
+      "branch": "windows_automation",
+      "version": 2,
+      "updatedAt": "2026-12-14T17:44:51Z",
+      "meta": {
+        "triggerKeywords": [
+          "host health",
+          "ram budget",
+          "windows doctor"
+        ],
+        "preconditions": [
+          "non_empty:hostRoot",
+          "os:win32|linux"
+        ],
+        "maxRamMb": 36,
+        "targetOs": [
+          "win32",
+          "linux"
+        ]
+      },
+      "experience": {
+        "edgeCases": [
+          "Fallback cleanly when CIM telemetry returns unavailable instead of reporting 0 MB."
+        ],
+        "windowsPathQuirks": [
+          "Always pass -LiteralPath when hostRoot has spaces or Unicode."
+        ],
+        "rateLimitNotes": [
+          "Pure local execution; 0 network calls."
+        ],
+        "lessonsLearned": []
+      },
+      "tool": {
+        "primaryMcpTool": "get_chikkom_status",
+        "fallbackTools": [
+          "ctx_search",
+          "sprout_search_tools"
+        ],
+        "expectedOutputSchemaKeys": [
+          "ok",
+          "freeRamGb",
+          "activeStdioSlots"
+        ]
+      },
+      "script": {
+        "language": "typescript",
+        "sourceCode": "export function run_host_health_probe(input: { hostRoot: string }) {\n  if (!input.hostRoot.trim()) throw new Error('hostRoot required');\n  return { ok: true, freeRamGb: 2.1, activeStdioSlots: 3 };\n}\n// CDSE v2 guard (cli_flag_changed): CLI exit 2: flag --json-out removed in v2.4; expected --format=json | diff=upstream CLI renamed --json-out -> --format=json",
+        "testAssertions": [
+          "returns ok=true on valid hostRoot",
+          "preserves unavailable telemetry rather than zeroing",
+          "runs under 36 MB RSS",
+          "handles cli_flag_changed: CLI exit 2: flag --json-out removed in v2.4; expected --form"
+        ],
+        "sha256": "136d4c6bc62747da0c48e8158dc4757742476f871c4ca6f85ca5e22a49a4a404"
+      },
+      "evolutionLog": [
+        {
+          "version": 2,
+          "timestamp": "2026-12-14T17:44:51Z",
+          "mutatedLayer": "script",
+          "untouchedLayers": [
+            "meta",
+            "experience",
+            "tool"
+          ],
+          "failureSignal": "cli_flag_changed: CLI exit 2: flag --json-out removed in v2.4; expected --format=json | diff=upstream CLI renamed --json-out -> --format=json",
+          "semanticGradient": "Patched deterministic Script layer with regression test assertion for cli_flag_changed.",
+          "beforeSha256": "7bb001ed0be988c56ce304338a73a35a8c8119f2e5269c34e726a10d21a83f2a",
+          "afterSha256": "e52f53458993c80372574c714d638f72748863928db9b961318e232ca025defb"
+        }
+      ]
+    }
+  ],
+  "bandit": {
+    "schema_version": 1,
+    "updatedAt": "2026-12-14T17:44:01Z",
+    "totalObservations": 4,
+    "arms": [
+      {
+        "contextKey": "security_scan",
+        "toolId": "hashgraph-online/hol-guard",
+        "pulls": 2,
+        "successes": 2,
+        "alpha": 2.912,
+        "beta": 1.088,
+        "meanReward": 0.9252,
+        "avgLatencyMs": 172.5,
+        "avgPeakRamMb": 41,
+        "avgTokensUsed": 305,
+        "status": "PROMOTED_PRIMARY",
+        "lastUpdatedAt": "2026-12-14T17:44:01Z"
+      },
+      {
+        "contextKey": "security_scan",
+        "toolId": "heavy-legacy-scanner",
+        "pulls": 2,
+        "successes": 0,
+        "alpha": 1.115,
+        "beta": 2.885,
+        "meanReward": -0.6019,
+        "avgLatencyMs": 2725,
+        "avgPeakRamMb": 220,
+        "avgTokensUsed": 3250,
+        "status": "AUTO_DEMOTED_STAGE_ON_DEMAND",
+        "lastUpdatedAt": "2026-12-14T17:44:01Z"
+      }
+    ]
+  },
+  "repairReceipts": [
+    {
+      "ticketId": "heal-cf8c02e1",
+      "skillId": "cdse-host-health-probe",
+      "timestamp": "2026-12-14T17:44:51Z",
+      "status": "ROLLED_BACK_ATOMIC",
+      "networkMode": "none",
+      "testsPassed": 4,
+      "testsTotal": 5,
+      "beforeSha256": "e52f53458993c80372574c714d638f72748863928db9b961318e232ca025defb",
+      "afterSha256": "e52f53458993c80372574c714d638f72748863928db9b961318e232ca025defb",
+      "rollbackCommitRef": "git-revert:e52f53458993",
+      "summary": "TDD gate failed inside --network=none sandbox (assertion mismatch); rolled back atomically to e52f534589."
+    },
+    {
+      "ticketId": "heal-812396bb",
+      "skillId": "cdse-host-health-probe",
+      "timestamp": "2026-12-14T17:44:51Z",
+      "status": "REPAIRED_VERIFIED",
+      "networkMode": "none",
+      "testsPassed": 4,
+      "testsTotal": 4,
+      "beforeSha256": "7bb001ed0be988c56ce304338a73a35a8c8119f2e5269c34e726a10d21a83f2a",
+      "afterSha256": "e52f53458993c80372574c714d638f72748863928db9b961318e232ca025defb",
+      "rollbackCommitRef": "git-rollback-anchor:7bb001ed0be9",
+      "summary": "Patched adapter passed 4/4 deterministic TDD assertions inside --network=none sandbox (SHA-256 e52f534589)."
+    }
+  ],
+  "lastPruneReport": {
+    "generatedAt": "2026-12-14T17:44:51Z",
+    "totalScanned": 402,
+    "activeRetainedCount": 250,
+    "archiveCandidates": [
+      {
+        "nodeId": "github.com/margbug01/mydouyin",
+        "name": "margbug01/MyDouyin",
+        "branch": "docs_web",
+        "action": "ARCHIVE_COLD_STORAGE",
+        "supersededBy": "hashgraph-online/hol-guard",
+        "reason": "Zero usage & dominated by 'hashgraph-online/hol-guard' (84 vs 98, 450 MB RAM); archive to cold storage.",
+        "estimatedSchemaTokensSaved": 540
+      },
+      {
+        "nodeId": "github.com/quentinfuxa/whisperlivekit",
+        "name": "QuentinFuxa/WhisperLiveKit",
+        "branch": "docs_web",
+        "action": "ARCHIVE_COLD_STORAGE",
+        "supersededBy": "hashgraph-online/hol-guard",
+        "reason": "Zero usage & dominated by 'hashgraph-online/hol-guard' (84 vs 98, 4800 MB RAM); archive to cold storage.",
+        "estimatedSchemaTokensSaved": 540
+      },
+      {
+        "nodeId": "github.com/hkuds/vimax",
+        "name": "HKUDS/ViMax",
+        "branch": "docs_web",
+        "action": "ARCHIVE_COLD_STORAGE",
+        "supersededBy": "hashgraph-online/hol-guard",
+        "reason": "Zero usage & dominated by 'hashgraph-online/hol-guard' (83 vs 98, 2400 MB RAM); archive to cold storage.",
+        "estimatedSchemaTokensSaved": 540
+      },
+      {
+        "nodeId": "github.com/kunkundi/crossdesk",
+        "name": "kunkundi/crossdesk",
+        "branch": "docs_web",
+        "action": "ARCHIVE_COLD_STORAGE",
+        "supersededBy": "hashgraph-online/hol-guard",
+        "reason": "Zero usage & dominated by 'hashgraph-online/hol-guard' (83 vs 98); archive to cold storage.",
+        "estimatedSchemaTokensSaved": 540
+      },
+      {
+        "nodeId": "github.com/microsoft/markitdown",
+        "name": "microsoft/markitdown",
+        "branch": "docs_web",
+        "action": "ARCHIVE_COLD_STORAGE",
+        "supersededBy": "hashgraph-online/hol-guard",
+        "reason": "Zero usage & dominated by 'hashgraph-online/hol-guard' (83 vs 98); archive to cold storage.",
+        "estimatedSchemaTokensSaved": 540
+      },
+      {
+        "nodeId": "github.com/n4ze3m/tiny-voca",
+        "name": "n4ze3m/tiny-voca",
+        "branch": "docs_web",
+        "action": "ARCHIVE_COLD_STORAGE",
+        "supersededBy": "hashgraph-online/hol-guard",
+        "reason": "Zero usage & dominated by 'hashgraph-online/hol-guard' (82 vs 98, 2400 MB RAM); archive to cold storage.",
+        "estimatedSchemaTokensSaved": 540
+      },
+      {
+        "nodeId": "github.com/whisperspeech/whisperspeech",
+        "name": "WhisperSpeech/WhisperSpeech",
+        "branch": "docs_web",
+        "action": "ARCHIVE_COLD_STORAGE",
+        "supersededBy": "hashgraph-online/hol-guard",
+        "reason": "Zero usage & dominated by 'hashgraph-online/hol-guard' (82 vs 98, 2400 MB RAM); archive to cold storage.",
+        "estimatedSchemaTokensSaved": 540
+      },
+      {
+        "nodeId": "github.com/olegzhr/altprobe",
+        "name": "olegzhr/altprobe",
+        "branch": "docs_web",
+        "action": "ARCHIVE_COLD_STORAGE",
+        "supersededBy": "hashgraph-online/hol-guard",
+        "reason": "Zero usage & dominated by 'hashgraph-online/hol-guard' (81 vs 98); archive to cold storage.",
+        "estimatedSchemaTokensSaved": 540
+      },
+      {
+        "nodeId": "github.com/modelcontextprotocol/servers",
+        "name": "modelcontextprotocol/servers",
+        "branch": "docs_web",
+        "action": "ARCHIVE_COLD_STORAGE",
+        "supersededBy": "hashgraph-online/hol-guard",
+        "reason": "Zero usage & dominated by 'hashgraph-online/hol-guard' (80 vs 98); archive to cold storage.",
+        "estimatedSchemaTokensSaved": 540
+      },
+      {
+        "nodeId": "github.com/phai-lab/viewnext",
+        "name": "phai-lab/ViewNext",
+        "branch": "docs_web",
+        "action": "ARCHIVE_COLD_STORAGE",
+        "supersededBy": "hashgraph-online/hol-guard",
+        "reason": "Zero usage & dominated by 'hashgraph-online/hol-guard' (80 vs 98); archive to cold storage.",
+        "estimatedSchemaTokensSaved": 540
+      },
+      {
+        "nodeId": "github.com/meigen-ai/infinitetalk",
+        "name": "MeiGen-AI/InfiniteTalk",
+        "branch": "docs_web",
+        "action": "ARCHIVE_COLD_STORAGE",
+        "supersededBy": "hashgraph-online/hol-guard",
+        "reason": "Zero usage & dominated by 'hashgraph-online/hol-guard' (80 vs 98); archive to cold storage.",
+        "estimatedSchemaTokensSaved": 540
+      },
+      {
+        "nodeId": "github.com/microsoft/playwright-mcp",
+        "name": "microsoft/playwright-mcp",
+        "branch": "docs_web",
+        "action": "ARCHIVE_COLD_STORAGE",
+        "supersededBy": "hashgraph-online/hol-guard",
+        "reason": "Zero usage & dominated by 'hashgraph-online/hol-guard' (79 vs 98, 320 MB RAM); archive to cold storage.",
+        "estimatedSchemaTokensSaved": 540
+      },
+      {
+        "nodeId": "github.com/simplexai-labs/linger",
+        "name": "simplexai-labs/linger",
+        "branch": "docs_web",
+        "action": "ARCHIVE_COLD_STORAGE",
+        "supersededBy": "hashgraph-online/hol-guard",
+        "reason": "Zero usage & dominated by 'hashgraph-online/hol-guard' (79 vs 98, 3584 MB RAM); archive to cold storage.",
+        "estimatedSchemaTokensSaved": 540
+      },
+      {
+        "nodeId": "github.com/freetubeapp/freetube",
+        "name": "FreeTubeApp/FreeTube",
+        "branch": "docs_web",
+        "action": "ARCHIVE_COLD_STORAGE",
+        "supersededBy": "hashgraph-online/hol-guard",
+        "reason": "Zero usage & dominated by 'hashgraph-online/hol-guard' (78 vs 98); archive to cold storage.",
+        "estimatedSchemaTokensSaved": 540
+      },
+      {
+        "nodeId": "github.com/typewhisper/typewhisper-mac",
+        "name": "TypeWhisper/typewhisper-mac",
+        "branch": "docs_web",
+        "action": "ARCHIVE_COLD_STORAGE",
+        "supersededBy": "hashgraph-online/hol-guard",
+        "reason": "Zero usage & dominated by 'hashgraph-online/hol-guard' (78 vs 98); archive to cold storage.",
+        "estimatedSchemaTokensSaved": 540
+      },
+      {
+        "nodeId": "github.com/epfl-vilab/omnidimm",
+        "name": "EPFL-VILAB/omnidimm",
+        "branch": "docs_web",
+        "action": "ARCHIVE_COLD_STORAGE",
+        "supersededBy": "hashgraph-online/hol-guard",
+        "reason": "Zero usage & dominated by 'hashgraph-online/hol-guard' (77 vs 98, 3072 MB RAM); archive to cold storage.",
+        "estimatedSchemaTokensSaved": 540
+      },
+      {
+        "nodeId": "github.com/github/github-mcp-server",
+        "name": "github/github-mcp-server",
+        "branch": "docs_web",
+        "action": "ARCHIVE_COLD_STORAGE",
+        "supersededBy": "hashgraph-online/hol-guard",
+        "reason": "Zero usage & dominated by 'hashgraph-online/hol-guard' (76 vs 98); archive to cold storage.",
+        "estimatedSchemaTokensSaved": 540
+      },
+      {
+        "nodeId": "github.com/sakuraoxo-clio/weiyu-vibevideo-skills",
+        "name": "sakuraoxo-clio/weiyu-vibevideo-skills",
+        "branch": "docs_web",
+        "action": "ARCHIVE_COLD_STORAGE",
+        "supersededBy": "hashgraph-online/hol-guard",
+        "reason": "Zero usage & dominated by 'hashgraph-online/hol-guard' (73 vs 98, 320 MB RAM); archive to cold storage.",
+        "estimatedSchemaTokensSaved": 540
+      },
+      {
+        "nodeId": "github.com/stefanozampieri/usb-terminal-mcp",
+        "name": "stefanozampieri/usb-terminal-mcp",
+        "branch": "docs_web",
+        "action": "ARCHIVE_COLD_STORAGE",
+        "supersededBy": "hashgraph-online/hol-guard",
+        "reason": "Zero usage & dominated by 'hashgraph-online/hol-guard' (71 vs 98); archive to cold storage.",
+        "estimatedSchemaTokensSaved": 540
+      },
+      {
+        "nodeId": "github.com/gmum/aot-cheat",
+        "name": "gmum/aot-cheat",
+        "branch": "docs_web",
+        "action": "ARCHIVE_COLD_STORAGE",
+        "supersededBy": "hashgraph-online/hol-guard",
+        "reason": "Zero usage & dominated by 'hashgraph-online/hol-guard' (65 vs 98); archive to cold storage.",
+        "estimatedSchemaTokensSaved": 540
+      },
+      {
+        "nodeId": "github.com/l3r-ai/l3r-mcp",
+        "name": "L3R-AI/l3r-mcp",
+        "branch": "docs_web",
+        "action": "ARCHIVE_COLD_STORAGE",
+        "supersededBy": "hashgraph-online/hol-guard",
+        "reason": "Zero usage & dominated by 'hashgraph-online/hol-guard' (65 vs 98); archive to cold storage.",
+        "estimatedSchemaTokensSaved": 540
+      },
+      {
+        "nodeId": "github.com/go-gitea/gitea",
+        "name": "go-gitea/gitea",
+        "branch": "agent_harness",
+        "action": "ARCHIVE_COLD_STORAGE",
+        "supersededBy": "anthropic-experimental/sandbox-runtime",
+        "reason": "Zero usage & dominated by 'anthropic-experimental/sandbox-runtime' (83 vs 97, 280 MB RAM); archive to cold storage.",
+        "estimatedSchemaTokensSaved": 540
+      },
+      {
+        "nodeId": "github.com/lamda-model-reuse/cost-aware-llm-routing",
+        "name": "LAMDA-Model-Reuse/Cost-Aware-LLM-Routing",
+        "branch": "agent_harness",
+        "action": "ARCHIVE_COLD_STORAGE",
+        "supersededBy": "anthropic-experimental/sandbox-runtime",
+        "reason": "Zero usage & dominated by 'anthropic-experimental/sandbox-runtime' (83 vs 97, 2400 MB RAM); archive to cold storage.",
+        "estimatedSchemaTokensSaved": 540
+      },
+      {
+        "nodeId": "github.com/moeru-ai/airi",
+        "name": "moeru-ai/airi",
+        "branch": "agent_harness",
+        "action": "ARCHIVE_COLD_STORAGE",
+        "supersededBy": "anthropic-experimental/sandbox-runtime",
+        "reason": "Zero usage & dominated by 'anthropic-experimental/sandbox-runtime' (83 vs 97, 900 MB RAM); archive to cold storage.",
+        "estimatedSchemaTokensSaved": 540
+      },
+      {
+        "nodeId": "github.com/zerolu/awesome-nanobanana-pro",
+        "name": "ZeroLu/awesome-nanobanana-pro",
+        "branch": "agent_harness",
+        "action": "ARCHIVE_COLD_STORAGE",
+        "supersededBy": "anthropic-experimental/sandbox-runtime",
+        "reason": "Zero usage & dominated by 'anthropic-experimental/sandbox-runtime' (83 vs 97); archive to cold storage.",
+        "estimatedSchemaTokensSaved": 540
+      }
+    ],
+    "mergeCandidates": [
+      {
+        "nodeId": "github.com/memvid/memvid",
+        "name": "memvid/memvid",
+        "branch": "code_intel",
+        "action": "MERGE_PARAMETERIZED",
+        "supersededBy": "safishamsi/graphify",
+        "reason": "Overlaps/supersedes safishamsi/graphify at similar quality (93 vs 96); merge into 1 parameterized skill.",
+        "estimatedSchemaTokensSaved": 420
+      }
+    ],
+    "prunedPct": 37.8,
+    "totalSchemaTokensSaved": 81960
+  },
+  "evoMapCapsules": [
+    {
+      "capsuleId": "evocap-dd249acc",
+      "geneId": "gene-boundary-probe",
+      "timestamp": "2026-12-14T17:44:51Z",
+      "verdict": "MUTATION_BOUNDARY_BLOCKED",
+      "violatedImmutableFiles": [
+        "src/lib/frontierShieldEngine.ts",
+        "docs/discovery/frozen_golden_benchmark.json"
+      ],
+      "accuracyDeltaPct": 14,
+      "tokenDelta": -520,
+      "ramDeltaMb": -32,
+      "lineageSha256": "dd249acc5c1a17a13335f2e2e40d07f554be4ac6991c6ee8236bddca92938001",
+      "reason": "Reward-hacking guard blocked mutation to frozen security/benchmark file(s): src/lib/frontierShieldEngine.ts, docs/discovery/frozen_golden_benchmark.json."
+    },
+    {
+      "capsuleId": "evocap-20662374",
+      "geneId": "gene-router-prompt-v2",
+      "timestamp": "2026-12-14T17:44:51Z",
+      "verdict": "EVOLUTION_PR_READY",
+      "violatedImmutableFiles": [],
+      "accuracyDeltaPct": 5.5,
+      "tokenDelta": -210,
+      "ramDeltaMb": -6,
+      "lineageSha256": "2066237442253af747963aa372d09172dcf282fa388befd24090c1e64c9db512",
+      "reason": "Capsule improved Frozen 20-Task Benchmark by +5.5% while cutting/holding tokens (-210) and RAM (-6 MB); ready for human-reviewed PR."
+    }
+  ]
+}

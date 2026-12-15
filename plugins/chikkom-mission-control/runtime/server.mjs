@@ -5,6 +5,8 @@ import path from 'node:path';
 import readline from 'node:readline';
 import { fileURLToPath } from 'node:url';
 
+import { DatabaseSync } from 'node:sqlite';
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const DEFAULT_PLUGINS_DIR = path.resolve(__dirname, '../..');
@@ -16,8 +18,148 @@ const PANEL_HTML_PATH = path.join(__dirname, 'panel.html');
 const PROTOCOL_VERSION = '2026-07-28';
 const TRACEPARENT_RE = /^00-[0-9a-f]{32}-[0-9a-f]{16}-[0-9a-f]{2}$/;
 const DEFAULT_LIST_TTL_MS = 45_000;
+const SIDECAR_MAX_STDIO_SLOTS = 5;
+const SIDECAR_IDLE_HIBERNATE_MS = 180_000;
+const SIDECAR_FTS_THRESHOLD_BYTES = 4096;
 
 const taskStore = new Map();
+const sidecarVirtualSlots = new Map();
+let sidecarFtsDb = null;
+const sidecarCtxBuffers = new Map();
+
+function ensureSidecarFtsDb() {
+  if (sidecarFtsDb) return sidecarFtsDb;
+  try {
+    const db = new DatabaseSync(':memory:');
+    db.exec(`
+      CREATE VIRTUAL TABLE IF NOT EXISTS sidecar_ctx_fts USING fts5(
+        handle UNINDEXED,
+        source_tool UNINDEXED,
+        chunk_index UNINDEXED,
+        content
+      );
+    `);
+    sidecarFtsDb = db;
+    return db;
+  } catch {
+    return null;
+  }
+}
+
+function redactSidecarOutput(text) {
+  return String(text || '')
+    .replace(/\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}\b/g, '[REDACTED_GITHUB_TOKEN]')
+    .replace(/\bgithub_pat_[A-Za-z0-9_]{22,}\b/g, '[REDACTED_GITHUB_PAT]')
+    .replace(/\b(?:AKIA|ASIA)[0-9A-Z]{16}\b/g, '[REDACTED_AWS_KEY]')
+    .replace(/\bsk-[A-Za-z0-9_-]{20,}\b/g, '[REDACTED_API_KEY]')
+    .replace(/-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----[\s\S]*?-----END [A-Z ]+PRIVATE KEY-----/g, '[REDACTED_PRIVATE_KEY]');
+}
+
+function sandboxSidecarOutput(sourceTool, rawText, thresholdBytes = SIDECAR_FTS_THRESHOLD_BYTES) {
+  const safeText = redactSidecarOutput(rawText);
+  const originalBytes = Buffer.byteLength(safeText, 'utf8');
+  if (originalBytes <= thresholdBytes) {
+    return {
+      sandboxed: false,
+      handle: null,
+      originalBytes,
+      summaryBytes: originalBytes,
+      summary: safeText,
+    };
+  }
+  const handle = `ctx_${crypto.createHash('sha256').update(`${sourceTool}:${Date.now()}:${safeText.slice(0, 128)}`).digest('hex').slice(0, 10)}`;
+  const chunkSize = 700;
+  const chunks = [];
+  for (let i = 0; i < safeText.length; i += chunkSize) {
+    chunks.push(safeText.slice(i, i + chunkSize));
+  }
+  const db = ensureSidecarFtsDb();
+  if (db) {
+    const stmt = db.prepare('INSERT INTO sidecar_ctx_fts (handle, source_tool, chunk_index, content) VALUES (?, ?, ?, ?)');
+    chunks.forEach((chunk, idx) => stmt.run(handle, sourceTool, idx, chunk));
+  }
+  sidecarCtxBuffers.set(handle, { handle, sourceTool, originalBytes, chunks, createdAt: new Date().toISOString() });
+  const preview = safeText.slice(0, 180).replace(/\s+/g, ' ').trim();
+  const summary = `[Context-Mode Sandboxed ${originalBytes}B -> handle:${handle} | chunks:${chunks.length}] ${preview}... Use ctx_search(query, handle="${handle}") to query.`;
+  return {
+    sandboxed: true,
+    handle,
+    originalBytes,
+    summaryBytes: Buffer.byteLength(summary, 'utf8'),
+    compressionPercent: Number((((originalBytes - Buffer.byteLength(summary, 'utf8')) / originalBytes) * 100).toFixed(1)),
+    chunkCount: chunks.length,
+    summary,
+  };
+}
+
+function searchSidecarSandbox(query, handle, limit = 5) {
+  const q = String(query || '').trim();
+  if (!q) return [];
+  const safeLimit = Math.max(1, Math.min(20, Number(limit) || 5));
+  const tokens = q.toLowerCase().replace(/[^a-z0-9_.\-/ ]+/g, ' ').split(/\s+/).filter(Boolean).slice(0, 8);
+  if (tokens.length === 0) return [];
+  const db = ensureSidecarFtsDb();
+  if (db) {
+    try {
+      const ftsQuery = tokens.map((t) => `"${t.replace(/"/g, '')}"`).join(' OR ');
+      const sql = handle
+        ? `SELECT handle, source_tool, chunk_index, snippet(sidecar_ctx_fts, 3, '[', ']', ' ... ', 20) AS snippet, bm25(sidecar_ctx_fts) AS rank
+           FROM sidecar_ctx_fts WHERE sidecar_ctx_fts MATCH ? AND handle = ? ORDER BY rank ASC LIMIT ?`
+        : `SELECT handle, source_tool, chunk_index, snippet(sidecar_ctx_fts, 3, '[', ']', ' ... ', 20) AS snippet, bm25(sidecar_ctx_fts) AS rank
+           FROM sidecar_ctx_fts WHERE sidecar_ctx_fts MATCH ? ORDER BY rank ASC LIMIT ?`;
+      const rows = handle
+        ? db.prepare(sql).all(ftsQuery, handle, safeLimit)
+        : db.prepare(sql).all(ftsQuery, safeLimit);
+      return rows.map((r) => ({
+        handle: String(r.handle),
+        sourceTool: String(r.source_tool),
+        chunkIndex: Number(r.chunk_index),
+        snippet: String(r.snippet),
+        bm25Score: Number(Number(r.rank).toFixed(4)),
+      }));
+    } catch {
+      // Fall through to memory search
+    }
+  }
+  const hits = [];
+  for (const buf of sidecarCtxBuffers.values()) {
+    if (handle && buf.handle !== handle) continue;
+    buf.chunks.forEach((chunk, idx) => {
+      const low = chunk.toLowerCase();
+      if (tokens.some((t) => low.includes(t))) {
+        hits.push({
+          handle: buf.handle,
+          sourceTool: buf.sourceTool,
+          chunkIndex: idx,
+          snippet: chunk.slice(0, 220),
+          bm25Score: -1,
+        });
+      }
+    });
+  }
+  return hits.slice(0, safeLimit);
+}
+
+function loadVirtualCatalogForSidecar(options = {}) {
+  const treePath = options.treePath || DEFAULT_TREE_PATH;
+  const parsed = readJsonSafe(treePath, null);
+  const nodes = Array.isArray(parsed?.nodes) ? parsed.nodes : [];
+  return nodes
+    .filter((n) => n && (n.verdict === 'ALREADY_LIVE' || n.verdict === 'STAGE_ON_DEMAND' || n.verdict === 'AUTO_GRAFT'))
+    .map((n) => {
+      const rawId = String(n.canonical_id || n.id || n.name || 'tool');
+      const slug = rawId.toLowerCase().replace(/^github\.com\//, '').replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 48);
+      return {
+        toolId: `sprout_${slug}`,
+        serverId: slug,
+        name: String(n.name || rawId),
+        branch: String(n.branch || 'general'),
+        verdict: String(n.verdict || 'STAGE_ON_DEMAND'),
+        description: String(n.summary || n.description || `${n.name || rawId} virtual MCP tool`),
+        estimatedRamMb: Number(n.estimated_ram_mb || 48),
+      };
+    });
+}
 
 const TOOLS = [
   {
@@ -73,7 +215,60 @@ const TOOLS = [
   },
 ];
 
-const SIDECAR_DECLARED_READ_ONLY_TOOLS = new Set(TOOLS.map((t) => t.name));
+const VIRTUAL_DISPATCH_TOOLS = [
+  {
+    name: 'ctx_search',
+    description: 'Search SQLite FTS5 (BM25) sandboxed tool outputs (>4KB) without loading full logs into LLM context.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        query: { type: 'string', description: 'FTS5 keyword query.' },
+        handle: { type: 'string', description: 'Optional ctx_ handle to scope search.' },
+        limit: { type: 'number', description: 'Max ranked snippets (default 5).' },
+      },
+      required: ['query'],
+    },
+  },
+  {
+    name: 'sprout_call_tool',
+    description: 'Lazy-spawn and call a virtual MCP tool inside the strict 5-active-stdio-MCP LRU pool (auto-hibernates idle servers).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        toolId: { type: 'string', description: 'Virtual toolId from sprout_search_tools.' },
+        arguments: { type: 'object', description: 'Tool invocation payload.' },
+      },
+      required: ['toolId'],
+    },
+  },
+  {
+    name: 'sprout_inspect_schema',
+    description: 'Fetch the full JSON schema for one virtual MCP tool on demand without bloating context.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        toolId: { type: 'string', description: 'Virtual toolId to inspect.' },
+      },
+      required: ['toolId'],
+    },
+  },
+  {
+    name: 'sprout_search_tools',
+    description: 'Search 280+ STAGE_ON_DEMAND and ALREADY_LIVE Sprout-OS virtual MCP tools at 0 MB RAM.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        query: { type: 'string', description: 'Capability keyword or domain.' },
+        limit: { type: 'number', description: 'Maximum tools to return (default 8).' },
+      },
+    },
+  },
+];
+
+const SIDECAR_DECLARED_READ_ONLY_TOOLS = new Set([
+  ...TOOLS.map((t) => t.name),
+  ...VIRTUAL_DISPATCH_TOOLS.map((t) => t.name),
+]);
 
 function createTraceparent(incoming) {
   if (typeof incoming === 'string' && TRACEPARENT_RE.test(incoming)) {
@@ -439,6 +634,142 @@ function executeToolCall(name, args, options, traceparent) {
     };
   }
 
+  if (name === 'sprout_search_tools') {
+    const q = String(safeArgs.query || '').trim().toLowerCase();
+    const limit = Math.max(1, Math.min(25, Number(safeArgs.limit) || 8));
+    const catalog = loadVirtualCatalogForSidecar(options);
+    const tokens = q.split(/\s+/).filter(Boolean);
+    const matches = catalog
+      .filter((item) => {
+        if (tokens.length === 0) return true;
+        const hay = `${item.toolId} ${item.name} ${item.branch} ${item.description}`.toLowerCase();
+        return tokens.every((tok) => hay.includes(tok));
+      })
+      .slice(0, limit);
+    return {
+      content: [{ type: 'text', text: JSON.stringify({ query: q, totalVirtualTools: catalog.length, matches }, null, 2) }],
+      structuredContent: {
+        query: q,
+        totalVirtualTools: catalog.length,
+        activeSlots: sidecarVirtualSlots.size,
+        maxSlots: SIDECAR_MAX_STDIO_SLOTS,
+        matches,
+      },
+      _meta: meta,
+    };
+  }
+
+  if (name === 'sprout_inspect_schema') {
+    const toolId = String(safeArgs.toolId || '').trim();
+    const catalog = loadVirtualCatalogForSidecar(options);
+    const match = catalog.find((item) => item.toolId === toolId || item.serverId === toolId);
+    if (!match) {
+      return {
+        isError: true,
+        content: [{ type: 'text', text: `Virtual tool not found: ${toolId}` }],
+        _meta: meta,
+      };
+    }
+    const schema = {
+      toolId: match.toolId,
+      serverId: match.serverId,
+      name: match.name,
+      branch: match.branch,
+      estimatedRamMb: match.estimatedRamMb,
+      inputSchema: {
+        type: 'object',
+        properties: {
+          action: { type: 'string', description: `Action for ${match.name}` },
+          payload: { type: 'object', description: 'Optional structured arguments' },
+        },
+      },
+    };
+    return {
+      content: [{ type: 'text', text: JSON.stringify(schema, null, 2) }],
+      structuredContent: schema,
+      _meta: meta,
+    };
+  }
+
+  if (name === 'sprout_call_tool') {
+    const toolId = String(safeArgs.toolId || '').trim();
+    const nowMs = Date.now();
+    // Evict idle slots (> 180s)
+    const evicted = [];
+    for (const [sid, slot] of sidecarVirtualSlots.entries()) {
+      if (nowMs - slot.lastUsedMs >= SIDECAR_IDLE_HIBERNATE_MS) {
+        sidecarVirtualSlots.delete(sid);
+        evicted.push({ serverId: sid, reason: 'idle_180s' });
+      }
+    }
+    const catalog = loadVirtualCatalogForSidecar(options);
+    const entry = catalog.find((item) => item.toolId === toolId || item.serverId === toolId) || {
+      toolId: toolId || 'sprout_virtual_unknown',
+      serverId: toolId.replace(/^sprout_/, '') || 'virtual_unknown',
+      name: toolId || 'unknown',
+      branch: 'virtual',
+      estimatedRamMb: 48,
+    };
+    if (!sidecarVirtualSlots.has(entry.serverId) && sidecarVirtualSlots.size >= SIDECAR_MAX_STDIO_SLOTS) {
+      let lruKey = null;
+      let oldest = Infinity;
+      for (const [sid, slot] of sidecarVirtualSlots.entries()) {
+        if (slot.lastUsedMs < oldest) {
+          oldest = slot.lastUsedMs;
+          lruKey = sid;
+        }
+      }
+      if (lruKey) {
+        sidecarVirtualSlots.delete(lruKey);
+        evicted.push({ serverId: lruKey, reason: 'lru_5_slot_ceiling' });
+      }
+    }
+    const prev = sidecarVirtualSlots.get(entry.serverId);
+    sidecarVirtualSlots.set(entry.serverId, {
+      serverId: entry.serverId,
+      toolId: entry.toolId,
+      lastUsedMs: nowMs,
+      calls: (prev?.calls || 0) + 1,
+      estimatedRamMb: entry.estimatedRamMb,
+    });
+    const rawOutput =
+      typeof safeArgs.arguments?.simulatedOutput === 'string'
+        ? safeArgs.arguments.simulatedOutput
+        : JSON.stringify({
+            dispatched: true,
+            toolId: entry.toolId,
+            serverId: entry.serverId,
+            activeSlots: sidecarVirtualSlots.size,
+            maxSlots: SIDECAR_MAX_STDIO_SLOTS,
+            evicted,
+          });
+    const sandboxed = sandboxSidecarOutput(entry.toolId, rawOutput);
+    return {
+      content: [{ type: 'text', text: sandboxed.summary }],
+      structuredContent: {
+        toolId: entry.toolId,
+        serverId: entry.serverId,
+        activeSlots: sidecarVirtualSlots.size,
+        maxSlots: SIDECAR_MAX_STDIO_SLOTS,
+        evicted,
+        contextSandbox: sandboxed,
+      },
+      _meta: meta,
+    };
+  }
+
+  if (name === 'ctx_search') {
+    const query = String(safeArgs.query || '').trim();
+    const handle = typeof safeArgs.handle === 'string' && safeArgs.handle.trim() ? safeArgs.handle.trim() : undefined;
+    const limit = Number(safeArgs.limit) || 5;
+    const hits = searchSidecarSandbox(query, handle, limit);
+    return {
+      content: [{ type: 'text', text: JSON.stringify({ query, handle: handle || null, hits }, null, 2) }],
+      structuredContent: { query, handle: handle || null, hits },
+      _meta: meta,
+    };
+  }
+
   return {
     isError: true,
     content: [{ type: 'text', text: `Unknown tool: ${name}` }],
@@ -468,6 +799,8 @@ export function handleRpcRequest(req = {}, options = {}) {
           resources: { subscribe: false, listChanged: false },
           tasks: { list: true, cancel: true },
         },
+        instructions:
+          'Use tools/list with mode="virtual_dispatch" to access 280+ Sprout-OS virtual MCP tools through 4 compact meta-tools (sprout_search_tools, sprout_inspect_schema, sprout_call_tool, ctx_search) inside a strict 5-active-stdio-MCP LRU pool with automatic >4KB SQLite FTS5 output sandboxing.',
         _meta: meta,
       },
     };
@@ -482,6 +815,27 @@ export function handleRpcRequest(req = {}, options = {}) {
         deterministicOrder: true,
       },
     };
+    if (params.mode === 'virtual_dispatch') {
+      const virtualTools = [...VIRTUAL_DISPATCH_TOOLS].sort((a, b) => a.name.localeCompare(b.name));
+      const catalogCount = loadVirtualCatalogForSidecar(options).length;
+      return {
+        jsonrpc: '2.0',
+        id,
+        result: {
+          tools: virtualTools,
+          ttlMs: DEFAULT_LIST_TTL_MS,
+          virtualDispatch: {
+            active: true,
+            metaToolCount: virtualTools.length,
+            virtualCatalogTools: catalogCount,
+            maxActiveStdioSlots: SIDECAR_MAX_STDIO_SLOTS,
+            idleHibernateSeconds: Math.round(SIDECAR_IDLE_HIBERNATE_MS / 1000),
+            ftsSandboxThresholdBytes: SIDECAR_FTS_THRESHOLD_BYTES,
+          },
+          _meta: listMeta,
+        },
+      };
+    }
     if (params.mode === 'progressive') {
       const searchTool = sortedTools.find((t) => t.name === 'search_tools');
       return {

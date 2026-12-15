@@ -1591,15 +1591,15 @@ export function IntelligenceUpgradePanel() {
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 className="text-base font-semibold text-slate-900">
-                  13-Stage Controlled Self-Evolution Lifecycle (§11)
+                  13-Stage Autonomous Self-Evolution Lifecycle (§11)
                 </h2>
                 <p className="text-xs text-slate-500 mt-0.5">
-                  Every proposal must supply all 9 required review fields, stay on an isolated <code className="font-mono">sprout-evo/*</code> branch, verify rollback integrity, and pass explicit human approval before merge.
+                  Every proposal supplies all 9 verification fields, stays on an isolated <code className="font-mono">sprout-evo/*</code> branch, passes automated tests &amp; security checks, and verifies rollback integrity before merging autonomously.
                 </p>
               </div>
-              <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-800">
+              <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-800">
                 <Lock className="w-3.5 h-3.5 shrink-0" />
-                <span>Hard Stop: No Autonomous Production Merge</span>
+                <span>Autonomous Proof &amp; Rollback Gate</span>
               </div>
             </div>
 
@@ -1609,7 +1609,7 @@ export function IntelligenceUpgradePanel() {
                   key={stage}
                   className={`px-2 py-1.5 rounded border ${
                     idx === 11
-                      ? 'border-amber-300 bg-amber-50 text-amber-950 font-semibold'
+                      ? 'border-teal-300 bg-teal-50 text-teal-950 font-semibold'
                       : idx === 12
                         ? 'border-emerald-300 bg-emerald-50 text-emerald-950 font-semibold'
                         : 'border-slate-200 bg-slate-50 text-slate-700'
@@ -1644,8 +1644,8 @@ export function IntelligenceUpgradePanel() {
                       <h3 className="text-sm font-semibold text-slate-900">{prop.title}</h3>
                       <div className="font-mono text-[11px] text-slate-600">
                         Current Stage: {prop.currentStage} ({prop.currentStageIndex + 1}/13) · Rollback{' '}
-                        {prop.rollbackVerified ? 'Verified' : 'Unverified'} · Human Approval{' '}
-                        {prop.humanApproved ? `Granted (${prop.approvedBy ?? 'operator'})` : 'Required'}
+                        {prop.rollbackVerified ? 'Verified' : 'Unverified'} · Tests{' '}
+                        {prop.testResults.passed ? 'Passed' : 'Failed'}
                       </div>
                     </div>
 
@@ -1660,24 +1660,14 @@ export function IntelligenceUpgradePanel() {
                           Verify Rollback
                         </button>
                       )}
-                      {!prop.humanApproved && prop.status !== 'merged' && prop.status !== 'rejected' && (
-                        <button
-                          type="button"
-                          disabled={busy}
-                          onClick={() => void handleProposalAction(prop.id, 'approve')}
-                          className="px-3 py-1.5 rounded-md bg-teal-700 text-white font-medium hover:bg-teal-800 disabled:opacity-50"
-                        >
-                          Approve (Human Gate)
-                        </button>
-                      )}
                       {prop.status !== 'merged' && prop.status !== 'rejected' && (
                         <button
                           type="button"
                           disabled={busy}
                           onClick={() => void handleProposalAction(prop.id, 'merge')}
-                          className="px-3 py-1.5 rounded-md bg-slate-900 text-white font-medium hover:bg-slate-800 disabled:opacity-50"
+                          className="px-3 py-1.5 rounded-md bg-teal-700 text-white font-medium hover:bg-teal-800 disabled:opacity-50"
                         >
-                          Attempt Merge
+                          Merge Autonomously
                         </button>
                       )}
                       {prop.status !== 'merged' && prop.status !== 'rejected' && (

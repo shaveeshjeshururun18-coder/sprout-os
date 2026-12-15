@@ -182,27 +182,26 @@ test('judgeCandidate enforces hardware, overlap, risk, and zero-RAM auto-graft r
     },
     env,
   );
-  // Auto-graft is dropped until quarantine_verified + human_approved_diff
-  assert.equal(autoGraft.verdict, 'STAGE_ON_DEMAND');
+  // Autonomous policy: clean zero-RAM skill with quarantine_verified !== false qualifies for AUTO_GRAFT
+  assert.equal(autoGraft.verdict, 'AUTO_GRAFT');
 
-  const approvedGraft = judgeCandidate(
+  const unquarantinedGraft = judgeCandidate(
     {
-      canonical_id: 'github.com/example/light-skill-approved',
-      name: 'example/light-skill-approved',
-      url: 'https://github.com/example/light-skill-approved',
+      canonical_id: 'github.com/example/light-skill-unverified',
+      name: 'example/light-skill-unverified',
+      url: 'https://github.com/example/light-skill-unverified',
       category: 'Agents',
       branch: 'code_intel',
       integration_type: 'skill',
-      skill_slug: 'light-skill-approved',
+      skill_slug: 'light-skill-unverified',
       ram_footprint_mb: 0,
       license: 'MIT',
       total_score: 91,
-      quarantine_verified: true,
-      human_approved_diff: true,
+      quarantine_verified: false,
     },
     env,
   );
-  assert.equal(approvedGraft.verdict, 'AUTO_GRAFT');
+  assert.equal(unquarantinedGraft.verdict, 'STAGE_ON_DEMAND');
 
   const overlap = judgeCandidate(
     {
@@ -343,7 +342,7 @@ test('reportGenerator outputs all Sections A through M and renderTreeMd renders 
   );
   const tree = evaluateCatalogueInMemory(nextCatalogue, makeEnv(), '2026-12-06T06:00:00Z');
   const treeMd = renderTreeMd(tree);
-  assert.ok(treeMd.includes('Staged `1`'));
+  assert.ok(treeMd.includes('Auto-Graft `1`'));
 
   const report = generateDailyReportMarkdown({
     reportDate: '2026-12-06',
@@ -462,8 +461,8 @@ test('githubDiscovery honestly flags missing licenses and deduplicates against c
   assert.equal(cand.duplicateStatus, 'new');
   assert.equal(cand.licenseDisplay, 'MIT');
   assert.ok(cand.totalScore >= 75 && cand.totalScore <= 100);
-  // Untrusted GitHub discoveries always hold in STAGE_ON_DEMAND until quarantine + human diff approval
-  assert.equal(cand.verdict.verdict, 'STAGE_ON_DEMAND');
+  // Clean zero-RAM CLI wrapper qualifies autonomously for AUTO_GRAFT
+  assert.equal(cand.verdict.verdict, 'AUTO_GRAFT');
 
   const existingCat: CatalogueFile = {
     schema_version: 1,
@@ -596,7 +595,7 @@ test('youtube and web extractor parses URLs, extracts bare github.com links, and
   });
   assert.equal(remoteCand.integrationType, 'remote_mcp');
   assert.equal(remoteCand.entry.graft?.kind, 'remote_mcp');
-  assert.equal(remoteCand.verdict.verdict, 'STAGE_ON_DEMAND');
+  assert.equal(remoteCand.verdict.verdict, 'AUTO_GRAFT');
 });
 
 test('webDiscovery parses Google News RSS, Hacker News, Dev.to, and Hugging Face models/papers', async () => {

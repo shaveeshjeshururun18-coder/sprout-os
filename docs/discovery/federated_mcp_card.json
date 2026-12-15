@@ -1,0 +1,22 @@
+{
+  "schema_version": "2026-07-28",
+  "name": "sprout-os-omni-mesh",
+  "description": "Universal Meta-Intelligence Mesh & Verified Capability Registry (8 GB RAM safe)",
+  "endpoint": "http://127.0.0.1:3000/mcp",
+  "wellKnownPath": "/.well-known/mcp-server-card.json",
+  "transport": "stdio+streamable-http",
+  "security": {
+    "defaultDeny": true,
+    "rfc8707AudienceRequired": true,
+    "schemaPinningSha256": true,
+    "zeroRawSecrets": true
+  },
+  "metaTools": [
+    "sprout_search_tools",
+    "sprout_inspect_schema",
+    "sprout_call_tool",
+    "ctx_search"
+  ],
+  "eliteCount": 24,
+  "updatedAt": "2026-12-14T18:16:07Z"
+}

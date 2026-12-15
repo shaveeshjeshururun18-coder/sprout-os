@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updatedAt": "2026-12-12T12:54:36Z",
+  "updatedAt": "2026-12-14T18:18:42Z",
   "entries": [
     {
       "key": "youtube_radar:backfill youtube creator radar batch 5 (4 channels)",
@@ -13,6 +13,18 @@
       "highSignalHits": 113,
       "efficiencyScore": 99,
       "lastRunAt": "2026-12-10T13:02:58Z"
+    },
+    {
+      "key": "daily_pipeline:daily full discovery (all)",
+      "query": "Daily Full Discovery (all)",
+      "source": "daily_pipeline",
+      "runs": 3,
+      "reposCaptured": 54,
+      "pdfsOrDocsCaptured": 84,
+      "videosCaptured": 0,
+      "highSignalHits": 32,
+      "efficiencyScore": 99,
+      "lastRunAt": "2026-12-14T16:17:07Z"
     },
     {
       "key": "youtube_radar:backfill youtube creator radar batch 6 (3 channels)",
@@ -39,18 +51,6 @@
       "lastRunAt": "2026-12-10T12:57:47Z"
     },
     {
-      "key": "daily_pipeline:daily full discovery (all)",
-      "query": "Daily Full Discovery (all)",
-      "source": "daily_pipeline",
-      "runs": 2,
-      "reposCaptured": 37,
-      "pdfsOrDocsCaptured": 56,
-      "videosCaptured": 0,
-      "highSignalHits": 21,
-      "efficiencyScore": 99,
-      "lastRunAt": "2026-12-12T12:54:36Z"
-    },
-    {
       "key": "youtube_radar:backfill youtube creator radar batch 1 (4 channels)",
       "query": "Backfill YouTube Creator Radar batch 1 (4 channels)",
       "source": "youtube_radar",
@@ -63,6 +63,30 @@
       "lastRunAt": "2026-12-06T17:19:22Z"
     },
     {
+      "key": "hidden_gem_pack:hunt hidden-gem pack: hidden-agent-mcps",
+      "query": "Hunt Hidden-Gem pack: hidden-agent-mcps",
+      "source": "hidden_gem_pack",
+      "runs": 1,
+      "reposCaptured": 16,
+      "pdfsOrDocsCaptured": 0,
+      "videosCaptured": 12,
+      "highSignalHits": 16,
+      "efficiencyScore": 99,
+      "lastRunAt": "2026-12-14T17:39:17Z"
+    },
+    {
+      "key": "hidden_gem_pack:hunt hidden-gem pack: free-ai-agents-everywhere",
+      "query": "Hunt Hidden-Gem pack: free-ai-agents-everywhere",
+      "source": "hidden_gem_pack",
+      "runs": 1,
+      "reposCaptured": 14,
+      "pdfsOrDocsCaptured": 0,
+      "videosCaptured": 10,
+      "highSignalHits": 14,
+      "efficiencyScore": 99,
+      "lastRunAt": "2026-12-14T18:02:54Z"
+    },
+    {
       "key": "daily_pipeline:24h full repository + web discovery pipeline",
       "query": "24h Full Repository + Web Discovery Pipeline",
       "source": "daily_pipeline",
@@ -73,6 +97,42 @@
       "highSignalHits": 10,
       "efficiencyScore": 99,
       "lastRunAt": "2026-12-06T17:36:40Z"
+    },
+    {
+      "key": "hidden_gem_pack:hunt hidden-gem pack: browser-automation-workflows",
+      "query": "Hunt Hidden-Gem pack: browser-automation-workflows",
+      "source": "hidden_gem_pack",
+      "runs": 1,
+      "reposCaptured": 11,
+      "pdfsOrDocsCaptured": 0,
+      "videosCaptured": 12,
+      "highSignalHits": 11,
+      "efficiencyScore": 99,
+      "lastRunAt": "2026-12-14T18:10:53Z"
+    },
+    {
+      "key": "unlimited_hunt:re-verify pre-existing catalogue repos (11-20) via etag",
+      "query": "Re-verify pre-existing Catalogue repos (11-20) via ETag",
+      "source": "unlimited_hunt",
+      "runs": 1,
+      "reposCaptured": 10,
+      "pdfsOrDocsCaptured": 0,
+      "videosCaptured": 0,
+      "highSignalHits": 10,
+      "efficiencyScore": 99,
+      "lastRunAt": "2026-12-14T18:18:42Z"
+    },
+    {
+      "key": "unlimited_hunt:re-verify pre-existing catalogue repos (1-10) via etag",
+      "query": "Re-verify pre-existing Catalogue repos (1-10) via ETag",
+      "source": "unlimited_hunt",
+      "runs": 1,
+      "reposCaptured": 10,
+      "pdfsOrDocsCaptured": 0,
+      "videosCaptured": 0,
+      "highSignalHits": 10,
+      "efficiencyScore": 99,
+      "lastRunAt": "2026-12-14T18:14:42Z"
     },
     {
       "key": "youtube_radar:backfill youtube creator radar batch 3 (4 channels)",
@@ -97,6 +157,54 @@
       "highSignalHits": 15,
       "efficiencyScore": 99,
       "lastRunAt": "2026-12-06T17:16:10Z"
+    },
+    {
+      "key": "hidden_gem_pack:hunt hidden-gem pack: low-ram-models",
+      "query": "Hunt Hidden-Gem pack: low-ram-models",
+      "source": "hidden_gem_pack",
+      "runs": 1,
+      "reposCaptured": 7,
+      "pdfsOrDocsCaptured": 0,
+      "videosCaptured": 6,
+      "highSignalHits": 7,
+      "efficiencyScore": 99,
+      "lastRunAt": "2026-12-14T17:34:54Z"
+    },
+    {
+      "key": "hidden_gem_pack:hunt hidden-gem pack: token-savers-context",
+      "query": "Hunt Hidden-Gem pack: token-savers-context",
+      "source": "hidden_gem_pack",
+      "runs": 1,
+      "reposCaptured": 6,
+      "pdfsOrDocsCaptured": 0,
+      "videosCaptured": 8,
+      "highSignalHits": 6,
+      "efficiencyScore": 99,
+      "lastRunAt": "2026-12-14T18:06:45Z"
+    },
+    {
+      "key": "hidden_gem_pack:hunt hidden-gem pack: free-apis-research",
+      "query": "Hunt Hidden-Gem pack: free-apis-research",
+      "source": "hidden_gem_pack",
+      "runs": 1,
+      "reposCaptured": 6,
+      "pdfsOrDocsCaptured": 0,
+      "videosCaptured": 10,
+      "highSignalHits": 6,
+      "efficiencyScore": 99,
+      "lastRunAt": "2026-12-14T17:44:11Z"
+    },
+    {
+      "key": "hidden_gem_pack:hunt hidden-gem pack: obsidian-mcp-vault",
+      "query": "Hunt Hidden-Gem pack: obsidian-mcp-vault",
+      "source": "hidden_gem_pack",
+      "runs": 1,
+      "reposCaptured": 5,
+      "pdfsOrDocsCaptured": 0,
+      "videosCaptured": 9,
+      "highSignalHits": 5,
+      "efficiencyScore": 99,
+      "lastRunAt": "2026-12-14T17:58:44Z"
     }
   ]
 }

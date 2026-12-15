@@ -158,7 +158,7 @@
       "source_stream": "Papers / Models / Datasets",
       "canonical_id": "huggingface.co/arcee-ai/arcee-agent",
       "first_seen": "2026-12-06",
-      "last_checked": "2026-12-12",
+      "last_checked": "2026-12-14",
       "trigger": {
         "kind": "max_ram_gb",
         "thresholdGb": 1.5
@@ -172,7 +172,7 @@
       "source_stream": "Papers / Models / Datasets",
       "canonical_id": "huggingface.co/agentscope-ai/qwenpaw-flash-9b",
       "first_seen": "2026-12-06",
-      "last_checked": "2026-12-12",
+      "last_checked": "2026-12-14",
       "trigger": {
         "kind": "max_ram_gb",
         "thresholdGb": 1.5
@@ -182,15 +182,15 @@
       "name": "huihui-ai/Huihui-gemma-4-12B-agentic-fable5-abliterated-GGUF",
       "url": "https://huggingface.co/huihui-ai/Huihui-gemma-4-12B-agentic-fable5-abliterated-GGUF",
       "status": "promoted",
-      "reason": "HF text-generation (12B · GGUF, cloud/hosted) · 56 likes — Auto-promoted: compact GGUF quantization fits <= 1.5 GB MX130 VRAM budget.",
+      "reason": "HF text-generation (12B · GGUF, cloud/hosted) · 55 likes — Auto-promoted: compact GGUF quantization fits <= 1.5 GB MX130 VRAM budget.",
       "source_stream": "Papers / Models / Datasets",
       "canonical_id": "huggingface.co/huihui-ai/huihui-gemma-4-12b-agentic-fable5-abliterated-gguf",
       "first_seen": "2026-12-06",
-      "last_checked": "2026-12-12",
+      "last_checked": "2026-12-14",
       "trigger": {
         "kind": "max_ram_gb",
         "thresholdGb": 1.5,
-        "promotedAt": "2026-12-12T12:54:36Z"
+        "promotedAt": "2026-12-14T16:17:07Z"
       }
     },
     "huggingface.co/aimeigaoshou/agent-jev": {
@@ -201,11 +201,11 @@
       "source_stream": "Papers / Models / Datasets",
       "canonical_id": "huggingface.co/aimeigaoshou/agent-jev",
       "first_seen": "2026-12-06",
-      "last_checked": "2026-12-12",
+      "last_checked": "2026-12-14",
       "trigger": {
         "kind": "max_ram_gb",
         "thresholdGb": 1.5,
-        "promotedAt": "2026-12-12T12:54:36Z"
+        "promotedAt": "2026-12-14T16:17:07Z"
       }
     },
     "dev.to/meshuoffice/i-ran-a-5-ai-relay-to-brainstorm-non-overlapping-mcp-use-cases-heres-how-llmstxt-each-ai-2d8i": {
@@ -758,8 +758,178 @@
       "first_seen": "2026-12-12",
       "last_checked": "2026-12-12"
     },
+    "developers.forem.com/api": {
+      "name": "developers.forem.com/api",
+      "url": "https://developers.forem.com/api",
+      "status": "watch",
+      "reason": "Extracted (docs) during full discovery cycle",
+      "source_stream": "Official Docs",
+      "canonical_id": "developers.forem.com/api",
+      "first_seen": "2026-12-14",
+      "last_checked": "2026-12-14"
+    },
+    "dev.to/robots.txt": {
+      "name": "dev.to/robots.txt",
+      "url": "https://dev.to/robots.txt",
+      "status": "watch",
+      "reason": "Extracted (docs) during full discovery cycle",
+      "source_stream": "Official Docs",
+      "canonical_id": "dev.to/robots.txt",
+      "first_seen": "2026-12-14",
+      "last_checked": "2026-12-14"
+    },
+    "dev.to/terms": {
+      "name": "dev.to/terms",
+      "url": "https://dev.to/terms",
+      "status": "watch",
+      "reason": "Extracted (docs) during full discovery cycle",
+      "source_stream": "Official Docs",
+      "canonical_id": "dev.to/terms",
+      "first_seen": "2026-12-14",
+      "last_checked": "2026-12-14"
+    },
+    "dev.to/code-of-conduct": {
+      "name": "dev.to/code-of-conduct",
+      "url": "https://dev.to/code-of-conduct",
+      "status": "watch",
+      "reason": "Extracted (docs) during full discovery cycle",
+      "source_stream": "Official Docs",
+      "canonical_id": "dev.to/code-of-conduct",
+      "first_seen": "2026-12-14",
+      "last_checked": "2026-12-14"
+    },
+    "dev.to/contact": {
+      "name": "dev.to/contact",
+      "url": "https://dev.to/contact",
+      "status": "watch",
+      "reason": "Extracted (docs) during full discovery cycle",
+      "source_stream": "Official Docs",
+      "canonical_id": "dev.to/contact",
+      "first_seen": "2026-12-14",
+      "last_checked": "2026-12-14"
+    },
+    "dev.to/privacy": {
+      "name": "dev.to/privacy",
+      "url": "https://dev.to/privacy",
+      "status": "watch",
+      "reason": "Extracted (docs) during full discovery cycle",
+      "source_stream": "Official Docs",
+      "canonical_id": "dev.to/privacy",
+      "first_seen": "2026-12-14",
+      "last_checked": "2026-12-14"
+    },
+    "npmjs.com/package/@iq-stream/iq-stream": {
+      "name": "@iq-stream/iq-stream",
+      "url": "https://www.npmjs.com/package/@iq-stream/iq-stream",
+      "status": "watch",
+      "reason": "Extracted (cli_package) during full discovery cycle — npm install @iq-stream/iq-stream",
+      "source_stream": "Official Docs",
+      "canonical_id": "npmjs.com/package/@iq-stream/iq-stream",
+      "first_seen": "2026-12-14",
+      "last_checked": "2026-12-14"
+    },
+    "pypi.org/project/iq-stream": {
+      "name": "iq-stream",
+      "url": "https://pypi.org/project/iq-stream/",
+      "status": "watch",
+      "reason": "Extracted (cli_package) during full discovery cycle — pip install iq-stream",
+      "source_stream": "Official Docs",
+      "canonical_id": "pypi.org/project/iq-stream",
+      "first_seen": "2026-12-14",
+      "last_checked": "2026-12-14"
+    },
+    "iq-stream.dev/performance": {
+      "name": "iq-stream.dev/performance/",
+      "url": "https://iq-stream.dev/performance",
+      "status": "watch",
+      "reason": "Extracted (docs) during full discovery cycle",
+      "source_stream": "Official Docs",
+      "canonical_id": "iq-stream.dev/performance",
+      "first_seen": "2026-12-14",
+      "last_checked": "2026-12-14"
+    },
+    "iq-stream.dev/cloud-providers": {
+      "name": "iq-stream.dev/cloud-providers/",
+      "url": "https://iq-stream.dev/cloud-providers",
+      "status": "watch",
+      "reason": "Extracted (docs) during full discovery cycle",
+      "source_stream": "Official Docs",
+      "canonical_id": "iq-stream.dev/cloud-providers",
+      "first_seen": "2026-12-14",
+      "last_checked": "2026-12-14"
+    },
+    "iq-stream.dev/pricing": {
+      "name": "iq-stream.dev/pricing/",
+      "url": "https://iq-stream.dev/pricing",
+      "status": "watch",
+      "reason": "Extracted (docs) during full discovery cycle",
+      "source_stream": "Official Docs",
+      "canonical_id": "iq-stream.dev/pricing",
+      "first_seen": "2026-12-14",
+      "last_checked": "2026-12-14"
+    },
+    "iq-stream.dev/blog": {
+      "name": "iq-stream.dev/blog/",
+      "url": "https://iq-stream.dev/blog",
+      "status": "watch",
+      "reason": "Extracted (docs) during full discovery cycle",
+      "source_stream": "Official Docs",
+      "canonical_id": "iq-stream.dev/blog",
+      "first_seen": "2026-12-14",
+      "last_checked": "2026-12-14"
+    },
+    "iq-stream.dev/blog/iq-stream-1-0-release": {
+      "name": "Show HN: IQ-Stream – Resumable LLM token streams held only in memory",
+      "url": "https://iq-stream.dev/blog/iq-stream-1-0-release/",
+      "status": "watch",
+      "reason": "Hacker News (2026-12-14) — iq-stream.dev · 1 pts · 0 comments",
+      "source_stream": "Developer Communities",
+      "canonical_id": "iq-stream.dev/blog/iq-stream-1-0-release",
+      "first_seen": "2026-12-14",
+      "last_checked": "2026-12-14"
+    },
+    "agentjam.com": {
+      "name": "Launch HN: AgentJam (YC W25) – Allow your agent to speak to any agent on the web",
+      "url": "https://agentjam.com/",
+      "status": "watch",
+      "reason": "Hacker News (2026-12-14) — agentjam.com · 7 pts · 0 comments",
+      "source_stream": "Developer Communities",
+      "canonical_id": "agentjam.com",
+      "first_seen": "2026-12-14",
+      "last_checked": "2026-12-14"
+    },
+    "cabincrm.app": {
+      "name": "Show HN: Made A local CRM app called CabinCRM",
+      "url": "https://cabincrm.app/",
+      "status": "watch",
+      "reason": "Hacker News (2026-12-14) — cabincrm.app · 2 pts · 0 comments",
+      "source_stream": "Developer Communities",
+      "canonical_id": "cabincrm.app",
+      "first_seen": "2026-12-14",
+      "last_checked": "2026-12-14"
+    },
+    "github.com/shifatmasud/winpod": {
+      "name": "Show HN: WinPod – let your AI agent drive a spare Windows PC over MCP",
+      "url": "https://github.com/shifatmasud/winpod",
+      "status": "watch",
+      "reason": "Hacker News (2026-12-14) — github.com · 2 pts · 0 comments",
+      "source_stream": "Developer Communities",
+      "canonical_id": "github.com/shifatmasud/winpod",
+      "first_seen": "2026-12-14",
+      "last_checked": "2026-12-14"
+    },
+    "github.com/crux-xurc/mict": {
+      "name": "Show HN: Mict – A Nix bundle of tools for code tracing and network control",
+      "url": "https://github.com/Crux-xurC/mict",
+      "status": "watch",
+      "reason": "Hacker News (2026-12-14) — github.com · 2 pts · 1 comments",
+      "source_stream": "Developer Communities",
+      "canonical_id": "github.com/crux-xurc/mict",
+      "first_seen": "2026-12-14",
+      "last_checked": "2026-12-14"
+    },
     "youtube.com/shorts/yk_sr--r-sm": {
-      "name": "Trending on GitHub right now: keli-wen/cospan. Unified coding agent orch (Everything For AI)",
+      "name": "(YouTube Creator)",
       "url": "https://www.youtube.com/shorts/yk_SR--R-sM",
       "status": "watch",
       "reason": "Hidden-Gem YouTube Shorts (50/100): Agentic/AI engineering signals (github, coding agent, cli, agentic); Hands-on technical build/codebase focus",
@@ -769,7 +939,7 @@
       "last_checked": "2026-12-14"
     },
     "youtube.com/shorts/wh2gpwqqhis": {
-      "name": "Trending on GitHub right now: ConnectChats/ConnectChats. Open-source MCP (Everything For AI)",
+      "name": "(YouTube Creator)",
       "url": "https://www.youtube.com/shorts/wh2GPwqQHis",
       "status": "watch",
       "reason": "Hidden-Gem YouTube Shorts (50/100): Agentic/AI engineering signals (github, open-source, mcp, opensource); Hands-on technical build/codebase focus",
@@ -779,7 +949,7 @@
       "last_checked": "2026-12-14"
     },
     "youtube.com/shorts/-nghcty-pjk": {
-      "name": "Top 10 GitHub MCP Servers Ranked (Part 1: #10–#6) (Prompts backlog)",
+      "name": "(YouTube Creator)",
       "url": "https://www.youtube.com/shorts/-ngHCTy-Pjk",
       "status": "watch",
       "reason": "Hidden-Gem YouTube Shorts (50/100): Agentic/AI engineering signals (github, mcp, claude code, opensource); Hands-on technical build/codebase focus",
@@ -788,38 +958,38 @@
       "first_seen": "2026-12-14",
       "last_checked": "2026-12-14"
     },
-    "youtube.com/shorts/j5uvn3igupo": {
-      "name": "Context7, GitHub MCP, Chrome DevTools: 210K stars of MCP servers (RepoVsRepo)",
-      "url": "https://www.youtube.com/shorts/J5UVn3igUPo",
+    "youtube.com/shorts/rdq3_66hy3m": {
+      "name": "(YouTube Creator)",
+      "url": "https://www.youtube.com/shorts/rdq3_66hY3M",
       "status": "watch",
-      "reason": "Hidden-Gem YouTube Shorts (42/100): Agentic/AI engineering signals (github, mcp, opensource); Hands-on technical build/codebase focus",
+      "reason": "Hidden-Gem YouTube Shorts (42/100): Agentic/AI engineering signals (mcp, github, codex); Hands-on technical build/codebase focus",
       "source_stream": "YouTube Shorts",
-      "canonical_id": "youtube.com/shorts/j5uvn3igupo",
+      "canonical_id": "youtube.com/shorts/rdq3_66hy3m",
       "first_seen": "2026-12-14",
       "last_checked": "2026-12-14"
     },
-    "youtube.com/shorts/cs3rd4pi2nm": {
-      "name": "Free Claude MCP Server, No API Key: GitDiagram (KitScout)",
-      "url": "https://www.youtube.com/shorts/cS3RD4Pi2nM",
+    "youtube.com/shorts/j75fi_hg5ss": {
+      "name": "(YouTube Creator)",
+      "url": "https://www.youtube.com/shorts/j75fI_hg5Ss",
       "status": "watch",
-      "reason": "Hidden-Gem YouTube Shorts (70/100): Links 1 package/Hugging Face/MCP resource; Agentic/AI engineering signals (mcp, no api key, github, claude code); Hands-on technical build/codebase focus",
+      "reason": "Hidden-Gem YouTube Shorts (62/100): Links 1 package/Hugging Face/MCP resource; Agentic/AI engineering signals (coding agent, no api key, deepseek); Hands-on technical build/codebase focus",
       "source_stream": "YouTube Shorts",
-      "canonical_id": "youtube.com/shorts/cs3rd4pi2nm",
+      "canonical_id": "youtube.com/shorts/j75fi_hg5ss",
       "first_seen": "2026-12-14",
       "last_checked": "2026-12-14"
     },
-    "youtube.com/shorts/ir20nnuyj-4": {
-      "name": "Run Free Uncensored AI Every Single Day on These 3 Websites (Nick Automates)",
-      "url": "https://www.youtube.com/shorts/ir20nnuyj-4",
+    "youtube.com/shorts/vv4exvnc_ua": {
+      "name": "(YouTube Creator)",
+      "url": "https://www.youtube.com/shorts/vv4eXVnc_uA",
       "status": "watch",
-      "reason": "Hidden-Gem YouTube Shorts (35/100): Agentic/AI engineering signals (deepseek, qwen, github, claude code)",
+      "reason": "Hidden-Gem YouTube Shorts (62/100): Links 1 package/Hugging Face/MCP resource; Agentic/AI engineering signals (ai agent, mcp, no api key); Hands-on technical build/codebase focus",
       "source_stream": "YouTube Shorts",
-      "canonical_id": "youtube.com/shorts/ir20nnuyj-4",
+      "canonical_id": "youtube.com/shorts/vv4exvnc_ua",
       "first_seen": "2026-12-14",
       "last_checked": "2026-12-14"
     },
     "youtube.com/shorts/gvr4elpin38": {
-      "name": "3 free MCP servers that give Claude new tools #shorts (Dex Drops)",
+      "name": "(YouTube Creator)",
       "url": "https://www.youtube.com/shorts/gVR4elpIN38",
       "status": "watch",
       "reason": "Hidden-Gem YouTube Shorts (50/100): Agentic/AI engineering signals (free mcp, free api key, open-source, github); Hands-on technical build/codebase focus",
@@ -829,7 +999,7 @@
       "last_checked": "2026-12-14"
     },
     "youtube.com/shorts/5r_y_r6ybdu": {
-      "name": "3 New Free AI Agent APIs No Credit Card! — Auction LLM MCP, $30 Cloud Br (AI API Radar)",
+      "name": "(YouTube Creator)",
       "url": "https://www.youtube.com/shorts/5R_Y_r6ybDU",
       "status": "watch",
       "reason": "Hidden-Gem YouTube Shorts (50/100): Agentic/AI engineering signals (free ai agent, mcp, claude code, cursor); Hands-on technical build/codebase focus",
@@ -838,33 +1008,13 @@
       "first_seen": "2026-12-14",
       "last_checked": "2026-12-14"
     },
-    "youtube.com/shorts/vv4exvnc_ua": {
-      "name": "Your AI agent's free data source: Signal Lab MCP server (Signal Lab)",
-      "url": "https://www.youtube.com/shorts/vv4eXVnc_uA",
-      "status": "watch",
-      "reason": "Hidden-Gem YouTube Shorts (62/100): Links 1 package/Hugging Face/MCP resource; Agentic/AI engineering signals (ai agent, mcp, no api key); Hands-on technical build/codebase focus",
-      "source_stream": "YouTube Shorts",
-      "canonical_id": "youtube.com/shorts/vv4exvnc_ua",
-      "first_seen": "2026-12-14",
-      "last_checked": "2026-12-14"
-    },
     "youtube.com/shorts/ngcuchi3uuu": {
-      "name": "3 Ways Your AI Agent Can Read YouTube Videos (API, Library, MCP) (TubeTranscript-io)",
+      "name": "(YouTube Creator)",
       "url": "https://www.youtube.com/shorts/NGcucHI3uuU",
       "status": "watch",
-      "reason": "Hidden-Gem YouTube Shorts (42/100): Agentic/AI engineering signals (ai agent, mcp, open-source); Hands-on technical build/codebase focus",
+      "reason": "Hidden-Gem YouTube Shorts (42/100): Agentic/AI engineering signals (ai agent, open-source, mcp); Hands-on technical build/codebase focus",
       "source_stream": "YouTube Shorts",
       "canonical_id": "youtube.com/shorts/ngcuchi3uuu",
-      "first_seen": "2026-12-14",
-      "last_checked": "2026-12-14"
-    },
-    "youtube.com/shorts/n38u7hzqzjg": {
-      "name": "Goose with YouTube Transcript MCP (goose OSS)",
-      "url": "https://www.youtube.com/shorts/N38u7hZqZJg",
-      "status": "watch",
-      "reason": "Hidden-Gem YouTube Shorts (42/100): Agentic/AI engineering signals (mcp, ai agent, github); Hands-on technical build/codebase focus",
-      "source_stream": "YouTube Shorts",
-      "canonical_id": "youtube.com/shorts/n38u7hzqzjg",
       "first_seen": "2026-12-14",
       "last_checked": "2026-12-14"
     }

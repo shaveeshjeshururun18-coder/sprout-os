@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "updatedAt": "2026-12-14T13:32:46Z",
-  "lastSweepAt": "2026-12-14T13:32:36Z",
+  "updatedAt": "2026-12-14T17:44:11Z",
+  "lastSweepAt": "2026-12-14T17:43:59Z",
   "unlimitedQualityMode": true,
   "saveUnusableToCatalogue": true,
   "channels": [
@@ -284,59 +284,47 @@
     {
       "channelId": "UCDRjhhq7WBGHXtsoA5PdNuA",
       "handle": "UCDRjhhq7WBGHXtsoA5PdNuA",
-      "name": "SmartBits",
+      "name": "YouTube Creator",
       "focus": "Auto-discovered via Hidden-Gem Hunt (low-ram-models)",
       "enabled": true,
-      "addedAt": "2026-12-14T13:32:19Z",
-      "lastCheckedAt": "2026-12-14T13:32:19Z",
+      "addedAt": "2026-12-14T17:34:47Z",
+      "lastCheckedAt": "2026-12-14T17:34:47Z",
       "lastVideoCount": 1,
       "qualityVideosSaved": 1,
       "reposFoundTotal": 1
     },
     {
-      "channelId": "UC6gKpgTRxhxKzbb1vPCZQRg",
-      "handle": "@mwhbhn",
-      "name": "Software Solved",
+      "channelId": "UCxvvty7HADOYpYOJU0V1FXw",
+      "handle": "UCxvvty7HADOYpYOJU0V1FXw",
+      "name": "YouTube Creator",
       "focus": "Auto-discovered via Hidden-Gem Hunt (low-ram-models)",
       "enabled": true,
-      "addedAt": "2026-12-14T13:32:19Z",
-      "lastCheckedAt": "2026-12-14T13:32:19Z",
+      "addedAt": "2026-12-14T17:34:47Z",
+      "lastCheckedAt": "2026-12-14T17:34:47Z",
       "lastVideoCount": 1,
       "qualityVideosSaved": 1,
       "reposFoundTotal": 1
     },
     {
-      "channelId": "UCODkOkw7WmA7pA6qa4csdJw",
-      "handle": "@chetanrajeshirke555",
-      "name": "Abhijay Arora",
+      "channelId": "UCK4QKbMKwFJVP3agBpfpcHQ",
+      "handle": "UCK4QKbMKwFJVP3agBpfpcHQ",
+      "name": "YouTube Creator",
       "focus": "Auto-discovered via Hidden-Gem Hunt (low-ram-models)",
       "enabled": true,
-      "addedAt": "2026-12-14T13:32:19Z",
-      "lastCheckedAt": "2026-12-14T13:32:19Z",
+      "addedAt": "2026-12-14T17:34:47Z",
+      "lastCheckedAt": "2026-12-14T17:34:47Z",
       "lastVideoCount": 1,
       "qualityVideosSaved": 1,
       "reposFoundTotal": 1
     },
     {
-      "channelId": "UCKBsN2oypPva5qbyJ4RvmTg",
-      "handle": "UCKBsN2oypPva5qbyJ4RvmTg",
-      "name": "AI Tool Drop",
+      "channelId": "UCu4Z_q9SFyKBnimEp9AJOcQ",
+      "handle": "UCu4Z_q9SFyKBnimEp9AJOcQ",
+      "name": "YouTube Creator",
       "focus": "Auto-discovered via Hidden-Gem Hunt (low-ram-models)",
       "enabled": true,
-      "addedAt": "2026-12-14T13:32:19Z",
-      "lastCheckedAt": "2026-12-14T13:32:19Z",
-      "lastVideoCount": 1,
-      "qualityVideosSaved": 1,
-      "reposFoundTotal": 1
-    },
-    {
-      "channelId": "UC4-Xp_w07a3TK1oIaG0z-3A",
-      "handle": "UC4-Xp_w07a3TK1oIaG0z-3A",
-      "name": "Rakesh Kode",
-      "focus": "Auto-discovered via Hidden-Gem Hunt (low-ram-models)",
-      "enabled": true,
-      "addedAt": "2026-12-14T13:32:19Z",
-      "lastCheckedAt": "2026-12-14T13:32:19Z",
+      "addedAt": "2026-12-14T17:34:47Z",
+      "lastCheckedAt": "2026-12-14T17:34:47Z",
       "lastVideoCount": 1,
       "qualityVideosSaved": 1,
       "reposFoundTotal": 1
@@ -344,110 +332,122 @@
     {
       "channelId": "UCXiuw9RlojPUE0Kr90YIhzw",
       "handle": "UCXiuw9RlojPUE0Kr90YIhzw",
-      "name": "GitCraft Daily",
+      "name": "YouTube Creator",
       "focus": "Auto-discovered via Hidden-Gem Hunt (hidden-agent-mcps)",
       "enabled": true,
-      "addedAt": "2026-12-14T13:32:27Z",
-      "lastCheckedAt": "2026-12-14T13:32:27Z",
+      "addedAt": "2026-12-14T17:38:47Z",
+      "lastCheckedAt": "2026-12-14T17:38:47Z",
       "lastVideoCount": 1,
       "qualityVideosSaved": 1,
       "reposFoundTotal": 3
     },
     {
-      "channelId": "UCiRAlbKS4SOzQwYV7SDNZHQ",
-      "handle": "UCiRAlbKS4SOzQwYV7SDNZHQ",
-      "name": "Aur Labs",
+      "channelId": "UCENU1taUo5ImODPrazNBsNQ",
+      "handle": "UCENU1taUo5ImODPrazNBsNQ",
+      "name": "YouTube Creator",
       "focus": "Auto-discovered via Hidden-Gem Hunt (hidden-agent-mcps)",
       "enabled": true,
-      "addedAt": "2026-12-14T13:32:27Z",
-      "lastCheckedAt": "2026-12-14T13:32:27Z",
+      "addedAt": "2026-12-14T17:38:47Z",
+      "lastCheckedAt": "2026-12-14T17:38:47Z",
       "lastVideoCount": 1,
       "qualityVideosSaved": 1,
       "reposFoundTotal": 1
     },
     {
-      "channelId": "UCgrqqpTUTqAjuUmrep6DutA",
-      "handle": "UCgrqqpTUTqAjuUmrep6DutA",
-      "name": "Github God Eng",
+      "channelId": "UC6Ba-k-xgPvgFEVXyLCfP_A",
+      "handle": "UC6Ba-k-xgPvgFEVXyLCfP_A",
+      "name": "YouTube Creator",
       "focus": "Auto-discovered via Hidden-Gem Hunt (hidden-agent-mcps)",
       "enabled": true,
-      "addedAt": "2026-12-14T13:32:27Z",
-      "lastCheckedAt": "2026-12-14T13:32:27Z",
+      "addedAt": "2026-12-14T17:38:47Z",
+      "lastCheckedAt": "2026-12-14T17:38:47Z",
       "lastVideoCount": 1,
       "qualityVideosSaved": 1,
       "reposFoundTotal": 1
     },
     {
-      "channelId": "UClEXhWbB7to5uxUS8gWFb-g",
-      "handle": "UClEXhWbB7to5uxUS8gWFb-g",
-      "name": "Rey's Github Archive",
+      "channelId": "UCrLluPyRwY0uu8FDJ59oxfg",
+      "handle": "UCrLluPyRwY0uu8FDJ59oxfg",
+      "name": "YouTube Creator",
       "focus": "Auto-discovered via Hidden-Gem Hunt (hidden-agent-mcps)",
       "enabled": true,
-      "addedAt": "2026-12-14T13:32:27Z",
-      "lastCheckedAt": "2026-12-14T13:32:27Z",
+      "addedAt": "2026-12-14T17:38:47Z",
+      "lastCheckedAt": "2026-12-14T17:38:47Z",
       "lastVideoCount": 1,
       "qualityVideosSaved": 1,
       "reposFoundTotal": 1
     },
     {
-      "channelId": "UC34RbGH-lzvfvSszRZOJXzQ",
-      "handle": "UC34RbGH-lzvfvSszRZOJXzQ",
-      "name": "Project Gepetto | AI Research & Engineering",
-      "focus": "Auto-discovered via Hidden-Gem Hunt (free-apis-research)",
+      "channelId": "UCL-J4tZOTVL_UpWep28CZ4A",
+      "handle": "UCL-J4tZOTVL_UpWep28CZ4A",
+      "name": "YouTube Creator",
+      "focus": "Auto-discovered via Hidden-Gem Hunt (hidden-agent-mcps)",
       "enabled": true,
-      "addedAt": "2026-12-14T13:32:36Z",
-      "lastCheckedAt": "2026-12-14T13:32:36Z",
+      "addedAt": "2026-12-14T17:38:47Z",
+      "lastCheckedAt": "2026-12-14T17:38:47Z",
       "lastVideoCount": 1,
       "qualityVideosSaved": 1,
-      "reposFoundTotal": 2
-    },
-    {
-      "channelId": "UC-jfiMVH3GCJr--zkPS-r5A",
-      "handle": "UC-jfiMVH3GCJr--zkPS-r5A",
-      "name": "Byte Drop",
-      "focus": "Auto-discovered via Hidden-Gem Hunt (free-apis-research)",
-      "enabled": true,
-      "addedAt": "2026-12-14T13:32:36Z",
-      "lastCheckedAt": "2026-12-14T13:32:36Z",
-      "lastVideoCount": 1,
-      "qualityVideosSaved": 1,
-      "reposFoundTotal": 5
-    },
-    {
-      "channelId": "UCQz3WHCWWEbTyHl7cvHvxiA",
-      "handle": "UCQz3WHCWWEbTyHl7cvHvxiA",
-      "name": "The Build Receipt",
-      "focus": "Auto-discovered via Hidden-Gem Hunt (free-apis-research)",
-      "enabled": true,
-      "addedAt": "2026-12-14T13:32:36Z",
-      "lastCheckedAt": "2026-12-14T13:32:36Z",
-      "lastVideoCount": 1,
-      "qualityVideosSaved": 1,
-      "reposFoundTotal": 2
+      "reposFoundTotal": 4
     },
     {
       "channelId": "UCaPrsH_XRFYosI1Fg1fCnlA",
       "handle": "UCaPrsH_XRFYosI1Fg1fCnlA",
-      "name": "GeekBun",
+      "name": "YouTube Creator",
       "focus": "Auto-discovered via Hidden-Gem Hunt (free-apis-research)",
       "enabled": true,
-      "addedAt": "2026-12-14T13:32:36Z",
-      "lastCheckedAt": "2026-12-14T13:32:36Z",
+      "addedAt": "2026-12-14T17:43:59Z",
+      "lastCheckedAt": "2026-12-14T17:43:59Z",
       "lastVideoCount": 1,
       "qualityVideosSaved": 1,
       "reposFoundTotal": 1
     },
     {
-      "channelId": "UCWXPmtb0YAzbvJTaZa9_eGA",
-      "handle": "UCWXPmtb0YAzbvJTaZa9_eGA",
-      "name": "The AI How",
+      "channelId": "UCAIIN7aIrnLh6pVtGIFR4Gw",
+      "handle": "UCAIIN7aIrnLh6pVtGIFR4Gw",
+      "name": "YouTube Creator",
       "focus": "Auto-discovered via Hidden-Gem Hunt (free-apis-research)",
       "enabled": true,
-      "addedAt": "2026-12-14T13:32:36Z",
-      "lastCheckedAt": "2026-12-14T13:32:36Z",
+      "addedAt": "2026-12-14T17:43:59Z",
+      "lastCheckedAt": "2026-12-14T17:43:59Z",
       "lastVideoCount": 1,
       "qualityVideosSaved": 1,
       "reposFoundTotal": 1
+    },
+    {
+      "channelId": "UCQz3WHCWWEbTyHl7cvHvxiA",
+      "handle": "UCQz3WHCWWEbTyHl7cvHvxiA",
+      "name": "YouTube Creator",
+      "focus": "Auto-discovered via Hidden-Gem Hunt (free-apis-research)",
+      "enabled": true,
+      "addedAt": "2026-12-14T17:43:59Z",
+      "lastCheckedAt": "2026-12-14T17:43:59Z",
+      "lastVideoCount": 1,
+      "qualityVideosSaved": 1,
+      "reposFoundTotal": 2
+    },
+    {
+      "channelId": "UCxDSlgIXGgKUjsmdN0E18-A",
+      "handle": "UCxDSlgIXGgKUjsmdN0E18-A",
+      "name": "YouTube Creator",
+      "focus": "Auto-discovered via Hidden-Gem Hunt (free-apis-research)",
+      "enabled": true,
+      "addedAt": "2026-12-14T17:43:59Z",
+      "lastCheckedAt": "2026-12-14T17:43:59Z",
+      "lastVideoCount": 1,
+      "qualityVideosSaved": 1,
+      "reposFoundTotal": 1
+    },
+    {
+      "channelId": "UC-jfiMVH3GCJr--zkPS-r5A",
+      "handle": "UC-jfiMVH3GCJr--zkPS-r5A",
+      "name": "YouTube Creator",
+      "focus": "Auto-discovered via Hidden-Gem Hunt (free-apis-research)",
+      "enabled": true,
+      "addedAt": "2026-12-14T17:43:59Z",
+      "lastCheckedAt": "2026-12-14T17:43:59Z",
+      "lastVideoCount": 1,
+      "qualityVideosSaved": 1,
+      "reposFoundTotal": 5
     }
   ],
   "seenVideoIds": [
@@ -817,39 +817,39 @@
     "oeOqrysvQgM",
     "AozNBw5hXwE",
     "URXUsiBUsxU",
-    "jNLFwrF2Izk",
-    "HC3DNt7R0D8",
-    "gSAkQRW_d7Q",
-    "TOuGej4Lgd8",
-    "wiZEmrLwPa0",
-    "yk_SR--R-sM",
+    "uatYZ8oE5Cc",
+    "JmiogkPjC20",
+    "Sytn17w0kcE",
+    "IIov9_RGrkw",
     "CIaDs66SVu8",
-    "PK-SJ7sACww",
+    "R_Ftabtu79M",
+    "3kXk7a7XFwY",
+    "yk_SR--R-sM",
+    "wiZEmrLwPa0",
+    "gudD8vvFYZw",
+    "HmhQoZ2tkHI",
     "wh2GPwqQHis",
-    "g5amy5XEhyw",
+    "2j4sEnLkCxc",
     "-ngHCTy-Pjk",
-    "m7qcM9-l8wo",
-    "J5UVn3igUPo",
-    "hSOykL2V5sw",
-    "gGG9Ch7mlgk",
-    "fDL8hsVD3mY",
-    "cS3RD4Pi2nM",
-    "u8NGYL50RXo",
+    "9ssKNrv5VYU",
+    "rdq3_66hY3M",
     "7apQ81JqPrs",
-    "ir20nnuyj-4",
+    "H0PTJtPVVp0",
+    "j75fI_hg5Ss",
+    "vv4eXVnc_uA",
+    "u8NGYL50RXo",
     "gVR4elpIN38",
     "5R_Y_r6ybDU",
-    "vv4eXVnc_uA",
     "NGcucHI3uuU",
-    "N38u7hZqZJg",
-    "DiLpmXU9-qg"
+    "_wmToAV1i-8",
+    "fDL8hsVD3mY"
   ],
   "recentVideos": [
     {
       "videoId": "5R_Y_r6ybDU",
       "channelId": "UCawv7Vy1eIQcCDKrCM5NmHA",
-      "channelName": "AI API Radar",
-      "title": "3 New Free AI Agent APIs No Credit Card! — Auction LLM MCP, $30 Cloud Browser & 5K Monthly Credits",
+      "channelName": "YouTube Creator",
+      "title": "",
       "videoUrl": "https://www.youtube.com/shorts/5R_Y_r6ybDU",
       "stream": "YouTube Shorts",
       "publishedAt": "2026-12-14",
@@ -862,13 +862,39 @@
       "extractedRepos": [],
       "savedToCatalogueIds": [],
       "savedToWatchlistId": "youtube.com/shorts/5r_y_r6ybdu",
-      "capturedAt": "2026-12-14T13:32:36Z"
+      "capturedAt": "2026-12-14T17:43:59Z"
+    },
+    {
+      "videoId": "_wmToAV1i-8",
+      "channelId": "UCxDSlgIXGgKUjsmdN0E18-A",
+      "channelName": "YouTube Creator",
+      "title": "",
+      "videoUrl": "https://www.youtube.com/shorts/_wmToAV1i-8",
+      "stream": "YouTube Shorts",
+      "publishedAt": "2026-12-14",
+      "qualityScore": 100,
+      "qualityVerdict": "keep",
+      "qualityReasons": [
+        "Contains 1 verified GitHub repo link",
+        "Links 1 package/Hugging Face/MCP resource",
+        "Agentic/AI engineering signals (obsidian, rag, cursor, mcp)"
+      ],
+      "extractedRepos": [
+        {
+          "owner": "bryanphandhy",
+          "repo": "youtube-tr",
+          "url": "https://github.com/bryanphandhy/youtube-tr"
+        }
+      ],
+      "savedToCatalogueIds": [],
+      "savedToWatchlistId": null,
+      "capturedAt": "2026-12-14T17:43:59Z"
     },
     {
       "videoId": "CIaDs66SVu8",
       "channelId": "UCXiuw9RlojPUE0Kr90YIhzw",
-      "channelName": "GitCraft Daily",
-      "title": "3 Open-Source AI Agent Repos Getting Traction on GitHub",
+      "channelName": "YouTube Creator",
+      "title": "",
       "videoUrl": "https://www.youtube.com/shorts/CIaDs66SVu8",
       "stream": "YouTube Shorts",
       "publishedAt": "2026-12-14",
@@ -900,13 +926,67 @@
         "github.com/nimbleway/webrouter"
       ],
       "savedToWatchlistId": null,
-      "capturedAt": "2026-12-14T13:32:27Z"
+      "capturedAt": "2026-12-14T17:38:47Z"
+    },
+    {
+      "videoId": "R_Ftabtu79M",
+      "channelId": "UCENU1taUo5ImODPrazNBsNQ",
+      "channelName": "YouTube Creator",
+      "title": "",
+      "videoUrl": "https://www.youtube.com/shorts/R_Ftabtu79M",
+      "stream": "YouTube Shorts",
+      "publishedAt": "2026-12-14",
+      "qualityScore": 72,
+      "qualityVerdict": "keep",
+      "qualityReasons": [
+        "Contains 1 verified GitHub repo link",
+        "Agentic/AI engineering signals (github, mcp, opensource)"
+      ],
+      "extractedRepos": [
+        {
+          "owner": "xerj-org",
+          "repo": "xerj",
+          "url": "https://github.com/xerj-org/xerj"
+        }
+      ],
+      "savedToCatalogueIds": [
+        "github.com/xerj-org/xerj"
+      ],
+      "savedToWatchlistId": null,
+      "capturedAt": "2026-12-14T17:38:47Z"
+    },
+    {
+      "videoId": "URXUsiBUsxU",
+      "channelId": "UCDRjhhq7WBGHXtsoA5PdNuA",
+      "channelName": "YouTube Creator",
+      "title": "",
+      "videoUrl": "https://www.youtube.com/shorts/URXUsiBUsxU",
+      "stream": "YouTube Shorts",
+      "publishedAt": "2026-12-14",
+      "qualityScore": 80,
+      "qualityVerdict": "keep",
+      "qualityReasons": [
+        "Contains 1 verified GitHub repo link",
+        "Agentic/AI engineering signals (codex, claude code, github, opensource)"
+      ],
+      "extractedRepos": [
+        {
+          "owner": "magnitudedev",
+          "repo": "magnitude",
+          "url": "https://github.com/magnitudedev/magnitude"
+        }
+      ],
+      "savedToCatalogueIds": [
+        "github.com/magnitudedev/magnitude"
+      ],
+      "savedToWatchlistId": null,
+      "capturedAt": "2026-12-14T17:34:47Z"
     },
     {
       "videoId": "7apQ81JqPrs",
       "channelId": "UCaPrsH_XRFYosI1Fg1fCnlA",
-      "channelName": "GeekBun",
-      "title": "Free AI API Keys: 89 Providers, 82 With No Credit Card (Works in Claude Code) #Shorts",
+      "channelName": "YouTube Creator",
+      "title": "",
       "videoUrl": "https://www.youtube.com/shorts/7apQ81JqPrs",
       "stream": "YouTube Shorts",
       "publishedAt": "2026-12-13",
@@ -914,7 +994,7 @@
       "qualityVerdict": "keep",
       "qualityReasons": [
         "Contains 1 verified GitHub repo link",
-        "Agentic/AI engineering signals (claude code, github)"
+        "Agentic/AI engineering signals (github, claude code)"
       ],
       "extractedRepos": [
         {
@@ -925,59 +1005,13 @@
       ],
       "savedToCatalogueIds": [],
       "savedToWatchlistId": null,
-      "capturedAt": "2026-12-14T13:32:36Z"
-    },
-    {
-      "videoId": "ir20nnuyj-4",
-      "channelId": "UCUX5AP1M0mBbgUi_WklPbOQ",
-      "channelName": "Nick Automates",
-      "title": "Run Free Uncensored AI Every Single Day on These 3 Websites",
-      "videoUrl": "https://www.youtube.com/shorts/ir20nnuyj-4",
-      "stream": "YouTube Shorts",
-      "publishedAt": "2026-12-13",
-      "qualityScore": 35,
-      "qualityVerdict": "keep",
-      "qualityReasons": [
-        "Agentic/AI engineering signals (deepseek, qwen, github, claude code)"
-      ],
-      "extractedRepos": [],
-      "savedToCatalogueIds": [],
-      "savedToWatchlistId": "youtube.com/shorts/ir20nnuyj-4",
-      "capturedAt": "2026-12-14T13:32:36Z"
-    },
-    {
-      "videoId": "DiLpmXU9-qg",
-      "channelId": "UCWXPmtb0YAzbvJTaZa9_eGA",
-      "channelName": "The AI How",
-      "title": "Claude Code Web Scraping With Playwright MCP (Free Browser Tool)",
-      "videoUrl": "https://www.youtube.com/shorts/DiLpmXU9-qg",
-      "stream": "YouTube Shorts",
-      "publishedAt": "2026-12-13",
-      "qualityScore": 100,
-      "qualityVerdict": "keep",
-      "qualityReasons": [
-        "Contains 1 verified GitHub repo link",
-        "Links 1 package/Hugging Face/MCP resource",
-        "Agentic/AI engineering signals (claude code, mcp, open-source, github)"
-      ],
-      "extractedRepos": [
-        {
-          "owner": "microsoft",
-          "repo": "playwright-mcp",
-          "url": "https://github.com/microsoft/playwright-mcp"
-        }
-      ],
-      "savedToCatalogueIds": [
-        "github.com/microsoft/playwright-mcp"
-      ],
-      "savedToWatchlistId": null,
-      "capturedAt": "2026-12-14T13:32:36Z"
+      "capturedAt": "2026-12-14T17:43:59Z"
     },
     {
       "videoId": "yk_SR--R-sM",
       "channelId": "UCIJe9ymY4mjpv8cMWZASFqA",
-      "channelName": "Everything For AI",
-      "title": "Trending on GitHub right now: keli-wen/cospan. Unified coding agent orchestration CLI. 269 stars.",
+      "channelName": "YouTube Creator",
+      "title": "",
       "videoUrl": "https://www.youtube.com/shorts/yk_SR--R-sM",
       "stream": "YouTube Shorts",
       "publishedAt": "2026-12-13",
@@ -990,13 +1024,13 @@
       "extractedRepos": [],
       "savedToCatalogueIds": [],
       "savedToWatchlistId": "youtube.com/shorts/yk_sr--r-sm",
-      "capturedAt": "2026-12-14T13:32:27Z"
+      "capturedAt": "2026-12-14T17:38:47Z"
     },
     {
       "videoId": "wh2GPwqQHis",
       "channelId": "UCIJe9ymY4mjpv8cMWZASFqA",
-      "channelName": "Everything For AI",
-      "title": "Trending on GitHub right now: ConnectChats/ConnectChats. Open-source MCP server to connect...",
+      "channelName": "YouTube Creator",
+      "title": "",
       "videoUrl": "https://www.youtube.com/shorts/wh2GPwqQHis",
       "stream": "YouTube Shorts",
       "publishedAt": "2026-12-13",
@@ -1009,21 +1043,65 @@
       "extractedRepos": [],
       "savedToCatalogueIds": [],
       "savedToWatchlistId": "youtube.com/shorts/wh2gpwqqhis",
-      "capturedAt": "2026-12-14T13:32:27Z"
+      "capturedAt": "2026-12-14T17:38:47Z"
     },
     {
-      "videoId": "gSAkQRW_d7Q",
-      "channelId": "UCKBsN2oypPva5qbyJ4RvmTg",
-      "channelName": "AI Tool Drop",
-      "title": "Run Giant LLMs On Any PC With Rust! #Shorts",
-      "videoUrl": "https://www.youtube.com/shorts/gSAkQRW_d7Q",
+      "videoId": "9ssKNrv5VYU",
+      "channelId": "UCL-J4tZOTVL_UpWep28CZ4A",
+      "channelName": "YouTube Creator",
+      "title": "",
+      "videoUrl": "https://www.youtube.com/shorts/9ssKNrv5VYU",
       "stream": "YouTube Shorts",
       "publishedAt": "2026-12-13",
-      "qualityScore": 72,
+      "qualityScore": 63,
+      "qualityVerdict": "keep",
+      "qualityReasons": [
+        "Contains 4 verified GitHub repo links",
+        "Agentic/AI engineering signals (mcp, github)"
+      ],
+      "extractedRepos": [
+        {
+          "owner": "modelcontextprotocol",
+          "repo": "se",
+          "url": "https://github.com/modelcontextprotocol/se"
+        },
+        {
+          "owner": "upstash",
+          "repo": "context7",
+          "url": "https://github.com/upstash/context7"
+        },
+        {
+          "owner": "microsoft",
+          "repo": "playwright-mcp",
+          "url": "https://github.com/microsoft/playwright-mcp"
+        },
+        {
+          "owner": "ahujasid",
+          "repo": "mcp-for-blender",
+          "url": "https://github.com/ahujasid/mcp-for-blender"
+        }
+      ],
+      "savedToCatalogueIds": [
+        "github.com/upstash/context7",
+        "github.com/microsoft/playwright-mcp",
+        "github.com/ahujasid/mcp-for-blender"
+      ],
+      "savedToWatchlistId": null,
+      "capturedAt": "2026-12-14T17:38:47Z"
+    },
+    {
+      "videoId": "Sytn17w0kcE",
+      "channelId": "UCK4QKbMKwFJVP3agBpfpcHQ",
+      "channelName": "YouTube Creator",
+      "title": "",
+      "videoUrl": "https://www.youtube.com/shorts/Sytn17w0kcE",
+      "stream": "YouTube Shorts",
+      "publishedAt": "2026-12-13",
+      "qualityScore": 80,
       "qualityVerdict": "keep",
       "qualityReasons": [
         "Contains 1 verified GitHub repo link",
-        "Agentic/AI engineering signals (github, open-source, opensource)"
+        "Agentic/AI engineering signals (ai agent, codex, github, opensource)"
       ],
       "extractedRepos": [
         {
@@ -1034,41 +1112,13 @@
       ],
       "savedToCatalogueIds": [],
       "savedToWatchlistId": null,
-      "capturedAt": "2026-12-14T13:32:19Z"
-    },
-    {
-      "videoId": "TOuGej4Lgd8",
-      "channelId": "UC4-Xp_w07a3TK1oIaG0z-3A",
-      "channelName": "Rakesh Kode",
-      "title": "The Free C++ Engine Powering Local AI on Laptops",
-      "videoUrl": "https://www.youtube.com/shorts/TOuGej4Lgd8",
-      "stream": "YouTube Shorts",
-      "publishedAt": "2026-12-13",
-      "qualityScore": 95,
-      "qualityVerdict": "keep",
-      "qualityReasons": [
-        "Contains 1 verified GitHub repo link",
-        "Agentic/AI engineering signals (llama, ollama, github, opensource)",
-        "Hands-on technical build/codebase focus"
-      ],
-      "extractedRepos": [
-        {
-          "owner": "ggml-org",
-          "repo": "llama.cpp",
-          "url": "https://github.com/ggml-org/llama.cpp"
-        }
-      ],
-      "savedToCatalogueIds": [
-        "github.com/ggml-org/llama.cpp"
-      ],
-      "savedToWatchlistId": null,
-      "capturedAt": "2026-12-14T13:32:19Z"
+      "capturedAt": "2026-12-14T17:34:47Z"
     },
     {
       "videoId": "gVR4elpIN38",
       "channelId": "UC5y8B4ZBDFNss7dJ9wv-k4g",
-      "channelName": "Dex Drops",
-      "title": "3 free MCP servers that give Claude new tools #shorts",
+      "channelName": "YouTube Creator",
+      "title": "",
       "videoUrl": "https://www.youtube.com/shorts/gVR4elpIN38",
       "stream": "YouTube Shorts",
       "publishedAt": "2026-12-12",
@@ -1081,66 +1131,134 @@
       "extractedRepos": [],
       "savedToCatalogueIds": [],
       "savedToWatchlistId": "youtube.com/shorts/gvr4elpin38",
-      "capturedAt": "2026-12-14T13:32:36Z"
+      "capturedAt": "2026-12-14T17:43:59Z"
     },
     {
       "videoId": "NGcucHI3uuU",
       "channelId": "UCsKQwgqaja_p6UFKghcSuyg",
-      "channelName": "TubeTranscript-io",
-      "title": "3 Ways Your AI Agent Can Read YouTube Videos (API, Library, MCP)",
+      "channelName": "YouTube Creator",
+      "title": "",
       "videoUrl": "https://www.youtube.com/shorts/NGcucHI3uuU",
       "stream": "YouTube Shorts",
       "publishedAt": "2026-12-12",
       "qualityScore": 42,
       "qualityVerdict": "keep",
       "qualityReasons": [
-        "Agentic/AI engineering signals (ai agent, mcp, open-source)",
+        "Agentic/AI engineering signals (ai agent, open-source, mcp)",
         "Hands-on technical build/codebase focus"
       ],
       "extractedRepos": [],
       "savedToCatalogueIds": [],
       "savedToWatchlistId": "youtube.com/shorts/ngcuchi3uuu",
-      "capturedAt": "2026-12-14T13:32:36Z"
+      "capturedAt": "2026-12-14T17:43:59Z"
     },
     {
-      "videoId": "HC3DNt7R0D8",
-      "channelId": "UCODkOkw7WmA7pA6qa4csdJw",
-      "channelName": "Abhijay Arora",
-      "title": "Stop Paying for ChatGPT, Claude and Gemini: Run Your Own AI Offline for Free 🤯",
-      "videoUrl": "https://www.youtube.com/shorts/HC3DNt7R0D8",
+      "videoId": "wiZEmrLwPa0",
+      "channelId": "UCyC03Zwy8Gq1xfwFeE1qpdw",
+      "channelName": "YouTube Creator",
+      "title": "",
+      "videoUrl": "https://www.youtube.com/shorts/wiZEmrLwPa0",
       "stream": "YouTube Shorts",
       "publishedAt": "2026-12-12",
-      "qualityScore": 87,
+      "qualityScore": 95,
       "qualityVerdict": "keep",
       "qualityReasons": [
         "Contains 1 verified GitHub repo link",
-        "Agentic/AI engineering signals (github, ollama, opensource)",
+        "Agentic/AI engineering signals (open-source, coding agent, github, opensource)",
         "Hands-on technical build/codebase focus"
       ],
       "extractedRepos": [
         {
-          "owner": "51bodila",
-          "repo": "all-uncen",
-          "url": "https://github.com/51bodila/all-uncen"
+          "owner": "anomalyco",
+          "repo": "opencode",
+          "url": "https://github.com/anomalyco/opencode"
         }
       ],
-      "savedToCatalogueIds": [],
+      "savedToCatalogueIds": [
+        "github.com/anomalyco/opencode"
+      ],
       "savedToWatchlistId": null,
-      "capturedAt": "2026-12-14T13:32:19Z"
+      "capturedAt": "2026-12-14T17:38:47Z"
     },
     {
-      "videoId": "jNLFwrF2Izk",
-      "channelId": "UC6gKpgTRxhxKzbb1vPCZQRg",
-      "channelName": "Software Solved",
-      "title": "Run 35B AI Models on a 16GB Laptop for Free (Magnitude)",
-      "videoUrl": "https://www.youtube.com/shorts/jNLFwrF2Izk",
+      "videoId": "gudD8vvFYZw",
+      "channelId": "search-discovery",
+      "channelName": "YouTube Creator",
+      "title": "",
+      "videoUrl": "https://www.youtube.com/shorts/gudD8vvFYZw",
+      "stream": "YouTube Shorts",
+      "publishedAt": "2026-12-12",
+      "qualityScore": 80,
+      "qualityVerdict": "keep",
+      "qualityReasons": [
+        "Contains 3 verified GitHub repo links",
+        "Agentic/AI engineering signals (open-source, ollama, github, cli)"
+      ],
+      "extractedRepos": [
+        {
+          "owner": "anomalyco",
+          "repo": "opencode",
+          "url": "https://github.com/anomalyco/opencode"
+        },
+        {
+          "owner": "cline",
+          "repo": "cline",
+          "url": "https://github.com/cline/cline"
+        },
+        {
+          "owner": "Aider-AI",
+          "repo": "aider",
+          "url": "https://github.com/Aider-AI/aider"
+        }
+      ],
+      "savedToCatalogueIds": [
+        "github.com/cline/cline",
+        "github.com/aider-ai/aider"
+      ],
+      "savedToWatchlistId": null,
+      "capturedAt": "2026-12-14T17:38:47Z"
+    },
+    {
+      "videoId": "2j4sEnLkCxc",
+      "channelId": "UCFbgoMcZtvdNAj_6QTlx6pw",
+      "channelName": "ilminitiative",
+      "title": "",
+      "videoUrl": "https://www.youtube.com/shorts/2j4sEnLkCxc",
+      "stream": "YouTube Shorts",
+      "publishedAt": "2026-12-12",
+      "qualityScore": 95,
+      "qualityVerdict": "keep",
+      "qualityReasons": [
+        "Contains 1 verified GitHub repo link",
+        "Agentic/AI engineering signals (github, mcp, model context protocol, cursor)",
+        "Hands-on technical build/codebase focus"
+      ],
+      "extractedRepos": [
+        {
+          "owner": "0x4m4",
+          "repo": "hexstrike-ai",
+          "url": "https://github.com/0x4m4/hexstrike-ai"
+        }
+      ],
+      "savedToCatalogueIds": [
+        "github.com/0x4m4/hexstrike-ai"
+      ],
+      "savedToWatchlistId": null,
+      "capturedAt": "2026-12-14T17:38:47Z"
+    },
+    {
+      "videoId": "uatYZ8oE5Cc",
+      "channelId": "UCxvvty7HADOYpYOJU0V1FXw",
+      "channelName": "YouTube Creator",
+      "title": "",
+      "videoUrl": "https://www.youtube.com/shorts/uatYZ8oE5Cc",
       "stream": "YouTube Shorts",
       "publishedAt": "2026-12-11",
       "qualityScore": 80,
       "qualityVerdict": "keep",
       "qualityReasons": [
         "Contains 1 verified GitHub repo link",
-        "Agentic/AI engineering signals (open-source, github, claude code, codex)"
+        "Agentic/AI engineering signals (github, open-source, codex, cli)"
       ],
       "extractedRepos": [
         {
@@ -1151,13 +1269,13 @@
       ],
       "savedToCatalogueIds": [],
       "savedToWatchlistId": null,
-      "capturedAt": "2026-12-14T13:32:19Z"
+      "capturedAt": "2026-12-14T17:34:47Z"
     },
     {
       "videoId": "vv4eXVnc_uA",
       "channelId": "UC79jwGWGOadiuRqW1t7XXSQ",
-      "channelName": "Signal Lab",
-      "title": "Your AI agent's free data source: Signal Lab MCP server",
+      "channelName": "YouTube Creator",
+      "title": "",
       "videoUrl": "https://www.youtube.com/shorts/vv4eXVnc_uA",
       "stream": "YouTube Shorts",
       "publishedAt": "2026-12-10",
@@ -1171,26 +1289,7 @@
       "extractedRepos": [],
       "savedToCatalogueIds": [],
       "savedToWatchlistId": "youtube.com/shorts/vv4exvnc_ua",
-      "capturedAt": "2026-12-14T13:32:36Z"
-    },
-    {
-      "videoId": "J5UVn3igUPo",
-      "channelId": "UCjwZja_oHJcH_WzvI9G2gIw",
-      "channelName": "RepoVsRepo",
-      "title": "Context7, GitHub MCP, Chrome DevTools: 210K stars of MCP servers",
-      "videoUrl": "https://www.youtube.com/shorts/J5UVn3igUPo",
-      "stream": "YouTube Shorts",
-      "publishedAt": "2026-12-10",
-      "qualityScore": 42,
-      "qualityVerdict": "keep",
-      "qualityReasons": [
-        "Agentic/AI engineering signals (github, mcp, opensource)",
-        "Hands-on technical build/codebase focus"
-      ],
-      "extractedRepos": [],
-      "savedToCatalogueIds": [],
-      "savedToWatchlistId": "youtube.com/shorts/j5uvn3igupo",
-      "capturedAt": "2026-12-14T13:32:27Z"
+      "capturedAt": "2026-12-14T17:43:59Z"
     },
     {
       "videoId": "NMWfY3iKdHA",
@@ -1607,26 +1706,6 @@
       ],
       "savedToWatchlistId": null,
       "capturedAt": "2026-12-10T12:46:41Z"
-    },
-    {
-      "videoId": "cS3RD4Pi2nM",
-      "channelId": "UCOFMuAdXaxoLBLGfrX4-yYg",
-      "channelName": "KitScout",
-      "title": "Free Claude MCP Server, No API Key: GitDiagram",
-      "videoUrl": "https://www.youtube.com/shorts/cS3RD4Pi2nM",
-      "stream": "YouTube Shorts",
-      "publishedAt": "2026-12-09",
-      "qualityScore": 70,
-      "qualityVerdict": "keep",
-      "qualityReasons": [
-        "Links 1 package/Hugging Face/MCP resource",
-        "Agentic/AI engineering signals (mcp, no api key, github, claude code)",
-        "Hands-on technical build/codebase focus"
-      ],
-      "extractedRepos": [],
-      "savedToCatalogueIds": [],
-      "savedToWatchlistId": "youtube.com/shorts/cs3rd4pi2nm",
-      "capturedAt": "2026-12-14T13:32:36Z"
     },
     {
       "videoId": "2JxZZr4KSzw",
@@ -2241,59 +2320,6 @@
       ],
       "savedToWatchlistId": null,
       "capturedAt": "2026-12-10T12:46:41Z"
-    },
-    {
-      "videoId": "PK-SJ7sACww",
-      "channelId": "UCiRAlbKS4SOzQwYV7SDNZHQ",
-      "channelName": "Aur Labs",
-      "title": "Free Open-Source Autonomous AI Coding Agent in Your Terminal (FORGEX)",
-      "videoUrl": "https://www.youtube.com/shorts/PK-SJ7sACww",
-      "stream": "YouTube Shorts",
-      "publishedAt": "2026-12-08",
-      "qualityScore": 80,
-      "qualityVerdict": "keep",
-      "qualityReasons": [
-        "Contains 1 verified GitHub repo link",
-        "Agentic/AI engineering signals (open-source, coding agent, cli, github)"
-      ],
-      "extractedRepos": [
-        {
-          "owner": "B-max12",
-          "repo": "Forgex",
-          "url": "https://github.com/B-max12/Forgex"
-        }
-      ],
-      "savedToCatalogueIds": [
-        "github.com/b-max12/forgex"
-      ],
-      "savedToWatchlistId": null,
-      "capturedAt": "2026-12-14T13:32:27Z"
-    },
-    {
-      "videoId": "g5amy5XEhyw",
-      "channelId": "UCFbgoMcZtvdNAj_6QTlx6pw",
-      "channelName": "Ilm Initiative",
-      "title": "GitHub MCP Server Explained: Connect AI to GitHub (Open Source)",
-      "videoUrl": "https://www.youtube.com/shorts/g5amy5XEhyw",
-      "stream": "YouTube Shorts",
-      "publishedAt": "2026-12-08",
-      "qualityScore": 78,
-      "qualityVerdict": "keep",
-      "qualityReasons": [
-        "Contains 1 verified GitHub repo link",
-        "Agentic/AI engineering signals (github, mcp)",
-        "Hands-on technical build/codebase focus"
-      ],
-      "extractedRepos": [
-        {
-          "owner": "github",
-          "repo": "github-mcp-",
-          "url": "https://github.com/github/github-mcp-"
-        }
-      ],
-      "savedToCatalogueIds": [],
-      "savedToWatchlistId": null,
-      "capturedAt": "2026-12-14T13:32:27Z"
     },
     {
       "videoId": "VKJ1_ynkhlE",
@@ -3266,6 +3292,34 @@
       "capturedAt": "2026-12-10T12:46:39Z"
     },
     {
+      "videoId": "3kXk7a7XFwY",
+      "channelId": "UC6Ba-k-xgPvgFEVXyLCfP_A",
+      "channelName": "YouTube Creator",
+      "title": "",
+      "videoUrl": "https://www.youtube.com/shorts/3kXk7a7XFwY",
+      "stream": "YouTube Shorts",
+      "publishedAt": "2026-12-06",
+      "qualityScore": 95,
+      "qualityVerdict": "keep",
+      "qualityReasons": [
+        "Contains 1 verified GitHub repo link",
+        "Agentic/AI engineering signals (coding agent, github, mcp, workflow)",
+        "Hands-on technical build/codebase focus"
+      ],
+      "extractedRepos": [
+        {
+          "owner": "github",
+          "repo": "github-mcp-server",
+          "url": "https://github.com/github/github-mcp-server"
+        }
+      ],
+      "savedToCatalogueIds": [
+        "github.com/github/github-mcp-server"
+      ],
+      "savedToWatchlistId": null,
+      "capturedAt": "2026-12-14T17:38:47Z"
+    },
+    {
       "videoId": "GLVO6cJ0GoI",
       "channelId": "UCyC03Zwy8Gq1xfwFeE1qpdw",
       "channelName": "GitFinder | Open Source Tools",
@@ -3758,34 +3812,6 @@
       "savedToCatalogueIds": [],
       "savedToWatchlistId": null,
       "capturedAt": "2026-12-06T17:08:36Z"
-    },
-    {
-      "videoId": "m7qcM9-l8wo",
-      "channelId": "UCgrqqpTUTqAjuUmrep6DutA",
-      "channelName": "Github God Eng",
-      "title": "35K ⭐ GitHub MCP Server — Your AI Coder Can Touch GitHub Directly",
-      "videoUrl": "https://www.youtube.com/shorts/m7qcM9-l8wo",
-      "stream": "YouTube Shorts",
-      "publishedAt": "2026-12-05",
-      "qualityScore": 95,
-      "qualityVerdict": "keep",
-      "qualityReasons": [
-        "Contains 1 verified GitHub repo link",
-        "Agentic/AI engineering signals (github, mcp, cursor, opensource)",
-        "Hands-on technical build/codebase focus"
-      ],
-      "extractedRepos": [
-        {
-          "owner": "github",
-          "repo": "github-mcp-server",
-          "url": "https://github.com/github/github-mcp-server"
-        }
-      ],
-      "savedToCatalogueIds": [
-        "github.com/github/github-mcp-server"
-      ],
-      "savedToWatchlistId": null,
-      "capturedAt": "2026-12-14T13:32:27Z"
     },
     {
       "videoId": "e8DPXyVcCJw",
@@ -6007,32 +6033,31 @@
       "capturedAt": "2026-12-06T16:36:23Z"
     },
     {
-      "videoId": "hSOykL2V5sw",
-      "channelId": "UClEXhWbB7to5uxUS8gWFb-g",
-      "channelName": "Rey's Github Archive",
-      "title": "agentscope: Build and run agents you can see, understand and trust. #shorts",
-      "videoUrl": "https://www.youtube.com/shorts/hSOykL2V5sw",
+      "videoId": "JmiogkPjC20",
+      "channelId": "search-discovery",
+      "channelName": "YouTube Creator",
+      "title": "",
+      "videoUrl": "https://www.youtube.com/shorts/JmiogkPjC20",
       "stream": "YouTube Shorts",
       "publishedAt": "2026-11-30",
-      "qualityScore": 78,
+      "qualityScore": 54,
       "qualityVerdict": "keep",
       "qualityReasons": [
         "Contains 1 verified GitHub repo link",
-        "Agentic/AI engineering signals (github, opensource)",
-        "Hands-on technical build/codebase focus"
+        "Agentic/AI engineering signals (github)"
       ],
       "extractedRepos": [
         {
-          "owner": "agentscope-ai",
-          "repo": "agentscope",
-          "url": "https://github.com/agentscope-ai/agentscope"
+          "owner": "cheyao",
+          "repo": "comu",
+          "url": "https://github.com/cheyao/comu"
         }
       ],
       "savedToCatalogueIds": [
-        "github.com/agentscope-ai/agentscope"
+        "github.com/cheyao/comu"
       ],
       "savedToWatchlistId": null,
-      "capturedAt": "2026-12-14T13:32:27Z"
+      "capturedAt": "2026-12-14T17:34:47Z"
     },
     {
       "videoId": "QCE1y0BFeag",
@@ -6321,6 +6346,26 @@
       ],
       "savedToWatchlistId": null,
       "capturedAt": "2026-12-06T17:08:36Z"
+    },
+    {
+      "videoId": "j75fI_hg5Ss",
+      "channelId": "UCARoFWewpyxz1uZJKp8EpvQ",
+      "channelName": "YouTube Creator",
+      "title": "",
+      "videoUrl": "https://www.youtube.com/shorts/j75fI_hg5Ss",
+      "stream": "YouTube Shorts",
+      "publishedAt": "2026-11-29",
+      "qualityScore": 62,
+      "qualityVerdict": "keep",
+      "qualityReasons": [
+        "Links 1 package/Hugging Face/MCP resource",
+        "Agentic/AI engineering signals (coding agent, no api key, deepseek)",
+        "Hands-on technical build/codebase focus"
+      ],
+      "extractedRepos": [],
+      "savedToCatalogueIds": [],
+      "savedToWatchlistId": "youtube.com/shorts/j75fi_hg5ss",
+      "capturedAt": "2026-12-14T17:43:59Z"
     },
     {
       "videoId": "qgjegxE0oLY",
@@ -6859,6 +6904,55 @@
       "capturedAt": "2026-12-06T16:36:23Z"
     },
     {
+      "videoId": "u8NGYL50RXo",
+      "channelId": "UCQz3WHCWWEbTyHl7cvHvxiA",
+      "channelName": "YouTube Creator",
+      "title": "",
+      "videoUrl": "https://www.youtube.com/shorts/u8NGYL50RXo",
+      "stream": "YouTube Shorts",
+      "publishedAt": "2026-11-23",
+      "qualityScore": 72,
+      "qualityVerdict": "keep",
+      "qualityReasons": [
+        "Contains 2 verified GitHub repo links",
+        "Agentic/AI engineering signals (mcp, github, free agent)"
+      ],
+      "extractedRepos": [
+        {
+          "owner": "thebuildreceipt",
+          "repo": "to",
+          "url": "https://github.com/thebuildreceipt/to"
+        },
+        {
+          "owner": "thebuildreceipt",
+          "repo": "ag",
+          "url": "https://github.com/thebuildreceipt/ag"
+        }
+      ],
+      "savedToCatalogueIds": [],
+      "savedToWatchlistId": null,
+      "capturedAt": "2026-12-14T17:43:59Z"
+    },
+    {
+      "videoId": "rdq3_66hY3M",
+      "channelId": "UCcrubOsp3jmlbi8RxHcqzBQ",
+      "channelName": "YouTube Creator",
+      "title": "",
+      "videoUrl": "https://www.youtube.com/shorts/rdq3_66hY3M",
+      "stream": "YouTube Shorts",
+      "publishedAt": "2026-11-23",
+      "qualityScore": 42,
+      "qualityVerdict": "keep",
+      "qualityReasons": [
+        "Agentic/AI engineering signals (mcp, github, codex)",
+        "Hands-on technical build/codebase focus"
+      ],
+      "extractedRepos": [],
+      "savedToCatalogueIds": [],
+      "savedToWatchlistId": "youtube.com/shorts/rdq3_66hy3m",
+      "capturedAt": "2026-12-14T17:38:47Z"
+    },
+    {
       "videoId": "4nnFw0TPDKM",
       "channelId": "UC55ODQSvARtgSyc8ThfiepQ",
       "channelName": "Sam Witteveen",
@@ -6953,6 +7047,33 @@
       "capturedAt": "2026-12-06T16:36:23Z"
     },
     {
+      "videoId": "IIov9_RGrkw",
+      "channelId": "UCu4Z_q9SFyKBnimEp9AJOcQ",
+      "channelName": "YouTube Creator",
+      "title": "",
+      "videoUrl": "https://www.youtube.com/shorts/IIov9_RGrkw",
+      "stream": "YouTube Shorts",
+      "publishedAt": "2026-11-20",
+      "qualityScore": 72,
+      "qualityVerdict": "keep",
+      "qualityReasons": [
+        "Contains 1 verified GitHub repo link",
+        "Agentic/AI engineering signals (open-source, github, opensource)"
+      ],
+      "extractedRepos": [
+        {
+          "owner": "lyogavin",
+          "repo": "airllm",
+          "url": "https://github.com/lyogavin/airllm"
+        }
+      ],
+      "savedToCatalogueIds": [
+        "github.com/lyogavin/airllm"
+      ],
+      "savedToWatchlistId": null,
+      "capturedAt": "2026-12-14T17:34:47Z"
+    },
+    {
       "videoId": "qJwEO6EpfdQ",
       "channelId": "UCHaF9kM2wn8C3CLRwLkC2GQ",
       "channelName": "Matt Williams",
@@ -7026,33 +7147,6 @@
       "capturedAt": "2026-12-06T17:19:10Z"
     },
     {
-      "videoId": "URXUsiBUsxU",
-      "channelId": "UCDRjhhq7WBGHXtsoA5PdNuA",
-      "channelName": "SmartBits",
-      "title": "Your PC Can Run HUGE AI Models for FREE 🤯",
-      "videoUrl": "https://www.youtube.com/shorts/URXUsiBUsxU",
-      "stream": "YouTube Shorts",
-      "publishedAt": "2026-11-19",
-      "qualityScore": 80,
-      "qualityVerdict": "keep",
-      "qualityReasons": [
-        "Contains 1 verified GitHub repo link",
-        "Agentic/AI engineering signals (codex, claude code, github, opensource)"
-      ],
-      "extractedRepos": [
-        {
-          "owner": "magnitudedev",
-          "repo": "magnitude",
-          "url": "https://github.com/magnitudedev/magnitude"
-        }
-      ],
-      "savedToCatalogueIds": [
-        "github.com/magnitudedev/magnitude"
-      ],
-      "savedToWatchlistId": null,
-      "capturedAt": "2026-12-14T13:32:19Z"
-    },
-    {
       "videoId": "a90pZ1DSyls",
       "channelId": "UCMwVTLZIRRUyyVrkjDpn4pA",
       "channelName": "Cole Medin",
@@ -7083,8 +7177,8 @@
     {
       "videoId": "-ngHCTy-Pjk",
       "channelId": "UCEqQ1zUlx4jGJCwNAZSv5Dw",
-      "channelName": "Prompts backlog",
-      "title": "Top 10 GitHub MCP Servers Ranked (Part 1: #10–#6)",
+      "channelName": "YouTube Creator",
+      "title": "",
       "videoUrl": "https://www.youtube.com/shorts/-ngHCTy-Pjk",
       "stream": "YouTube Shorts",
       "publishedAt": "2026-11-18",
@@ -7097,7 +7191,7 @@
       "extractedRepos": [],
       "savedToCatalogueIds": [],
       "savedToWatchlistId": "youtube.com/shorts/-nghcty-pjk",
-      "capturedAt": "2026-12-14T13:32:27Z"
+      "capturedAt": "2026-12-14T17:38:47Z"
     },
     {
       "videoId": "IRZqAdKcNTE",
@@ -7336,40 +7430,6 @@
       "capturedAt": "2026-12-06T17:19:10Z"
     },
     {
-      "videoId": "u8NGYL50RXo",
-      "channelId": "UCQz3WHCWWEbTyHl7cvHvxiA",
-      "channelName": "The Build Receipt",
-      "title": "An MCP server in 108 lines. No API key. #shorts",
-      "videoUrl": "https://www.youtube.com/shorts/u8NGYL50RXo",
-      "stream": "YouTube Shorts",
-      "publishedAt": "2026-11-06",
-      "qualityScore": 95,
-      "qualityVerdict": "keep",
-      "qualityReasons": [
-        "Contains 2 verified GitHub repo links",
-        "Agentic/AI engineering signals (mcp, no api key, github, free agent)",
-        "Hands-on technical build/codebase focus"
-      ],
-      "extractedRepos": [
-        {
-          "owner": "thebuildreceipt",
-          "repo": "todo-scout-mcp",
-          "url": "https://github.com/thebuildreceipt/todo-scout-mcp"
-        },
-        {
-          "owner": "thebuildreceipt",
-          "repo": "agent-starter-kit",
-          "url": "https://github.com/thebuildreceipt/agent-starter-kit"
-        }
-      ],
-      "savedToCatalogueIds": [
-        "github.com/thebuildreceipt/todo-scout-mcp",
-        "github.com/thebuildreceipt/agent-starter-kit"
-      ],
-      "savedToWatchlistId": null,
-      "capturedAt": "2026-12-14T13:32:36Z"
-    },
-    {
       "videoId": "ZSZQCaPi8R4",
       "channelId": "UCHaF9kM2wn8C3CLRwLkC2GQ",
       "channelName": "Matt Williams",
@@ -7399,8 +7459,8 @@
     {
       "videoId": "tqpar1iyxiU",
       "channelId": "UC0DZj1PNa_Fp0MU6uPSKv5w",
-      "channelName": "Cloud Codes",
-      "title": "Run 400B+ AI Models on a 4GB Laptop (AirLLM)",
+      "channelName": "lackable2669",
+      "title": "",
       "videoUrl": "https://www.youtube.com/shorts/tqpar1iyxiU",
       "stream": "YouTube Shorts",
       "publishedAt": "2026-11-01",
@@ -7423,7 +7483,7 @@
         "github.com/lyogavin/airllm"
       ],
       "savedToWatchlistId": null,
-      "capturedAt": "2026-12-14T13:32:19Z"
+      "capturedAt": "2026-12-14T17:34:47Z"
     },
     {
       "videoId": "XzjSx7u9mGw",
@@ -7447,8 +7507,8 @@
     {
       "videoId": "fDL8hsVD3mY",
       "channelId": "UC-jfiMVH3GCJr--zkPS-r5A",
-      "channelName": "Byte Drop",
-      "title": "Free MCP servers, no API key? We tested 5, full video up",
+      "channelName": "YouTube Creator",
+      "title": "",
       "videoUrl": "https://www.youtube.com/shorts/fDL8hsVD3mY",
       "stream": "YouTube Shorts",
       "publishedAt": "2026-10-28",
@@ -7456,7 +7516,7 @@
       "qualityVerdict": "keep",
       "qualityReasons": [
         "Contains 5 verified GitHub repo links",
-        "Agentic/AI engineering signals (free mcp, no api key, claude code, mcp)",
+        "Agentic/AI engineering signals (free mcp, claude code, mcp, github)",
         "Hands-on technical build/codebase focus"
       ],
       "extractedRepos": [
@@ -7491,7 +7551,7 @@
         "github.com/t8y2/dbx"
       ],
       "savedToWatchlistId": null,
-      "capturedAt": "2026-12-14T13:32:36Z"
+      "capturedAt": "2026-12-14T17:43:59Z"
     },
     {
       "videoId": "W5IYgmYirkk",
@@ -7572,34 +7632,6 @@
       "savedToCatalogueIds": [],
       "savedToWatchlistId": "youtube.com/watch?v=52jx83rgplc",
       "capturedAt": "2026-12-06T17:19:16Z"
-    },
-    {
-      "videoId": "wiZEmrLwPa0",
-      "channelId": "UCyC03Zwy8Gq1xfwFeE1qpdw",
-      "channelName": "GitFinder | Open Source Tools",
-      "title": "OpenCode: An Open-Source AI Coding Agent for Your Terminal #Shorts",
-      "videoUrl": "https://www.youtube.com/shorts/wiZEmrLwPa0",
-      "stream": "YouTube Shorts",
-      "publishedAt": "2026-10-22",
-      "qualityScore": 95,
-      "qualityVerdict": "keep",
-      "qualityReasons": [
-        "Contains 1 verified GitHub repo link",
-        "Agentic/AI engineering signals (open-source, coding agent, github, opensource)",
-        "Hands-on technical build/codebase focus"
-      ],
-      "extractedRepos": [
-        {
-          "owner": "anomalyco",
-          "repo": "opencode",
-          "url": "https://github.com/anomalyco/opencode"
-        }
-      ],
-      "savedToCatalogueIds": [
-        "github.com/anomalyco/opencode"
-      ],
-      "savedToWatchlistId": null,
-      "capturedAt": "2026-12-14T13:32:27Z"
     },
     {
       "videoId": "OLqP8jxJ0Wc",
@@ -8174,40 +8206,6 @@
       "capturedAt": "2026-12-06T17:19:16Z"
     },
     {
-      "videoId": "gGG9Ch7mlgk",
-      "channelId": "UC34RbGH-lzvfvSszRZOJXzQ",
-      "channelName": "Project Gepetto | AI Research & Engineering",
-      "title": "ChatGPT: No API costs for Local Tool Calls via MCP/HTTP Tunnel, PART 5/6 #chatgpt #localai",
-      "videoUrl": "https://www.youtube.com/shorts/gGG9Ch7mlgk",
-      "stream": "YouTube Shorts",
-      "publishedAt": "2026-08-08",
-      "qualityScore": 89,
-      "qualityVerdict": "keep",
-      "qualityReasons": [
-        "Contains 2 verified GitHub repo links",
-        "Links 1 package/Hugging Face/MCP resource",
-        "Agentic/AI engineering signals (mcp)",
-        "Hands-on technical build/codebase focus"
-      ],
-      "extractedRepos": [
-        {
-          "owner": "openai",
-          "repo": "tunnel-client",
-          "url": "https://github.com/openai/tunnel-client"
-        },
-        {
-          "owner": "openai",
-          "repo": "tunnel-clie",
-          "url": "https://github.com/openai/tunnel-clie"
-        }
-      ],
-      "savedToCatalogueIds": [
-        "github.com/openai/tunnel-client"
-      ],
-      "savedToWatchlistId": null,
-      "capturedAt": "2026-12-14T13:32:36Z"
-    },
-    {
       "videoId": "YYeZh6Hac9E",
       "channelId": "UCn8ujwUInbJkBhffxqAPBVQ",
       "channelName": "Dave Ebbelaar",
@@ -8332,6 +8330,34 @@
       ],
       "savedToWatchlistId": null,
       "capturedAt": "2026-12-10T12:50:44Z"
+    },
+    {
+      "videoId": "yAOzupIW87E",
+      "channelId": "UCn8ujwUInbJkBhffxqAPBVQ",
+      "channelName": "Dave Ebbelaar",
+      "title": "Data Scientist to AI Engineer Roadmap for 2026",
+      "videoUrl": "https://www.youtube.com/watch?v=yAOzupIW87E",
+      "stream": "YouTube Long-Form",
+      "publishedAt": "2026-07-09",
+      "qualityScore": 95,
+      "qualityVerdict": "keep",
+      "qualityReasons": [
+        "Contains 1 verified GitHub repo link",
+        "Agentic/AI engineering signals (github, evals, sdk, mcp)",
+        "Hands-on technical build/codebase focus"
+      ],
+      "extractedRepos": [
+        {
+          "owner": "daveebbelaar",
+          "repo": "ai-cookbook",
+          "url": "https://github.com/daveebbelaar/ai-cookbook"
+        }
+      ],
+      "savedToCatalogueIds": [
+        "github.com/daveebbelaar/ai-cookbook"
+      ],
+      "savedToWatchlistId": null,
+      "capturedAt": "2026-12-10T12:53:56Z"
     }
   ]
 }

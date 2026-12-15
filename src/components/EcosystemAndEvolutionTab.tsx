@@ -380,7 +380,7 @@ export function EcosystemAndEvolutionTab() {
           </div>
           <div className="text-xs font-mono text-emerald-700 flex items-center gap-1">
             <CheckCircle2 className="w-3.5 h-3.5" />
-            <span>Human-Gated · No Auto-Delete · No Main Push</span>
+            <span>Autonomous · Rollback-Protected · Branch-Isolated</span>
           </div>
         </div>
 

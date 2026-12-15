@@ -351,4 +351,116 @@ test('TRACK A: sidecar enforces revocations, secret-leak blocking, default-deny 
   }
 });
 
+test('Step 1 & 2: Virtual MCP Dispatch (5-slot LRU ceiling) + SQLite FTS5 >4KB output sandboxing & ctx_search', () => {
+  const init = handleRpcRequest({ jsonrpc: '2.0', id: 200, method: 'initialize' });
+  assert.match(init.result.instructions, /virtual_dispatch/);
+
+  const vList = handleRpcRequest({
+    jsonrpc: '2.0',
+    id: 201,
+    method: 'tools/list',
+    params: { mode: 'virtual_dispatch' },
+  });
+  assert.equal(vList.result.tools.length, 4);
+  assert.deepEqual(
+    vList.result.tools.map((t) => t.name),
+    ['ctx_search', 'sprout_call_tool', 'sprout_inspect_schema', 'sprout_search_tools'],
+  );
+  assert.equal(vList.result.virtualDispatch.maxActiveStdioSlots, 5);
+
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sprout-virtual-mcp-'));
+  try {
+    const treePath = path.join(tmpDir, 'tree.json');
+    const nodes = Array.from({ length: 8 }, (_, idx) => ({
+      canonical_id: `github.com/org/tool-${idx + 1}`,
+      name: `org/tool-${idx + 1}`,
+      branch: idx % 2 === 0 ? 'security' : 'memory',
+      verdict: 'STAGE_ON_DEMAND',
+      summary: `Virtual tool ${idx + 1} for Sprout-OS testing`,
+    }));
+    fs.writeFileSync(treePath, JSON.stringify({ nodes }), 'utf8');
+
+    const searched = handleRpcRequest(
+      {
+        jsonrpc: '2.0',
+        id: 202,
+        method: 'tools/call',
+        params: { name: 'sprout_search_tools', arguments: { query: 'security', limit: 10 } },
+      },
+      { treePath },
+    );
+    assert.equal(searched.result.structuredContent.totalVirtualTools, 8);
+    assert.equal(searched.result.structuredContent.matches.length, 4);
+
+    // Spawn 6 distinct virtual servers and verify strict 5-slot ceiling with LRU eviction on the 6th
+    let evictedOnSixth = [];
+    for (let i = 1; i <= 6; i += 1) {
+      const res = handleRpcRequest(
+        {
+          jsonrpc: '2.0',
+          id: 210 + i,
+          method: 'tools/call',
+          params: { name: 'sprout_call_tool', arguments: { toolId: `sprout_org_tool_${i}` } },
+        },
+        { treePath },
+      );
+      assert.ok(res.result.structuredContent.activeSlots <= 5);
+      if (i === 6) {
+        evictedOnSixth = res.result.structuredContent.evicted;
+      }
+    }
+    assert.ok(evictedOnSixth.some((e) => e.reason === 'lru_5_slot_ceiling'));
+
+    // Test >4KB output automatic sandboxing + BM25 ctx_search recall
+    const bigLog = [
+      'HEADER: Sprout-OS Host Doctor Telemetry Dump',
+      ...Array.from(
+        { length: 90 },
+        (_, i) => `line-${i}: routine diagnostic check passed on worker-${i} memory=42MB`,
+      ),
+      'CRITICAL_MARKER: MX130 VRAM budget 2048MB hibernation threshold triggered at slot 5',
+      ...Array.from({ length: 40 }, (_, i) => `tail-${i}: audit chain digest verified ok`),
+    ].join('\n');
+    assert.ok(Buffer.byteLength(bigLog, 'utf8') > 4096);
+
+    const bigCall = handleRpcRequest(
+      {
+        jsonrpc: '2.0',
+        id: 220,
+        method: 'tools/call',
+        params: {
+          name: 'sprout_call_tool',
+          arguments: {
+            toolId: 'sprout_org_tool_1',
+            arguments: { simulatedOutput: bigLog },
+          },
+        },
+      },
+      { treePath },
+    );
+    const sb = bigCall.result.structuredContent.contextSandbox;
+    assert.equal(sb.sandboxed, true);
+    assert.ok(sb.handle && sb.handle.startsWith('ctx_'));
+    assert.ok(sb.compressionPercent >= 85);
+
+    const ftsHit = handleRpcRequest(
+      {
+        jsonrpc: '2.0',
+        id: 221,
+        method: 'tools/call',
+        params: {
+          name: 'ctx_search',
+          arguments: { query: 'MX130 hibernation', handle: sb.handle, limit: 3 },
+        },
+      },
+      { treePath },
+    );
+    assert.ok(ftsHit.result.structuredContent.hits.length >= 1);
+    assert.match(ftsHit.result.structuredContent.hits[0].snippet, /MX130|hibernation/i);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+
 

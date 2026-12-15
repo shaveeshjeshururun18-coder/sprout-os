@@ -1,10 +1,10 @@
 {
-  "sweep_id": "sweep-20261212T125411Z",
-  "runId": "sweep-20261212T125411Z",
+  "sweep_id": "sweep-20261214T161641Z",
+  "runId": "sweep-20261214T161641Z",
   "category": "all",
   "query": "",
-  "started_at": "2026-12-12T12:54:11Z",
-  "updated_at": "2026-12-12T12:54:36Z",
+  "started_at": "2026-12-14T16:16:41Z",
+  "updated_at": "2026-12-14T16:17:07Z",
   "status": "completed",
   "completed_stages": [
     "github_fresh",
@@ -19,7 +19,7 @@
   "next_stage": null,
   "collectedIds": [],
   "partial_counts": {
-    "github_repos": 18,
+    "github_repos": 17,
     "web_items": 20,
     "ai_models": 8,
     "youtube_videos": 0,
