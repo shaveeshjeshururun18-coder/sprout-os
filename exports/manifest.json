@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T09:48:32.854942+00:00",
+  "generated_at": "2026-12-15T10:01:05.369959+00:00",
   "projects_count": 542,
   "skills_count": 142,
   "artifacts": {
@@ -16,8 +16,8 @@
       "sha256": "8912102e34113db8cd508e39a7f9b76d7ff6dca809d6b773ca20776e73085281"
     },
     "sprout_discovery_snapshot.tar.gz": {
-      "bytes": 730838,
-      "sha256": "8e1f8495639fe339d472aeb7218753e1c0d8c981ba1767f3f60d5c25c6c06f76"
+      "bytes": 758499,
+      "sha256": "921e76f4c2457dc83ff97a7bcb48b5d67ffb6dde0a3e2d2707c2b24880fdb69d"
     }
   }
 }
