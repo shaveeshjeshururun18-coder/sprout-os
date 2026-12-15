@@ -5,7 +5,11 @@ Backends:
   ACTIVE NOW (zero extra signups/keys):
     1. Exports (JSONL for Hugging Face Datasets + SQLite FTS5 drop-in for Turso/D1)
     2. box1:/data/sprout-store/ (16 GB free persistent cloud disk via instabox)
-    3. GitHub orphan `data` branch (optional --push-github-data)
+    3. GitHub `data` branch (--push-github-data): race-guarded canonical push.
+       Always fetches the remote tip first, builds the snapshot on top of it in a
+       temp worktree, and pushes fast-forward-only (NEVER force). Retries once on
+       a concurrent-push rejection. All agents/scripts MUST use this path instead
+       of hand-rolled worktree/orphan pushes (which caused the 2026-12-15 race).
   READY-TO-ACTIVATE (set env vars / vault:// placeholders; never logs secret values):
     4. Hugging Face Datasets (HF_TOKEN + HF_DATASET_REPO)
     5. Cloudflare R2 (R2_ENDPOINT + R2_BUCKET + R2_ACCESS_KEY_ID + R2_SECRET_ACCESS_KEY)
@@ -187,10 +191,87 @@ def sync_to_box1() -> dict:
     }
 
 
+def _git(args: list[str], cwd: Path) -> subprocess.CompletedProcess:
+    return subprocess.run(
+        ["git", *args], cwd=str(cwd), capture_output=True, timeout=120,
+    )
+
+
+def push_github_data() -> dict:
+    """Race-guarded push of skills + exports to the GitHub `data` branch.
+
+    Guard rules: fetch remote tip first; build on top of it; fast-forward-only
+    push (never --force); one retry if a concurrent writer advanced the tip.
+    """
+    manifest = json.loads((EXPORTS_DIR / "manifest.json").read_text(encoding="utf-8"))
+    n_proj, n_skill = manifest["projects_count"], manifest["skills_count"]
+    result: dict = {"ok": False, "fast_forward_only": True, "attempts": 0}
+
+    for attempt in (1, 2):
+        result["attempts"] = attempt
+        fetch = _git(["fetch", "origin", "data"], SPROUT_DIR)
+        if fetch.returncode != 0:
+            result["error"] = "fetch origin data failed: " + fetch.stderr.decode("utf-8", errors="replace").strip()[:300]
+            return result
+        tip = _git(["rev-parse", "FETCH_HEAD"], SPROUT_DIR).stdout.decode().strip()
+        result["remote_tip_before"] = tip
+
+        parent = Path(tempfile.mkdtemp(prefix="sprout-data-guard-"))
+        wt = parent / "wt"
+        add = _git(["worktree", "add", "--detach", str(wt), tip], SPROUT_DIR)
+        if add.returncode != 0:
+            result["error"] = "worktree add failed: " + add.stderr.decode("utf-8", errors="replace").strip()[:300]
+            parent.rmdir()
+            return result
+        try:
+            # Copy current skills + exports onto the remote tip (branch layout: skills/, exports/)
+            for sdir in sorted(SKILLS_DIR.iterdir()):
+                smd = sdir / "SKILL.md"
+                if sdir.is_dir() and smd.is_file():
+                    dst = wt / "skills" / sdir.name
+                    dst.mkdir(parents=True, exist_ok=True)
+                    dst.joinpath("SKILL.md").write_bytes(smd.read_bytes())
+            (wt / "exports").mkdir(parents=True, exist_ok=True)
+            for name in ("catalogue.jsonl", "skills.jsonl", "manifest.json"):
+                src = EXPORTS_DIR / name
+                if src.is_file():
+                    (wt / "exports" / name).write_bytes(src.read_bytes())
+
+            _git(["add", "-A"], wt)
+            if _git(["diff", "--staged", "--quiet"], wt).returncode == 0:
+                result.update(ok=True, changed=False, note="data branch already matches local; nothing to push")
+                return result
+            msg = f"data(sprout): guarded snapshot {n_proj} projects, {n_skill} skills (fast-forward, no force)"
+            commit = _git(["commit", "-m", msg], wt)
+            if commit.returncode != 0:
+                result["error"] = "commit failed: " + commit.stderr.decode("utf-8", errors="replace").strip()[:300]
+                return result
+            pushed_sha = _git(["rev-parse", "HEAD"], wt).stdout.decode().strip()
+
+            push = _git(["push", "origin", "HEAD:refs/heads/data"], wt)
+            if push.returncode == 0:
+                result.update(ok=True, changed=True, pushed_commit=pushed_sha)
+                return result
+            err = push.stderr.decode("utf-8", errors="replace")
+            result["push_stderr"] = err.strip()[:300]
+            if attempt == 1 and ("non-fast-forward" in err or "fetch first" in err or "rejected" in err):
+                result["note"] = "concurrent push detected; rebuilding on the new remote tip (retry 1/1)"
+                continue  # finally-block removes the worktree, then retry on fresh tip
+            result["error"] = "push rejected (will NOT force): " + err.strip()[:300]
+            return result
+        finally:
+            _git(["worktree", "remove", "--force", str(wt)], SPROUT_DIR)
+            try:
+                parent.rmdir()
+            except OSError:
+                pass
+    return result
+
+
 def backend_readiness() -> dict:
     return {
         "github_main": {"status": "ACTIVE", "note": "Code + workflows + 86 SKILL.md + JSON catalogue"},
-        "github_data_branch": {"status": "READY", "note": "Dedicated orphan `data` branch for growing JSONL/MD snapshots"},
+        "github_data_branch": {"status": "READY", "note": "Data-only branch; push ONLY via --push-github-data (fetch-first, fast-forward-only, never force)"},
         "github_pages_atlas": {"status": "ACTIVE", "note": "publish-atlas.yml static $0 hosting"},
         "box1_persistent_16gb": {"status": "ACTIVE" if INSTABOX_EXE.is_file() else "MISSING", "path": "box1:/data/sprout-store/"},
         "sqlite_fts5_local_turso_d1": {"status": "ACTIVE", "path": str(EXPORTS_DIR / "sprout_catalog.sqlite")},
@@ -221,6 +302,8 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Sprout-OS Unified Cloud Storage & Export Sync")
     ap.add_argument("--export-only", action="store_true")
     ap.add_argument("--sync-box1", action="store_true")
+    ap.add_argument("--push-github-data", action="store_true",
+                    help="Race-guarded fast-forward-only push of skills+exports to the GitHub data branch")
     ap.add_argument("--status", action="store_true")
     args = ap.parse_args(argv)
 
@@ -229,6 +312,8 @@ def main(argv: list[str] | None = None) -> int:
         out["exports"] = build_exports()
     if args.sync_box1:
         out["box1_sync"] = sync_to_box1()
+    if args.push_github_data:
+        out["github_data_push"] = push_github_data()
     print(json.dumps(out, indent=2))
     return 0
 

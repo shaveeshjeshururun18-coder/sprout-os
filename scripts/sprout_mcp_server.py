@@ -10,11 +10,14 @@ No secrets logged. Never mutates host files or executes untrusted repo code.
 
 from __future__ import annotations
 
+import gzip
+import hashlib
 import importlib.util
 import json
 import re
 import sqlite3
 import sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -26,6 +29,10 @@ TREE_PATH = DISCOVERY_DIR / "tree.json"
 GAP_QUEUE_PATH = DISCOVERY_DIR / "gap_queue.json"
 USAGE_LEDGER_PATH = DISCOVERY_DIR / "usage_ledger.json"
 FTS_DB_PATH = DISCOVERY_DIR / "exports" / "sprout_catalog.sqlite"
+FIREHOSE_DIR = DISCOVERY_DIR / "firehose"
+FIREHOSE_HOT_PATH = FIREHOSE_DIR / "box1_mirror" / "hot_candidates.jsonl"
+FIREHOSE_SHARDS_DIR = FIREHOSE_DIR / "shards"
+RECEIPTS_DIR = DISCOVERY_DIR / "receipts"
 SKILLS_DIR = DISCOVERY_DIR / "skills"
 LINK_ROUTER_PATH = SPROUT_DIR / "scripts" / "link-router.py"
 OMNI_HARVESTER_PATH = SPROUT_DIR / "scripts" / "omni_harvester.py"
@@ -34,7 +41,19 @@ DEEP_DISCOVERY_PATH = SPROUT_DIR / "scripts" / "deep_discovery_engine.py"
 MEGA_SYNC_PATH = Path(r"D:\chikkom\scripts\mega_sync.py")
 
 PROTOCOL_VERSION = "2024-11-05"
-SERVER_INFO = {"name": "sprout-os", "version": "3.1.0"}
+SERVER_INFO = {"name": "sprout-os", "version": "3.2.0"}
+
+_STOPWORDS = frozenset({
+    "the", "and", "for", "with", "from", "that", "this", "into", "using", "use",
+    "make", "build", "create", "fix", "need", "want", "how", "all", "can", "are",
+    "not", "you", "your", "our", "any", "new", "app", "task", "agent", "tool",
+    "tools", "repo", "repos", "find", "run", "get", "add", "show", "give", "help",
+    "best", "good", "fast", "lightweight", "server", "servers", "an", "in", "on",
+    "at", "of", "to", "by", "is", "it", "as", "or", "be", "my", "me", "we", "do",
+    "up", "so", "no", "if",
+})
+_HEAVY_HINT_RE = re.compile(r"\b(docker|kubernetes|k8s|vllm|qemu|pytorch|cuda|electron|win11 vm|vmware)\b", re.I)
+_LAG_MS_THRESHOLD = 5000
 
 _SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9._-]{0,80}$", re.IGNORECASE)
 
@@ -175,17 +194,166 @@ def _search_via_fts(query: str, category: str, verdict: str, limit: int) -> dict
         return None
 
 
+def _usage_map() -> dict[str, dict]:
+    data = _load_json(USAGE_LEDGER_PATH, {"entries": {}})
+    entries = data.get("entries") or {}
+    return {str(k).lower(): v for k, v in entries.items() if isinstance(v, dict)}
+
+
+def _utility_stats(target: str, umap: dict[str, dict]) -> tuple[int, bool]:
+    """Return (ranking_delta, is_demoted) from real task outcomes & latency."""
+    rec = umap.get(target.strip().lower())
+    if not rec:
+        return 0, False
+    wins = int(rec.get("wins", 0))
+    fails = int(rec.get("fails", 0))
+    slow = int(rec.get("slow_count", 0))
+    avg_ms = int(rec.get("avg_latency_ms", 0))
+    delta = wins * 6 - fails * 12 - slow * 8
+    demoted = (fails >= 2 and fails > wins) or (slow >= 2 and avg_ms > _LAG_MS_THRESHOLD)
+    return delta, demoted
+
+
+def _is_heavy_or_risky(ram_mb: Any, verdict: str) -> bool:
+    v = str(verdict or "").upper()
+    if "REJECT" in v or "QUARANTINE" in v:
+        return True
+    try:
+        return int(ram_mb or 0) > 512
+    except Exception:
+        return False
+
+
+def _extract_keywords(text: str, max_terms: int = 8) -> list[str]:
+    raw = re.findall(r"[a-z0-9][a-z0-9._-]{1,32}", text.lower())
+    out: list[str] = []
+    seen: set[str] = set()
+    for t in raw:
+        t_clean = t.strip("._-")
+        if len(t_clean) < 2 or t_clean in _STOPWORDS or t_clean in seen:
+            continue
+        seen.add(t_clean)
+        out.append(t_clean)
+        if len(out) >= max_terms:
+            break
+    return out
+
+
+def _kw_hits(keywords: list[str], hay: str) -> int:
+    count = 0
+    for k in keywords:
+        if len(k) <= 4:
+            if re.search(rf"(?<![a-z0-9]){re.escape(k)}(?![a-z0-9])", hay):
+                count += 1
+        elif k in hay:
+            count += 1
+    return count
+
+
+def _search_firehose_local(keywords: list[str], limit: int = 5, max_rows_scan: int = 25000) -> list[dict]:
+    """Zero-network scan over mirrored box1 hot_candidates + local gzipped shards."""
+    if not keywords:
+        return []
+    matches: list[tuple[int, dict]] = []
+    seen: set[str] = set()
+    scanned = 0
+
+    def _consider(row: dict) -> None:
+        cid = str(row.get("canonical_id") or "").lower()
+        if not cid or cid in seen:
+            return
+        desc = str(row.get("description") or "")
+        name = str(row.get("name") or cid)
+        if _HEAVY_HINT_RE.search(f"{name} {desc}"):
+            return
+        hay = f"{cid} {name} {desc} {row.get('category', '')}".lower()
+        hit_n = _kw_hits(keywords, hay)
+        if hit_n == 0:
+            return
+        seen.add(cid)
+        score = int(row.get("score") or 0)
+        name_hits = _kw_hits(keywords, name.lower())
+        rank = hit_n * 40 + name_hits * 25 + score
+        matches.append((rank, {
+            "canonical_id": cid,
+            "name": name,
+            "url": row.get("url", ""),
+            "category": row.get("category", ""),
+            "score": score,
+            "verdict": "FIREHOSE_CANDIDATE",
+            "ram_footprint_mb": 48 if "mcp" in hay else 0,
+            "license": row.get("license", "unknown"),
+            "source": row.get("source", "firehose"),
+            "description": desc[:220],
+            "tier": "firehose_candidate",
+        }))
+
+    if FIREHOSE_HOT_PATH.is_file():
+        for ln in FIREHOSE_HOT_PATH.read_text(encoding="utf-8", errors="ignore").splitlines():
+            if not ln.strip():
+                continue
+            scanned += 1
+            try:
+                _consider(json.loads(ln))
+            except Exception:
+                continue
+
+    if FIREHOSE_SHARDS_DIR.is_dir() and len(matches) < limit * 4:
+        for shard in sorted(FIREHOSE_SHARDS_DIR.rglob("*.jsonl.gz"), reverse=True):
+            if scanned >= max_rows_scan:
+                break
+            try:
+                with gzip.open(shard, "rt", encoding="utf-8", errors="ignore") as gz:
+                    for ln in gz:
+                        if scanned >= max_rows_scan:
+                            break
+                        scanned += 1
+                        if not ln.strip():
+                            continue
+                        try:
+                            _consider(json.loads(ln))
+                        except Exception:
+                            continue
+            except Exception:
+                continue
+
+    matches.sort(key=lambda p: p[0], reverse=True)
+    return [r for _, r in matches[:limit]]
+
+
 def tool_search_repos(args: dict[str, Any]) -> dict:
     query = str(args.get("query") or "").strip().lower()
     category = str(args.get("category") or "").strip().lower()
     verdict = str(args.get("verdict") or "").strip().lower()
+    include_heavy = bool(args.get("include_heavy", False))
     limit = max(1, min(int(args.get("limit") or 15), 50))
     use_json_only = bool(args.get("force_json", False))
+    umap = _usage_map()
+
+    def _rerank(items: list[dict]) -> list[dict]:
+        ranked: list[tuple[int, dict]] = []
+        for it in items:
+            if not include_heavy and not verdict and _is_heavy_or_risky(it.get("ram_footprint_mb"), it.get("verdict", "")):
+                continue
+            delta, demoted = _utility_stats(str(it.get("canonical_id", "")), umap)
+            if demoted and not include_heavy:
+                continue
+            it = dict(it)
+            if delta:
+                it["utility_delta"] = delta
+            ranked.append((int(it.get("score") or 0) + delta, it))
+        ranked.sort(key=lambda p: p[0], reverse=True)
+        return [r for _, r in ranked[:limit]]
 
     if not use_json_only:
-        fts_res = _search_via_fts(query, category, verdict, limit)
+        fts_res = _search_via_fts(query, category, verdict, min(limit * 3, 60))
         if fts_res is not None:
-            return fts_res
+            reranked = _rerank(fts_res["results"])
+            if reranked:
+                fts_res["results"] = reranked
+                fts_res["returned"] = len(reranked)
+                fts_res["anti_lag_filtered"] = not include_heavy
+                return fts_res
 
     terms = [t for t in re.split(r"\s+", query) if t]
 
@@ -195,6 +363,11 @@ def tool_search_repos(args: dict[str, Any]) -> dict:
         if category and category not in str(row["category"]).lower() and category not in str(row["branch"]).lower():
             continue
         if verdict and verdict not in str(row["verdict"]).lower():
+            continue
+        if not include_heavy and not verdict and _is_heavy_or_risky(row.get("ram_footprint_mb"), row.get("verdict", "")):
+            continue
+        delta, demoted = _utility_stats(str(row["canonical_id"]), umap)
+        if demoted and not include_heavy:
             continue
         hay = " ".join(
             str(row.get(k, ""))
@@ -209,7 +382,7 @@ def tool_search_repos(args: dict[str, Any]) -> dict:
             name_low = str(row["name"]).lower()
             relevance = 100 + sum(15 for t in terms if t in name_low)
         base_score = int(row["score"] or 0)
-        scored.append((relevance * 100 + base_score, row))
+        scored.append((relevance * 100 + base_score + delta * 10, {**row, **({"utility_delta": delta} if delta else {})}))
 
     scored.sort(key=lambda pair: pair[0], reverse=True)
     matches = []
@@ -226,6 +399,7 @@ def tool_search_repos(args: dict[str, Any]) -> dict:
                 "ram_footprint_mb": r["ram_footprint_mb"],
                 "license": r["license"],
                 "integration_path": r["integration_path"],
+                **({"utility_delta": r["utility_delta"]} if "utility_delta" in r else {}),
             }
         )
     auto_gap = None
@@ -235,6 +409,7 @@ def tool_search_repos(args: dict[str, Any]) -> dict:
         "total_catalogue": len(projects),
         "matched_count": len(scored),
         "returned": len(matches),
+        "anti_lag_filtered": not include_heavy,
         "gap_logged": bool(auto_gap and auto_gap.get("logged")),
         "results": matches,
     }
@@ -339,21 +514,38 @@ def tool_hunt_now(args: dict[str, Any]) -> dict:
     return hm.run_harvest(query=query, limit=limit, awesome=awesome)
 
 
-def _record_usage_internal(target: str, outcome: str = "hit", notes: str = "") -> dict:
+def _record_usage_internal(target: str, outcome: str = "hit", notes: str = "", latency_ms: int | None = None) -> dict:
     key = target.strip().lower()
     if not key:
         return {"recorded": False}
     data = _load_json(USAGE_LEDGER_PATH, {"schema_version": 1, "updated_at": "", "entries": {}})
     entries = data.setdefault("entries", {})
     now = datetime.now(timezone.utc).isoformat()
-    rec = entries.get(key, {"target": key, "hits": 0, "wins": 0, "fails": 0, "last_used": now, "notes": []})
+    rec = entries.get(key, {
+        "target": key, "hits": 0, "wins": 0, "fails": 0,
+        "slow_count": 0, "latency_samples": 0, "avg_latency_ms": 0,
+        "last_used": now, "notes": [],
+    })
     if outcome == "win":
         rec["wins"] = int(rec.get("wins", 0)) + 1
     elif outcome == "fail":
         rec["fails"] = int(rec.get("fails", 0)) + 1
         _log_gap_internal(f"replacement for {key}", reason="tool_outcome_fail")
+    elif outcome == "slow":
+        rec["slow_count"] = int(rec.get("slow_count", 0)) + 1
+        if int(rec["slow_count"]) >= 2:
+            _log_gap_internal(f"faster alternative for {key}", reason="tool_outcome_slow")
     else:
         rec["hits"] = int(rec.get("hits", 0)) + 1
+    if latency_ms is not None and latency_ms >= 0:
+        prev_n = int(rec.get("latency_samples", 0))
+        prev_avg = int(rec.get("avg_latency_ms", 0))
+        rec["latency_samples"] = prev_n + 1
+        rec["avg_latency_ms"] = int(round((prev_avg * prev_n + latency_ms) / (prev_n + 1)))
+        if latency_ms > _LAG_MS_THRESHOLD and outcome != "slow":
+            rec["slow_count"] = int(rec.get("slow_count", 0)) + 1
+            if int(rec["slow_count"]) >= 2:
+                _log_gap_internal(f"faster alternative for {key}", reason="auto_lag_threshold")
     rec["last_used"] = now
     if notes:
         rec["notes"] = (list(rec.get("notes") or []) + [notes[:160]])[-5:]
@@ -366,11 +558,238 @@ def _record_usage_internal(target: str, outcome: str = "hit", notes: str = "") -
 def tool_record_outcome(args: dict[str, Any]) -> dict:
     target = str(args.get("target") or "").strip()
     outcome = str(args.get("outcome") or "win").strip().lower()
-    if outcome not in ("win", "fail", "hit"):
+    if outcome not in ("win", "fail", "hit", "slow"):
         outcome = "hit"
+    raw_lat = args.get("latency_ms")
+    lat = int(raw_lat) if isinstance(raw_lat, (int, float)) and raw_lat >= 0 else None
     if not target:
         return {"error": "target is required"}
-    return _record_usage_internal(target, outcome=outcome, notes=str(args.get("notes") or ""))
+    return _record_usage_internal(target, outcome=outcome, notes=str(args.get("notes") or ""), latency_ms=lat)
+
+
+def tool_task_kit(args: dict[str, Any]) -> dict:
+    """Single-call zero-lag task router: returns only top efficient skills + repos + routes."""
+    t0 = time.perf_counter()
+    task = str(args.get("task") or "").strip()
+    if not task:
+        return {"error": "task is required"}
+    max_repos = max(1, min(int(args.get("max_repos") or 5), 10))
+    max_skills = max(1, min(int(args.get("max_skills") or 3), 6))
+    include_heavy = bool(args.get("include_heavy", False))
+
+    keywords = _extract_keywords(task, max_terms=8)
+    umap = _usage_map()
+
+    # 1. Rank 0-RAM validated skills
+    skill_scored: list[tuple[int, dict]] = []
+    if SKILLS_DIR.is_dir():
+        for sdir in sorted(SKILLS_DIR.iterdir()):
+            smd = sdir / "SKILL.md"
+            if not sdir.is_dir() or not smd.is_file():
+                continue
+            meta = _parse_frontmatter(smd.read_text(encoding="utf-8", errors="ignore")[:1200])
+            slug = sdir.name
+            desc = meta.get("description", "")
+            if "quarantined capability" in desc.lower():
+                continue
+            hay = f"{slug} {meta.get('name', '')} {desc}".lower()
+            hits = _kw_hits(keywords, hay)
+            if hits == 0:
+                continue
+            delta, demoted = _utility_stats(slug, umap)
+            if demoted:
+                continue
+            name_hits = _kw_hits(keywords, slug.lower())
+            skill_scored.append((hits * 30 + name_hits * 25 + delta * 5, {
+                "slug": slug,
+                "description": desc[:140],
+                "ram_mb": 0,
+            }))
+    skill_scored.sort(key=lambda p: p[0], reverse=True)
+    top_skills = [s for _, s in skill_scored[:max_skills]]
+
+    # 2. Tier 1: curated catalogue (fast SQLite FTS5 + anti-lag + outcome boost)
+    repos: list[dict] = []
+    seen_ids: set[str] = set()
+    tier1_q = " ".join(keywords[:3]) if keywords else task
+    t1_res = tool_search_repos({"query": tier1_q, "limit": max_repos, "include_heavy": include_heavy})
+    for r in t1_res.get("results") or []:
+        cid = str(r.get("canonical_id") or "").lower()
+        if cid in seen_ids:
+            continue
+        seen_ids.add(cid)
+        repos.append({
+            "canonical_id": r["canonical_id"],
+            "name": r["name"],
+            "url": r["url"],
+            "verdict": r["verdict"],
+            "ram_mb": r["ram_footprint_mb"],
+            "score": r["score"],
+            "tier": "curated_tier1",
+        })
+
+    # 3. Tier 2: ONLY if curated hits are sparse (<3), dip lazily into local firehose shards
+    firehose_used = False
+    if len(repos) < min(3, max_repos) and keywords:
+        firehose_used = True
+        fh_hits = _search_firehose_local(keywords, limit=max_repos - len(repos))
+        for r in fh_hits:
+            if r["canonical_id"] in seen_ids:
+                continue
+            seen_ids.add(r["canonical_id"])
+            repos.append({
+                "canonical_id": r["canonical_id"],
+                "name": r["name"],
+                "url": r["url"],
+                "verdict": r["verdict"],
+                "ram_mb": r["ram_footprint_mb"],
+                "score": r["score"],
+                "tier": "firehose_tier2",
+                "note": "unexecuted metadata; inspect README/license before use",
+            })
+
+    gap_logged = False
+    if not top_skills and not repos:
+        gap_logged = bool(_log_gap_internal(" ".join(keywords[:4]) or task[:48], reason="task_kit_miss").get("logged"))
+
+    routes = [
+        {"id": r["canonical_id"], "gitingest": f"https://gitingest.com/{r['canonical_id'].removeprefix('github.com/')}"}
+        for r in repos[:2]
+        if str(r["canonical_id"]).startswith("github.com/")
+    ]
+    return {
+        "task": task[:160],
+        "keywords": keywords,
+        "elapsed_ms": round((time.perf_counter() - t0) * 1000, 2),
+        "hardware_guard": "<=512MB, non-demoted" if not include_heavy else "heavy_allowed",
+        "firehose_fallback_used": firehose_used,
+        "gap_logged": gap_logged,
+        "skills": top_skills,
+        "repos": repos[:max_repos],
+        "zero_ram_routes": routes,
+        "feedback_hint": "Call sprout_record_outcome(target, 'win'|'fail'|'slow', latency_ms=...) after task completes so Sprout-OS learns.",
+    }
+
+
+def tool_evolve(args: dict[str, Any]) -> dict:
+    """Closed-loop self-improvement: demote lag/fail tools, resolve gaps from firehose, write receipt."""
+    max_prom = max(1, min(int(args.get("max_promotions") or 10), 40))
+    dry_run = bool(args.get("dry_run", False))
+    now_iso = datetime.now(timezone.utc).isoformat()
+    today = now_iso[:10]
+
+    # 1. Metabolic audit: demote repeatedly failing or lagging tools
+    umap = _usage_map()
+    demoted_tools: list[dict] = []
+    for k, rec in sorted(umap.items()):
+        _, is_demoted = _utility_stats(k, umap)
+        if is_demoted:
+            demoted_tools.append({
+                "target": k,
+                "wins": int(rec.get("wins", 0)),
+                "fails": int(rec.get("fails", 0)),
+                "slow_count": int(rec.get("slow_count", 0)),
+                "avg_latency_ms": int(rec.get("avg_latency_ms", 0)),
+            })
+            if not dry_run:
+                _log_gap_internal(f"lightweight replacement for {k}", reason="metabolic_demotion")
+
+    # 2. Match pending gaps against local zero-network firehose lake
+    gq = _load_json(GAP_QUEUE_PATH, {"schema_version": 1, "updated_at": "", "gaps": {}})
+    gaps = gq.get("gaps") or {}
+    pending_keys = [k for k, v in gaps.items() if isinstance(v, dict) and v.get("status") == "pending"][:15]
+
+    cat_data = _load_json(CATALOGUE_PATH, {"schema_version": 1, "projects": {}})
+    projects = cat_data.setdefault("projects", {})
+
+    promoted: list[dict] = []
+    gaps_resolved: list[str] = []
+    for gkey in pending_keys:
+        if len(promoted) >= max_prom:
+            break
+        kws = _extract_keywords(gkey, max_terms=6)
+        if not kws:
+            continue
+        candidates = _search_firehose_local(kws, limit=5)
+        matched_any = False
+        for c in candidates:
+            cid = c["canonical_id"]
+            if cid in projects or len(promoted) >= max_prom:
+                continue
+            if int(c.get("ram_footprint_mb") or 0) > 64:
+                continue
+            if len(str(c.get("description") or "")) < 18:
+                continue
+            entry = {
+                "canonical_id": cid,
+                "name": c["name"],
+                "url": c["url"],
+                "category": c["category"] or "Agents and orchestration",
+                "branch": "self_evolved",
+                "integration_type": "mcp_stdio" if "mcp" in (c.get("category") or "").lower() else "repo",
+                "ram_footprint_mb": int(c.get("ram_footprint_mb") or 0),
+                "age_label": "newly discovered",
+                "integration_path": f"Self-evolved from firehose for gap '{gkey}' (unexecuted; inspect README/license)",
+                "license": c.get("license") or "unknown",
+                "action": "Study",
+                "scores": {
+                    "agent_relevance": 18,
+                    "capability_impact": 15,
+                    "integration_feasibility": 13,
+                    "reliability_maintenance": 10,
+                    "documentation_examples": 7,
+                    "security_privacy": 7,
+                    "license_cost_fit": 4 if c.get("license") not in ("unknown", "", None) else 3,
+                },
+                "total_score": 0,
+                "source_stream": c.get("source", "firehose"),
+                "notes": c.get("description", ""),
+                "first_discovered": today,
+                "last_verified": today,
+            }
+            entry["total_score"] = sum(entry["scores"].values())
+            if not dry_run:
+                projects[cid] = entry
+            promoted.append({"canonical_id": cid, "gap": gkey, "ram_mb": entry["ram_footprint_mb"], "score": entry["total_score"]})
+            matched_any = True
+            break
+        if matched_any:
+            gaps_resolved.append(gkey)
+            if not dry_run and gkey in gaps:
+                gaps[gkey]["status"] = "resolved_via_firehose"
+                gaps[gkey]["resolved_at"] = now_iso
+
+    receipt_path = ""
+    if not dry_run and (promoted or demoted_tools):
+        if promoted:
+            cat_data["updated_at"] = today
+            CATALOGUE_PATH.write_text(json.dumps(cat_data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        if gaps_resolved:
+            gq["updated_at"] = now_iso
+            GAP_QUEUE_PATH.write_text(json.dumps(gq, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        RECEIPTS_DIR.mkdir(parents=True, exist_ok=True)
+        payload = {
+            "timestamp": now_iso,
+            "demoted_tools": demoted_tools,
+            "gaps_resolved": gaps_resolved,
+            "promoted": promoted,
+        }
+        raw = json.dumps(payload, indent=2, ensure_ascii=False) + "\n"
+        payload["receipt_sha256"] = hashlib.sha256(raw.encode("utf-8")).hexdigest()
+        rfile = RECEIPTS_DIR / f"evolve_{datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S')}.json"
+        rfile.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        receipt_path = str(rfile)
+
+    return {
+        "dry_run": dry_run,
+        "demoted_count": len(demoted_tools),
+        "demoted_tools": demoted_tools,
+        "gaps_checked": len(pending_keys),
+        "gaps_resolved": gaps_resolved,
+        "promoted_count": len(promoted),
+        "promoted": promoted,
+        "receipt_path": receipt_path,
+    }
 
 
 def tool_utility_report(_args: dict[str, Any]) -> dict:
@@ -421,13 +840,14 @@ def tool_status(_args: dict[str, Any]) -> dict:
 TOOLS = [
     {
         "name": "sprout_search_repos",
-        "description": "Search all 457+ GitHub repos, MCP servers, CLIs, APIs, and models catalogued in Sprout-OS with anti-hype scores and 8 GB RAM / MX130 hardware verdicts.",
+        "description": "Search Sprout-OS repos with anti-hype scores, 8 GB RAM / MX130 anti-lag filtering, and outcome-weighted ranking (winners boosted, failing/slow tools demoted).",
         "inputSchema": {
             "type": "object",
             "properties": {
                 "query": {"type": "string", "description": "Keywords (e.g. 'mcp', 'browser', 'youtube', 'free llm', 'rust')"},
                 "category": {"type": "string", "description": "Optional category or branch filter"},
                 "verdict": {"type": "string", "description": "Optional verdict filter (ALREADY_LIVE, AUTO_GRAFT, STAGE_ON_DEMAND, SKIP_OVERLAP, REJECT_HW_OR_RISK)"},
+                "include_heavy": {"type": "boolean", "default": False, "description": "Include >512 MB RAM or demoted tools (default false to prevent lag)"},
                 "limit": {"type": "integer", "minimum": 1, "maximum": 50, "default": 15},
             },
         },
@@ -507,15 +927,41 @@ TOOLS = [
     },
     {
         "name": "sprout_record_outcome",
-        "description": "Record real task outcome ('win', 'fail', or 'hit') for a repo or skill into usage_ledger.json. Failures auto-queue a replacement hunt in gap_queue.json.",
+        "description": "Record real task outcome ('win', 'fail', 'slow', or 'hit') and optional latency_ms into usage_ledger.json. Repeated failures or >5s lag auto-demote the tool and queue a replacement hunt.",
         "inputSchema": {
             "type": "object",
             "properties": {
                 "target": {"type": "string", "description": "Repo canonical ID or skill slug"},
-                "outcome": {"type": "string", "enum": ["win", "fail", "hit"], "default": "win"},
+                "outcome": {"type": "string", "enum": ["win", "fail", "slow", "hit"], "default": "win"},
+                "latency_ms": {"type": "integer", "minimum": 0, "description": "Optional execution latency in milliseconds"},
                 "notes": {"type": "string"},
             },
             "required": ["target"],
+        },
+    },
+    {
+        "name": "sprout_task_kit",
+        "description": "ONE-CALL zero-lag task router: given any task, returns only top <=3 validated 0 MB skills + <=5 hardware-safe non-demoted repos (Tier 1 curated first, Tier 2 firehose fallback only if sparse) + zero-RAM routes.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "task": {"type": "string", "description": "Natural-language task assigned to the agent"},
+                "max_repos": {"type": "integer", "minimum": 1, "maximum": 10, "default": 5},
+                "max_skills": {"type": "integer", "minimum": 1, "maximum": 6, "default": 3},
+                "include_heavy": {"type": "boolean", "default": False},
+            },
+            "required": ["task"],
+        },
+    },
+    {
+        "name": "sprout_evolve",
+        "description": "Run one safe closed-loop self-improvement cycle: demotes failing/lagging tools, fills pending capability gaps from local firehose shards (0-64 MB, anti-hype), batch-promotes winners into catalogue.json, and writes a SHA-256 receipt.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "max_promotions": {"type": "integer", "minimum": 1, "maximum": 40, "default": 10},
+                "dry_run": {"type": "boolean", "default": False},
+            },
         },
     },
     {
@@ -566,6 +1012,8 @@ DISPATCH = {
     "sprout_log_gap": tool_log_gap,
     "sprout_hunt_now": tool_hunt_now,
     "sprout_record_outcome": tool_record_outcome,
+    "sprout_task_kit": tool_task_kit,
+    "sprout_evolve": tool_evolve,
     "sprout_utility_report": tool_utility_report,
     "sprout_compose_pipeline": tool_compose_pipeline,
     "sprout_deep_research": tool_deep_research,

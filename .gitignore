@@ -10,6 +10,11 @@ _backups/
 *.db-shm
 *.db-wal
 docs/discovery/cache.db*
+docs/discovery/firehose/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.jsonl.gz
 node_modules/
 autopilot-stage/
 atlas-dist/

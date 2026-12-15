@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>History of Human Technology (~3.3 Ma – Dec 2026) · Sprout-OS Interactive Atlas</title>
+<style>
+  :root[data-theme="dark"] {
+    --bg:#050812; --dot:rgba(148,163,184,0.13); --surface:rgba(15,23,42,0.84); --surface-2:rgba(30,41,59,0.78);
+    --surface-3:rgba(15,23,42,0.96); --border:rgba(148,163,184,0.22); --text:#f1f5f9; --muted:#94a3b8;
+    --cyan:#22d3ee; --emerald:#34d399; --violet:#a78bfa; --amber:#fbbf24; --rose:#fb7185; --sky:#38bdf8;
+    --shadow:0 20px 54px rgba(0,0,0,.38);
+  }
+  :root[data-theme="light"] {
+    --bg:#f1f5f9; --dot:rgba(15,23,42,0.11); --surface:rgba(255,255,255,0.93); --surface-2:rgba(241,245,249,0.95);
+    --surface-3:rgba(255,255,255,0.99); --border:rgba(15,23,42,0.15); --text:#0f172a; --muted:#475569;
+    --cyan:#0891b2; --emerald:#059669; --violet:#7c3aed; --amber:#d97706; --rose:#e11d48; --sky:#0284c7;
+    --shadow:0 16px 36px rgba(15,23,42,.10);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif; color:var(--text);
+    background:
+      radial-gradient(950px 520px at 8% 6%, rgba(251,191,36,.12), transparent 60%),
+      radial-gradient(900px 520px at 88% 10%, rgba(167,139,250,.15), transparent 60%),
+      radial-gradient(750px 460px at 50% 96%, rgba(34,211,238,.12), transparent 60%),
+      var(--bg);
+    min-height:100vh;
+  }
+  .wrap{max-width:1360px;margin:0 auto;padding:18px 20px 44px}
+  header{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+  h1{margin:0;font-size:1.6rem;letter-spacing:-.025em;background:linear-gradient(90deg,var(--amber),var(--emerald),var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);font-size:.86rem;margin-top:4px;line-height:1.4}
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap}
+  .btn{background:var(--surface-2);color:var(--text);border:1px solid var(--border);padding:8px 13px;border-radius:10px;cursor:pointer;font-weight:650;font-size:.81rem;backdrop-filter:blur(10px);transition:.16s}
+  .btn:hover,.btn.active{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,211,238,.17);transform:translateY(-1px)}
+  .btn.primary{background:linear-gradient(135deg,rgba(34,211,238,.22),rgba(167,139,250,.22));border-color:rgba(34,211,238,.55)}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:16px}
+  .kpi{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 14px;backdrop-filter:blur(14px);position:relative;overflow:hidden;box-shadow:var(--shadow)}
+  .kpi::after{content:"";position:absolute;inset:0 auto auto 0;height:3px;width:100%;background:var(--c,var(--cyan))}
+  .kpi .k{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+  .kpi .v{font-size:1.28rem;font-weight:800;margin-top:4px;color:var(--c,var(--cyan))}
+  .grid-top{display:grid;grid-template-columns:1.95fr 1fr;gap:14px;margin-bottom:16px;align-items:stretch}
+  .grid-mid{display:grid;grid-template-columns:1.15fr 1fr;gap:14px;margin-bottom:16px;align-items:stretch}
+  @media(max-width:1000px){.grid-top,.grid-mid{grid-template-columns:1fr}}
+  .panel{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:15px;backdrop-filter:blur(16px);box-shadow:var(--shadow)}
+  .panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .panel-head h2{margin:0;font-size:1.02rem;letter-spacing:-.01em}
+  .note-pill{font-size:.7rem;color:var(--amber);border:1px solid rgba(251,191,36,.4);background:rgba(251,191,36,.08);padding:3px 9px;border-radius:999px;font-weight:700}
+  .canvas-box{position:relative;height:370px;border-radius:14px;overflow:hidden;border:1px solid var(--border);background-image:radial-gradient(var(--dot) 1.2px,transparent 1.2px);background-size:22px 22px;user-select:none}
+  .canvas-hint{position:absolute;bottom:9px;left:11px;font-size:.72rem;color:var(--muted);background:var(--surface-3);border:1px solid var(--border);padding:4px 9px;border-radius:999px;pointer-events:none}
+  svg#eraGraph, svg#curveSvg{width:100%;height:100%;display:block}
+  .edge{fill:none;stroke-width:2.3;opacity:.75}
+  .edge-glow{fill:none;stroke-width:5.5;opacity:.16;filter:blur(3px)}
+  .era-node{cursor:pointer}
+  .era-node rect{rx:14;stroke-width:1.8;transition:filter .15s,stroke-width .15s}
+  .era-node:hover rect,.era-node.selected rect{stroke-width:2.8;filter:drop-shadow(0 0 11px var(--nc))}
+  .badge{display:inline-block;padding:2.5px 8px;border-radius:999px;font-size:.67rem;font-weight:750;letter-spacing:.03em;margin:0 4px 4px 0;border:1px solid currentColor;white-space:nowrap}
+  .inspector{display:flex;flex-direction:column;gap:10px}
+  .meta-box{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:10px 12px}
+  .meta-box .lbl{font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:750;margin-bottom:3px}
+  .meta-box .txt{font-size:.82rem;line-height:1.45;color:var(--text)}
+  .stepper{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0}
+  @media(max-width:720px){.stepper{grid-template-columns:repeat(3,1fr)}}
+  .step-btn{background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:8px 6px;color:var(--muted);font-size:.73rem;font-weight:700;cursor:pointer;text-align:center;transition:.15s}
+  .step-btn.active{color:var(--text);border-color:var(--sc,var(--cyan));background:rgba(34,211,238,.12);box-shadow:0 0 0 2px rgba(34,211,238,.15)}
+  .search-row{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 12px}
+  .search{flex:1;min-width:230px;padding:9px 13px;border-radius:11px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-size:.86rem}
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:11px}
+  .card{background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:13px;cursor:pointer;transition:.16s;display:flex;flex-direction:column;justify-content:space-between;gap:8px;position:relative;overflow:hidden}
+  .card::before{content:"";position:absolute;inset:0 auto auto 0;height:3px;width:100%;background:var(--cc,var(--cyan));opacity:.85}
+  .card:hover,.card.active{border-color:var(--cc,var(--cyan));transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,0,.22)}
+  .card-title{font-weight:780;font-size:.94rem;line-height:1.3}
+  .card-date{font-size:.72rem;font-weight:750;color:var(--cc,var(--cyan));white-space:nowrap}
+  .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+  .card p{margin:0;font-size:.8rem;color:var(--muted);line-height:1.42}
+  .drawer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:10px}
+  table{width:100%;border-collapse:collapse;font-size:.79rem}
+  th,td{padding:8px 9px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+  th{color:var(--muted);font-size:.71rem;text-transform:uppercase;letter-spacing:.05em}
+  a{color:var(--cyan);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .legend{display:flex;gap:10px;flex-wrap:wrap;font-size:.74rem;color:var(--muted);margin-top:6px}
+  .dot-sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:middle}
+  .footer{margin-top:16px;font-size:.76rem;color:var(--muted);line-height:1.5;text-align:center}
+  .modal-back{position:fixed;inset:0;background:rgba(2,6,23,.72);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:18px;z-index:40}
+  .modal-back.open{display:flex}
+  .modal{max-width:740px;width:100%;background:var(--surface-3);border:1px solid var(--border);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow);max-height:88vh;overflow:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>History of Human Technology (~3.3 Ma – Dec 2026)</h1>
+      <div class="sub">Interactive Visual Intelligence Atlas · From earliest stone tools to open-weight AI &amp; tool-using agents · Zero external CDN · Verified anchor references</div>
+    </div>
+    <div class="toolbar">
+      <button class="btn primary" id="tourBtn">▶ Tour Eras</button>
+      <button class="btn" id="resetBtn">↺ Reset View</button>
+      <button class="btn" id="themeBtn">☀/🌙 Theme</button>
+    </div>
+  </header>
+
+  <section class="kpis">
+    <div class="kpi" style="--c:var(--amber)"><div class="k">Time Span</div><div class="v">~3.3 Ma → 2026</div></div>
+    <div class="kpi" style="--c:var(--emerald)"><div class="k">Major Eras</div><div class="v">6 Phases</div></div>
+    <div class="kpi" style="--c:var(--cyan)"><div class="k">Milestones</div><div class="v">36 Mapped</div></div>
+    <div class="kpi" style="--c:var(--violet)"><div class="k">Core Shift</div><div class="v">Force → Agency</div></div>
+    <div class="kpi" style="--c:var(--sky)"><div class="k">Wiki Anchors</div><div class="v">12 Verified</div></div>
+    <div class="kpi" style="--c:var(--rose)"><div class="k">Live API Hits</div><div class="v">15 Reported</div></div>
+  </section>
+
+  <section class="grid-top">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Interactive Era Compounding Flow (Click Any Era to Inspect &amp; Filter)</h2>
+        <span class="note-pill">Each era feeds the next</span>
+      </div>
+      <div class="canvas-box">
+        <svg id="eraGraph" viewBox="0 0 880 370" aria-label="Interactive flow of 6 human technology eras"></svg>
+        <div class="canvas-hint">Click any era node to inspect its mechanism &amp; filter the 36 milestones below</div>
+      </div>
+    </div>
+    <div class="panel inspector" id="eraInspector"></div>
+  </section>
+
+  <section class="grid-mid">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Conceptual Leverage Curve Across Eras</h2>
+        <span class="note-pill">Illustrative model — not measured units</span>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px" id="metricBtns"></div>
+      <div class="canvas-box" style="height:245px">
+        <svg id="curveSvg" viewBox="0 0 600 245" aria-label="Conceptual leverage curve across eras"></svg>
+      </div>
+      <div class="legend">
+        <span><span class="dot-sw" style="background:var(--amber)"></span>Energy &amp; Force Leverage</span>
+        <span><span class="dot-sw" style="background:var(--cyan)"></span>Information Reach &amp; Memory</span>
+        <span><span class="dot-sw" style="background:var(--violet)"></span>Decision &amp; Task Automation</span>
+        <span style="margin-left:auto">X-axis compressed (non-linear time)</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Mechanism Simulator: Why Tech Compounds</h2>
+        <span class="note-pill" id="simEraTag">Era 1</span>
+      </div>
+      <div class="sub" style="font-size:.79rem;margin-bottom:6px">Step through the 6-stage loop for the selected era to see how need turns into the next leap.</div>
+      <div class="stepper" id="stepper"></div>
+      <div class="meta-box" id="simBody" style="min-height:142px"></div>
+    </div>
+  </section>
+
+  <section class="panel" style="margin-bottom:16px">
+    <div class="panel-head">
+      <h2 id="gridHeading">36 Breakthrough Milestones (Click Any Card for Analogy → Mechanism → Limits)</h2>
+      <div style="display:flex;gap:6px;flex-wrap:wrap" id="eraFilters"></div>
+    </div>
+    <div class="search-row">
+      <input class="search" id="searchInput" placeholder="Search milestones (e.g. fire, bronze, printing, steam, transistor, DNA, CRISPR, MCP, MoE, GPU)..." />
+      <select class="btn" id="verdictFilter" aria-label="Filter by verification status">
+        <option value="ALL">All Statuses</option>
+        <option value="VERIFIED">Verified Wiki Summary</option>
+        <option value="REPORTED">Reported / API Metadata</option>
+        <option value="CONSENSUS">Historical Approx. (Check primary)</option>
+      </select>
+    </div>
+    <div class="cards" id="cardsGrid"></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Verified Sources &amp; Live Discovery Ledger</h2>
+      <span class="note-pill">Zero fabricated URLs · Exact access level shown</span>
+    </div>
+    <div style="overflow-x:auto">
+      <table id="sourcesTable">
+        <thead><tr><th>Source</th><th>Type</th><th>Date / Snapshot</th><th>Access Level</th><th>URL</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="footer">
+    Built with Sprout-OS Visual Intelligence &amp; Universal Deep Discovery conventions · Dates marked <code>~</code> are approximate archaeological/historical ranges · The conceptual leverage chart is an illustrative visual model, not a single empirical measurement · Paywalled journals and YouTube video audio/frames were not accessed.
+  </div>
+</div>
+
+<div class="modal-back" id="modalBack" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+      <div id="modalHead"></div>
+      <button class="btn" id="closeModal">✕ Close</button>
+    </div>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+const COLORS = {
+  amber:"#fbbf24", emerald:"#34d399", sky:"#38bdf8",
+  cyan:"#22d3ee", violet:"#a78bfa", rose:"#fb7185"
+};
+
+const ERAS = [
+  {
+    id:"e1", short:"1 · Stone & Fire", name:"Prehistoric / Paleolithic",
+    span:"~3.3 Ma – 10,000 BCE", color:"amber", x:24, y:36, w:246, h:92,
+    substrate:"Muscle · Fracture Mechanics · Combustion",
+    analogy:"Giving bare hands sharp teeth and a portable camp sun.",
+    mechanism:"Controlled percussion flaking converts kinetic blows into sharp stone edges; controlled combustion releases stored biomass chemical energy for heat, light, tool-hardening, and cooking.",
+    unlocked:"Wider diets, higher caloric efficiency, predator defense, cold-climate migration, and durable composite hunting tools.",
+    limit:"Energy bound to human/firewood supply; zero writing meant knowledge died easily if a small group collapsed.",
+    curve:{ energy:10, info:6, auto:3 },
+    stages:[
+      ["Need","Raw food, predation, cold nights, and soft hands limit survival across changing African & Eurasian habitats."],
+      ["Mechanism","Conchoidal stone fracture creates sharp edges; keeping embers alive unlocks external heat and cooked starches/protein."],
+      ["Encoding","Demonstrated imitation, rhythm, and oral memory inside small foraging bands — no external storage medium."],
+      ["Scale","Tools spread slowly over hundreds of millennia across hominin lineages (Lomekwi, Oldowan, Acheulean)."],
+      ["Bottleneck","Low population density & nomadic mobility cap how much material, metal, or knowledge can accumulate."],
+      ["Next Leap","Warming Holocene climates + seed observation spark settled farming and food surpluses."]
+    ]
+  },
+  {
+    id:"e2", short:"2 · Farming & Bronze", name:"Neolithic & Early Metallurgy",
+    span:"~10,000 – 1,200 BCE", color:"emerald", x:316, y:36, w:246, h:92,
+    substrate:"Domestication · Kilns · Copper-Tin Alloys · Clay",
+    analogy:"Turning wandering camps into permanent solar food batteries with ledger books.",
+    mechanism:"Selective planting and irrigation store sunlight in grains; high-heat kilns transform soft clay and ore (copper + tin) into pottery and bronze; incised clay records outlive human memory.",
+    unlocked:"Permanent cities, specialized crafts, wheeled transport, standardized weights, astronomy calendars, and taxation/law.",
+    limit:"Bronze requires scarce tin trade routes; crop failures, salinization, and floods destabilize dense settlements.",
+    curve:{ energy:22, info:22, auto:8 },
+    stages:[
+      ["Need","Foraging fluctuates with seasons; growing settlements demand predictable calories, storage, and land accounting."],
+      ["Mechanism","Domestication rewires plant/animal traits; bellows push furnace heat above copper's melting point for alloyed bronze."],
+      ["Encoding","Clay tokens evolve into cuneiform and hieroglyphs — turning spoken memory into durable physical records."],
+      ["Scale","River valleys (Mesopotamia, Nile, Indus, Yellow River) sustain cities, canals, and long-distance ore trade."],
+      ["Bottleneck","Tin scarcity + fragile elite trade networks make bronze expensive and vulnerable to systemic shocks."],
+      ["Next Leap","Abundant iron ores & higher-temperature furnaces democratize stronger tools and empires."]
+    ]
+  },
+  {
+    id:"e3", short:"3 · Iron & Print", name:"Iron Age, Classical & Medieval",
+    span:"~1,200 BCE – 1450 CE", color:"sky", x:608, y:36, w:246, h:92,
+    substrate:"Iron · Water/Wind · Paper · Optics · Type",
+    analogy:"Replacing hand-copied village notes with stone highways and mechanical copying stamps.",
+    mechanism:"Carburized iron smelting hardens cheap ore; arches/aqueducts channel gravity; waterwheels & windmills tap non-living energy; paper + compass + algebra + movable type cut knowledge & navigation friction.",
+    unlocked:"Transcontinental shipping, aqueduct cities, reproducible algorithms, optics, and massive drop in book-copying cost.",
+    limit:"Power stays tied to rivers, wind, animals, and timber; scientific trial-and-error still lacks precision instruments.",
+    curve:{ energy:38, info:45, auto:18 },
+    stages:[
+      ["Need","Empires and trade guilds need cheap durable metal, clean urban water, ocean navigation, and accurate records."],
+      ["Mechanism","Bloomery/blast furnaces tame iron; waterwheels convert falling water to rotation; pressure presses ink onto paper."],
+      ["Encoding","Alphabets, Hindu-Arabic numerals, algebra, and woodblock/movable type standardize math and reproducible recipes."],
+      ["Scale","Silk Road and maritime trade pass paper, compass, gunpowder, and windmills across Eurasia and Africa."],
+      ["Bottleneck","Human/animal muscles and geography still cap speed, mechanical power, and factory output."],
+      ["Next Leap","Telescopes, precision clocks, and experimental science merge with coal-fired steam."]
+    ]
+  },
+  {
+    id:"e4", short:"4 · Steam & Grid", name:"Scientific & Industrial Revolutions",
+    span:"1450 – 1945 CE", color:"rose", x:608, y:236, w:246, h:92,
+    substrate:"Coal · Oil · Steam · Electricity · Chemistry",
+    analogy:"Swapping tired horses and letters for tireless iron hearts and copper nerves.",
+    mechanism:"Heat engines convert fossil-fuel chemical bonds into continuous rotary work; electromagnetic generators/motors distribute power across grids; telegraph/radio encode speech in signals; vaccines/antibiotics fight microbes.",
+    unlocked:"Railways, factories, global cables, electric lighting, flight, mass assembly, and dramatic drops in infectious mortality.",
+    limit:"Heavy pollution, fossil-fuel emissions, urban crowding, and industrialized warfare (mechanized destruction).",
+    curve:{ energy:74, info:66, auto:42 },
+    stages:[
+      ["Need","Mines flood, looms stall, cities outgrow muscle power, and global empires demand instant messaging."],
+      ["Mechanism","Steam pistons tap dense coal energy; Maxwell's electromagnetism powers turbines, motors, telegraphs, and radio."],
+      ["Encoding","Engineering blueprints, standard gauges, scientific journals, and Morse/analog waveforms transmit precise specs."],
+      ["Scale","Interchangeable parts + moving assembly lines multiply per-worker output and globalize supply chains."],
+      ["Bottleneck","Analog controls require constant human supervision; mechanical relays are too slow & fragile for complex math."],
+      ["Next Leap","Quantum solid-state physics replaces vacuum tubes with microscopic silicon switches."]
+    ]
+  },
+  {
+    id:"e5", short:"5 · Silicon & Web", name:"Digital, Space & Biotechnology",
+    span:"1945 – 2010 CE", color:"cyan", x:316, y:236, w:246, h:92,
+    substrate:"Silicon · Packets · Satellites · Fiber · DNA",
+    analogy:"Shrinking a room of switches onto a fingernail and linking every desk by light.",
+    mechanism:"Transistors switch tiny electric currents representing binary 0/1; photolithography packs billions per chip; TCP/IP & HTTP route packets across fiber/satellites; PCR copies DNA strands for sequencing.",
+    unlocked:"Personal computing, Moon landing, GPS timing, global Web, e-commerce, genomics, smartphones, and Li-ion mobility.",
+    limit:"Energy demand of datacenters, privacy/surveillance trade-offs, software complexity, and brittle static automation.",
+    curve:{ energy:86, info:91, auto:70 },
+    stages:[
+      ["Need","Scientific computing, telecom switching, Cold War navigation, and biology outgrow manual calculation & paper files."],
+      ["Mechanism","Semiconductor junctions gate charge; optical fiber carries pulsed laser bits; GPS triangulates atomic-clock signals."],
+      ["Encoding","Binary code, relational databases, HTML/HTTP, and DNA base-pair sequences unify media and biology as data."],
+      ["Scale","Billions of connected smartphones turn the Web into a real-time global nervous system."],
+      ["Bottleneck","Traditional code only obeys explicit hand-written rules; it struggles with messy speech, vision, and reasoning."],
+      ["Next Leap","Parallel GPUs + massive datasets + Transformer attention learn general patterns from raw tokens."]
+    ]
+  },
+  {
+    id:"e6", short:"6 · AI & Agents", name:"Cloud, Modern AI & Frontier Tech",
+    span:"2010 – Dec 2026", color:"violet", x:24, y:236, w:246, h:92,
+    substrate:"GPUs · Transformers · CRISPR · Clean Power · MCP",
+    analogy:"Giving software a sense of context, standardized hands, and programmable biology.",
+    mechanism:"Multi-head attention maps relationships across tokens (text/image/audio); Mixture-of-Experts activates sparse sub-networks; MCP/tool protocols wire models to external data; CRISPR-Cas9 edits target genes with guide RNA.",
+    unlocked:"Coding/research agents, 1T+ sparse MoEs (cloud), 0.8B–4B local GPU models, reusable rockets, cheap solar+batteries, rapid mRNA/gene tools.",
+    limit:"Hallucinations, prompt injection, compute/power bottlenecks, model/hardware memory ceilings (e.g. 8 GB RAM laptops), governance gaps.",
+    curve:{ energy:98, info:100, auto:97 },
+    stages:[
+      ["Need","Unstructured knowledge, codebases, drug design, and climate transition exceed human manual speed & static rules."],
+      ["Mechanism","Attention weights weigh all tokens in parallel; MCP standardizes tool calls; Cas9 cuts DNA guided by RNA."],
+      ["Encoding","Dense embeddings, structured JSON/tool schemas, reproducible git receipts, and synthetic biological sequences."],
+      ["Scale","Cloud GPU clusters train frontier MoEs while quantized small models (e.g. Qwen 0.8B) run locally on 2 GB GPUs."],
+      ["Bottleneck","Verification, truthfulness, energy/grid capacity, memory bandwidth, and safe autonomous permissions."],
+      ["Next Leap","Open frontiers: fault-tolerant quantum, net-gain fusion, grounded world models, and verifiable autonomous labs."]
+    ]
+  }
+];
+
+const EDGES = [
+  ["e1","e2","emerald"], ["e2","e3","sky"], ["e3","e4","rose"],
+  ["e4","e5","cyan"], ["e5","e6","violet"], ["e6","e1","amber"]
+];
+
+const WIKI = {
+  lomekwi: "https://en.wikipedia.org/wiki/Lomekwi",
+  oldowan: "https://en.wikipedia.org/wiki/Oldowan",
+  fire: "https://en.wikipedia.org/wiki/Control_of_fire_by_early_humans",
+  neolithic: "https://en.wikipedia.org/wiki/Neolithic_Revolution",
+  bronze: "https://en.wikipedia.org/wiki/Bronze_Age",
+  print: "https://en.wikipedia.org/wiki/Printing_press",
+  indrev: "https://en.wikipedia.org/wiki/Industrial_Revolution",
+  transistor: "https://en.wikipedia.org/wiki/Transistor",
+  www: "https://en.wikipedia.org/wiki/World_Wide_Web",
+  transformer: "https://en.wikipedia.org/wiki/Transformer_(deep_learning)",
+  crispr: "https://en.wikipedia.org/wiki/CRISPR_gene_editing",
+  mcp: "https://en.wikipedia.org/wiki/Model_Context_Protocol",
+  histtech: "https://en.wikipedia.org/wiki/History_of_technology"
+};
+
+const MILESTONES = [
+  // Era 1
+  { id:"m01", era:"e1", date:"~3.3 Ma", title:"Lomekwi Stone Tools", status:"VERIFIED", url:WIKI.lomekwi, analogy:"First known stone knives hammered from river rocks.", mech:"Block-on-anvil percussion splits heavy volcanic cobbles into sharp cutting flakes (excavated West Turkana, Kenya; site discovered 2011).", solved:"Access to tougher foods and carcass processing beyond teeth/claws.", limit:"Very heavy, crude edge control; archaeological dating ~3.3 Ma remains debated in details." },
+  { id:"m02", era:"e1", date:"~2.9–1.7 Ma", title:"Oldowan Flake Industry", status:"VERIFIED", url:WIKI.oldowan, analogy:"Portable utility blades chipped on demand.", mech:"Hammerstone strikes angled core faces to detach thin, razor-like stone flakes (Wikipedia notes ~2.9 Ma to at least 1.7 Ma).", solved:"Reliable meat slicing, bone marrow extraction, and woodworking.", limit:"Short functional edge life; tied to suitable stone outcrops." },
+  { id:"m03", era:"e1", date:"~1.76 Ma", title:"Acheulean Handaxes", status:"CONSENSUS", url:WIKI.histtech, analogy:"First symmetrical multi-purpose pocket knife.", mech:"Bifacial knapping shapes teardrop cores from both sides with deliberate geometric symmetry.", solved:"Standardized heavy-duty cleaving, digging, and butchering.", limit:"Higher skill & time cost to teach across generations." },
+  { id:"m04", era:"e1", date:"~1 Ma+", title:"Controlled Fire & Cooking", status:"VERIFIED", url:WIKI.fire, analogy:"An external stomach plus a portable sun.", mech:"Managing natural embers sustains combustion for warmth, lighting, predator deterrence, tool hardening, and cooking.", solved:"Pre-digests starches/protein, increases net calories, extends waking hours and geographic range.", limit:"Requires dry fuel, spark maintenance, and smoke/burn safety." },
+  { id:"m05", era:"e1", date:"~400 ka – 60 ka", title:"Composite Spears & Bow-Arrow", status:"CONSENSUS", url:WIKI.histtech, analogy:"Turning muscle snap into stored spring launch.", mech:"Hafting stone tips with resin/sinew increases momentum; bent wood bows store elastic potential energy for projectile release.", solved:"Safer standoff hunting and higher projectile velocity.", limit:"Moisture weakens sinew/wood; crafting requires multiple scarce materials." },
+  { id:"m06", era:"e1", date:"~45 ka – 15 ka", title:"Bone Needles & Symbolic Art", status:"CONSENSUS", url:WIKI.histtech, analogy:"Wearable insulation and shared memory walls.", mech:"Eyed needles sew tailored animal hides trapping warm air; ochre pigments preserve shared symbols and stories.", solved:"Survival in Ice Age latitudes and durable group identity.", limit:"Fragile organic tools rarely survive; art cannot store exact numerical ledgers." },
+  // Era 2
+  { id:"m07", era:"e2", date:"~10,000 BCE", title:"Agriculture & Irrigation", status:"VERIFIED", url:WIKI.neolithic, analogy:"Planting living solar panels instead of chasing snacks.", mech:"Selective breeding alters wild grasses/livestock; canals redirect river runoff to dry soils for steady yields.", solved:"Supports far denser settled populations and surplus grain storage.", limit:"Soil salinization, single-crop famine risk, and higher epidemic exposure." },
+  { id:"m08", era:"e2", date:"~9,000–6,000 BCE", title:"Pottery & High-Heat Kilns", status:"CONSENSUS", url:WIKI.histtech, analogy:"Turning mud into waterproof, fireproof storage jars.", mech:"Kiln firing sinters clay minerals irreversibly into hard, non-porous ceramic vessels.", solved:"Pest-safe grain storage, boiling liquids, and controlled fermentation.", limit:"Brittle on impact; wood fuel demand causes local deforestation." },
+  { id:"m09", era:"e2", date:"~3,500 BCE", title:"Wheel & Axle", status:"CONSENSUS", url:WIKI.histtech, analogy:"Replacing dragging friction with rolling leverage.", mech:"Bearing a fixed axle inside a rotating hub converts dragging shear into low-friction rolling motion.", solved:"Dramatically multiplies cargo mass moved per draft animal and powers potter's wheels.", limit:"Needs cleared roads/flat terrain; poor on steep rocky trails." },
+  { id:"m10", era:"e2", date:"~3,300 BCE", title:"Bronze Smelting & Alloys", status:"VERIFIED", url:WIKI.bronze, analogy:"Blending two soft metals into hard armor and plows.", mech:"Smelting copper ore and alloying with tin (or arsenic) creates a denser crystal lattice harder than pure copper.", solved:"Sharper, castable tools, axes, plows, and weapons.", limit:"Tin deposits are geographically rare, creating fragile long-distance trade." },
+  { id:"m11", era:"e2", date:"~3,200 BCE", title:"Writing (Cuneiform & Hieroglyphs)", status:"CONSENSUS", url:WIKI.histtech, analogy:"External hard drive baked into clay.", mech:"Visual marks represent quantities, objects, then phonetic syllables on clay, papyrus, or bone.", solved:"Preserves laws, taxes, contracts, recipes, and astronomy across centuries.", limit:"Slow to learn; elite scribal monopoly limited widespread literacy." },
+  { id:"m12", era:"e2", date:"~3,000–1,500 BCE", title:"Calendars & Early Astronomy", status:"CONSENSUS", url:WIKI.histtech, analogy:"Sky clock synchronizing farms with floods.", mech:"Tracking solstices, lunar cycles, and star heliacal risings predicts seasonal rains and river floods.", solved:"Correct planting schedules, ritual coordination, and maritime orientation.", limit:"Drift between lunar and solar years required constant calendar corrections." },
+  // Era 3
+  { id:"m13", era:"e3", date:"~1,200 BCE", title:"Iron Smelting & Steel", status:"CONSENSUS", url:WIKI.histtech, analogy:"Upgrading scarce boutique metal to everywhere-strong rock.", mech:"Higher-heat bloomeries reduce abundant iron oxide ore; adding controlled carbon yields harder steel.", solved:"Democratizes durable plows, axes, saws, and armor without tin dependency.", limit:"Labor-intensive charcoal demand and rust corrosion." },
+  { id:"m14", era:"e3", date:"~300 BCE – 100 CE", title:"Aqueducts, Arches & Concrete", status:"CONSENSUS", url:WIKI.histtech, analogy:"Stone plumbing highways riding pure gravity.", mech:"Masonry arches transfer vertical load into sideways compression; pozzolanic mortar sets even underwater.", solved:"Brings clean water into dense cities for hygiene, mills, and baths.", limit:"Requires massive surveying precision and continuous maintenance." },
+  { id:"m15", era:"e3", date:"~105 CE", title:"Paper (Han Dynasty)", status:"CONSENSUS", url:WIKI.histtech, analogy:"Lightweight, cheap memory sheets replacing stone and silk.", mech:"Beaten plant fibers suspended in water drain onto mesh screens, bonding by hydrogen bonds when dried.", solved:"Cheaper, lighter, foldable medium accelerating bureaucracy and books.", limit:"Vulnerable to fire, dampness, and insects." },
+  { id:"m16", era:"e3", date:"~820–1100 CE", title:"Algebra, Algorithms & Numerals", status:"CONSENSUS", url:WIKI.histtech, analogy:"Step-by-step recipes for solving any number puzzle.", mech:"Positional base-10 notation + zero (India) formalized with symbolic algebraic rules (al-Khwarizmi).", solved:"Scalable accounting, engineering ratios, optics, and astronomical calculation.", limit:"Still executed by hand — prone to human fatigue errors." },
+  { id:"m17", era:"e3", date:"~1000–1300 CE", title:"Compass, Windmills & Optics", status:"CONSENSUS", url:WIKI.histtech, analogy:"Invisible magnetic needles, sky sails, and bent-light lenses.", mech:"Magnetized needle aligns with Earth's field; curved sails tap wind torque; ground glass lenses refract light.", solved:"Open-ocean navigation, mechanical grinding off rivers, and eyeglasses extending craftsmen's careers.", limit:"Magnetic declination errors; intermittent wind." },
+  { id:"m18", era:"e3", date:"~1440 CE", title:"Movable-Type Printing Press", status:"VERIFIED", url:WIKI.print, analogy:"Mechanical stamp factory that copied minds across borders.", mech:"Screw press applies uniform pressure transferring oil-based ink from reusable cast-metal type onto paper (following earlier East Asian movable type).", solved:"Collapses book cost, spreads literacy, scientific papers, and standardized maps.", limit:"Requires upfront metal type sets and capital; also accelerates propaganda/conflict." },
+  // Era 4
+  { id:"m19", era:"e4", date:"~1608–1687", title:"Telescope, Microscope & Science", status:"CONSENSUS", url:WIKI.histtech, analogy:"Superhuman eyes paired with a bug-checker for beliefs.", mech:"Refracting lenses magnify distant/tiny worlds; repeatable controlled experiments + calculus verify physical laws.", solved:"Replaces pure authority with testable models of motion, optics, and microbes.", limit:"Early instruments suffered chromatic distortion and poor resolution." },
+  { id:"m20", era:"e4", date:"~1760–1830", title:"Steam Engine & Textile Mills", status:"VERIFIED", url:WIKI.indrev, analogy:"Iron lungs burning coal to spin endless wheels.", mech:"Separate condenser + pressurized steam expands pistons into rotary motion, driving mechanized looms and locomotives.", solved:"Frees factories from riversides and breaks muscle/animal power ceilings.", limit:"Low thermal efficiency initially, coal smoke, mine danger, harsh labor conditions." },
+  { id:"m21", era:"e4", date:"~1837–1876", title:"Telegraph & Telephone", status:"CONSENSUS", url:WIKI.histtech, analogy:"Sending messages faster than any horse or ship.", mech:"Electrical pulses modulate Morse code or acoustic microphones encode voice waves over copper wires.", solved:"Unlinks communication speed from physical transportation for the first time.", limit:"Physical cables expensive to lay across oceans and vulnerable to breaks." },
+  { id:"m22", era:"e4", date:"~1880s–1900s", title:"Electricity & AC Power Grid", status:"CONSENSUS", url:WIKI.histtech, analogy:"Instant energy piped directly into every wall socket.", mech:"Faraday induction turbines spin magnets to generate AC; transformers step voltage high for low-loss transmission.", solved:"Powers clean indoor light, motors, refrigeration, and later electronics.", limit:"Grid stability demands real-time supply-demand balancing and copper infrastructure." },
+  { id:"m23", era:"e4", date:"~1886–1913", title:"Combustion Engine & Assembly Line", status:"CONSENSUS", url:WIKI.histtech, analogy:"Bottled liquid energy on rolling factory conveyor belts.", mech:"Internal fuel-air ignition drives compact pistons; moving assembly lines specialize tasks with interchangeable parts.", solved:"Mass-produces affordable automobiles, tractors, and freight logistics.", limit:"Fossil-fuel CO₂ emissions, oil geopolitics, and road-traffic mortality." },
+  { id:"m24", era:"e4", date:"~1895–1945", title:"Radio, Aviation & Antibiotics", status:"CONSENSUS", url:WIKI.histtech, analogy:"Invisible broadcast waves, sky bridges, and bacterial silver bullets.", mech:"EM modulation carries wireless audio/radar; airfoil lift enables flight; penicillin blocks bacterial cell-wall synthesis.", solved:"Global broadcasts, fast intercontinental travel, and sharp drop in wound/infection deaths.", limit:"Antimicrobial resistance over time; dual-use military aviation & warfare." },
+  // Era 5
+  { id:"m25", era:"e5", date:"1947 / 1958", title:"Transistor & Integrated Circuit", status:"VERIFIED", url:WIKI.transistor, analogy:"Microscopic electric light switches printed billions at a time.", mech:"Voltage on a semiconductor terminal gates current between two others; photolithography etches switches onto single silicon chips.", solved:"Replaces hot fragile vacuum tubes with tiny, cool, fast logic & amplifiers.", limit:"Approaching atomic/heat limits and costly advanced fab supply chains." },
+  { id:"m26", era:"e5", date:"1969–1991", title:"ARPANET, Internet & Web (WWW)", status:"VERIFIED", url:WIKI.www, analogy:"Global postal packets plus hyperlinked public libraries.", mech:"TCP/IP splits data into self-routing packets; HTTP + HTML let browsers retrieve linked documents from any server.", solved:"Instant planetary publishing, email, open-source collaboration, and remote work.", limit:"Spam, misinformation, cyberattacks, and centralizing platform monopolies." },
+  { id:"m27", era:"e5", date:"1970s–1980s", title:"Personal Computers & GUIs", status:"CONSENSUS", url:WIKI.histtech, analogy:"Bringing room-sized mainframes down to a personal notebook desk.", mech:"Microprocessors bundle CPU logic; bitmapped screens and mouse pointers abstract commands into windows/icons.", solved:"Turns millions of non-specialists into creators, coders, and analysts.", limit:"Software bloat, OS lock-in, and rising e-waste cycles." },
+  { id:"m28", era:"e5", date:"1957–1995", title:"Satellites, Apollo & GPS", status:"CONSENSUS", url:WIKI.histtech, analogy:"Orbiting atomic lighthouses overhead.", mech:"Multistage rockets place satellites in orbit; GPS receivers compare nanosecond atomic-clock signal arrival times.", solved:"Global weather forecasts, TV/comms, Earth observation, and meter-scale navigation.", limit:"Space debris, launch cost historically high, and jamming vulnerability." },
+  { id:"m29", era:"e5", date:"1983–2003", title:"PCR & DNA Sequencing", status:"CONSENSUS", url:WIKI.histtech, analogy:"Photocopying and reading life's four-letter instruction manual.", mech:"Thermal cycling + heat-stable polymerase exponentially copies DNA; fluorescent/automated reads decode base pairs.", solved:"Rapid diagnostics, forensics, and the Human Genome Project reference map.", limit:"Reading code alone didn't immediately predict protein folding or complex diseases." },
+  { id:"m30", era:"e5", date:"1991–2010", title:"Li-Ion Batteries & Smartphones", status:"CONSENSUS", url:WIKI.histtech, analogy:"Pocket supercomputer tied to rechargeable chemical springs.", mech:"Lithium ions shuttle reversibly between graphite and oxide electrodes; capacitive touch + ARM chips unite GPS, camera, and Web.", solved:"Untethers computing, payments, and maps for billions of people.", limit:"Cobalt/lithium mining impacts, attention distraction, and battery degradation." },
+  // Era 6
+  { id:"m31", era:"e6", date:"2012–2026", title:"CRISPR-Cas9 Gene Editing", status:"VERIFIED", url:WIKI.crispr, analogy:"Find-and-replace word processor for living DNA.", mech:"Synthetic guide RNA steers Cas9 nuclease to a matching genome sequence, cutting DNA for targeted removal or insertion.", solved:"Dramatically faster, cheaper genetic research, crop resilience, and targeted therapies.", limit:"Off-target edits, delivery barriers, and strict bioethical/germline governance." },
+  { id:"m32", era:"e6", date:"2015–2026", title:"Reusable Rockets & Clean Grid", status:"CONSENSUS", url:WIKI.histtech, analogy:"Airliner-style boosters and silent roof-top power harvesting.", mech:"Propulsive landing recovers orbital stages; silicon solar PV + grid-scale Li-ion/LFP storage plunge levelized energy costs.", solved:"Lowers launch cost to orbit and accelerates fossil-free electrification.", limit:"Intermittency, transmission bottlenecks, and mining/recycling constraints." },
+  { id:"m33", era:"e6", date:"2017", title:"Transformer Architecture", status:"VERIFIED", url:WIKI.transformer, analogy:"Reading every word of a page together with spotlights of attention.", mech:"Multi-head self-attention contextualizes vectorized tokens in parallel across a context window, scaling cleanly on GPUs.", solved:"Unlocks modern LLMs, multimodal vision/audio, code generation, and protein-structure AI.", limit:"Quadratic attention cost over long contexts, hallucination, and training energy demand." },
+  { id:"m34", era:"e6", date:"Nov 2024–2026", title:"Model Context Protocol (MCP)", status:"VERIFIED", url:WIKI.mcp, analogy:"USB-C plug connecting any AI brain to real tools and files.", mech:"Open standard introduced by Anthropic (Nov 2024) standardizes how LLMs discover tools, read files, and run external functions safely.", solved:"Replaces brittle custom API wrappers with interoperable tool-using agent ecosystems.", limit:"Prompt injection via untrusted tool output, schema bloat, and permission/HITL risks." },
+  { id:"m35", era:"e6", date:"2025–Dec 2026", title:"1T+ Cloud MoEs & Small Local GPUs", status:"REPORTED", url:"https://en.wikipedia.org/wiki/Technology", analogy:"Giants renting brainpower in clouds while nimble pockets run offline.", mech:"Sparse Mixture-of-Experts activates tiny subsets per token (cloud); quantization packs 0.8B–4B models inside 2 GB laptop VRAM.", solved:"Splits deep cloud reasoning from zero-cost, private local edge inference.", limit:"Memory walls on consumer laptops (e.g. 8 GB RAM), API rate limits, and third-party trust." },
+  { id:"m36", era:"e6", date:"Dec 2026 Frontier", title:"Quantum & World-Model Research", status:"REPORTED", url:"http://arxiv.org/abs/2612.22907v1", analogy:"Learning the hidden geometry of physics and reality itself.", mech:"Active Dec 2026 research probes high-dimensional quantum entanglement characterization, ECG adaptation, and transformer internal topology.", solved:"Aims at reliable quantum sensing/compute and grounded world-prediction beyond raw text.", limit:"Early research prototypes — not yet fault-tolerant general deployment." }
+];
+
+const SOURCES = [
+  ["Lomekwi", "Wikipedia REST Summary", "2026-12-15", "VERIFIED", WIKI.lomekwi],
+  ["Oldowan", "Wikipedia REST Summary", "2026-11-15", "VERIFIED", WIKI.oldowan],
+  ["Control of fire by early humans", "Wikipedia REST Summary", "2026-12-12", "VERIFIED", WIKI.fire],
+  ["Neolithic Revolution", "Wikipedia REST Summary", "2026-12-10", "VERIFIED", WIKI.neolithic],
+  ["Bronze Age", "Wikipedia REST Summary", "2026-12-10", "VERIFIED", WIKI.bronze],
+  ["Printing press", "Wikipedia REST Summary", "2026-12-06", "VERIFIED", WIKI.print],
+  ["Industrial Revolution", "Wikipedia REST Summary", "2026-12-12", "VERIFIED", WIKI.indrev],
+  ["Transistor", "Wikipedia REST Summary", "2026-11-25", "VERIFIED", WIKI.transistor],
+  ["World Wide Web", "Wikipedia REST Summary", "2026-11-30", "VERIFIED", WIKI.www],
+  ["Transformer (deep learning)", "Wikipedia REST Summary", "2026-12-05", "VERIFIED", WIKI.transformer],
+  ["CRISPR gene editing", "Wikipedia REST Summary", "2026-12-13", "VERIFIED", WIKI.crispr],
+  ["Model Context Protocol", "Wikipedia REST Summary", "2026-11-23", "VERIFIED", WIKI.mcp],
+  ["History of technology", "Wikipedia API (Engine v2)", "2026-12-07", "REPORTED", WIKI.histtech],
+  ["Technology", "Wikipedia API (Engine v2)", "2026-11-16", "REPORTED", "https://en.wikipedia.org/wiki/Technology"],
+  ["Silicon Genesis: Oral Histories of Semiconductor Tech", "Hacker News / Stanford", "2019-04-23", "REPORTED", "https://exhibits.stanford.edu/silicongenesis"],
+  ["Practical estimation of high-dimensionality in entanglement", "arXiv Atom API", "2026-12-14", "REPORTED", "http://arxiv.org/abs/2612.22907v1"],
+  ["You Spin Me Round (Twice): The Topology of Prediction", "arXiv Atom API", "2026-12-14", "REPORTED", "http://arxiv.org/abs/2612.22895v1"],
+  ["ECG T-Wave Adaptation System Identification", "arXiv Atom API", "2026-12-14", "REPORTED", "http://arxiv.org/abs/2612.22916v1"],
+  ["Ask HN: Good Books on History of Technology", "HN Algolia API", "2023-07-04", "REPORTED", "https://news.ycombinator.com/item?id=36581241"],
+  ["jkramer-cloud/curiosity-engine", "GitHub REST API", "2026-12-15", "REPORTED", "https://github.com/jkramer-cloud/curiosity-engine"]
+];
+
+const svgNS = "http://www.w3.org/2000/svg";
+function sEl(tag, attrs={}, parent=null) {
+  const n = document.createElementNS(svgNS, tag);
+  for (const [k,v] of Object.entries(attrs)) n.setAttribute(k, String(v));
+  if (parent) parent.appendChild(n);
+  return n;
+}
+const esc = (s) => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+let activeEra = "e1";
+let filterEra = "ALL";
+let simStage = 0;
+let metricMode = "all";
+let tourTimer = null;
+
+function eraById(id){ return ERAS.find(e => e.id === id) || ERAS[0]; }
+
+function edgePath(a, b) {
+  const x1 = a.x + a.w/2, y1 = a.y + a.h/2, x2 = b.x + b.w/2, y2 = b.y + b.h/2;
+  if (a.id === "e3" && b.id === "e4") return `M ${a.x+a.w/2} ${a.y+a.h} C ${a.x+a.w/2} ${a.y+a.h+46}, ${b.x+b.w/2} ${b.y-46}, ${b.x+b.w/2} ${b.y}`;
+  if (a.id === "e6" && b.id === "e1") return `M ${a.x+a.w/2} ${a.y} C ${a.x+a.w/2} ${a.y-44}, ${b.x+b.w/2} ${b.y+b.h+44}, ${b.x+b.w/2} ${b.y+b.h}`;
+  const midX = (x1 + x2)/2;
+  return `M ${x1} ${y1} C ${midX} ${y1}, ${midX} ${y2}, ${x2} ${y2}`;
+}
+
+function renderEraGraph() {
+  const svg = document.getElementById("eraGraph");
+  svg.innerHTML = "";
+  const eLayer = sEl("g", {}, svg);
+  const pLayer = sEl("g", {}, svg);
+  const nLayer = sEl("g", {}, svg);
+
+  for (const [aid, bid, ck] of EDGES) {
+    const a = eraById(aid), b = eraById(bid), col = COLORS[ck];
+    const d = edgePath(a, b);
+    sEl("path", { d, stroke:col, class:"edge-glow" }, eLayer);
+    const p = sEl("path", { d, stroke:col, class:"edge", "stroke-dasharray": aid==="e6" ? "5 7" : "8 6", opacity: aid==="e6" ? ".48" : ".78" }, eLayer);
+    sEl("animate", { attributeName:"stroke-dashoffset", from:"28", to:"0", dur:"1.7s", repeatCount:"indefinite" }, p);
+    const dot = sEl("circle", { r: aid==="e6" ? 3 : 4, fill:col, opacity:.95 }, pLayer);
+    sEl("animateMotion", { dur: aid==="e6" ? "4.6s" : "2.8s", repeatCount:"indefinite", path:d }, dot);
+  }
+  // Feedback label
+  const fb = sEl("text", { x:440, y:186, "text-anchor":"middle", fill:"var(--muted)", "font-size":11.5, "font-weight":700 }, eLayer);
+  fb.textContent = "COMPOUNDING FLYWHEEL: Energy  →  Memory / Info  →  Coordination  →  Autonomous Agency";
+
+  for (const e of ERAS) {
+    const col = COLORS[e.color];
+    const sel = e.id === activeEra;
+    const g = sEl("g", { class:"era-node"+(sel?" selected":""), transform:`translate(${e.x},${e.y})`, style:`--nc:${col}` }, nLayer);
+    sEl("rect", { width:e.w, height:e.h, fill:"var(--surface-3)", stroke: sel ? col : "var(--border)" }, g);
+    sEl("rect", { width:e.w, height:4.5, rx:2, fill:col }, g);
+    const t0 = sEl("text", { x:14, y:26, fill:col, "font-size":10.5, "font-weight":800 }, g);
+    t0.textContent = e.span;
+    const t1 = sEl("text", { x:14, y:49, fill:"var(--text)", "font-size":13.6, "font-weight":800 }, g);
+    t1.textContent = e.short;
+    const t2 = sEl("text", { x:14, y:70, fill:"var(--muted)", "font-size":10.2, "font-weight":550 }, g);
+    t2.textContent = e.substrate;
+    sEl("circle", { cx:e.w-16, cy:22, r:4.5, fill:col, opacity: sel ? 1 : .6 }, g);
+    g.onclick = () => { activeEra = e.id; filterEra = e.id; simStage = 0; syncAll(); };
+  }
+}
+
+function renderInspector() {
+  const e = eraById(activeEra), col = COLORS[e.color];
+  document.getElementById("eraInspector").innerHTML = `
+    <div>
+      <span class="badge" style="color:${col}">${esc(e.span)}</span>
+      <span class="badge" style="color:var(--muted)">${esc(e.short)}</span>
+      <h3 style="margin:6px 0 4px;font-size:1.18rem;color:${col}">${esc(e.name)}</h3>
+      <div style="font-size:.77rem;color:var(--muted)">${esc(e.substrate)}</div>
+    </div>
+    <div class="meta-box"><div class="lbl">Simple Analogy</div><div class="txt">${esc(e.analogy)}</div></div>
+    <div class="meta-box"><div class="lbl">Internal Mechanism</div><div class="txt">${esc(e.mechanism)}</div></div>
+    <div class="meta-box"><div class="lbl">What It Unlocked</div><div class="txt">${esc(e.unlocked)}</div></div>
+    <div class="meta-box" style="border-color:rgba(251,113,133,.35)"><div class="lbl" style="color:var(--rose)">Key Limitation / Trade-off</div><div class="txt">${esc(e.limit)}</div></div>
+  `;
+}
+
+function renderCurve() {
+  const modes = [["all","All 3 Curves"],["energy","Energy"],["info","Info Reach"],["auto","Automation"]];
+  document.getElementById("metricBtns").innerHTML = modes.map(([k,l]) =>
+    `<button class="btn ${metricMode===k?"active":""}" data-m="${k}">${l}</button>`).join("");
+  document.querySelectorAll("#metricBtns button").forEach(b => b.onclick = () => { metricMode = b.dataset.m; renderCurve(); });
+
+  const svg = document.getElementById("curveSvg");
+  svg.innerHTML = "";
+  const padL=44, padR=22, padT=20, padB=36, W=600, H=245;
+  const xStep = (W-padL-padR)/(ERAS.length-1);
+  const yOf = v => H-padB - (v/100)*(H-padT-padB);
+
+  for (const pct of [0,25,50,75,100]) {
+    const y = yOf(pct);
+    sEl("line", { x1:padL, y1:y, x2:W-padR, y2:y, stroke:"var(--border)", "stroke-dasharray":"3 4" }, svg);
+    const tx = sEl("text", { x:padL-8, y:y+4, "text-anchor":"end", fill:"var(--muted)", "font-size":10 }, svg);
+    tx.textContent = pct;
+  }
+  ERAS.forEach((e, i) => {
+    const x = padL + i*xStep;
+    const isSel = e.id === activeEra;
+    if (isSel) sEl("line", { x1:x, y1:padT, x2:x, y2:H-padB, stroke:COLORS[e.color], "stroke-width":1.6, opacity:.5 }, svg);
+    const lbl = sEl("text", { x, y:H-14, "text-anchor":"middle", fill: isSel ? COLORS[e.color] : "var(--muted)", "font-size":10, "font-weight": isSel ? 800 : 600 }, svg);
+    lbl.textContent = `E${i+1}`;
+  });
+
+  const series = [
+    ["energy", COLORS.amber],
+    ["info", COLORS.cyan],
+    ["auto", COLORS.violet]
+  ].filter(([k]) => metricMode === "all" || metricMode === k);
+
+  for (const [k, col] of series) {
+    const pts = ERAS.map((e,i) => [padL + i*xStep, yOf(e.curve[k]), e]);
+    const d = pts.map((p,i) => (i===0 ? `M ${p[0]} ${p[1]}` : `C ${pts[i-1][0]+xStep*0.42} ${pts[i-1][1]}, ${p[0]-xStep*0.42} ${p[1]}, ${p[0]} ${p[1]}`)).join(" ");
+    sEl("path", { d, fill:"none", stroke:col, "stroke-width":2.8, opacity:.92 }, svg);
+    pts.forEach(([px, py, e]) => {
+      const c = sEl("circle", { cx:px, cy:py, r: e.id===activeEra ? 6.5 : 4.2, fill:col, stroke:"var(--bg)", "stroke-width":1.8, style:"cursor:pointer" }, svg);
+      const t = sEl("title", {}, c); t.textContent = `${e.short} · ${k}: ${e.curve[k]}/100 (conceptual)`;
+      c.onclick = () => { activeEra = e.id; filterEra = e.id; simStage = 0; syncAll(); };
+    });
+  }
+}
+
+function renderSimulator() {
+  const e = eraById(activeEra), col = COLORS[e.color];
+  document.getElementById("simEraTag").textContent = `${e.short} · Step ${simStage+1}/6`;
+  document.getElementById("stepper").innerHTML = e.stages.map((s,i) =>
+    `<button class="step-btn ${i===simStage?"active":""}" style="--sc:${col}" data-i="${i}">${i+1}. ${esc(s[0])}</button>`).join("");
+  document.querySelectorAll("#stepper button").forEach(b => b.onclick = () => { simStage = Number(b.dataset.i); renderSimulator(); });
+  const [title, desc] = e.stages[simStage];
+  document.getElementById("simBody").innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+      <span class="lbl" style="color:${col}">Stage ${simStage+1}: ${esc(title)}</span>
+      <span style="font-size:.7rem;color:var(--muted)">${esc(e.span)}</span>
+    </div>
+    <div class="txt" style="font-size:.87rem;line-height:1.55">${esc(desc)}</div>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button class="btn" id="prevSt">← Prev</button>
+      <button class="btn primary" id="nextSt">Next Stage →</button>
+    </div>
+  `;
+  document.getElementById("prevSt").onclick = () => { simStage = (simStage + 5) % 6; renderSimulator(); };
+  document.getElementById("nextSt").onclick = () => { simStage = (simStage + 1) % 6; renderSimulator(); };
+}
+
+function renderFilters() {
+  const opts = [["ALL","All 6 Eras (36)"]].concat(ERAS.map(e => [e.id, e.short]));
+  document.getElementById("eraFilters").innerHTML = opts.map(([id,lbl]) =>
+    `<button class="btn ${filterEra===id?"active":""}" data-e="${id}">${esc(lbl)}</button>`).join("");
+  document.querySelectorAll("#eraFilters button").forEach(b => b.onclick = () => {
+    filterEra = b.dataset.e;
+    if (filterEra !== "ALL") { activeEra = filterEra; simStage = 0; }
+    syncAll();
+  });
+}
+
+function statusColor(st) {
+  if (st === "VERIFIED") return "var(--emerald)";
+  if (st === "REPORTED") return "var(--amber)";
+  return "var(--sky)";
+}
+function statusLabel(st) {
+  if (st === "VERIFIED") return "VERIFIED SUMMARY";
+  if (st === "REPORTED") return "API METADATA";
+  return "HIST. APPROX";
+}
+
+function renderCards() {
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  const vf = document.getElementById("verdictFilter").value;
+  const rows = MILESTONES.filter(m =>
+    (filterEra === "ALL" || m.era === filterEra) &&
+    (vf === "ALL" || m.status === vf) &&
+    (!q || `${m.title} ${m.date} ${m.analogy} ${m.mech} ${m.solved} ${m.limit}`.toLowerCase().includes(q))
+  );
+  document.getElementById("gridHeading").textContent = `${rows.length} / ${MILESTONES.length} Breakthrough Milestones (Click Any Card to Inspect)`;
+  document.getElementById("cardsGrid").innerHTML = rows.map(m => {
+    const e = eraById(m.era), col = COLORS[e.color];
+    return `<div class="card" style="--cc:${col}" data-id="${m.id}">
+      <div>
+        <div class="card-top">
+          <div class="card-title">${esc(m.title)}</div>
+          <span class="card-date">${esc(m.date)}</span>
+        </div>
+        <p style="margin-top:6px"><b>Analogy:</b> ${esc(m.analogy)}</p>
+      </div>
+      <div>
+        <span class="badge" style="color:${col}">${esc(e.short)}</span>
+        <span class="badge" style="color:${statusColor(m.status)}">${statusLabel(m.status)}</span>
+      </div>
+    </div>`;
+  }).join("") || `<p style="color:var(--muted)">No matching milestones found.</p>`;
+  document.querySelectorAll(".card").forEach(c => c.onclick = () => openModal(c.dataset.id));
+}
+
+function openModal(id) {
+  const m = MILESTONES.find(x => x.id === id);
+  if (!m) return;
+  const e = eraById(m.era), col = COLORS[e.color];
+  document.getElementById("modalHead").innerHTML = `
+    <div>
+      <span class="badge" style="color:${col}">${esc(e.name)}</span>
+      <span class="badge" style="color:${col}">${esc(m.date)}</span>
+      <span class="badge" style="color:${statusColor(m.status)}">${statusLabel(m.status)}</span>
+      <h2 style="margin:6px 0 0;color:${col}">${esc(m.title)}</h2>
+    </div>`;
+  document.getElementById("modalContent").innerHTML = `
+    <div class="drawer-grid">
+      <div class="meta-box"><div class="lbl">Simple Analogy</div><div class="txt">${esc(m.analogy)}</div></div>
+      <div class="meta-box"><div class="lbl">Problem Solved</div><div class="txt">${esc(m.solved)}</div></div>
+    </div>
+    <div class="meta-box" style="margin-top:10px"><div class="lbl">Internal Mechanism</div><div class="txt">${esc(m.mech)}</div></div>
+    <div class="meta-box" style="margin-top:10px;border-color:rgba(251,113,133,.35)"><div class="lbl" style="color:var(--rose)">Limitation / Trade-off</div><div class="txt">${esc(m.limit)}</div></div>
+    <div style="margin-top:12px;font-size:.82rem">Primary anchor / reference: <a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.url)}</a></div>
+  `;
+  document.getElementById("modalBack").classList.add("open");
+}
+
+function renderSources() {
+  document.querySelector("#sourcesTable tbody").innerHTML = SOURCES.map(([t,ty,d,st,u]) => `
+    <tr>
+      <td><b>${esc(t)}</b></td>
+      <td style="color:var(--muted)">${esc(ty)}</td>
+      <td style="white-space:nowrap">${esc(d)}</td>
+      <td><span class="badge" style="color:${statusColor(st)}">${esc(st)}</span></td>
+      <td><a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a></td>
+    </tr>`).join("");
+}
+
+function syncAll() { renderEraGraph(); renderInspector(); renderCurve(); renderSimulator(); renderFilters(); renderCards(); }
+
+document.getElementById("closeModal").onclick = () => document.getElementById("modalBack").classList.remove("open");
+document.getElementById("modalBack").onclick = (e) => { if (e.target.id === "modalBack") e.target.classList.remove("open"); };
+document.getElementById("searchInput").oninput = renderCards;
+document.getElementById("verdictFilter").onchange = renderCards;
+document.getElementById("themeBtn").onclick = () => {
+  const r = document.documentElement;
+  r.dataset.theme = r.dataset.theme === "dark" ? "light" : "dark";
+};
+document.getElementById("resetBtn").onclick = () => {
+  if (tourTimer) { clearInterval(tourTimer); tourTimer = null; document.getElementById("tourBtn").textContent = "▶ Tour Eras"; }
+  activeEra = "e1"; filterEra = "ALL"; simStage = 0; metricMode = "all";
+  document.getElementById("searchInput").value = "";
+  document.getElementById("verdictFilter").value = "ALL";
+  syncAll();
+};
+document.getElementById("tourBtn").onclick = () => {
+  if (tourTimer) { clearInterval(tourTimer); tourTimer = null; document.getElementById("tourBtn").textContent = "▶ Tour Eras"; return; }
+  document.getElementById("tourBtn").textContent = "■ Stop Tour";
+  let idx = ERAS.findIndex(e => e.id === activeEra);
+  tourTimer = setInterval(() => {
+    idx = (idx + 1) % ERAS.length;
+    activeEra = ERAS[idx].id; filterEra = activeEra; simStage = 0; syncAll();
+  }, 2400);
+};
+
+renderSources();
+syncAll();
+</script>
+</body>
+</html>

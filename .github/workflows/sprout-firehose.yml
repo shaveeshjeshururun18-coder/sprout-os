@@ -1,0 +1,90 @@
+name: Sprout-OS Unbounded Firehose
+
+on:
+  schedule:
+    # Runs every 3 hours in GitHub cloud (0 MB local laptop RAM; works with PC powered off)
+    - cron: '15 */3 * * *'
+  workflow_dispatch:
+    inputs:
+      gharchive_hours:
+        description: 'Number of GH Archive hourly dumps to stream'
+        required: false
+        default: '1'
+      domain:
+        description: 'Filter mode (all = all public repos, ai = AI/agent/MCP keyword filter)'
+        required: false
+        default: 'all'
+      max_pages:
+        description: 'Pages per paginated API feed per run (resumes from cursor)'
+        required: false
+        default: '3'
+
+permissions:
+  contents: read
+
+jobs:
+  firehose-ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository (read-only)
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Restore previous firehose cursor state (optional)
+        uses: actions/cache@v4
+        with:
+          path: docs/discovery/firehose
+          key: sprout-firehose-state-${{ github.run_id }}
+          restore-keys: |
+            sprout-firehose-state-
+
+      - name: Run zero-key resumable firehose cycle
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          IN_HOURS: ${{ github.event.inputs.gharchive_hours }}
+          IN_DOMAIN: ${{ github.event.inputs.domain }}
+          IN_PAGES: ${{ github.event.inputs.max_pages }}
+        run: |
+          HOURS="${IN_HOURS:-1}"
+          DOMAIN="${IN_DOMAIN:-all}"
+          PAGES="${IN_PAGES:-3}"
+          if [[ ! "$HOURS" =~ ^[0-9]+$ ]]; then HOURS="1"; fi
+          if [[ ! "$PAGES" =~ ^[0-9]+$ ]]; then PAGES="3"; fi
+          if [[ "$DOMAIN" != "all" && "$DOMAIN" != "ai" ]]; then DOMAIN="all"; fi
+          python3 scripts/unbounded_harvester.py \
+            --store-dir docs/discovery/firehose \
+            --max-db-mb 1536 \
+            run \
+            --sources awesome,gharchive,npm,huggingface,hn_show \
+            --gharchive-hours "$HOURS" \
+            --gharchive-domain "$DOMAIN" \
+            --max-pages "$PAGES"
+
+      - name: Push new compressed shards to Hugging Face Datasets (optional when secret exists)
+        continue-on-error: true
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_FIREHOSE_REPO: ${{ secrets.HF_FIREHOSE_REPO }}
+        run: |
+          if [ -n "$HF_TOKEN" ]; then
+            python3 scripts/firehose_cloud_sync.py --store-dir docs/discovery/firehose --push-hf-shards --max-shards 25
+          else
+            echo "No HF_TOKEN secret configured; shards remain cached and attached as workflow artifact."
+          fi
+
+      - name: Upload firehose status & HOT candidates artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: sprout-firehose-delta
+          path: |
+            docs/discovery/firehose/status.json
+            docs/discovery/firehose/hot_candidates.jsonl
+          retention-days: 3
+          if-no-files-found: warn
