@@ -18,6 +18,8 @@ import re
 import sqlite3
 import sys
 import time
+import urllib.error
+import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -34,6 +36,7 @@ FIREHOSE_HOT_PATH = FIREHOSE_DIR / "box1_mirror" / "hot_candidates.jsonl"
 FIREHOSE_SHARDS_DIR = FIREHOSE_DIR / "shards"
 RECEIPTS_DIR = DISCOVERY_DIR / "receipts"
 SKILLS_DIR = DISCOVERY_DIR / "skills"
+LICENSE_CACHE_PATH = DISCOVERY_DIR / "license_cache.json"
 LINK_ROUTER_PATH = SPROUT_DIR / "scripts" / "link-router.py"
 OMNI_HARVESTER_PATH = SPROUT_DIR / "scripts" / "omni_harvester.py"
 PIPELINE_COMPOSER_PATH = SPROUT_DIR / "scripts" / "pipeline_composer.py"
@@ -54,6 +57,24 @@ _STOPWORDS = frozenset({
 })
 _HEAVY_HINT_RE = re.compile(r"\b(docker|kubernetes|k8s|vllm|qemu|pytorch|cuda|electron|win11 vm|vmware)\b", re.I)
 _LAG_MS_THRESHOLD = 5000
+
+# --- sprout_evolve safety policy (added 2026-12-15) --------------------------
+# Only these permissive SPDX ids may be promoted into the catalogue. Copyleft,
+# unknown and unresolvable licenses are blocked and reported, never promoted.
+_PERMISSIVE_SPDX = frozenset({
+    "mit", "apache-2.0", "bsd-2-clause", "bsd-3-clause",
+    "isc", "0bsd", "unlicense", "cc0-1.0",
+})
+_UNKNOWN_LICENSE_IDS = frozenset({"", "unknown", "noassertion", "none", "null"})
+_GITHUB_REPO_RE = re.compile(
+    r"^(?:https?://)?(?:www\.)?github\.com/([A-Za-z0-9][A-Za-z0-9._-]*)/([A-Za-z0-9][A-Za-z0-9._-]*)",
+    re.I,
+)
+_GITHUB_NON_REPO_SEGMENTS = frozenset({
+    "blob", "tree", "issues", "pull", "pulls", "releases", "actions",
+    "wiki", "discussions", "raw", "commit", "commits",
+})
+_LICENSE_LOOKUP_TIMEOUT_S = 8
 
 _SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9._-]{0,80}$", re.IGNORECASE)
 
@@ -250,7 +271,176 @@ def _kw_hits(keywords: list[str], hay: str) -> int:
     return count
 
 
-def _search_firehose_local(keywords: list[str], limit: int = 5, max_rows_scan: int = 25000) -> list[dict]:
+def _recency_points(pushed_at: Any) -> tuple[int, str]:
+    """Recency signal for a firehose row (0-20). Undated or bogus dates score 0."""
+    raw = str(pushed_at or "").strip()
+    if not raw:
+        return 0, "undated"
+    try:
+        day = datetime.fromisoformat(raw[:10]).date()
+    except ValueError:
+        return 0, "unparseable_date"
+    age_days = (datetime.now(timezone.utc).date() - day).days
+    if age_days < 0:
+        return 0, "future_date"
+    if age_days <= 30:
+        return 20, "fresh_30d"
+    if age_days <= 90:
+        return 14, "recent_90d"
+    if age_days <= 365:
+        return 7, "within_year"
+    return 2, "stale_over_year"
+
+
+def _source_points(source: Any) -> tuple[int, str]:
+    """Provenance trust for a firehose row (0-12)."""
+    s = str(source or "").strip().lower()
+    if s.startswith("awesome:"):
+        return 12, "curated_list"
+    if s in ("hn_show", "gharchive"):
+        return 9, "community_signal"
+    if s == "npm_mcp":
+        return 8, "npm_mcp"
+    if s.startswith("huggingface"):
+        return 5, "huggingface"
+    if s == "npm":
+        return 4, "npm_bulk"
+    return 3, "other"
+
+
+def _desc_points(name: Any, description: Any) -> tuple[int, str]:
+    """Description quality for a firehose row (0-12)."""
+    desc = str(description or "").strip()
+    if not desc:
+        return 0, "missing"
+    if len(desc) < 18:
+        return 2, "thin"
+    if desc.lower() == str(name or "").strip().lower():
+        return 2, "duplicates_name"
+    if len(desc) >= 80:
+        return 12, "rich"
+    return 8, "adequate"
+
+
+def _rank_firehose_v2(row: dict, hit_n: int, name_hits: int) -> tuple[int, dict]:
+    """Deterministic ranker used by sprout_evolve.
+
+    The firehose `score` field is deliberately NOT used here: classify_repo()
+    caps it at 83 because no row carries a license, which leaves ~51% of the
+    lake tied at exactly 83, so it cannot break ties. Relevance stays dominant;
+    recency, provenance and description quality break the ties.
+    """
+    rec_pts, rec_label = _recency_points(row.get("pushed_at"))
+    src_pts, src_label = _source_points(row.get("source"))
+    dsc_pts, dsc_label = _desc_points(row.get("name"), row.get("description"))
+    points = hit_n * 40 + name_hits * 25 + rec_pts + src_pts + dsc_pts
+    return points, {
+        "keyword_hits": hit_n,
+        "name_hits": name_hits,
+        "recency": [rec_pts, rec_label],
+        "source": [src_pts, src_label],
+        "description": [dsc_pts, dsc_label],
+    }
+
+
+def _github_slug(canonical_id: Any, url: Any) -> str | None:
+    """Return 'owner/repo' when a firehose row points at a GitHub repository."""
+    for candidate in (canonical_id, url):
+        m = _GITHUB_REPO_RE.match(str(candidate or "").strip())
+        if not m:
+            continue
+        owner, repo = m.group(1), m.group(2).removesuffix(".git")
+        if repo.lower() in _GITHUB_NON_REPO_SEGMENTS:
+            continue
+        return f"{owner}/{repo}"
+    return None
+
+
+def _load_license_cache() -> dict:
+    data = _load_json(LICENSE_CACHE_PATH, {"schema_version": 1, "entries": {}})
+    if not isinstance(data.get("entries"), dict):
+        data["entries"] = {}
+    return data
+
+
+def _resolve_license(row: dict, cache: dict, budget: dict, allow_network: bool = True) -> dict:
+    """Resolve an SPDX id for one firehose row.
+
+    Order: row value -> local cache -> unauthenticated GitHub API (budgeted).
+    Never raises; every failure mode is reported as a reason. Results are
+    cached (including negatives) so repeated evolve runs stay cheap.
+    """
+    row_lic = str(row.get("license") or "").strip().lower()
+    if row_lic not in _UNKNOWN_LICENSE_IDS:
+        return {"spdx": row_lic, "source": "firehose_row", "reason": "row_license", "network": False}
+
+    slug = _github_slug(row.get("canonical_id"), row.get("url"))
+    if not slug:
+        return {"spdx": "", "source": "none", "reason": "not_a_github_repo", "network": False}
+
+    entries = cache.setdefault("entries", {})
+    cached = entries.get(slug)
+    if isinstance(cached, dict) and "spdx" in cached:
+        budget["cache_hits"] = budget.get("cache_hits", 0) + 1
+        return {
+            "spdx": str(cached.get("spdx") or ""),
+            "source": "license_cache",
+            "reason": str(cached.get("reason") or "cached"),
+            "network": False,
+        }
+
+    if not allow_network:
+        return {"spdx": "", "source": "none", "reason": "network_disabled", "network": False}
+    if budget.get("remaining", 0) <= 0:
+        return {"spdx": "", "source": "none", "reason": "lookup_budget_exhausted", "network": False}
+
+    budget["remaining"] = budget["remaining"] - 1
+    budget["used"] = budget.get("used", 0) + 1
+
+    spdx, reason, cacheable = "", "unknown", True
+    req = urllib.request.Request(
+        f"https://api.github.com/repos/{slug}",
+        headers={
+            "Accept": "application/vnd.github+json",
+            "User-Agent": "sprout-os-license-resolver/1.0",
+        },
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=_LICENSE_LOOKUP_TIMEOUT_S) as resp:
+            payload = json.loads(resp.read(262144).decode("utf-8", "replace"))
+        raw = ((payload.get("license") or {}) or {}).get("spdx_id")
+        spdx = str(raw or "").strip().lower()
+        if spdx in _UNKNOWN_LICENSE_IDS:
+            reason = "github_noassertion" if spdx == "noassertion" else "github_reports_no_license"
+            spdx = ""
+        else:
+            reason = "github_api"
+    except urllib.error.HTTPError as exc:
+        if exc.code == 404:
+            reason = "repo_not_found"
+        elif exc.code in (403, 429):
+            reason, cacheable = "rate_limited", False
+        else:
+            reason, cacheable = f"http_{exc.code}", False
+    except Exception as exc:  # DNS / timeout / parse failures
+        reason, cacheable = f"error_{type(exc).__name__}", False
+
+    if cacheable:
+        entries[slug] = {
+            "spdx": spdx,
+            "reason": reason,
+            "checked_at": datetime.now(timezone.utc).isoformat(),
+        }
+        budget["dirty"] = True
+    return {"spdx": spdx, "source": "github_api", "reason": reason, "network": True}
+
+
+def _search_firehose_local(
+    keywords: list[str],
+    limit: int = 5,
+    max_rows_scan: int = 25000,
+    ranker: Any = None,
+) -> list[dict]:
     """Zero-network scan over mirrored box1 hot_candidates + local gzipped shards."""
     if not keywords:
         return []
@@ -273,8 +463,7 @@ def _search_firehose_local(keywords: list[str], limit: int = 5, max_rows_scan: i
         seen.add(cid)
         score = int(row.get("score") or 0)
         name_hits = _kw_hits(keywords, name.lower())
-        rank = hit_n * 40 + name_hits * 25 + score
-        matches.append((rank, {
+        entry = {
             "canonical_id": cid,
             "name": name,
             "url": row.get("url", ""),
@@ -286,7 +475,14 @@ def _search_firehose_local(keywords: list[str], limit: int = 5, max_rows_scan: i
             "source": row.get("source", "firehose"),
             "description": desc[:220],
             "tier": "firehose_candidate",
-        }))
+        }
+        if ranker is not None:
+            rank, breakdown = ranker(row, hit_n, name_hits)
+            entry["rank"] = rank
+            entry["rank_breakdown"] = breakdown
+        else:
+            rank = hit_n * 40 + name_hits * 25 + score
+        matches.append((rank, entry))
 
     if FIREHOSE_HOT_PATH.is_file():
         for ln in FIREHOSE_HOT_PATH.read_text(encoding="utf-8", errors="ignore").splitlines():
@@ -672,9 +868,16 @@ def tool_task_kit(args: dict[str, Any]) -> dict:
 
 
 def tool_evolve(args: dict[str, Any]) -> dict:
-    """Closed-loop self-improvement: demote lag/fail tools, resolve gaps from firehose, write receipt."""
+    """Closed-loop self-improvement: demote lag/fail tools, resolve gaps from firehose, write receipt.
+
+    Promotion is license-gated: a candidate is only written to the catalogue when
+    its SPDX id resolves to a permissive license (see _PERMISSIVE_SPDX). Unknown,
+    copyleft and unresolvable licenses are blocked and reported, never promoted.
+    """
     max_prom = max(1, min(int(args.get("max_promotions") or 10), 40))
     dry_run = bool(args.get("dry_run", False))
+    raw_lookups = args.get("license_lookups")
+    lookup_budget = max(0, min(20 if raw_lookups is None else int(raw_lookups), 60))
     now_iso = datetime.now(timezone.utc).isoformat()
     today = now_iso[:10]
 
@@ -702,7 +905,11 @@ def tool_evolve(args: dict[str, Any]) -> dict:
     cat_data = _load_json(CATALOGUE_PATH, {"schema_version": 1, "projects": {}})
     projects = cat_data.setdefault("projects", {})
 
+    license_cache = _load_license_cache()
+    budget = {"remaining": lookup_budget, "used": 0, "cache_hits": 0, "dirty": False}
+
     promoted: list[dict] = []
+    blocked_by_license: list[dict] = []
     gaps_resolved: list[str] = []
     for gkey in pending_keys:
         if len(promoted) >= max_prom:
@@ -710,7 +917,9 @@ def tool_evolve(args: dict[str, Any]) -> dict:
         kws = _extract_keywords(gkey, max_terms=6)
         if not kws:
             continue
-        candidates = _search_firehose_local(kws, limit=5)
+        # limit=8 (was 5): the license gate below rejects candidates, so we need
+        # a slightly wider shortlist for a gap to still resolve.
+        candidates = _search_firehose_local(kws, limit=8, ranker=_rank_firehose_v2)
         matched_any = False
         for c in candidates:
             cid = c["canonical_id"]
@@ -719,6 +928,16 @@ def tool_evolve(args: dict[str, Any]) -> dict:
             if int(c.get("ram_footprint_mb") or 0) > 64:
                 continue
             if len(str(c.get("description") or "")) < 18:
+                continue
+            lic = _resolve_license(c, license_cache, budget, allow_network=lookup_budget > 0)
+            if lic["spdx"] not in _PERMISSIVE_SPDX:
+                blocked_by_license.append({
+                    "canonical_id": cid,
+                    "gap": gkey,
+                    "spdx": lic["spdx"] or "unknown",
+                    "reason": lic["reason"],
+                    "source": lic["source"],
+                })
                 continue
             entry = {
                 "canonical_id": cid,
@@ -729,8 +948,13 @@ def tool_evolve(args: dict[str, Any]) -> dict:
                 "integration_type": "mcp_stdio" if "mcp" in (c.get("category") or "").lower() else "repo",
                 "ram_footprint_mb": int(c.get("ram_footprint_mb") or 0),
                 "age_label": "newly discovered",
-                "integration_path": f"Self-evolved from firehose for gap '{gkey}' (unexecuted; inspect README/license)",
-                "license": c.get("license") or "unknown",
+                "integration_path": (
+                    f"Self-evolved from firehose for gap '{gkey}' (unexecuted; license {lic['spdx']} "
+                    f"verified via {lic['source']} — inspect README/permissions before running code)"
+                ),
+                "license": lic["spdx"],
+                "license_verified": True,
+                "license_source": lic["source"],
                 "action": "Study",
                 "scores": {
                     "agent_relevance": 18,
@@ -739,7 +963,7 @@ def tool_evolve(args: dict[str, Any]) -> dict:
                     "reliability_maintenance": 10,
                     "documentation_examples": 7,
                     "security_privacy": 7,
-                    "license_cost_fit": 4 if c.get("license") not in ("unknown", "", None) else 3,
+                    "license_cost_fit": 4,
                 },
                 "total_score": 0,
                 "source_stream": c.get("source", "firehose"),
@@ -750,7 +974,15 @@ def tool_evolve(args: dict[str, Any]) -> dict:
             entry["total_score"] = sum(entry["scores"].values())
             if not dry_run:
                 projects[cid] = entry
-            promoted.append({"canonical_id": cid, "gap": gkey, "ram_mb": entry["ram_footprint_mb"], "score": entry["total_score"]})
+            promoted.append({
+                "canonical_id": cid,
+                "gap": gkey,
+                "ram_mb": entry["ram_footprint_mb"],
+                "score": entry["total_score"],
+                "license": lic["spdx"],
+                "license_source": lic["source"],
+                "rank": c.get("rank"),
+            })
             matched_any = True
             break
         if matched_any:
@@ -758,6 +990,14 @@ def tool_evolve(args: dict[str, Any]) -> dict:
             if not dry_run and gkey in gaps:
                 gaps[gkey]["status"] = "resolved_via_firehose"
                 gaps[gkey]["resolved_at"] = now_iso
+
+    # Persist resolved licenses (including negatives) so later runs stay cheap.
+    # Skipped on dry runs so a preview never mutates disk.
+    if not dry_run and budget.get("dirty"):
+        license_cache["updated_at"] = now_iso
+        LICENSE_CACHE_PATH.write_text(
+            json.dumps(license_cache, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
 
     receipt_path = ""
     if not dry_run and (promoted or demoted_tools):
@@ -770,9 +1010,15 @@ def tool_evolve(args: dict[str, Any]) -> dict:
         RECEIPTS_DIR.mkdir(parents=True, exist_ok=True)
         payload = {
             "timestamp": now_iso,
+            "ranker": "firehose_v2",
+            "license_policy": sorted(_PERMISSIVE_SPDX),
+            "license_lookups_used": budget.get("used", 0),
+            "license_cache_hits": budget.get("cache_hits", 0),
             "demoted_tools": demoted_tools,
             "gaps_resolved": gaps_resolved,
             "promoted": promoted,
+            "blocked_by_license": blocked_by_license[:50],
+            "blocked_by_license_count": len(blocked_by_license),
         }
         raw = json.dumps(payload, indent=2, ensure_ascii=False) + "\n"
         payload["receipt_sha256"] = hashlib.sha256(raw.encode("utf-8")).hexdigest()
@@ -782,12 +1028,19 @@ def tool_evolve(args: dict[str, Any]) -> dict:
 
     return {
         "dry_run": dry_run,
+        "ranker": "firehose_v2",
+        "license_policy": sorted(_PERMISSIVE_SPDX),
+        "license_lookups_used": budget.get("used", 0),
+        "license_lookup_budget": lookup_budget,
+        "license_cache_hits": budget.get("cache_hits", 0),
         "demoted_count": len(demoted_tools),
         "demoted_tools": demoted_tools,
         "gaps_checked": len(pending_keys),
         "gaps_resolved": gaps_resolved,
         "promoted_count": len(promoted),
         "promoted": promoted,
+        "blocked_by_license_count": len(blocked_by_license),
+        "blocked_by_license": blocked_by_license[:50],
         "receipt_path": receipt_path,
     }
 
@@ -955,12 +1208,19 @@ TOOLS = [
     },
     {
         "name": "sprout_evolve",
-        "description": "Run one safe closed-loop self-improvement cycle: demotes failing/lagging tools, fills pending capability gaps from local firehose shards (0-64 MB, anti-hype), batch-promotes winners into catalogue.json, and writes a SHA-256 receipt.",
+        "description": "Run one safe closed-loop self-improvement cycle: demotes failing/lagging tools, fills pending capability gaps from local firehose shards (0-64 MB, anti-hype), batch-promotes winners into catalogue.json, and writes a SHA-256 receipt. Promotion is license-gated: only permissive SPDX ids (MIT, Apache-2.0, BSD-2/3-Clause, ISC, 0BSD, Unlicense, CC0-1.0) are promoted; unknown/copyleft/unresolvable licenses are blocked and reported.",
         "inputSchema": {
             "type": "object",
             "properties": {
                 "max_promotions": {"type": "integer", "minimum": 1, "maximum": 40, "default": 10},
                 "dry_run": {"type": "boolean", "default": False},
+                "license_lookups": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 60,
+                    "default": 20,
+                    "description": "Max unauthenticated GitHub license lookups this run (60/hr ceiling; 0 = offline, nothing can promote). Results are cached.",
+                },
             },
         },
     },
