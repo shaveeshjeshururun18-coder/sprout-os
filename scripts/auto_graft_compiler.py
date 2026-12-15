@@ -53,7 +53,7 @@ def build_skill_md(node: dict, slug: str) -> str:
     return (
         "---\n"
         f"name: sprout/{slug}\n"
-        f"description: {desc}\n"
+        f"description: {json.dumps(desc, ensure_ascii=False)}\n"
         "---\n\n"
         f"# {name}\n\n"
         f"- **Source:** {url}\n"

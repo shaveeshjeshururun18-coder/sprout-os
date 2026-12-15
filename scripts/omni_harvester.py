@@ -41,6 +41,9 @@ GITHUB_REPO_RE = re.compile(r"https?://github\.com/([A-Za-z0-9_.-]+)/([A-Za-z0-9
 AWESOME_RAW_URLS = [
     ("awesome-free-llm-apis", "https://raw.githubusercontent.com/mnfst/awesome-free-llm-apis/main/README.md"),
     ("free-llm-api-resources", "https://raw.githubusercontent.com/cheahjs/free-llm-api-resources/main/README.md"),
+    ("awesome-mcp-servers", "https://raw.githubusercontent.com/punkpeye/awesome-mcp-servers/main/README.md"),
+    ("awesome-agent-skills-security", "https://raw.githubusercontent.com/llmsecurity/awesome-agent-skills-security/main/README.md"),
+    ("awesome-sandbox", "https://raw.githubusercontent.com/restyler/awesome-sandbox/main/README.md"),
 ]
 
 
