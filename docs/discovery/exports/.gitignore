@@ -1,0 +1,3 @@
+# Generated binary/archive exports live on box1:/data/sprout-store/, HF Datasets, or R2 — never bloat git main.
+*.sqlite
+*.tar.gz

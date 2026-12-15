@@ -1,0 +1,23 @@
+{
+  "generated_at": "2026-12-15T08:14:49.634232+00:00",
+  "projects_count": 481,
+  "skills_count": 86,
+  "artifacts": {
+    "catalogue.jsonl": {
+      "bytes": 376467,
+      "sha256": "ff00c7f155d8f30f989c881bf66e36977a2bbb72d4cb477cb280ef532bfce459"
+    },
+    "skills.jsonl": {
+      "bytes": 64041,
+      "sha256": "ecfd8ef860299599b241c36c07e3ac70465202ffe0516d86e4d68679706ca613"
+    },
+    "sprout_catalog.sqlite": {
+      "bytes": 937984,
+      "sha256": "5d34ec904345e68840653af2df1c885bc564c951dea3a62f02fe127ba9443c5a"
+    },
+    "sprout_discovery_snapshot.tar.gz": {
+      "bytes": 614943,
+      "sha256": "568073e7026e47200b55a80dfca21d776d78db5b327e990e8f72e96bf65e08a1"
+    }
+  }
+}
