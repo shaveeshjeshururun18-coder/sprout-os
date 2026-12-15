@@ -1,0 +1,17 @@
+{
+  "receipt_id": "20261206T131236Z-opengame",
+  "timestamp": "20261206T131236Z",
+  "receipt_path": "docs/discovery/receipts/20261206T131236Z-opengame.json",
+  "canonical_id": "github.com/nexu-io/opengame",
+  "action": "graft_skill",
+  "source_url": "https://github.com/nexu-io/opengame",
+  "installed_paths": [
+    "~/.gemini/config/skills/opengame"
+  ],
+  "backups": {},
+  "checks_passed": [
+    "validate_skill_tree",
+    "yaml_frontmatter"
+  ],
+  "status": "grafted"
+}

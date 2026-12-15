@@ -1,0 +1,22 @@
+{
+  "receipt_id": "20261206T171910Z-stirling-pdf",
+  "timestamp": "20261206T171910Z",
+  "receipt_path": "docs/discovery/receipts/20261206T171910Z-stirling-pdf.json",
+  "canonical_id": "github.com/stirling-tools/stirling-pdf",
+  "action": "graft_skill",
+  "source_url": "https://github.com/Stirling-Tools/Stirling-PDF",
+  "installed_paths": [
+    "docs/discovery/skills/stirling-pdf/SKILL.md",
+    "~/.gemini/config/skills/stirling-pdf"
+  ],
+  "backups": {},
+  "checks_passed": [
+    "validate_skill_tree",
+    "yaml_frontmatter",
+    "sprout_namespace_lock",
+    "prompt_injection_scan",
+    "pinned_commit:5d96f73ab1fb"
+  ],
+  "pinned_commit_sha": "5d96f73ab1fb2af338ebe1ac10b7ca933950def1",
+  "status": "grafted"
+}

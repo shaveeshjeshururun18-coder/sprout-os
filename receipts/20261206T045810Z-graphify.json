@@ -1,0 +1,17 @@
+{
+  "receipt_id": "20261206T045810Z-graphify",
+  "timestamp": "20261206T045810Z",
+  "receipt_path": "D:\\chikkom\\docs\\discovery\\receipts\\20261206T045810Z-graphify.json",
+  "canonical_id": "github.com/safishamsi/graphify",
+  "action": "graft_skill",
+  "source_url": "https://github.com/safishamsi/graphify",
+  "installed_paths": [
+    "C:\\Users\\HP\\.gemini\\config\\skills\\graphify"
+  ],
+  "backups": {},
+  "checks_passed": [
+    "validate_skill_tree",
+    "yaml_frontmatter"
+  ],
+  "status": "grafted"
+}

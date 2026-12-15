@@ -1,0 +1,22 @@
+{
+  "receipt_id": "20261206T171921Z-durable-pi",
+  "timestamp": "20261206T171921Z",
+  "receipt_path": "docs/discovery/receipts/20261206T171921Z-durable-pi.json",
+  "canonical_id": "github.com/disler/durable-pi",
+  "action": "graft_skill",
+  "source_url": "https://github.com/disler/durable-pi",
+  "installed_paths": [
+    "docs/discovery/skills/durable-pi/SKILL.md",
+    "~/.gemini/config/skills/durable-pi"
+  ],
+  "backups": {},
+  "checks_passed": [
+    "validate_skill_tree",
+    "yaml_frontmatter",
+    "sprout_namespace_lock",
+    "prompt_injection_scan",
+    "pinned_commit:37165c619573"
+  ],
+  "pinned_commit_sha": "37165c619573dbaf425463038bbffecfe576beec",
+  "status": "grafted"
+}

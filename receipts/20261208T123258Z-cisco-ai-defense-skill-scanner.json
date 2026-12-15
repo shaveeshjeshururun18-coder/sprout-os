@@ -1,0 +1,19 @@
+{
+  "receipt_id": "20261208T123258Z-cisco-ai-defense-skill-scanner",
+  "timestamp": "20261208T123258Z",
+  "receipt_path": "docs/discovery/receipts/20261208T123258Z-cisco-ai-defense-skill-scanner.json",
+  "canonical_id": "q:cisco-ai-defense-skill-scanner:3232066371",
+  "action": "human_approved_quarantine_skill",
+  "source_url": "https://github.com/cisco-ai-defense/skill-scanner",
+  "installed_paths": [
+    "/app/applet/docs/discovery/skills/cisco-ai-defense-skill-scanner/SKILL.md"
+  ],
+  "backups": {},
+  "checks_passed": [
+    "offline_never_execute_static_scan",
+    "human_diff_approved",
+    "unified_lockfile_written"
+  ],
+  "status": "applied",
+  "pinned_commit_sha": "main@86d13d3c8d77e8fbf7f1d9890dbc31528ecdb5b7"
+}

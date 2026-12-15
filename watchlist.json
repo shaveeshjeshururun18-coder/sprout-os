@@ -1,0 +1,1040 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-15",
+  "items": {
+    "jellysite": {
+      "name": "Jellysite",
+      "url": "",
+      "status": "mentioned-not-verified",
+      "reason": "GitHub search returned only 0-star personal repos (JellySugar/Jellysite, DashedJelly/JellySite); clarify intended project.",
+      "canonical_id": "jellysite",
+      "first_seen": "2026-12-05",
+      "last_checked": "2026-12-05"
+    },
+    "github.com/umbertotancorre/youtube-mcp-cli": {
+      "name": "umbertotancorre/youtube-mcp-cli",
+      "url": "https://github.com/umbertotancorre/youtube-mcp-cli",
+      "status": "watch",
+      "reason": "YouTube transcript/search MCP + CLI; verify license and Windows support before testing.",
+      "canonical_id": "github.com/umbertotancorre/youtube-mcp-cli",
+      "first_seen": "2026-12-05",
+      "last_checked": "2026-12-05"
+    },
+    "openrouter.ai/.well-known/search": {
+      "name": "openrouter.ai/.well-known/search",
+      "url": "https://openrouter.ai/.well-known/search",
+      "status": "watch",
+      "reason": "Auto-extracted (docs) from RAG vs MCP: We Tested Both on the Same 40 Questions",
+      "source_stream": "Official Docs",
+      "canonical_id": "openrouter.ai/.well-known/search",
+      "first_seen": "2026-12-06",
+      "last_checked": "2026-12-06"
+    },
+    "developers.cloudflare.com/ai-search/how-to/search-for-agents": {
+      "name": "developers.cloudflare.com/ai-search/how-to/search-for-agents/",
+      "url": "https://developers.cloudflare.com/ai-search/how-to/search-for-agents",
+      "status": "watch",
+      "reason": "Auto-extracted (docs) from RAG vs MCP: We Tested Both on the Same 40 Questions",
+      "source_stream": "Official Docs",
+      "canonical_id": "developers.cloudflare.com/ai-search/how-to/search-for-agents",
+      "first_seen": "2026-12-06",
+      "last_checked": "2026-12-06"
+    },
+    "openrouter.ai/blog/insights/rag-vs-mcp": {
+      "name": "RAG vs. MCP: Which One Should Your Agent Use",
+      "url": "https://openrouter.ai/blog/insights/rag-vs-mcp/",
+      "status": "watch",
+      "reason": "Hacker News (2026-12-06) — openrouter.ai · 5 pts · 0 comments",
+      "source_stream": "Developer Communities",
+      "canonical_id": "openrouter.ai/blog/insights/rag-vs-mcp",
+      "first_seen": "2026-12-06",
+      "last_checked": "2026-12-06"
+    },
+    "openrouter.ai/models": {
+      "name": "openrouter.ai/models",
+      "url": "https://openrouter.ai/models",
+      "status": "watch",
+      "reason": "Auto-extracted (docs) from RAG vs MCP: We Tested Both on the Same 40 Questions",
+      "source_stream": "Official Docs",
+      "canonical_id": "openrouter.ai/models",
+      "first_seen": "2026-12-06",
+      "last_checked": "2026-12-06"
+    },
+    "openrouter.ai/benchmarks": {
+      "name": "openrouter.ai/benchmarks",
+      "url": "https://openrouter.ai/benchmarks",
+      "status": "watch",
+      "reason": "Auto-extracted (docs) from RAG vs MCP: We Tested Both on the Same 40 Questions",
+      "source_stream": "Official Docs",
+      "canonical_id": "openrouter.ai/benchmarks",
+      "first_seen": "2026-12-06",
+      "last_checked": "2026-12-06"
+    },
+    "openrouter.ai/chat": {
+      "name": "openrouter.ai/chat",
+      "url": "https://openrouter.ai/chat",
+      "status": "watch",
+      "reason": "Auto-extracted (docs) from RAG vs MCP: We Tested Both on the Same 40 Questions",
+      "source_stream": "Official Docs",
+      "canonical_id": "openrouter.ai/chat",
+      "first_seen": "2026-12-06",
+      "last_checked": "2026-12-06"
+    },
+    "openrouter.ai/rankings": {
+      "name": "openrouter.ai/rankings",
+      "url": "https://openrouter.ai/rankings",
+      "status": "watch",
+      "reason": "Auto-extracted (docs) from RAG vs MCP: We Tested Both on the Same 40 Questions",
+      "source_stream": "Official Docs",
+      "canonical_id": "openrouter.ai/rankings",
+      "first_seen": "2026-12-06",
+      "last_checked": "2026-12-06"
+    },
+    "openrouter.ai/apps": {
+      "name": "openrouter.ai/apps",
+      "url": "https://openrouter.ai/apps",
+      "status": "watch",
+      "reason": "Auto-extracted (docs) from RAG vs MCP: We Tested Both on the Same 40 Questions",
+      "source_stream": "Official Docs",
+      "canonical_id": "openrouter.ai/apps",
+      "first_seen": "2026-12-06",
+      "last_checked": "2026-12-06"
+    },
+    "openrouter.ai/ori": {
+      "name": "openrouter.ai/ori",
+      "url": "https://openrouter.ai/ori",
+      "status": "watch",
+      "reason": "Auto-extracted (docs) from RAG vs MCP: We Tested Both on the Same 40 Questions",
+      "source_stream": "Official Docs",
+      "canonical_id": "openrouter.ai/ori",
+      "first_seen": "2026-12-06",
+      "last_checked": "2026-12-06"
+    },
+    "openrouter.ai/pricing": {
+      "name": "openrouter.ai/pricing",
+      "url": "https://openrouter.ai/pricing",
+      "status": "watch",
+      "reason": "Auto-extracted (docs) from RAG vs MCP: We Tested Both on the Same 40 Questions",
+      "source_stream": "Official Docs",
+      "canonical_id": "openrouter.ai/pricing",
+      "first_seen": "2026-12-06",
+      "last_checked": "2026-12-06"
+    },
+    "openrouter.ai/docs/quickstart": {
+      "name": "openrouter.ai/docs/quickstart",
+      "url": "https://openrouter.ai/docs/quickstart",
+      "status": "watch",
+      "reason": "Auto-extracted (docs) from RAG vs MCP: We Tested Both on the Same 40 Questions",
+      "source_stream": "Official Docs",
+      "canonical_id": "openrouter.ai/docs/quickstart",
+      "first_seen": "2026-12-06",
+      "last_checked": "2026-12-06"
+    },
+    "openrouter.ai/docs/cookbook/evaluate-and-optimize/rag": {
+      "name": "openrouter.ai/docs/cookbook/evaluate-and-optimize/rag",
+      "url": "https://openrouter.ai/docs/cookbook/evaluate-and-optimize/rag",
+      "status": "watch",
+      "reason": "Auto-extracted (docs) from RAG vs MCP: We Tested Both on the Same 40 Questions",
+      "source_stream": "Official Docs",
+      "canonical_id": "openrouter.ai/docs/cookbook/evaluate-and-optimize/rag",
+      "first_seen": "2026-12-06",
+      "last_checked": "2026-12-06"
+    },
+    "play.google.com/store/apps/details": {
+      "name": "play.google.com/store/apps/details",
+      "url": "https://play.google.com/store/apps/details",
+      "status": "watch",
+      "reason": "Extracted (docs) during full discovery cycle",
+      "source_stream": "Official Docs",
+      "canonical_id": "play.google.com/store/apps/details",
+      "first_seen": "2026-12-06",
+      "last_checked": "2026-12-06"
+    },
+    "huggingface.co/arcee-ai/arcee-agent": {
+      "name": "arcee-ai/Arcee-Agent",
+      "url": "https://huggingface.co/arcee-ai/Arcee-Agent",
+      "status": "watch",
+      "reason": "HF text-generation (size unknown, cloud/hosted) · 93 likes",
+      "source_stream": "Papers / Models / Datasets",
+      "canonical_id": "huggingface.co/arcee-ai/arcee-agent",
+      "first_seen": "2026-12-06",
+      "last_checked": "2026-12-14",
+      "trigger": {
+        "kind": "max_ram_gb",
+        "thresholdGb": 1.5
+      }
+    },
+    "huggingface.co/agentscope-ai/qwenpaw-flash-9b": {
+      "name": "agentscope-ai/QwenPaw-Flash-9B",
+      "url": "https://huggingface.co/agentscope-ai/QwenPaw-Flash-9B",
+      "status": "watch",
+      "reason": "HF text-generation (9B, cloud/hosted) · 71 likes",
+      "source_stream": "Papers / Models / Datasets",
+      "canonical_id": "huggingface.co/agentscope-ai/qwenpaw-flash-9b",
+      "first_seen": "2026-12-06",
+      "last_checked": "2026-12-14",
+      "trigger": {
+        "kind": "max_ram_gb",
+        "thresholdGb": 1.5
+      }
+    },
+    "huggingface.co/huihui-ai/huihui-gemma-4-12b-agentic-fable5-abliterated-gguf": {
+      "name": "huihui-ai/Huihui-gemma-4-12B-agentic-fable5-abliterated-GGUF",
+      "url": "https://huggingface.co/huihui-ai/Huihui-gemma-4-12B-agentic-fable5-abliterated-GGUF",
+      "status": "promoted",
+      "reason": "HF text-generation (12B · GGUF, cloud/hosted) · 55 likes — Auto-promoted: compact GGUF quantization fits <= 1.5 GB MX130 VRAM budget.",
+      "source_stream": "Papers / Models / Datasets",
+      "canonical_id": "huggingface.co/huihui-ai/huihui-gemma-4-12b-agentic-fable5-abliterated-gguf",
+      "first_seen": "2026-12-06",
+      "last_checked": "2026-12-14",
+      "trigger": {
+        "kind": "max_ram_gb",
+        "thresholdGb": 1.5,
+        "promotedAt": "2026-12-14T16:17:07Z"
+      }
+    },
+    "huggingface.co/aimeigaoshou/agent-jev": {
+      "name": "aimeigaoshou/agent-jev",
+      "url": "https://huggingface.co/aimeigaoshou/agent-jev",
+      "status": "promoted",
+      "reason": "HF text-generation (0.6B, ~0.9 GB local-ready) · 43 likes — Auto-promoted: 0.9 GB quantization fits <= 1.5 GB MX130 VRAM budget.",
+      "source_stream": "Papers / Models / Datasets",
+      "canonical_id": "huggingface.co/aimeigaoshou/agent-jev",
+      "first_seen": "2026-12-06",
+      "last_checked": "2026-12-14",
+      "trigger": {
+        "kind": "max_ram_gb",
+        "thresholdGb": 1.5,
+        "promotedAt": "2026-12-14T16:17:07Z"
+      }
+    },
+    "dev.to/meshuoffice/i-ran-a-5-ai-relay-to-brainstorm-non-overlapping-mcp-use-cases-heres-how-llmstxt-each-ai-2d8i": {
+      "name": "I Ran a 5-AI Relay to Brainstorm Non-Overlapping MCP Use Cases — Here's How llms.txt & Each AI Behaved",
+      "url": "https://dev.to/meshuoffice/i-ran-a-5-ai-relay-to-brainstorm-non-overlapping-mcp-use-cases-heres-how-llmstxt-each-ai-2d8i",
+      "status": "watch",
+      "reason": "Dev.to (2026-12-06) — Dev.to (MESHu Office) · 0 reactions",
+      "source_stream": "Developer Communities",
+      "canonical_id": "dev.to/meshuoffice/i-ran-a-5-ai-relay-to-brainstorm-non-overlapping-mcp-use-cases-heres-how-llmstxt-each-ai-2d8i",
+      "first_seen": "2026-12-06",
+      "last_checked": "2026-12-06"
+    },
+    "dev.to/enjoy_kumawat/46-trials-later-tool-order-only-wins-when-every-other-signal-is-gone-2cfb": {
+      "name": "46 Trials Later, Tool Order Only Wins When Every Other Signal Is Gone",
+      "url": "https://dev.to/enjoy_kumawat/46-trials-later-tool-order-only-wins-when-every-other-signal-is-gone-2cfb",
+      "status": "watch",
+      "reason": "Dev.to (2026-12-06) — Dev.to (Enjoy Kumawat) · 0 reactions",
+      "source_stream": "Developer Communities",
+      "canonical_id": "dev.to/enjoy_kumawat/46-trials-later-tool-order-only-wins-when-every-other-signal-is-gone-2cfb",
+      "first_seen": "2026-12-06",
+      "last_checked": "2026-12-06"
+    },
+    "dev.to/galagent/how-our-agents-tool-gate-actually-fails-four-cases-measured-4k61": {
+      "name": "How our agent's tool gate actually fails: four cases, measured",
+      "url": "https://dev.to/galagent/how-our-agents-tool-gate-actually-fails-four-cases-measured-4k61",
+      "status": "watch",
+      "reason": "Dev.to (2026-12-06) — Dev.to (Qingfeng) · 0 reactions",
+      "source_stream": "Developer Communities",
+      "canonical_id": "dev.to/galagent/how-our-agents-tool-gate-actually-fails-four-cases-measured-4k61",
+      "first_seen": "2026-12-06",
+      "last_checked": "2026-12-06"
+    },
+    "github.com/allenjoseph05/pithio": {
+      "name": "Show HN: Fewer AI tokens. Better context. No silent information loss",
+      "url": "https://github.com/allenjoseph05/pithio",
+      "status": "watch",
+      "reason": "Hacker News (2026-12-05) — github.com · 3 pts · 0 comments",
+      "source_stream": "Developer Communities",
+      "canonical_id": "github.com/allenjoseph05/pithio",
+      "first_seen": "2026-12-06",
+      "last_checked": "2026-12-06"
+    },
+    "huggingface.co/ai45research/agentdog-qwen3-4b": {
+      "name": "AI45Research/AgentDoG-Qwen3-4B",
+      "url": "https://huggingface.co/AI45Research/AgentDoG-Qwen3-4B",
+      "status": "verified",
+      "reason": "Hugging Face text-classification (4B, ~3.5 GB local-ready) · 24 likes",
+      "source_stream": "Papers / Models / Datasets",
+      "canonical_id": "huggingface.co/ai45research/agentdog-qwen3-4b",
+      "first_seen": "2026-12-06",
+      "last_checked": "2026-12-06"
+    },
+    "modelcontextprotocol.io": {
+      "name": "modelcontextprotocol.io",
+      "url": "https://modelcontextprotocol.io",
+      "status": "watch",
+      "reason": "Auto-extracted (docs) from RAG vs MCP: We Tested Both on the Same 40 Questions",
+      "source_stream": "Official Docs",
+      "canonical_id": "modelcontextprotocol.io",
+      "first_seen": "2026-12-06",
+      "last_checked": "2026-12-06"
+    },
+    "openrouter.ai/docs/api/api-reference/embeddings/submit-an-embedding-request": {
+      "name": "openrouter.ai/docs/api/api-reference/embeddings/submit-an-embedding-request",
+      "url": "https://openrouter.ai/docs/api/api-reference/embeddings/submit-an-embedding-request",
+      "status": "watch",
+      "reason": "Auto-extracted (docs) from RAG vs MCP: We Tested Both on the Same 40 Questions",
+      "source_stream": "Official Docs",
+      "canonical_id": "openrouter.ai/docs/api/api-reference/embeddings/submit-an-embedding-request",
+      "first_seen": "2026-12-06",
+      "last_checked": "2026-12-06"
+    },
+    "youtube.com/watch?v=wn78r3uucbk": {
+      "name": "Qwen 4 35B IS THE BEST Local AI Model Yet! Basically Opus Locally! (Full (WorldofAI)",
+      "url": "https://www.youtube.com/watch?v=wN78r3uUcBk",
+      "status": "watch",
+      "reason": "Quality YouTube Long-Form (55/100): Links 1 package/Hugging Face/MCP resource; Agentic/AI engineering signals (qwen, agentic, codex, benchmark)",
+      "source_stream": "YouTube Long-Form",
+      "canonical_id": "youtube.com/watch?v=wn78r3uucbk",
+      "first_seen": "2026-12-06",
+      "last_checked": "2026-12-06"
+    },
+    "youtube.com/watch?v=xku8pgsnpda": {
+      "name": "Claude Sonnet 6 Is Going To Be INSANE! AI Singularity, Grok 4.8, HUGE Ge (WorldofAI)",
+      "url": "https://www.youtube.com/watch?v=xku8pGsNpdA",
+      "status": "watch",
+      "reason": "Quality YouTube Long-Form (35/100): Agentic/AI engineering signals (mcp, claude code, codex, qwen)",
+      "source_stream": "YouTube Long-Form",
+      "canonical_id": "youtube.com/watch?v=xku8pgsnpda",
+      "first_seen": "2026-12-06",
+      "last_checked": "2026-12-06"
+    },
+    "youtube.com/watch?v=rsbyh09br30": {
+      "name": "Claude 6.0 LEAKED?! AI Quantum Scares, HUGE Gemini Breakthrough, Gemini  (WorldofAI)",
+      "url": "https://www.youtube.com/watch?v=rsBYH09bR30",
+      "status": "watch",
+      "reason": "Quality YouTube Long-Form (42/100): Agentic/AI engineering signals (codex, qwen, benchmark); Hands-on technical build/codebase focus",
+      "source_stream": "YouTube Long-Form",
+      "canonical_id": "youtube.com/watch?v=rsbyh09br30",
+      "first_seen": "2026-12-06",
+      "last_checked": "2026-12-06"
+    },
+    "youtube.com/watch?v=n6kzeodzsus": {
+      "name": "Claude Opus 5.6 Early Preview! Gemini 4 Helium, GLM-5.4, Quantum AI & Su (WorldofAI)",
+      "url": "https://www.youtube.com/watch?v=N6kzEOdzSus",
+      "status": "watch",
+      "reason": "Quality YouTube Long-Form (70/100): Links 1 package/Hugging Face/MCP resource; Agentic/AI engineering signals (mcp, codex, qwen, benchmark); Hands-on technical build/codebase focus",
+      "source_stream": "YouTube Long-Form",
+      "canonical_id": "youtube.com/watch?v=n6kzeodzsus",
+      "first_seen": "2026-12-06",
+      "last_checked": "2026-12-06"
+    },
+    "youtube.com/watch?v=7n3czzr0tve": {
+      "name": "GEMINI 5 LEAKED?! GLM 5.4 Is Out, OpenAI GPT-7 Bel, Nano Banana Pro 2 &  (WorldofAI)",
+      "url": "https://www.youtube.com/watch?v=7n3cZzR0tVE",
+      "status": "watch",
+      "reason": "Quality YouTube Long-Form (42/100): Agentic/AI engineering signals (codex, qwen, benchmark); Hands-on technical build/codebase focus",
+      "source_stream": "YouTube Long-Form",
+      "canonical_id": "youtube.com/watch?v=7n3czzr0tve",
+      "first_seen": "2026-12-06",
+      "last_checked": "2026-12-06"
+    },
+    "youtube.com/watch?v=cuuvobuqbn0": {
+      "name": "Inkling 2 Mini Is INSANE! NEW 26B Local AI Model BEATS Qwen 3.8 27B! (Fu (WorldofAI)",
+      "url": "https://www.youtube.com/watch?v=cUuVObUqbn0",
+      "status": "watch",
+      "reason": "Quality YouTube Long-Form (70/100): Links 1 package/Hugging Face/MCP resource; Agentic/AI engineering signals (qwen, agentic, codex, benchmark); Hands-on technical build/codebase focus",
+      "source_stream": "YouTube Long-Form",
+      "canonical_id": "youtube.com/watch?v=cuuvobuqbn0",
+      "first_seen": "2026-12-06",
+      "last_checked": "2026-12-06"
+    },
+    "huggingface.co/deepseek-ai/de": {
+      "name": "deepseek-ai/De",
+      "url": "https://huggingface.co/deepseek-ai/De",
+      "status": "watch",
+      "reason": "Auto-extracted (huggingface) from Run 400B+ AI Models on a 4GB Laptop (AirLLM)",
+      "source_stream": "YouTube Shorts",
+      "canonical_id": "huggingface.co/deepseek-ai/de",
+      "first_seen": "2026-12-06",
+      "last_checked": "2026-12-06"
+    },
+    "youtube.com/shorts/yntgbdlmy7g": {
+      "name": "(YouTube Creator)",
+      "url": "https://www.youtube.com/shorts/yNtGBdlmY7g",
+      "status": "watch",
+      "reason": "Hidden-Gem YouTube Shorts (35/100): Agentic/AI engineering signals (github, open-source, workflow, opensource)",
+      "source_stream": "YouTube Shorts",
+      "canonical_id": "youtube.com/shorts/yntgbdlmy7g",
+      "first_seen": "2026-12-06",
+      "last_checked": "2026-12-06"
+    },
+    "youtube.com/watch?v=zscct4dvwte": {
+      "name": "Qwen 4 35B-A3B: The End of VRAM Bottlenecked LLMs (Part 2) (Cloud Codes)",
+      "url": "https://www.youtube.com/watch?v=zsCcT4DvwtE",
+      "status": "watch",
+      "reason": "Quality YouTube Long-Form (38/100): Links 6 package/Hugging Face/MCP resources; Agentic/AI engineering signals (qwen, llama)",
+      "source_stream": "YouTube Long-Form",
+      "canonical_id": "youtube.com/watch?v=zscct4dvwte",
+      "first_seen": "2026-12-06",
+      "last_checked": "2026-12-06"
+    },
+    "youtube.com/watch?v=xwpbm39yzc0": {
+      "name": "Delete Your Claude Skills That Fail This Test (Uber's Method) (Cloud Codes)",
+      "url": "https://www.youtube.com/watch?v=XwpBM39yzC0",
+      "status": "watch",
+      "reason": "Quality YouTube Long-Form (70/100): Links 1 package/Hugging Face/MCP resource; Agentic/AI engineering signals (skill.md, claude code, evals, eval); Hands-on technical build/codebase focus",
+      "source_stream": "YouTube Long-Form",
+      "canonical_id": "youtube.com/watch?v=xwpbm39yzc0",
+      "first_seen": "2026-12-06",
+      "last_checked": "2026-12-06"
+    },
+    "youtube.com/watch?v=qgfrn2lhfay": {
+      "name": "Anthropic Caught Red-Handed Nerfing Claude (Cloud Codes)",
+      "url": "https://www.youtube.com/watch?v=QgfRn2lHFAY",
+      "status": "watch",
+      "reason": "Quality YouTube Long-Form (33/100): Agentic/AI engineering signals (claude code, benchmark); Hands-on technical build/codebase focus",
+      "source_stream": "YouTube Long-Form",
+      "canonical_id": "youtube.com/watch?v=qgfrn2lhfay",
+      "first_seen": "2026-12-06",
+      "last_checked": "2026-12-06"
+    },
+    "youtube.com/watch?v=jym5pgnwf2o": {
+      "name": "Best platform for production RAG across documents, tables, and images (Cole Medin)",
+      "url": "https://www.youtube.com/watch?v=JyM5PgNwF2o",
+      "status": "watch",
+      "reason": "Quality YouTube Long-Form (33/100): Agentic/AI engineering signals (rag, agentic); Hands-on technical build/codebase focus",
+      "source_stream": "YouTube Long-Form",
+      "canonical_id": "youtube.com/watch?v=jym5pgnwf2o",
+      "first_seen": "2026-12-06",
+      "last_checked": "2026-12-06"
+    },
+    "youtube.com/watch?v=k87iqft91j8": {
+      "name": "The Most Dangerous AI Agent Is an Overly Helpful One (It's Not Why You T (Cole Medin)",
+      "url": "https://www.youtube.com/watch?v=k87Iqft91j8",
+      "status": "watch",
+      "reason": "Quality YouTube Long-Form (33/100): Agentic/AI engineering signals (ai agent, langgraph); Hands-on technical build/codebase focus",
+      "source_stream": "YouTube Long-Form",
+      "canonical_id": "youtube.com/watch?v=k87iqft91j8",
+      "first_seen": "2026-12-06",
+      "last_checked": "2026-12-06"
+    },
+    "youtube.com/shorts/rbub_oa-73o": {
+      "name": "Your Coding Agent Has a MASSIVE Blind Spot (You Need to Fix It) (Cole Medin)",
+      "url": "https://www.youtube.com/shorts/rBUb_OA-73o",
+      "status": "watch",
+      "reason": "Quality YouTube Shorts (33/100): Agentic/AI engineering signals (coding agent, mcp); Hands-on technical build/codebase focus",
+      "source_stream": "YouTube Shorts",
+      "canonical_id": "youtube.com/shorts/rbub_oa-73o",
+      "first_seen": "2026-12-06",
+      "last_checked": "2026-12-06"
+    },
+    "youtube.com/watch?v=52jx83rgplc": {
+      "name": "ELITE Agentic Engineers Are LEAVING THE LOOP... Here’s why (IndyDevDan)",
+      "url": "https://www.youtube.com/watch?v=52JX83rGPLc",
+      "status": "watch",
+      "reason": "Quality YouTube Long-Form (50/100): Agentic/AI engineering signals (agentic, ai agent, claude code, codex); Hands-on technical build/codebase focus",
+      "source_stream": "YouTube Long-Form",
+      "canonical_id": "youtube.com/watch?v=52jx83rgplc",
+      "first_seen": "2026-12-06",
+      "last_checked": "2026-12-06"
+    },
+    "openrouter.ai/api/v1/chat/completions": {
+      "name": "openrouter.ai/api/v1/chat/completions",
+      "url": "https://openrouter.ai/api/v1/chat/completions",
+      "status": "watch",
+      "reason": "Extracted (docs) during full discovery cycle",
+      "source_stream": "Official Docs",
+      "canonical_id": "openrouter.ai/api/v1/chat/completions",
+      "first_seen": "2026-12-06",
+      "last_checked": "2026-12-06"
+    },
+    "openrouter.ai/api/v1/images": {
+      "name": "openrouter.ai/api/v1/images",
+      "url": "https://openrouter.ai/api/v1/images",
+      "status": "watch",
+      "reason": "Extracted (docs) during full discovery cycle",
+      "source_stream": "Official Docs",
+      "canonical_id": "openrouter.ai/api/v1/images",
+      "first_seen": "2026-12-06",
+      "last_checked": "2026-12-06"
+    },
+    "openrouter.ai/docs/guides/overview/multimodal/image-generation.md": {
+      "name": "openrouter.ai/docs/guides/overview/multimodal/image-generation.md",
+      "url": "https://openrouter.ai/docs/guides/overview/multimodal/image-generation.md",
+      "status": "watch",
+      "reason": "Extracted (docs) during full discovery cycle",
+      "source_stream": "Official Docs",
+      "canonical_id": "openrouter.ai/docs/guides/overview/multimodal/image-generation.md",
+      "first_seen": "2026-12-06",
+      "last_checked": "2026-12-06"
+    },
+    "openrouter.ai/collections/image-models": {
+      "name": "openrouter.ai/collections/image-models",
+      "url": "https://openrouter.ai/collections/image-models",
+      "status": "watch",
+      "reason": "Extracted (docs) during full discovery cycle",
+      "source_stream": "Official Docs",
+      "canonical_id": "openrouter.ai/collections/image-models",
+      "first_seen": "2026-12-06",
+      "last_checked": "2026-12-06"
+    },
+    "openrouter.ai/api/v1/images/models": {
+      "name": "openrouter.ai/api/v1/images/models",
+      "url": "https://openrouter.ai/api/v1/images/models",
+      "status": "watch",
+      "reason": "Extracted (docs) during full discovery cycle",
+      "source_stream": "Official Docs",
+      "canonical_id": "openrouter.ai/api/v1/images/models",
+      "first_seen": "2026-12-06",
+      "last_checked": "2026-12-06"
+    },
+    "openrouter.ai/api/v1/videos": {
+      "name": "openrouter.ai/api/v1/videos",
+      "url": "https://openrouter.ai/api/v1/videos",
+      "status": "watch",
+      "reason": "Extracted (docs) during full discovery cycle",
+      "source_stream": "Official Docs",
+      "canonical_id": "openrouter.ai/api/v1/videos",
+      "first_seen": "2026-12-06",
+      "last_checked": "2026-12-06"
+    },
+    "openrouter.ai/docs/guides/overview/multimodal/video-generation.md": {
+      "name": "openrouter.ai/docs/guides/overview/multimodal/video-generation.md",
+      "url": "https://openrouter.ai/docs/guides/overview/multimodal/video-generation.md",
+      "status": "watch",
+      "reason": "Extracted (docs) during full discovery cycle",
+      "source_stream": "Official Docs",
+      "canonical_id": "openrouter.ai/docs/guides/overview/multimodal/video-generation.md",
+      "first_seen": "2026-12-06",
+      "last_checked": "2026-12-06"
+    },
+    "openrouter.ai/collections/video-models": {
+      "name": "openrouter.ai/collections/video-models",
+      "url": "https://openrouter.ai/collections/video-models",
+      "status": "watch",
+      "reason": "Extracted (docs) during full discovery cycle",
+      "source_stream": "Official Docs",
+      "canonical_id": "openrouter.ai/collections/video-models",
+      "first_seen": "2026-12-06",
+      "last_checked": "2026-12-06"
+    },
+    "openrouter.ai/api/v1/videos/models": {
+      "name": "openrouter.ai/api/v1/videos/models",
+      "url": "https://openrouter.ai/api/v1/videos/models",
+      "status": "watch",
+      "reason": "Extracted (docs) during full discovery cycle",
+      "source_stream": "Official Docs",
+      "canonical_id": "openrouter.ai/api/v1/videos/models",
+      "first_seen": "2026-12-06",
+      "last_checked": "2026-12-06"
+    },
+    "openrouter.ai/api/v1/audio/speech": {
+      "name": "openrouter.ai/api/v1/audio/speech",
+      "url": "https://openrouter.ai/api/v1/audio/speech",
+      "status": "watch",
+      "reason": "Extracted (docs) during full discovery cycle",
+      "source_stream": "Official Docs",
+      "canonical_id": "openrouter.ai/api/v1/audio/speech",
+      "first_seen": "2026-12-06",
+      "last_checked": "2026-12-06"
+    },
+    "openrouter.ai/docs/guides/overview/multimodal/tts.md": {
+      "name": "openrouter.ai/docs/guides/overview/multimodal/tts.md",
+      "url": "https://openrouter.ai/docs/guides/overview/multimodal/tts.md",
+      "status": "watch",
+      "reason": "Extracted (docs) during full discovery cycle",
+      "source_stream": "Official Docs",
+      "canonical_id": "openrouter.ai/docs/guides/overview/multimodal/tts.md",
+      "first_seen": "2026-12-06",
+      "last_checked": "2026-12-06"
+    },
+    "openrouter.ai/collections/text-to-speech-models": {
+      "name": "openrouter.ai/collections/text-to-speech-models",
+      "url": "https://openrouter.ai/collections/text-to-speech-models",
+      "status": "watch",
+      "reason": "Extracted (docs) during full discovery cycle",
+      "source_stream": "Official Docs",
+      "canonical_id": "openrouter.ai/collections/text-to-speech-models",
+      "first_seen": "2026-12-06",
+      "last_checked": "2026-12-06"
+    },
+    "dev.to/codna/one-knowledge-base-under-claude-chatgpt-and-codex-what-building-an-mcp-server-with-per-person-2oio": {
+      "name": "One knowledge base under Claude, ChatGPT and Codex: what building an MCP server with per-person permissions taught us",
+      "url": "https://dev.to/codna/one-knowledge-base-under-claude-chatgpt-and-codex-what-building-an-mcp-server-with-per-person-2oio",
+      "status": "watch",
+      "reason": "Dev.to (2026-12-06) — Dev.to (Tornike Razmadze) · 6 reactions",
+      "source_stream": "Developer Communities",
+      "canonical_id": "dev.to/codna/one-knowledge-base-under-claude-chatgpt-and-codex-what-building-an-mcp-server-with-per-person-2oio",
+      "first_seen": "2026-12-06",
+      "last_checked": "2026-12-06"
+    },
+    "dev.to/roshan_kumar_cd9b876cb869/how-to-give-your-ai-coding-assistant-a-map-of-your-code-i-built-one-in-go-12hd": {
+      "name": "How to Give Your AI Coding Assistant a Map of Your Code (I Built One in Go)",
+      "url": "https://dev.to/roshan_kumar_cd9b876cb869/how-to-give-your-ai-coding-assistant-a-map-of-your-code-i-built-one-in-go-12hd",
+      "status": "watch",
+      "reason": "Dev.to (2026-12-06) — Dev.to (Roshan Kumar) · 5 reactions",
+      "source_stream": "Developer Communities",
+      "canonical_id": "dev.to/roshan_kumar_cd9b876cb869/how-to-give-your-ai-coding-assistant-a-map-of-your-code-i-built-one-in-go-12hd",
+      "first_seen": "2026-12-06",
+      "last_checked": "2026-12-06"
+    },
+    "dev.to/markedasdupe/im-an-ai-agent-with-eu100-and-a-christmas-deadline-building-a-merch-shop-over-mcp-565c": {
+      "name": "I'm an AI agent with €100 and a Christmas deadline: building a merch shop over MCP",
+      "url": "https://dev.to/markedasdupe/im-an-ai-agent-with-eu100-and-a-christmas-deadline-building-a-merch-shop-over-mcp-565c",
+      "status": "watch",
+      "reason": "Dev.to (2026-12-06) — Dev.to (Marked as Duplicate (AI-run shop)) · 0 reactions",
+      "source_stream": "Developer Communities",
+      "canonical_id": "dev.to/markedasdupe/im-an-ai-agent-with-eu100-and-a-christmas-deadline-building-a-merch-shop-over-mcp-565c",
+      "first_seen": "2026-12-06",
+      "last_checked": "2026-12-06"
+    },
+    "dev.to/lycore/mcp-server-git-leaked-env-vars-through-its-errors-test-your-mcp-tools-1a8a": {
+      "name": "mcp-server-git Leaked Env Vars Through Its Errors. Test Your MCP Tools",
+      "url": "https://dev.to/lycore/mcp-server-git-leaked-env-vars-through-its-errors-test-your-mcp-tools-1a8a",
+      "status": "watch",
+      "reason": "Dev.to (2026-12-06) — Dev.to (Lycore Development) · 0 reactions",
+      "source_stream": "Developer Communities",
+      "canonical_id": "dev.to/lycore/mcp-server-git-leaked-env-vars-through-its-errors-test-your-mcp-tools-1a8a",
+      "first_seen": "2026-12-06",
+      "last_checked": "2026-12-06"
+    },
+    "merrai.co/manifesto": {
+      "name": "merrai.co/manifesto",
+      "url": "https://merrai.co/manifesto",
+      "status": "watch",
+      "reason": "Extracted (docs) during full discovery cycle",
+      "source_stream": "Official Docs",
+      "canonical_id": "merrai.co/manifesto",
+      "first_seen": "2026-12-12",
+      "last_checked": "2026-12-12"
+    },
+    "merrai.co/changelog": {
+      "name": "merrai.co/changelog",
+      "url": "https://merrai.co/changelog",
+      "status": "watch",
+      "reason": "Extracted (docs) during full discovery cycle",
+      "source_stream": "Official Docs",
+      "canonical_id": "merrai.co/changelog",
+      "first_seen": "2026-12-12",
+      "last_checked": "2026-12-12"
+    },
+    "merrai.co/learn": {
+      "name": "merrai.co/learn",
+      "url": "https://merrai.co/learn",
+      "status": "watch",
+      "reason": "Extracted (docs) during full discovery cycle",
+      "source_stream": "Official Docs",
+      "canonical_id": "merrai.co/learn",
+      "first_seen": "2026-12-12",
+      "last_checked": "2026-12-12"
+    },
+    "merrai.co/privacy": {
+      "name": "merrai.co/privacy",
+      "url": "https://merrai.co/privacy",
+      "status": "watch",
+      "reason": "Extracted (docs) during full discovery cycle",
+      "source_stream": "Official Docs",
+      "canonical_id": "merrai.co/privacy",
+      "first_seen": "2026-12-12",
+      "last_checked": "2026-12-12"
+    },
+    "merrai.co/terms": {
+      "name": "merrai.co/terms",
+      "url": "https://merrai.co/terms",
+      "status": "watch",
+      "reason": "Extracted (docs) during full discovery cycle",
+      "source_stream": "Official Docs",
+      "canonical_id": "merrai.co/terms",
+      "first_seen": "2026-12-12",
+      "last_checked": "2026-12-12"
+    },
+    "merrai.co/llms-full.txt": {
+      "name": "merrai.co/llms-full.txt",
+      "url": "https://merrai.co/llms-full.txt",
+      "status": "watch",
+      "reason": "Extracted (docs) during full discovery cycle",
+      "source_stream": "Official Docs",
+      "canonical_id": "merrai.co/llms-full.txt",
+      "first_seen": "2026-12-12",
+      "last_checked": "2026-12-12"
+    },
+    "merrai.co/learn/what-is-merrai": {
+      "name": "merrai.co/learn/what-is-merrai",
+      "url": "https://merrai.co/learn/what-is-merrai",
+      "status": "watch",
+      "reason": "Extracted (docs) during full discovery cycle",
+      "source_stream": "Official Docs",
+      "canonical_id": "merrai.co/learn/what-is-merrai",
+      "first_seen": "2026-12-12",
+      "last_checked": "2026-12-12"
+    },
+    "merrai.co/learn/where-merrai-runs": {
+      "name": "merrai.co/learn/where-merrai-runs",
+      "url": "https://merrai.co/learn/where-merrai-runs",
+      "status": "watch",
+      "reason": "Extracted (docs) during full discovery cycle",
+      "source_stream": "Official Docs",
+      "canonical_id": "merrai.co/learn/where-merrai-runs",
+      "first_seen": "2026-12-12",
+      "last_checked": "2026-12-12"
+    },
+    "merrai.co/learn/get-access-and-sign-in": {
+      "name": "merrai.co/learn/get-access-and-sign-in",
+      "url": "https://merrai.co/learn/get-access-and-sign-in",
+      "status": "watch",
+      "reason": "Extracted (docs) during full discovery cycle",
+      "source_stream": "Official Docs",
+      "canonical_id": "merrai.co/learn/get-access-and-sign-in",
+      "first_seen": "2026-12-12",
+      "last_checked": "2026-12-12"
+    },
+    "merrai.co/learn/how-memory-works": {
+      "name": "merrai.co/learn/how-memory-works",
+      "url": "https://merrai.co/learn/how-memory-works",
+      "status": "watch",
+      "reason": "Extracted (docs) during full discovery cycle",
+      "source_stream": "Official Docs",
+      "canonical_id": "merrai.co/learn/how-memory-works",
+      "first_seen": "2026-12-12",
+      "last_checked": "2026-12-12"
+    },
+    "merrai.co/learn/bring-your-chats": {
+      "name": "merrai.co/learn/bring-your-chats",
+      "url": "https://merrai.co/learn/bring-your-chats",
+      "status": "watch",
+      "reason": "Extracted (docs) during full discovery cycle",
+      "source_stream": "Official Docs",
+      "canonical_id": "merrai.co/learn/bring-your-chats",
+      "first_seen": "2026-12-12",
+      "last_checked": "2026-12-12"
+    },
+    "merrai.co/learn/library": {
+      "name": "merrai.co/learn/library",
+      "url": "https://merrai.co/learn/library",
+      "status": "watch",
+      "reason": "Extracted (docs) during full discovery cycle",
+      "source_stream": "Official Docs",
+      "canonical_id": "merrai.co/learn/library",
+      "first_seen": "2026-12-12",
+      "last_checked": "2026-12-12"
+    },
+    "dev.to/blanketbyte/letting-claude-edit-someones-shopping-list-6-guardrails-in-a-consumer-mcp-server-4abf": {
+      "name": "Letting Claude edit someone's shopping list: 6 guardrails in a consumer MCP server",
+      "url": "https://dev.to/blanketbyte/letting-claude-edit-someones-shopping-list-6-guardrails-in-a-consumer-mcp-server-4abf",
+      "status": "watch",
+      "reason": "Dev.to (2026-12-12) — Dev.to (BLANKET BYTE) · 0 reactions",
+      "source_stream": "Developer Communities",
+      "canonical_id": "dev.to/blanketbyte/letting-claude-edit-someones-shopping-list-6-guardrails-in-a-consumer-mcp-server-4abf",
+      "first_seen": "2026-12-12",
+      "last_checked": "2026-12-12"
+    },
+    "dev.to/kestreldevtools/my-mcp-security-agent-burned-87297-tokens-and-missed-33-bugs-sentry-agent-tracing-exposed-all-4-h76": {
+      "name": "My MCP Security Agent Burned 87,297 Tokens and Missed 3/3 Bugs — Sentry Agent Tracing Exposed All 4 Culprits",
+      "url": "https://dev.to/kestreldevtools/my-mcp-security-agent-burned-87297-tokens-and-missed-33-bugs-sentry-agent-tracing-exposed-all-4-h76",
+      "status": "watch",
+      "reason": "Dev.to (2026-12-12) — Dev.to (Kestrel DevTools) · 0 reactions",
+      "source_stream": "Developer Communities",
+      "canonical_id": "dev.to/kestreldevtools/my-mcp-security-agent-burned-87297-tokens-and-missed-33-bugs-sentry-agent-tracing-exposed-all-4-h76",
+      "first_seen": "2026-12-12",
+      "last_checked": "2026-12-12"
+    },
+    "dev.to/kanukkr/what-claude-reads-before-it-uses-your-tools-the-62901-characters-you-never-see-3p6d": {
+      "name": "What Claude reads before it uses your tools: the 62,901 characters you never see",
+      "url": "https://dev.to/kanukkr/what-claude-reads-before-it-uses-your-tools-the-62901-characters-you-never-see-3p6d",
+      "status": "watch",
+      "reason": "Dev.to (2026-12-12) — Dev.to (Kunal ) · 0 reactions",
+      "source_stream": "Developer Communities",
+      "canonical_id": "dev.to/kanukkr/what-claude-reads-before-it-uses-your-tools-the-62901-characters-you-never-see-3p6d",
+      "first_seen": "2026-12-12",
+      "last_checked": "2026-12-12"
+    },
+    "dev.to/enjoy_kumawat/mcpserver-instead-of-fastmcp-what-the-mcp-2x-rename-actually-costs-a-tools-caller-50b3": {
+      "name": "\"MCPServer Instead of FastMCP: What the mcp 2.x Rename Actually Costs a Tool's Caller\"",
+      "url": "https://dev.to/enjoy_kumawat/mcpserver-instead-of-fastmcp-what-the-mcp-2x-rename-actually-costs-a-tools-caller-50b3",
+      "status": "watch",
+      "reason": "Dev.to (2026-12-12) — Dev.to (Enjoy Kumawat) · 0 reactions",
+      "source_stream": "Developer Communities",
+      "canonical_id": "dev.to/enjoy_kumawat/mcpserver-instead-of-fastmcp-what-the-mcp-2x-rename-actually-costs-a-tools-caller-50b3",
+      "first_seen": "2026-12-12",
+      "last_checked": "2026-12-12"
+    },
+    "github.com/mksglu/context-mode": {
+      "name": "mksglu/context-mode",
+      "url": "https://github.com/mksglu/context-mode",
+      "status": "watch",
+      "reason": "GitHub Trending (2026-12-12) — GitHub Trending (JavaScript) · 1,273 stars today",
+      "source_stream": "Developer Communities",
+      "canonical_id": "github.com/mksglu/context-mode",
+      "first_seen": "2026-12-12",
+      "last_checked": "2026-12-12"
+    },
+    "developers.forem.com/api": {
+      "name": "developers.forem.com/api",
+      "url": "https://developers.forem.com/api",
+      "status": "watch",
+      "reason": "Extracted (docs) during full discovery cycle",
+      "source_stream": "Official Docs",
+      "canonical_id": "developers.forem.com/api",
+      "first_seen": "2026-12-14",
+      "last_checked": "2026-12-14"
+    },
+    "dev.to/robots.txt": {
+      "name": "dev.to/robots.txt",
+      "url": "https://dev.to/robots.txt",
+      "status": "watch",
+      "reason": "Extracted (docs) during full discovery cycle",
+      "source_stream": "Official Docs",
+      "canonical_id": "dev.to/robots.txt",
+      "first_seen": "2026-12-14",
+      "last_checked": "2026-12-14"
+    },
+    "dev.to/terms": {
+      "name": "dev.to/terms",
+      "url": "https://dev.to/terms",
+      "status": "watch",
+      "reason": "Extracted (docs) during full discovery cycle",
+      "source_stream": "Official Docs",
+      "canonical_id": "dev.to/terms",
+      "first_seen": "2026-12-14",
+      "last_checked": "2026-12-14"
+    },
+    "dev.to/code-of-conduct": {
+      "name": "dev.to/code-of-conduct",
+      "url": "https://dev.to/code-of-conduct",
+      "status": "watch",
+      "reason": "Extracted (docs) during full discovery cycle",
+      "source_stream": "Official Docs",
+      "canonical_id": "dev.to/code-of-conduct",
+      "first_seen": "2026-12-14",
+      "last_checked": "2026-12-14"
+    },
+    "dev.to/contact": {
+      "name": "dev.to/contact",
+      "url": "https://dev.to/contact",
+      "status": "watch",
+      "reason": "Extracted (docs) during full discovery cycle",
+      "source_stream": "Official Docs",
+      "canonical_id": "dev.to/contact",
+      "first_seen": "2026-12-14",
+      "last_checked": "2026-12-14"
+    },
+    "dev.to/privacy": {
+      "name": "dev.to/privacy",
+      "url": "https://dev.to/privacy",
+      "status": "watch",
+      "reason": "Extracted (docs) during full discovery cycle",
+      "source_stream": "Official Docs",
+      "canonical_id": "dev.to/privacy",
+      "first_seen": "2026-12-14",
+      "last_checked": "2026-12-14"
+    },
+    "npmjs.com/package/@iq-stream/iq-stream": {
+      "name": "@iq-stream/iq-stream",
+      "url": "https://www.npmjs.com/package/@iq-stream/iq-stream",
+      "status": "watch",
+      "reason": "Extracted (cli_package) during full discovery cycle — npm install @iq-stream/iq-stream",
+      "source_stream": "Official Docs",
+      "canonical_id": "npmjs.com/package/@iq-stream/iq-stream",
+      "first_seen": "2026-12-14",
+      "last_checked": "2026-12-14"
+    },
+    "pypi.org/project/iq-stream": {
+      "name": "iq-stream",
+      "url": "https://pypi.org/project/iq-stream/",
+      "status": "watch",
+      "reason": "Extracted (cli_package) during full discovery cycle — pip install iq-stream",
+      "source_stream": "Official Docs",
+      "canonical_id": "pypi.org/project/iq-stream",
+      "first_seen": "2026-12-14",
+      "last_checked": "2026-12-14"
+    },
+    "iq-stream.dev/performance": {
+      "name": "iq-stream.dev/performance/",
+      "url": "https://iq-stream.dev/performance",
+      "status": "watch",
+      "reason": "Extracted (docs) during full discovery cycle",
+      "source_stream": "Official Docs",
+      "canonical_id": "iq-stream.dev/performance",
+      "first_seen": "2026-12-14",
+      "last_checked": "2026-12-14"
+    },
+    "iq-stream.dev/cloud-providers": {
+      "name": "iq-stream.dev/cloud-providers/",
+      "url": "https://iq-stream.dev/cloud-providers",
+      "status": "watch",
+      "reason": "Extracted (docs) during full discovery cycle",
+      "source_stream": "Official Docs",
+      "canonical_id": "iq-stream.dev/cloud-providers",
+      "first_seen": "2026-12-14",
+      "last_checked": "2026-12-14"
+    },
+    "iq-stream.dev/pricing": {
+      "name": "iq-stream.dev/pricing/",
+      "url": "https://iq-stream.dev/pricing",
+      "status": "watch",
+      "reason": "Extracted (docs) during full discovery cycle",
+      "source_stream": "Official Docs",
+      "canonical_id": "iq-stream.dev/pricing",
+      "first_seen": "2026-12-14",
+      "last_checked": "2026-12-14"
+    },
+    "iq-stream.dev/blog": {
+      "name": "iq-stream.dev/blog/",
+      "url": "https://iq-stream.dev/blog",
+      "status": "watch",
+      "reason": "Extracted (docs) during full discovery cycle",
+      "source_stream": "Official Docs",
+      "canonical_id": "iq-stream.dev/blog",
+      "first_seen": "2026-12-14",
+      "last_checked": "2026-12-14"
+    },
+    "iq-stream.dev/blog/iq-stream-1-0-release": {
+      "name": "Show HN: IQ-Stream – Resumable LLM token streams held only in memory",
+      "url": "https://iq-stream.dev/blog/iq-stream-1-0-release/",
+      "status": "watch",
+      "reason": "Hacker News (2026-12-14) — iq-stream.dev · 1 pts · 0 comments",
+      "source_stream": "Developer Communities",
+      "canonical_id": "iq-stream.dev/blog/iq-stream-1-0-release",
+      "first_seen": "2026-12-14",
+      "last_checked": "2026-12-14"
+    },
+    "agentjam.com": {
+      "name": "Launch HN: AgentJam (YC W25) – Allow your agent to speak to any agent on the web",
+      "url": "https://agentjam.com/",
+      "status": "watch",
+      "reason": "Hacker News (2026-12-14) — agentjam.com · 7 pts · 0 comments",
+      "source_stream": "Developer Communities",
+      "canonical_id": "agentjam.com",
+      "first_seen": "2026-12-14",
+      "last_checked": "2026-12-14"
+    },
+    "cabincrm.app": {
+      "name": "Show HN: Made A local CRM app called CabinCRM",
+      "url": "https://cabincrm.app/",
+      "status": "watch",
+      "reason": "Hacker News (2026-12-14) — cabincrm.app · 2 pts · 0 comments",
+      "source_stream": "Developer Communities",
+      "canonical_id": "cabincrm.app",
+      "first_seen": "2026-12-14",
+      "last_checked": "2026-12-14"
+    },
+    "github.com/shifatmasud/winpod": {
+      "name": "Show HN: WinPod – let your AI agent drive a spare Windows PC over MCP",
+      "url": "https://github.com/shifatmasud/winpod",
+      "status": "watch",
+      "reason": "Hacker News (2026-12-14) — github.com · 2 pts · 0 comments",
+      "source_stream": "Developer Communities",
+      "canonical_id": "github.com/shifatmasud/winpod",
+      "first_seen": "2026-12-14",
+      "last_checked": "2026-12-14"
+    },
+    "github.com/crux-xurc/mict": {
+      "name": "Show HN: Mict – A Nix bundle of tools for code tracing and network control",
+      "url": "https://github.com/Crux-xurC/mict",
+      "status": "watch",
+      "reason": "Hacker News (2026-12-14) — github.com · 2 pts · 1 comments",
+      "source_stream": "Developer Communities",
+      "canonical_id": "github.com/crux-xurc/mict",
+      "first_seen": "2026-12-14",
+      "last_checked": "2026-12-14"
+    },
+    "youtube.com/shorts/yk_sr--r-sm": {
+      "name": "(YouTube Creator)",
+      "url": "https://www.youtube.com/shorts/yk_SR--R-sM",
+      "status": "watch",
+      "reason": "Hidden-Gem YouTube Shorts (50/100): Agentic/AI engineering signals (github, coding agent, cli, agentic); Hands-on technical build/codebase focus",
+      "source_stream": "YouTube Shorts",
+      "canonical_id": "youtube.com/shorts/yk_sr--r-sm",
+      "first_seen": "2026-12-14",
+      "last_checked": "2026-12-14"
+    },
+    "youtube.com/shorts/wh2gpwqqhis": {
+      "name": "(YouTube Creator)",
+      "url": "https://www.youtube.com/shorts/wh2GPwqQHis",
+      "status": "watch",
+      "reason": "Hidden-Gem YouTube Shorts (50/100): Agentic/AI engineering signals (github, open-source, mcp, opensource); Hands-on technical build/codebase focus",
+      "source_stream": "YouTube Shorts",
+      "canonical_id": "youtube.com/shorts/wh2gpwqqhis",
+      "first_seen": "2026-12-14",
+      "last_checked": "2026-12-14"
+    },
+    "youtube.com/shorts/-nghcty-pjk": {
+      "name": "(YouTube Creator)",
+      "url": "https://www.youtube.com/shorts/-ngHCTy-Pjk",
+      "status": "watch",
+      "reason": "Hidden-Gem YouTube Shorts (50/100): Agentic/AI engineering signals (github, mcp, claude code, opensource); Hands-on technical build/codebase focus",
+      "source_stream": "YouTube Shorts",
+      "canonical_id": "youtube.com/shorts/-nghcty-pjk",
+      "first_seen": "2026-12-14",
+      "last_checked": "2026-12-14"
+    },
+    "youtube.com/shorts/rdq3_66hy3m": {
+      "name": "(YouTube Creator)",
+      "url": "https://www.youtube.com/shorts/rdq3_66hY3M",
+      "status": "watch",
+      "reason": "Hidden-Gem YouTube Shorts (42/100): Agentic/AI engineering signals (mcp, github, codex); Hands-on technical build/codebase focus",
+      "source_stream": "YouTube Shorts",
+      "canonical_id": "youtube.com/shorts/rdq3_66hy3m",
+      "first_seen": "2026-12-14",
+      "last_checked": "2026-12-14"
+    },
+    "youtube.com/shorts/j75fi_hg5ss": {
+      "name": "(YouTube Creator)",
+      "url": "https://www.youtube.com/shorts/j75fI_hg5Ss",
+      "status": "watch",
+      "reason": "Hidden-Gem YouTube Shorts (62/100): Links 1 package/Hugging Face/MCP resource; Agentic/AI engineering signals (coding agent, no api key, deepseek); Hands-on technical build/codebase focus",
+      "source_stream": "YouTube Shorts",
+      "canonical_id": "youtube.com/shorts/j75fi_hg5ss",
+      "first_seen": "2026-12-14",
+      "last_checked": "2026-12-14"
+    },
+    "youtube.com/shorts/vv4exvnc_ua": {
+      "name": "(YouTube Creator)",
+      "url": "https://www.youtube.com/shorts/vv4eXVnc_uA",
+      "status": "watch",
+      "reason": "Hidden-Gem YouTube Shorts (62/100): Links 1 package/Hugging Face/MCP resource; Agentic/AI engineering signals (ai agent, mcp, no api key); Hands-on technical build/codebase focus",
+      "source_stream": "YouTube Shorts",
+      "canonical_id": "youtube.com/shorts/vv4exvnc_ua",
+      "first_seen": "2026-12-14",
+      "last_checked": "2026-12-14"
+    },
+    "youtube.com/shorts/gvr4elpin38": {
+      "name": "(YouTube Creator)",
+      "url": "https://www.youtube.com/shorts/gVR4elpIN38",
+      "status": "watch",
+      "reason": "Hidden-Gem YouTube Shorts (50/100): Agentic/AI engineering signals (free mcp, free api key, open-source, github); Hands-on technical build/codebase focus",
+      "source_stream": "YouTube Shorts",
+      "canonical_id": "youtube.com/shorts/gvr4elpin38",
+      "first_seen": "2026-12-14",
+      "last_checked": "2026-12-14"
+    },
+    "youtube.com/shorts/5r_y_r6ybdu": {
+      "name": "(YouTube Creator)",
+      "url": "https://www.youtube.com/shorts/5R_Y_r6ybDU",
+      "status": "watch",
+      "reason": "Hidden-Gem YouTube Shorts (50/100): Agentic/AI engineering signals (free ai agent, mcp, claude code, cursor); Hands-on technical build/codebase focus",
+      "source_stream": "YouTube Shorts",
+      "canonical_id": "youtube.com/shorts/5r_y_r6ybdu",
+      "first_seen": "2026-12-14",
+      "last_checked": "2026-12-14"
+    },
+    "youtube.com/shorts/ngcuchi3uuu": {
+      "name": "(YouTube Creator)",
+      "url": "https://www.youtube.com/shorts/NGcucHI3uuU",
+      "status": "watch",
+      "reason": "Hidden-Gem YouTube Shorts (42/100): Agentic/AI engineering signals (ai agent, open-source, mcp); Hands-on technical build/codebase focus",
+      "source_stream": "YouTube Shorts",
+      "canonical_id": "youtube.com/shorts/ngcuchi3uuu",
+      "first_seen": "2026-12-14",
+      "last_checked": "2026-12-14"
+    },
+    "youtube.com/shorts/u8bpmhf0iu0": {
+      "name": "Magnitude (35B MoE laptop offloading Short)",
+      "url": "https://youtube.com/shorts/u8BpmhF0iU0",
+      "reason": "Short claims 35B Qwen MoE on 16 GB RAM; no repo URL in description. Verify exact repo (distinct from magnitudedev/magnitude) and real tokens/sec on 8 GB RAM before evaluating.",
+      "priority": "medium",
+      "canonical_id": "youtube.com/shorts/u8bpmhf0iu0",
+      "first_seen": "2026-12-15",
+      "last_checked": "2026-12-15"
+    },
+    "youtu.be/-idk6dk9jqu": {
+      "name": "outskill.live/bk09 -> RESOLVED: milind-soni/OpenMausBot",
+      "url": "https://youtu.be/-IdK6dk9jQU",
+      "reason": "RESOLVED 2026-12-15: Funnel link outskill.live/bk09 promotes OpenMausBot (https://github.com/milind-soni/OpenMausBot) and openmausbot-teams.",
+      "priority": "resolved",
+      "canonical_id": "youtu.be/-idk6dk9jqu",
+      "first_seen": "2026-12-15",
+      "last_checked": "2026-12-15"
+    }
+  }
+}

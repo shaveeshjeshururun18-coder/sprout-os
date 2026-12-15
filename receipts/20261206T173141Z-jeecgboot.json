@@ -1,0 +1,22 @@
+{
+  "receipt_id": "20261206T173141Z-jeecgboot",
+  "timestamp": "20261206T173141Z",
+  "receipt_path": "docs/discovery/receipts/20261206T173141Z-jeecgboot.json",
+  "canonical_id": "github.com/jeecgboot/jeecgboot",
+  "action": "graft_skill",
+  "source_url": "https://github.com/jeecgboot/JeecgBoot",
+  "installed_paths": [
+    "docs/discovery/skills/jeecgboot/SKILL.md",
+    "~/.gemini/config/skills/jeecgboot"
+  ],
+  "backups": {},
+  "checks_passed": [
+    "validate_skill_tree",
+    "yaml_frontmatter",
+    "sprout_namespace_lock",
+    "prompt_injection_scan",
+    "pinned_commit:909c80430912"
+  ],
+  "pinned_commit_sha": "909c80430912d03b9ebd090b64919a3e187cf183",
+  "status": "grafted"
+}

@@ -1,0 +1,22 @@
+{
+  "receipt_id": "20261206T171610Z-free-llm-quotas",
+  "timestamp": "20261206T171610Z",
+  "receipt_path": "docs/discovery/receipts/20261206T171610Z-free-llm-quotas.json",
+  "canonical_id": "github.com/nejib1/free-llm",
+  "action": "graft_skill",
+  "source_url": "https://github.com/nejib1/Free-LLM",
+  "installed_paths": [
+    "docs/discovery/skills/free-llm-quotas/SKILL.md",
+    "~/.gemini/config/skills/free-llm-quotas"
+  ],
+  "backups": {},
+  "checks_passed": [
+    "validate_skill_tree",
+    "yaml_frontmatter",
+    "sprout_namespace_lock",
+    "prompt_injection_scan",
+    "pinned_commit:306623d53954"
+  ],
+  "pinned_commit_sha": "306623d539546e2948610b3af4071ac166747964",
+  "status": "grafted"
+}

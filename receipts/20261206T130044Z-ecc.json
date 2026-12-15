@@ -1,0 +1,17 @@
+{
+  "receipt_id": "20261206T130044Z-ecc",
+  "timestamp": "20261206T130044Z",
+  "receipt_path": "docs/discovery/receipts/20261206T130044Z-ecc.json",
+  "canonical_id": "github.com/affaan-m/ecc",
+  "action": "graft_skill",
+  "source_url": "https://github.com/affaan-m/ECC",
+  "installed_paths": [
+    "~/.gemini/config/skills/ecc"
+  ],
+  "backups": {},
+  "checks_passed": [
+    "validate_skill_tree",
+    "yaml_frontmatter"
+  ],
+  "status": "grafted"
+}

@@ -1,0 +1,22 @@
+{
+  "receipt_id": "20261206T171915Z-archon",
+  "timestamp": "20261206T171915Z",
+  "receipt_path": "docs/discovery/receipts/20261206T171915Z-archon.json",
+  "canonical_id": "github.com/coleam00/archon",
+  "action": "graft_skill",
+  "source_url": "https://github.com/coleam00/Archon",
+  "installed_paths": [
+    "docs/discovery/skills/archon/SKILL.md",
+    "~/.gemini/config/skills/archon"
+  ],
+  "backups": {},
+  "checks_passed": [
+    "validate_skill_tree",
+    "yaml_frontmatter",
+    "sprout_namespace_lock",
+    "prompt_injection_scan",
+    "pinned_commit:4340986b1570"
+  ],
+  "pinned_commit_sha": "4340986b157029af21630b70b4f0151a7f160f0f",
+  "status": "grafted"
+}

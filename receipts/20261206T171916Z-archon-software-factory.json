@@ -1,0 +1,22 @@
+{
+  "receipt_id": "20261206T171916Z-archon-software-factory",
+  "timestamp": "20261206T171916Z",
+  "receipt_path": "docs/discovery/receipts/20261206T171916Z-archon-software-factory.json",
+  "canonical_id": "github.com/dynamous-community/archon-software-factory",
+  "action": "graft_skill",
+  "source_url": "https://github.com/dynamous-community/archon-software-factory",
+  "installed_paths": [
+    "docs/discovery/skills/archon-software-factory/SKILL.md",
+    "~/.gemini/config/skills/archon-software-factory"
+  ],
+  "backups": {},
+  "checks_passed": [
+    "validate_skill_tree",
+    "yaml_frontmatter",
+    "sprout_namespace_lock",
+    "prompt_injection_scan",
+    "pinned_commit:5ef3db53795f"
+  ],
+  "pinned_commit_sha": "5ef3db53795fea09cdb5a3a0904b81c2c99cc382",
+  "status": "grafted"
+}

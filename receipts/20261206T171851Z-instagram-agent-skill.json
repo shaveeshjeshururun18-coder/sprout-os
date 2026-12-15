@@ -1,0 +1,22 @@
+{
+  "receipt_id": "20261206T171851Z-instagram-agent-skill",
+  "timestamp": "20261206T171851Z",
+  "receipt_path": "docs/discovery/receipts/20261206T171851Z-instagram-agent-skill.json",
+  "canonical_id": "github.com/jakeschincariol/instagram-agent-skill",
+  "action": "graft_skill",
+  "source_url": "https://github.com/Jakeschincariol/instagram-agent-skill",
+  "installed_paths": [
+    "docs/discovery/skills/instagram-agent-skill/SKILL.md",
+    "~/.gemini/config/skills/instagram-agent-skill"
+  ],
+  "backups": {},
+  "checks_passed": [
+    "validate_skill_tree",
+    "yaml_frontmatter",
+    "sprout_namespace_lock",
+    "prompt_injection_scan",
+    "pinned_commit:d03c56bb598b"
+  ],
+  "pinned_commit_sha": "d03c56bb598be770c60b201f94237e5d1a4268a6",
+  "status": "grafted"
+}

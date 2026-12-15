@@ -1,0 +1,22 @@
+{
+  "receipt_id": "20261206T171609Z-free-llm-api-index",
+  "timestamp": "20261206T171609Z",
+  "receipt_path": "docs/discovery/receipts/20261206T171609Z-free-llm-api-index.json",
+  "canonical_id": "github.com/open-free-llm-api/awesome-freellm-apis",
+  "action": "graft_skill",
+  "source_url": "https://github.com/open-free-llm-api/awesome-freellm-apis",
+  "installed_paths": [
+    "docs/discovery/skills/free-llm-api-index/SKILL.md",
+    "~/.gemini/config/skills/free-llm-api-index"
+  ],
+  "backups": {},
+  "checks_passed": [
+    "validate_skill_tree",
+    "yaml_frontmatter",
+    "sprout_namespace_lock",
+    "prompt_injection_scan",
+    "pinned_commit:b6edb1ef1419"
+  ],
+  "pinned_commit_sha": "b6edb1ef1419aa6e80edbaeda8e25e4b47ca3cc2",
+  "status": "grafted"
+}

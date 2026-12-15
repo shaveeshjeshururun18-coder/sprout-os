@@ -1,0 +1,22 @@
+{
+  "receipt_id": "20261206T173141Z-bat",
+  "timestamp": "20261206T173141Z",
+  "receipt_path": "docs/discovery/receipts/20261206T173141Z-bat.json",
+  "canonical_id": "github.com/sharkdp/bat",
+  "action": "graft_skill",
+  "source_url": "https://github.com/sharkdp/bat",
+  "installed_paths": [
+    "docs/discovery/skills/bat/SKILL.md",
+    "~/.gemini/config/skills/bat"
+  ],
+  "backups": {},
+  "checks_passed": [
+    "validate_skill_tree",
+    "yaml_frontmatter",
+    "sprout_namespace_lock",
+    "prompt_injection_scan",
+    "pinned_commit:cffb0eabd996"
+  ],
+  "pinned_commit_sha": "cffb0eabd996e2fde22f93a75733c307eb0d4341",
+  "status": "grafted"
+}

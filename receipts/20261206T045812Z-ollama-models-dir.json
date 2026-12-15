@@ -1,0 +1,14 @@
+{
+  "receipt_id": "20261206T045812Z-ollama-models-dir",
+  "timestamp": "20261206T045812Z",
+  "receipt_path": "D:\\chikkom\\docs\\discovery\\receipts\\20261206T045812Z-ollama-models-dir.json",
+  "canonical_id": "local/ollama-e-drive-and-router",
+  "action": "ensure_ollama_models_dir",
+  "source_url": "E:\\OllamaModels",
+  "installed_paths": [],
+  "backups": {},
+  "checks_passed": [
+    "e_drive_headroom"
+  ],
+  "status": "grafted"
+}

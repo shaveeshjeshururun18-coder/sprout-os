@@ -1,0 +1,22 @@
+{
+  "receipt_id": "20261206T173640Z-agnix",
+  "timestamp": "20261206T173640Z",
+  "receipt_path": "docs/discovery/receipts/20261206T173640Z-agnix.json",
+  "canonical_id": "github.com/agent-sh/agnix",
+  "action": "graft_skill",
+  "source_url": "https://github.com/agent-sh/agnix",
+  "installed_paths": [
+    "docs/discovery/skills/agnix/SKILL.md",
+    "~/.gemini/config/skills/agnix"
+  ],
+  "backups": {},
+  "checks_passed": [
+    "validate_skill_tree",
+    "yaml_frontmatter",
+    "sprout_namespace_lock",
+    "prompt_injection_scan",
+    "pinned_commit:6d0dc07cba74"
+  ],
+  "pinned_commit_sha": "6d0dc07cba74606e21756a3baa390cc2c9d8aac1",
+  "status": "grafted"
+}
