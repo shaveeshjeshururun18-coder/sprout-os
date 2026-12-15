@@ -1,0 +1,302 @@
+{
+  "timestamp": "2026-12-15T07:58:46.441203+00:00",
+  "created": [
+    {
+      "slug": "hol-guard",
+      "name": "hashgraph-online/hol-guard",
+      "sha256": "796d5c4f440b9c83"
+    },
+    {
+      "slug": "caveman",
+      "name": "JuliusBrussee/caveman",
+      "sha256": "eeba40211d781515"
+    },
+    {
+      "slug": "openapi-mcp-gateway",
+      "name": "mroops0111/openapi-mcp-gateway",
+      "sha256": "02e825625f6e493c"
+    },
+    {
+      "slug": "loop-engineering",
+      "name": "cobusgreyling/loop-engineering",
+      "sha256": "2e0f7d1b7eebc7d0"
+    },
+    {
+      "slug": "9router",
+      "name": "decolua/9router",
+      "sha256": "1b257300f5c00905"
+    },
+    {
+      "slug": "free-llm",
+      "name": "nejib1/Free-LLM",
+      "sha256": "1ed907dc3d334083"
+    },
+    {
+      "slug": "agentic-awesome-skills",
+      "name": "sickn33/agentic-awesome-skills",
+      "sha256": "03bb9bfe9d8902fb"
+    },
+    {
+      "slug": "pithio",
+      "name": "allenjoseph05/pithio",
+      "sha256": "28ffe9222f7abf07"
+    },
+    {
+      "slug": "ponytail",
+      "name": "DietrichGebert/ponytail",
+      "sha256": "2393bc75cdc804e1"
+    },
+    {
+      "slug": "ida-pro-mcp",
+      "name": "mrexodia/ida-pro-mcp",
+      "sha256": "7e825e1d5b6e1447"
+    },
+    {
+      "slug": "agentbro",
+      "name": "shirenchuang/agentbro",
+      "sha256": "cf2611d052f0bb23"
+    },
+    {
+      "slug": "openpencil",
+      "name": "ZSeven-W/openpencil",
+      "sha256": "ce894201415e4f4a"
+    },
+    {
+      "slug": "zvec",
+      "name": "alibaba/zvec",
+      "sha256": "ea314e2749e7c16f"
+    },
+    {
+      "slug": "taipy",
+      "name": "Avaiga/taipy",
+      "sha256": "a3ab6cd6156dcb62"
+    },
+    {
+      "slug": "ego-lite",
+      "name": "citrolabs/ego-lite",
+      "sha256": "4b7fc6ed7407f3f7"
+    },
+    {
+      "slug": "gno",
+      "name": "gmickel/gno",
+      "sha256": "bbad52a2e1225460"
+    },
+    {
+      "slug": "cli",
+      "name": "httpie/cli",
+      "sha256": "f6ec5cd00feca746"
+    },
+    {
+      "slug": "yourappspace-mcp",
+      "name": "yourappspace/yourappspace-mcp",
+      "sha256": "84723544df4f78e5"
+    },
+    {
+      "slug": "plannotator",
+      "name": "backnotprop/plannotator",
+      "sha256": "a73397383dd5afc1"
+    },
+    {
+      "slug": "http-prompt",
+      "name": "httpie/http-prompt",
+      "sha256": "85365c47296d3384"
+    },
+    {
+      "slug": "macro",
+      "name": "macro-inc/macro",
+      "sha256": "e4ead26ea9032e11"
+    },
+    {
+      "slug": "openmotion",
+      "name": "nexu-io/openmotion",
+      "sha256": "a57aa1e6639c69c6"
+    },
+    {
+      "slug": "nanolize",
+      "name": "NVlabs/nanolize",
+      "sha256": "f922c107e2a203bb"
+    },
+    {
+      "slug": "claude-bughunter",
+      "name": "elementalsouls/Claude-BugHunter",
+      "sha256": "156977020e8de30c"
+    },
+    {
+      "slug": "crosswalk-to",
+      "name": "jekajeka2/crosswalk.to",
+      "sha256": "4bc3f2b0178ef1fe"
+    },
+    {
+      "slug": "superpowers",
+      "name": "obra/superpowers",
+      "sha256": "288343f186cebd32"
+    },
+    {
+      "slug": "anatomy",
+      "name": "wheresryan22/anatomy",
+      "sha256": "91ee97ad19921e93"
+    },
+    {
+      "slug": "cline",
+      "name": "cline/cline",
+      "sha256": "c3bb3231cfca2ed2"
+    },
+    {
+      "slug": "posting",
+      "name": "darrenburns/posting",
+      "sha256": "defcb3b7157320d8"
+    },
+    {
+      "slug": "gitingest",
+      "name": "Gitingest",
+      "sha256": "7ff5596371208d10"
+    },
+    {
+      "slug": "taste-skill",
+      "name": "Leonxlnx/taste-skill",
+      "sha256": "b4a543ec374271f8"
+    },
+    {
+      "slug": "sleepytoken",
+      "name": "erkamyaman/sleepytoken",
+      "sha256": "e76da4b04acb3270"
+    },
+    {
+      "slug": "gitmcp",
+      "name": "GitMCP",
+      "sha256": "8553f9d9312d768c"
+    },
+    {
+      "slug": "artemis",
+      "name": "google/artemis",
+      "sha256": "55a64723b2e4509d"
+    },
+    {
+      "slug": "marketing-skills",
+      "name": "graphed-inc/marketing-skills",
+      "sha256": "e572714f2dfa2a79"
+    },
+    {
+      "slug": "adala",
+      "name": "HumanSignal/Adala",
+      "sha256": "2da7e3c89766b530"
+    },
+    {
+      "slug": "langchain",
+      "name": "langchain-ai/langchain",
+      "sha256": "26f9f1282e1c207a"
+    },
+    {
+      "slug": "ui-ux-pro-max-skill",
+      "name": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sha256": "58e62104ec7a9b76"
+    },
+    {
+      "slug": "serena",
+      "name": "oraios/serena",
+      "sha256": "13c70201762ed5b6"
+    },
+    {
+      "slug": "prefect",
+      "name": "PrefectHQ/prefect",
+      "sha256": "f68167801b1168dd"
+    },
+    {
+      "slug": "prompts-chat",
+      "name": "Prompts.chat",
+      "sha256": "e7e87c1058509d3b"
+    },
+    {
+      "slug": "last30days-skill",
+      "name": "mvanhorn/last30days-skill",
+      "sha256": "6015c17abe298df8"
+    },
+    {
+      "slug": "cli-anything",
+      "name": "HKUDS/CLI-Anything",
+      "sha256": "882db366802cfb3a"
+    },
+    {
+      "slug": "core",
+      "name": "home-assistant/core",
+      "sha256": "419ae0c141b06e76"
+    },
+    {
+      "slug": "scrapy",
+      "name": "scrapy/scrapy",
+      "sha256": "5ff5f1289880b636"
+    },
+    {
+      "slug": "waza",
+      "name": "tw93/Waza",
+      "sha256": "6278d26dda629c46"
+    },
+    {
+      "slug": "awesome-nanobanana-pro",
+      "name": "ZeroLu/awesome-nanobanana-pro",
+      "sha256": "bb10d61635711554"
+    },
+    {
+      "slug": "modern-web-guidance",
+      "name": "GoogleChrome/modern-web-guidance",
+      "sha256": "2c3fc76a7ff5b424"
+    },
+    {
+      "slug": "agency-agents",
+      "name": "msitarzewski/agency-agents",
+      "sha256": "2d21e9b7f692821b"
+    }
+  ],
+  "synced_to_antigravity": [
+    "hol-guard",
+    "caveman",
+    "openapi-mcp-gateway",
+    "loop-engineering",
+    "9router",
+    "free-llm",
+    "agentic-awesome-skills",
+    "pithio",
+    "ponytail",
+    "ida-pro-mcp",
+    "agentbro",
+    "openpencil",
+    "zvec",
+    "taipy",
+    "ego-lite",
+    "gno",
+    "cli",
+    "yourappspace-mcp",
+    "plannotator",
+    "http-prompt",
+    "macro",
+    "openmotion",
+    "nanolize",
+    "claude-bughunter",
+    "crosswalk-to",
+    "superpowers",
+    "anatomy",
+    "cline",
+    "posting",
+    "gitingest",
+    "taste-skill",
+    "sleepytoken",
+    "gitmcp",
+    "artemis",
+    "marketing-skills",
+    "adala",
+    "langchain",
+    "ui-ux-pro-max-skill",
+    "serena",
+    "prefect",
+    "prompts-chat",
+    "last30days-skill",
+    "cli-anything",
+    "core",
+    "scrapy",
+    "waza",
+    "awesome-nanobanana-pro",
+    "modern-web-guidance",
+    "agency-agents"
+  ],
+  "rejected": []
+}

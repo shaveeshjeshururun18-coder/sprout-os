@@ -1,0 +1,180 @@
+{
+  "timestamp": "2026-12-15T07:58:35.862899+00:00",
+  "queries": [
+    "AI agent OR MCP"
+  ],
+  "gaps_consumed": [],
+  "fetched_raw": 25,
+  "result": {
+    "added_count": 22,
+    "skipped_existing": 3,
+    "added": [
+      {
+        "id": "nfoldai.com",
+        "name": "Show HN: N-fold, an MCP group chat for AI agents",
+        "source": "hn_show",
+        "type": "repo",
+        "ram_mb": 0
+      },
+      {
+        "id": "ledachat.com",
+        "name": "Show HN: LedaChat – Open-source ManyChat alt with MCP",
+        "source": "hn_show",
+        "type": "repo",
+        "ram_mb": 0
+      },
+      {
+        "id": "eigenenterprise.app/en",
+        "name": "Show HN: EigenEnterprise – Your whole company on your VPS",
+        "source": "hn_show",
+        "type": "repo",
+        "ram_mb": 0
+      },
+      {
+        "id": "iq-stream.dev/blog/iq-stream-1-0-release",
+        "name": "Show HN: IQ-Stream – Resumable LLM token streams held only in memory",
+        "source": "hn_show",
+        "type": "repo",
+        "ram_mb": 0
+      },
+      {
+        "id": "github.com/taset-neo/taset",
+        "name": "Show HN: Taset Neo – your coding agents know what you did yesterday",
+        "source": "hn_show",
+        "type": "repo",
+        "ram_mb": 0
+      },
+      {
+        "id": "github.com/firebase/firebase-tools",
+        "name": "firebase-tools",
+        "source": "npm_mcp",
+        "type": "mcp_stdio",
+        "ram_mb": 48
+      },
+      {
+        "id": "npmjs.com/package/agent-install",
+        "name": "agent-install",
+        "source": "npm_mcp",
+        "type": "skill",
+        "ram_mb": 0
+      },
+      {
+        "id": "github.com/vercel/ai",
+        "name": "@ai-sdk/mcp",
+        "source": "npm_mcp",
+        "type": "remote_mcp",
+        "ram_mb": 0
+      },
+      {
+        "id": "github.com/mastra-ai/mastra",
+        "name": "@mastra/core",
+        "source": "npm_mcp",
+        "type": "mcp_stdio",
+        "ram_mb": 48
+      },
+      {
+        "id": "github.com/callstack/agent-device",
+        "name": "agent-device",
+        "source": "npm_mcp",
+        "type": "desktop_app",
+        "ram_mb": 512
+      },
+      {
+        "id": "huggingface.co/deepseek-ai/deepseek-v4.1-flash-1214",
+        "name": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+        "source": "huggingface",
+        "type": "cloud_model",
+        "ram_mb": 0
+      },
+      {
+        "id": "huggingface.co/qwen/qwen4-35b-a3b",
+        "name": "Qwen/Qwen4-35B-A3B",
+        "source": "huggingface",
+        "type": "cloud_model",
+        "ram_mb": 0
+      },
+      {
+        "id": "huggingface.co/atomicchat/qwen4-35b-a3b-uncensored-gguf",
+        "name": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+        "source": "huggingface",
+        "type": "cloud_model",
+        "ram_mb": 0
+      },
+      {
+        "id": "huggingface.co/ista-daslab/qwen4-35b-a3b-gsq-rco-gguf",
+        "name": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+        "source": "huggingface",
+        "type": "cloud_model",
+        "ram_mb": 0
+      },
+      {
+        "id": "huggingface.co/unsloth/qwen4-35b-a3b-gguf",
+        "name": "unsloth/Qwen4-35B-A3B-GGUF",
+        "source": "huggingface",
+        "type": "cloud_model",
+        "ram_mb": 0
+      },
+      {
+        "id": "huggingface.co/ideogram-ai/ideogram-4.6-dev",
+        "name": "ideogram-ai/Ideogram-4.6-dev",
+        "source": "huggingface",
+        "type": "cloud_model",
+        "ram_mb": 0
+      },
+      {
+        "id": "github.com/yangxianjungree/ai-agent-learning",
+        "name": "yangxianjungree/ai-agent-learning",
+        "source": "github_api",
+        "type": "repo",
+        "ram_mb": 0
+      },
+      {
+        "id": "github.com/mur-run/mur",
+        "name": "mur-run/mur",
+        "source": "github_api",
+        "type": "repo",
+        "ram_mb": 0
+      },
+      {
+        "id": "github.com/chamnanluk/ai-engineering-90days",
+        "name": "chamnanluk/ai-engineering-90days",
+        "source": "github_api",
+        "type": "repo",
+        "ram_mb": 0
+      },
+      {
+        "id": "github.com/tehmina124/tehmina124",
+        "name": "Tehmina124/Tehmina124",
+        "source": "github_api",
+        "type": "repo",
+        "ram_mb": 0
+      },
+      {
+        "id": "github.com/dyn92/u-hamsyh-missed-the-9-am-call-best-one-line-excuse-57aefe09",
+        "name": "dyn92/u-hamsyh-missed-the-9-am-call-best-one-line-excuse-57aefe09",
+        "source": "github_api",
+        "type": "repo",
+        "ram_mb": 0
+      },
+      {
+        "id": "github.com/rasseimu/aima-bot",
+        "name": "rasseimu/AIMA-BOT",
+        "source": "github_api",
+        "type": "repo",
+        "ram_mb": 0
+      }
+    ]
+  },
+  "tree_summary": {
+    "updated_at": "2026-12-15T07:58:35Z",
+    "counts": {
+      "ALREADY_LIVE": 43,
+      "AUTO_GRAFT": 49,
+      "STAGE_ON_DEMAND": 337,
+      "SKIP_OVERLAP": 3,
+      "REJECT_HW_OR_RISK": 49
+    }
+  },
+  "errors": {},
+  "dry_run": false
+}

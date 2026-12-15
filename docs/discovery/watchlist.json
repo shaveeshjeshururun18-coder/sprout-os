@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-14",
+  "updated_at": "2026-12-15",
   "items": {
     "jellysite": {
       "name": "Jellysite",
@@ -1017,6 +1017,24 @@
       "canonical_id": "youtube.com/shorts/ngcuchi3uuu",
       "first_seen": "2026-12-14",
       "last_checked": "2026-12-14"
+    },
+    "youtube.com/shorts/u8bpmhf0iu0": {
+      "name": "Magnitude (35B MoE laptop offloading Short)",
+      "url": "https://youtube.com/shorts/u8BpmhF0iU0",
+      "reason": "Short claims 35B Qwen MoE on 16 GB RAM; no repo URL in description. Verify exact repo (distinct from magnitudedev/magnitude) and real tokens/sec on 8 GB RAM before evaluating.",
+      "priority": "medium",
+      "canonical_id": "youtube.com/shorts/u8bpmhf0iu0",
+      "first_seen": "2026-12-15",
+      "last_checked": "2026-12-15"
+    },
+    "youtu.be/-idk6dk9jqu": {
+      "name": "outskill.live/bk09 -> RESOLVED: milind-soni/OpenMausBot",
+      "url": "https://youtu.be/-IdK6dk9jQU",
+      "reason": "RESOLVED 2026-12-15: Funnel link outskill.live/bk09 promotes OpenMausBot (https://github.com/milind-soni/OpenMausBot) and openmausbot-teams.",
+      "priority": "resolved",
+      "canonical_id": "youtu.be/-idk6dk9jqu",
+      "first_seen": "2026-12-15",
+      "last_checked": "2026-12-15"
     }
   }
 }
