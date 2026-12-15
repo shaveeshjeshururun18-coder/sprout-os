@@ -12,4 +12,5 @@ _backups/
 docs/discovery/cache.db*
 node_modules/
 autopilot-stage/
+atlas-dist/
 .DS_Store

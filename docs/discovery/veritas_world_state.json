@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updatedAt": "2026-12-14T18:20:42Z",
+  "updatedAt": "2026-12-15T06:25:29Z",
   "worldRules": [
     {
       "ruleId": "wrule-kv-q8",
@@ -522,6 +522,30 @@
     }
   ],
   "epistemicDecisions": [
+    {
+      "decisionId": "epi-10f00d29",
+      "timestamp": "2026-12-15T06:25:29Z",
+      "actionName": "heavy_multi_agent_crawl",
+      "state": "DEGRADE",
+      "autonomousRecoveryPlan": "Auto-switched to <2 MB native Wasm micro-isolate + crystallized zero-LLM script + q8_0 quantized local fallback.",
+      "challengePacketSha256": "10f00d29fe379bb52ddc9e427aaa4ec4f1c61af50df261ccf5264d729deb093b",
+      "reasons": [
+        "Free RAM (0.78 GB) below 1.1 GB ceiling.",
+        "Active stdio MCP slots (5/5) at hardware cap."
+      ]
+    },
+    {
+      "decisionId": "epi-6b7138cd",
+      "timestamp": "2026-12-15T06:25:28Z",
+      "actionName": "autonomous_workspace_refactor",
+      "state": "AUTO_ROLLBACK",
+      "autonomousRecoveryPlan": "Autonomous halt & instant snapshot rollback triggered; diagnostic challenge packet logged for WorldEvolver rule revision.",
+      "challengePacketSha256": "6b7138cdc9b37f946080c22e466508f0aa54f63e43c59c4c5394460c5a30f3c7",
+      "reasons": [
+        "Ambiguous destructive action detected — autonomously halted & rolled back to clean checkpoint.",
+        "Structural fidelity F1 (0.42) < 0.65 — missing prompt entities in plan."
+      ]
+    },
     {
       "decisionId": "epi-29f64112",
       "timestamp": "2026-12-14T18:16:10Z",

@@ -14,6 +14,11 @@ import {
   type EpistemicGateInput,
   type VeritasWorldState,
 } from '../lib/veritasWorldEngine.ts';
+import {
+  createSeedMendelSwarmState,
+  ingestSafetyGateRollbackEvent,
+  type MendelSwarmState,
+} from '../lib/mendelSwarmEngine.ts';
 
 export interface VeritasWorldRouteContext {
   rootDir: string;
@@ -45,6 +50,7 @@ function writeJsonSafe(filePath: string, data: unknown): void {
 
 export function registerVeritasWorldRoutes(app: Express, ctx: VeritasWorldRouteContext): void {
   const veritasPath = resolveConfinedPath(ctx.discoveryDir, 'veritas_world_state.json');
+  const mendelPath = resolveConfinedPath(ctx.discoveryDir, 'mendel_swarm_state.json');
 
   function loadState(): VeritasWorldState {
     const existing = readJsonSafe<VeritasWorldState>(veritasPath);
@@ -313,7 +319,51 @@ export function registerVeritasWorldRoutes(app: Express, ctx: VeritasWorldRouteC
       const decision = evaluateEpistemicGovernanceGate(gateInput);
       state.epistemicDecisions = [decision, ...state.epistemicDecisions].slice(0, 20);
       saveState(state);
-      res.json({ ok: true, decision, overview: buildOverview(state) });
+
+      // Closed-loop ActiveSaddler hook: auto-generate a targeted curriculum challenge on any non-ALLOW gate action
+      let activeSaddlerTrigger: {
+        triggered: boolean;
+        armId: string;
+        failureSignature: string;
+        ucb1Priority: number;
+        challengeId: string;
+        testTitle: string;
+        difficulty: string;
+        createdNewArm: boolean;
+        summary: string;
+      } | null = null;
+
+      if (decision.state === 'AUTO_ROLLBACK' || decision.state === 'DEGRADE' || decision.state === 'DENY') {
+        const existingMendel = readJsonSafe<MendelSwarmState>(mendelPath);
+        const mendelState =
+          existingMendel && existingMendel.schema_version === 1 && Array.isArray(existingMendel.failureBanditArms)
+            ? existingMendel
+            : createSeedMendelSwarmState();
+
+        const ingested = ingestSafetyGateRollbackEvent(mendelState, {
+          gateState: decision.state,
+          actionName: decision.actionName,
+          reason: decision.reasons.join('; ') || decision.autonomousRecoveryPlan,
+          decisionId: decision.decisionId,
+          freeRamGb: gateInput.freeRamGb,
+          structuralFidelityF1: gateInput.structuralFidelityF1,
+          rugPullOrPoisonDetected: gateInput.rugPullOrPoisonDetected,
+        });
+        writeJsonSafe(mendelPath, ingested.updatedState);
+        activeSaddlerTrigger = {
+          triggered: true,
+          armId: ingested.selectedArm.armId,
+          failureSignature: ingested.selectedArm.failureSignature,
+          ucb1Priority: ingested.selectedArm.ucb1Priority,
+          challengeId: ingested.challenge.challengeId,
+          testTitle: ingested.challenge.testTitle,
+          difficulty: ingested.challenge.difficulty,
+          createdNewArm: ingested.createdNewArm,
+          summary: ingested.summary,
+        };
+      }
+
+      res.json({ ok: true, decision, activeSaddlerTrigger, overview: buildOverview(state) });
     } catch (err) {
       res.status(500).json({ error: err instanceof Error ? err.message : 'Epistemic governance evaluation failed.' });
     }

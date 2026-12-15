@@ -37,8 +37,10 @@ jobs:
       - name: Run complete test suite (TypeScript + Acceptance + Sidecar + Python)
         run: npm test
 
-      - name: Build production frontend bundle
-        run: npm run build
+      - name: Build production frontend bundle & static Capability Atlas
+        run: |
+          npm run build
+          npx tsx scripts/build-capability-atlas.ts --out-dir=atlas-dist
 
       - name: Verify documented repository paths exist
         run: |
@@ -54,7 +56,9 @@ jobs:
             gateway/failover_policy.py \
             plugins/chikkom-mission-control/runtime/server.mjs \
             scripts/doctor-host.ps1 \
-            scripts/sync-host.ps1; do
+            scripts/sync-host.ps1 \
+            scripts/benchmark-8-0.ps1 \
+            scripts/build-capability-atlas.ts; do
             if [ ! -f "$p" ]; then
               echo "Missing documented path: $p" >&2
               exit 1
@@ -86,14 +90,14 @@ jobs:
         run: npm run lint
 
       - name: Run TypeScript & Acceptance tests on Windows
-        run: npx tsx --test src/lib/secopsAndResourceInfra.test.ts src/lib/auditRemediationAcceptance.test.ts src/lib/intelligenceUpgrade.test.ts src/lib/accelerationEngine.test.ts src/lib/frontierShieldEngine.test.ts src/lib/genesisEvolutionEngine.test.ts src/lib/omniMeshEngine.test.ts src/lib/veritasWorldEngine.test.ts
+        run: npx tsx --test src/lib/secopsAndResourceInfra.test.ts src/lib/auditRemediationAcceptance.test.ts src/lib/intelligenceUpgrade.test.ts src/lib/accelerationEngine.test.ts src/lib/frontierShieldEngine.test.ts src/lib/genesisEvolutionEngine.test.ts src/lib/omniMeshEngine.test.ts src/lib/veritasWorldEngine.test.ts src/lib/mendelSwarmEngine.test.ts src/lib/aegisCollectiveEngine.test.ts src/lib/capabilityAtlasGenerator.test.ts
 
       - name: Verify Windows PowerShell host scripts (syntax & dry-run, including path with spaces/Unicode)
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          # Parse check both scripts for PowerShell syntax validity
-          foreach ($script in @('scripts/doctor-host.ps1', 'scripts/sync-host.ps1')) {
+          # Parse check all host & benchmark scripts for PowerShell syntax validity
+          foreach ($script in @('scripts/doctor-host.ps1', 'scripts/sync-host.ps1', 'scripts/benchmark-8-0.ps1')) {
             $tokens = $null
             $errors = $null
             [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path $script), [ref]$tokens, [ref]$errors) | Out-Null

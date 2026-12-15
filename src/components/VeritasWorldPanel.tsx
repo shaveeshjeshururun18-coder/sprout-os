@@ -153,8 +153,11 @@ export function VeritasWorldPanel() {
     try {
       const res = await api.evaluateVeritasEpistemicGate({ scenario });
       setOverview(res.overview);
+      const saddlerNote = res.activeSaddlerTrigger?.triggered
+        ? ` -> ActiveSaddler auto-generated ${res.activeSaddlerTrigger.difficulty} challenge '${res.activeSaddlerTrigger.challengeId}' on arm '${res.activeSaddlerTrigger.failureSignature}' (UCB1=${res.activeSaddlerTrigger.ucb1Priority.toFixed(3)}).`
+        : '';
       setStatusMsg(
-        `4-State Autonomous Epistemic Gate: ${res.decision.state} on '${res.decision.actionName}' · ${res.decision.autonomousRecoveryPlan}`,
+        `4-State Autonomous Epistemic Gate: ${res.decision.state} on '${res.decision.actionName}' · ${res.decision.autonomousRecoveryPlan}${saddlerNote}`,
       );
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Epistemic gate evaluation failed.');

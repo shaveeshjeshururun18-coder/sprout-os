@@ -101,6 +101,16 @@ jobs:
         run: |
           npx tsx scripts/veritas-world-worker.ts || true
 
+      - name: Run Sprout-OS 7.0 Mendel & Swarm Continuum Worker
+        continue-on-error: true
+        run: |
+          npx tsx scripts/mendel-swarm-worker.ts || true
+
+      - name: Run Sprout-OS 8.0 Aegis & Temporal Collective Worker
+        continue-on-error: true
+        run: |
+          npx tsx scripts/aegis-collective-worker.ts || true
+
       - name: Stage allowlisted discovery artifacts and generate SHA-256 manifest
         id: stage_artifacts
         env:
@@ -125,7 +135,9 @@ jobs:
               "genesis_state.json",
               "omni_mesh_state.json",
               "federated_mcp_card.json",
-              "veritas_world_state.json"
+              "veritas_world_state.json",
+              "mendel_swarm_state.json",
+              "aegis_collective_state.json"
             ];
             const files = [];
             for (const name of allowlist) {
@@ -268,6 +280,8 @@ jobs:
             omni_mesh_state.json
             federated_mcp_card.json
             veritas_world_state.json
+            mendel_swarm_state.json
+            aegis_collective_state.json
           )
           EXISTING=()
           for file in "${CANDIDATES[@]}"; do

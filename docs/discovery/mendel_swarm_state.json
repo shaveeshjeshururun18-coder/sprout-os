@@ -1,0 +1,2082 @@
+{
+  "schema_version": 1,
+  "updatedAt": "2026-12-15T06:25:30Z",
+  "mendelRuns": [
+    {
+      "runId": "mgmrun-9142f828",
+      "timestamp": "2026-12-15T06:25:29Z",
+      "parentA": {
+        "id": "champ-fts5-context-sandbox",
+        "name": "mksglu/context-mode",
+        "domain": "context_compression",
+        "ramMb": 22,
+        "errorRecoveryPct": 91.4,
+        "latencyMs": 18,
+        "traits": [
+          "sqlite_fts5_sandbox",
+          "95pct_token_reduction",
+          "snippet_top5_cap"
+        ]
+      },
+      "parentB": {
+        "id": "champ-lean4-proof-gate",
+        "name": "scasella/faithful-verifier",
+        "domain": "formal_verification",
+        "ramMb": 96,
+        "errorRecoveryPct": 99.4,
+        "latencyMs": 145,
+        "traits": [
+          "lean4_equiv_certificate",
+          "anti_reward_hacking",
+          "non_rounded_tiers"
+        ]
+      },
+      "ramBudgetMb": 64,
+      "topKRequested": 2,
+      "totalVariantsGenerated": 8,
+      "finalistsCount": 2,
+      "ramRejectedCount": 2,
+      "ciComputeSavedPct": 75,
+      "pairwiseMatchesEvaluated": 28,
+      "pairwiseDuels": [
+        {
+          "winnerId": "mgm-c2c904f5",
+          "winnerName": "mksglu-zero-copy-guard",
+          "loserId": "mgm-8af22a9c",
+          "loserName": "mksglu-unbounded-fanout",
+          "utilityMargin": 99.43,
+          "reason": "Fits <=64 MB cap (28 MB vs 78 MB)"
+        },
+        {
+          "winnerId": "mgm-bc9ac638",
+          "winnerName": "mksglu-wasm-retry-hybrid",
+          "loserId": "mgm-8af22a9c",
+          "loserName": "mksglu-unbounded-fanout",
+          "utilityMargin": 99.08,
+          "reason": "Fits <=64 MB cap (32 MB vs 78 MB)"
+        },
+        {
+          "winnerId": "mgm-c2c904f5",
+          "winnerName": "mksglu-zero-copy-guard",
+          "loserId": "mgm-2e46f06c",
+          "loserName": "mksglu-heavy-trace-merge",
+          "utilityMargin": 97.76,
+          "reason": "Fits <=64 MB cap (28 MB vs 74 MB)"
+        },
+        {
+          "winnerId": "mgm-bc9ac638",
+          "winnerName": "mksglu-wasm-retry-hybrid",
+          "loserId": "mgm-2e46f06c",
+          "loserName": "mksglu-heavy-trace-merge",
+          "utilityMargin": 97.41,
+          "reason": "Fits <=64 MB cap (32 MB vs 74 MB)"
+        },
+        {
+          "winnerId": "mgm-c2c904f5",
+          "winnerName": "mksglu-zero-copy-guard",
+          "loserId": "mgm-48190e09",
+          "loserName": "mksglu-greedy-buffer-clone",
+          "utilityMargin": 13.85,
+          "reason": "Pareto-dominant (28 MB & 99.7% recovery)"
+        },
+        {
+          "winnerId": "mgm-bc9ac638",
+          "winnerName": "mksglu-wasm-retry-hybrid",
+          "loserId": "mgm-48190e09",
+          "loserName": "mksglu-greedy-buffer-clone",
+          "utilityMargin": 13.5,
+          "reason": "Pareto-dominant (32 MB & 98.8% recovery)"
+        }
+      ],
+      "candidates": [
+        {
+          "candidateId": "mgm-c2c904f5",
+          "name": "mksglu-zero-copy-guard",
+          "parentAId": "champ-fts5-context-sandbox",
+          "parentBId": "champ-lean4-proof-gate",
+          "inheritedTraits": [
+            "sqlite_fts5_sandbox",
+            "95pct_token_reduction",
+            "lean4_equiv_certificate",
+            "anti_reward_hacking",
+            "reaction_norm_ram_recovery_fusion"
+          ],
+          "parentATraits": [
+            "sqlite_fts5_sandbox",
+            "95pct_token_reduction"
+          ],
+          "parentBTraits": [
+            "lean4_equiv_certificate",
+            "anti_reward_hacking"
+          ],
+          "reactionNormMutation": "reaction_norm_ram_recovery_fusion",
+          "estimatedRamMb": 28,
+          "estimatedRecoveryPct": 99.7,
+          "estimatedLatencyMs": 37,
+          "ramBudgetPassed": true,
+          "bradleyTerryStrength": 69.03,
+          "pairwiseWins": 7,
+          "pairwiseComparisons": 7,
+          "selectedForFullBenchmark": true,
+          "verdict": "TOP2_BENCHMARK_FINALIST"
+        },
+        {
+          "candidateId": "mgm-bc9ac638",
+          "name": "mksglu-wasm-retry-hybrid",
+          "parentAId": "champ-fts5-context-sandbox",
+          "parentBId": "champ-lean4-proof-gate",
+          "inheritedTraits": [
+            "sqlite_fts5_sandbox",
+            "95pct_token_reduction",
+            "lean4_equiv_certificate",
+            "anti_reward_hacking",
+            "wasm_micro_isolate_fallback"
+          ],
+          "parentATraits": [
+            "sqlite_fts5_sandbox",
+            "95pct_token_reduction"
+          ],
+          "parentBTraits": [
+            "lean4_equiv_certificate",
+            "anti_reward_hacking"
+          ],
+          "reactionNormMutation": "wasm_micro_isolate_fallback",
+          "estimatedRamMb": 32,
+          "estimatedRecoveryPct": 98.8,
+          "estimatedLatencyMs": 31,
+          "ramBudgetPassed": true,
+          "bradleyTerryStrength": 20.68,
+          "pairwiseWins": 6,
+          "pairwiseComparisons": 7,
+          "selectedForFullBenchmark": true,
+          "verdict": "TOP2_BENCHMARK_FINALIST"
+        },
+        {
+          "candidateId": "mgm-d8592ed6",
+          "name": "mksglu-kv-pruned-reconciler",
+          "parentAId": "champ-fts5-context-sandbox",
+          "parentBId": "champ-lean4-proof-gate",
+          "inheritedTraits": [
+            "sqlite_fts5_sandbox",
+            "95pct_token_reduction",
+            "lean4_equiv_certificate",
+            "anti_reward_hacking",
+            "deterministic_kv_prefix_lock"
+          ],
+          "parentATraits": [
+            "sqlite_fts5_sandbox",
+            "95pct_token_reduction"
+          ],
+          "parentBTraits": [
+            "lean4_equiv_certificate",
+            "anti_reward_hacking"
+          ],
+          "reactionNormMutation": "deterministic_kv_prefix_lock",
+          "estimatedRamMb": 37,
+          "estimatedRecoveryPct": 98.1,
+          "estimatedLatencyMs": 46,
+          "ramBudgetPassed": true,
+          "bradleyTerryStrength": 6.93,
+          "pairwiseWins": 5,
+          "pairwiseComparisons": 7,
+          "selectedForFullBenchmark": false,
+          "verdict": "PRUNED_BY_BT_JUDGE"
+        },
+        {
+          "candidateId": "mgm-c717eade",
+          "name": "mksglu-lazy-schema-blend",
+          "parentAId": "champ-fts5-context-sandbox",
+          "parentBId": "champ-lean4-proof-gate",
+          "inheritedTraits": [
+            "sqlite_fts5_sandbox",
+            "95pct_token_reduction",
+            "lean4_equiv_certificate",
+            "anti_reward_hacking",
+            "on_demand_tool_schema_hydration"
+          ],
+          "parentATraits": [
+            "sqlite_fts5_sandbox",
+            "95pct_token_reduction"
+          ],
+          "parentBTraits": [
+            "lean4_equiv_certificate",
+            "anti_reward_hacking"
+          ],
+          "reactionNormMutation": "on_demand_tool_schema_hydration",
+          "estimatedRamMb": 43,
+          "estimatedRecoveryPct": 97.6,
+          "estimatedLatencyMs": 54,
+          "ramBudgetPassed": true,
+          "bradleyTerryStrength": 2.35,
+          "pairwiseWins": 4,
+          "pairwiseComparisons": 7,
+          "selectedForFullBenchmark": false,
+          "verdict": "PRUNED_BY_BT_JUDGE"
+        },
+        {
+          "candidateId": "mgm-b5acaf40",
+          "name": "mksglu-minimal-stub-cut",
+          "parentAId": "champ-fts5-context-sandbox",
+          "parentBId": "champ-lean4-proof-gate",
+          "inheritedTraits": [
+            "sqlite_fts5_sandbox",
+            "95pct_token_reduction",
+            "lean4_equiv_certificate",
+            "anti_reward_hacking",
+            "stripped_error_handler"
+          ],
+          "parentATraits": [
+            "sqlite_fts5_sandbox",
+            "95pct_token_reduction"
+          ],
+          "parentBTraits": [
+            "lean4_equiv_certificate",
+            "anti_reward_hacking"
+          ],
+          "reactionNormMutation": "stripped_error_handler",
+          "estimatedRamMb": 26,
+          "estimatedRecoveryPct": 94.8,
+          "estimatedLatencyMs": 24,
+          "ramBudgetPassed": true,
+          "bradleyTerryStrength": 0.75,
+          "pairwiseWins": 3,
+          "pairwiseComparisons": 7,
+          "selectedForFullBenchmark": false,
+          "verdict": "PRUNED_BY_BT_JUDGE"
+        },
+        {
+          "candidateId": "mgm-48190e09",
+          "name": "mksglu-greedy-buffer-clone",
+          "parentAId": "champ-fts5-context-sandbox",
+          "parentBId": "champ-lean4-proof-gate",
+          "inheritedTraits": [
+            "sqlite_fts5_sandbox",
+            "95pct_token_reduction",
+            "lean4_equiv_certificate",
+            "anti_reward_hacking",
+            "expanded_retry_buffer"
+          ],
+          "parentATraits": [
+            "sqlite_fts5_sandbox",
+            "95pct_token_reduction"
+          ],
+          "parentBTraits": [
+            "lean4_equiv_certificate",
+            "anti_reward_hacking"
+          ],
+          "reactionNormMutation": "expanded_retry_buffer",
+          "estimatedRamMb": 63,
+          "estimatedRecoveryPct": 98.4,
+          "estimatedLatencyMs": 62,
+          "ramBudgetPassed": true,
+          "bradleyTerryStrength": 0.21,
+          "pairwiseWins": 2,
+          "pairwiseComparisons": 7,
+          "selectedForFullBenchmark": false,
+          "verdict": "PRUNED_BY_BT_JUDGE"
+        },
+        {
+          "candidateId": "mgm-2e46f06c",
+          "name": "mksglu-heavy-trace-merge",
+          "parentAId": "champ-fts5-context-sandbox",
+          "parentBId": "champ-lean4-proof-gate",
+          "inheritedTraits": [
+            "sqlite_fts5_sandbox",
+            "95pct_token_reduction",
+            "lean4_equiv_certificate",
+            "anti_reward_hacking",
+            "verbose_replay_trace"
+          ],
+          "parentATraits": [
+            "sqlite_fts5_sandbox",
+            "95pct_token_reduction"
+          ],
+          "parentBTraits": [
+            "lean4_equiv_certificate",
+            "anti_reward_hacking"
+          ],
+          "reactionNormMutation": "verbose_replay_trace",
+          "estimatedRamMb": 74,
+          "estimatedRecoveryPct": 98.6,
+          "estimatedLatencyMs": 88,
+          "ramBudgetPassed": false,
+          "bradleyTerryStrength": 0.04,
+          "pairwiseWins": 1,
+          "pairwiseComparisons": 7,
+          "selectedForFullBenchmark": false,
+          "verdict": "REJECTED_RAM_BUDGET"
+        },
+        {
+          "candidateId": "mgm-8af22a9c",
+          "name": "mksglu-unbounded-fanout",
+          "parentAId": "champ-fts5-context-sandbox",
+          "parentBId": "champ-lean4-proof-gate",
+          "inheritedTraits": [
+            "sqlite_fts5_sandbox",
+            "95pct_token_reduction",
+            "lean4_equiv_certificate",
+            "anti_reward_hacking",
+            "parallel_unthrottled_probe"
+          ],
+          "parentATraits": [
+            "sqlite_fts5_sandbox",
+            "95pct_token_reduction"
+          ],
+          "parentBTraits": [
+            "lean4_equiv_certificate",
+            "anti_reward_hacking"
+          ],
+          "reactionNormMutation": "parallel_unthrottled_probe",
+          "estimatedRamMb": 78,
+          "estimatedRecoveryPct": 96.4,
+          "estimatedLatencyMs": 94,
+          "ramBudgetPassed": false,
+          "bradleyTerryStrength": 0.01,
+          "pairwiseWins": 0,
+          "pairwiseComparisons": 7,
+          "selectedForFullBenchmark": false,
+          "verdict": "REJECTED_RAM_BUDGET"
+        }
+      ],
+      "winnerId": "mgm-c2c904f5",
+      "receiptSha256": "9142f8285adb1f235122eef417e1e87ad241c5cd47c218658b311fa5ce13467a",
+      "summary": "Cross-bred mksglu/context-mode (22 MB) × scasella/faithful-verifier (99.4% recovery) into 8 reaction-norm hybrids; Bradley-Terry judge kept Top-2 <=64 MB (75% CI compute saved, 2 rejected over RAM cap)."
+    },
+    {
+      "runId": "mgmrun-e3f2f003",
+      "timestamp": "2026-12-15T06:24:01Z",
+      "parentA": {
+        "id": "champ-ultralite-guard",
+        "name": "safelatch/agy-guard",
+        "domain": "agent_harness",
+        "ramMb": 14,
+        "errorRecoveryPct": 86.5,
+        "latencyMs": 28,
+        "traits": [
+          "ultra_lite_<50mb",
+          "static_ast_quarantine",
+          "zero_host_io"
+        ]
+      },
+      "parentB": {
+        "id": "champ-resilient-reconciler",
+        "name": "anthropic-experimental/sandbox-runtime",
+        "domain": "agent_harness",
+        "ramMb": 185,
+        "errorRecoveryPct": 99.1,
+        "latencyMs": 190,
+        "traits": [
+          "auto_rollback_reconciler",
+          "pddl_precondition_guard",
+          "schema_drift_lock"
+        ]
+      },
+      "ramBudgetMb": 250,
+      "topKRequested": 2,
+      "totalVariantsGenerated": 8,
+      "finalistsCount": 2,
+      "ramRejectedCount": 0,
+      "ciComputeSavedPct": 75,
+      "pairwiseMatchesEvaluated": 28,
+      "pairwiseDuels": [
+        {
+          "winnerId": "mgm-b551a657",
+          "winnerName": "safelatch-zero-copy-guard",
+          "loserId": "mgm-1c62c148",
+          "loserName": "safelatch-unbounded-fanout",
+          "utilityMargin": 18.11,
+          "reason": "Pareto-dominant (28 MB & 99.2% recovery)"
+        },
+        {
+          "winnerId": "mgm-5fa3656e",
+          "winnerName": "safelatch-wasm-retry-hybrid",
+          "loserId": "mgm-1c62c148",
+          "loserName": "safelatch-unbounded-fanout",
+          "utilityMargin": 17.71,
+          "reason": "Pareto-dominant (38 MB & 98.1% recovery)"
+        },
+        {
+          "winnerId": "mgm-b551a657",
+          "winnerName": "safelatch-zero-copy-guard",
+          "loserId": "mgm-52cc6363",
+          "loserName": "safelatch-heavy-trace-merge",
+          "utilityMargin": 15.51,
+          "reason": "Pareto-dominant (28 MB & 99.2% recovery)"
+        },
+        {
+          "winnerId": "mgm-5fa3656e",
+          "winnerName": "safelatch-wasm-retry-hybrid",
+          "loserId": "mgm-52cc6363",
+          "loserName": "safelatch-heavy-trace-merge",
+          "utilityMargin": 15.12,
+          "reason": "Pareto-dominant (38 MB & 98.1% recovery)"
+        },
+        {
+          "winnerId": "mgm-b551a657",
+          "winnerName": "safelatch-zero-copy-guard",
+          "loserId": "mgm-c551ff11",
+          "loserName": "safelatch-lazy-schema-blend",
+          "utilityMargin": 14.73,
+          "reason": "Pareto-dominant (28 MB & 99.2% recovery)"
+        },
+        {
+          "winnerId": "mgm-b551a657",
+          "winnerName": "safelatch-zero-copy-guard",
+          "loserId": "mgm-d4b9f49f",
+          "loserName": "safelatch-greedy-buffer-clone",
+          "utilityMargin": 14.36,
+          "reason": "Pareto-dominant (28 MB & 99.2% recovery)"
+        }
+      ],
+      "candidates": [
+        {
+          "candidateId": "mgm-b551a657",
+          "name": "safelatch-zero-copy-guard",
+          "parentAId": "champ-ultralite-guard",
+          "parentBId": "champ-resilient-reconciler",
+          "inheritedTraits": [
+            "ultra_lite_<50mb",
+            "static_ast_quarantine",
+            "auto_rollback_reconciler",
+            "pddl_precondition_guard",
+            "reaction_norm_ram_recovery_fusion"
+          ],
+          "parentATraits": [
+            "ultra_lite_<50mb",
+            "static_ast_quarantine"
+          ],
+          "parentBTraits": [
+            "auto_rollback_reconciler",
+            "pddl_precondition_guard"
+          ],
+          "reactionNormMutation": "reaction_norm_ram_recovery_fusion",
+          "estimatedRamMb": 28,
+          "estimatedRecoveryPct": 99.2,
+          "estimatedLatencyMs": 52,
+          "ramBudgetPassed": true,
+          "bradleyTerryStrength": 69.03,
+          "pairwiseWins": 7,
+          "pairwiseComparisons": 7,
+          "selectedForFullBenchmark": true,
+          "verdict": "TOP2_BENCHMARK_FINALIST"
+        },
+        {
+          "candidateId": "mgm-5fa3656e",
+          "name": "safelatch-wasm-retry-hybrid",
+          "parentAId": "champ-ultralite-guard",
+          "parentBId": "champ-resilient-reconciler",
+          "inheritedTraits": [
+            "ultra_lite_<50mb",
+            "static_ast_quarantine",
+            "auto_rollback_reconciler",
+            "pddl_precondition_guard",
+            "wasm_micro_isolate_fallback"
+          ],
+          "parentATraits": [
+            "ultra_lite_<50mb",
+            "static_ast_quarantine"
+          ],
+          "parentBTraits": [
+            "auto_rollback_reconciler",
+            "pddl_precondition_guard"
+          ],
+          "reactionNormMutation": "wasm_micro_isolate_fallback",
+          "estimatedRamMb": 38,
+          "estimatedRecoveryPct": 98.1,
+          "estimatedLatencyMs": 44,
+          "ramBudgetPassed": true,
+          "bradleyTerryStrength": 20.68,
+          "pairwiseWins": 6,
+          "pairwiseComparisons": 7,
+          "selectedForFullBenchmark": true,
+          "verdict": "TOP2_BENCHMARK_FINALIST"
+        },
+        {
+          "candidateId": "mgm-d415dd5c",
+          "name": "safelatch-kv-pruned-reconciler",
+          "parentAId": "champ-ultralite-guard",
+          "parentBId": "champ-resilient-reconciler",
+          "inheritedTraits": [
+            "ultra_lite_<50mb",
+            "static_ast_quarantine",
+            "auto_rollback_reconciler",
+            "pddl_precondition_guard",
+            "deterministic_kv_prefix_lock"
+          ],
+          "parentATraits": [
+            "ultra_lite_<50mb",
+            "static_ast_quarantine"
+          ],
+          "parentBTraits": [
+            "auto_rollback_reconciler",
+            "pddl_precondition_guard"
+          ],
+          "reactionNormMutation": "deterministic_kv_prefix_lock",
+          "estimatedRamMb": 48,
+          "estimatedRecoveryPct": 97.1,
+          "estimatedLatencyMs": 64,
+          "ramBudgetPassed": true,
+          "bradleyTerryStrength": 6.93,
+          "pairwiseWins": 5,
+          "pairwiseComparisons": 7,
+          "selectedForFullBenchmark": false,
+          "verdict": "PRUNED_BY_BT_JUDGE"
+        },
+        {
+          "candidateId": "mgm-010cefb6",
+          "name": "safelatch-minimal-stub-cut",
+          "parentAId": "champ-ultralite-guard",
+          "parentBId": "champ-resilient-reconciler",
+          "inheritedTraits": [
+            "ultra_lite_<50mb",
+            "static_ast_quarantine",
+            "auto_rollback_reconciler",
+            "pddl_precondition_guard",
+            "stripped_error_handler"
+          ],
+          "parentATraits": [
+            "ultra_lite_<50mb",
+            "static_ast_quarantine"
+          ],
+          "parentBTraits": [
+            "auto_rollback_reconciler",
+            "pddl_precondition_guard"
+          ],
+          "reactionNormMutation": "stripped_error_handler",
+          "estimatedRamMb": 23,
+          "estimatedRecoveryPct": 91.8,
+          "estimatedLatencyMs": 36,
+          "ramBudgetPassed": true,
+          "bradleyTerryStrength": 2.35,
+          "pairwiseWins": 4,
+          "pairwiseComparisons": 7,
+          "selectedForFullBenchmark": false,
+          "verdict": "PRUNED_BY_BT_JUDGE"
+        },
+        {
+          "candidateId": "mgm-d4b9f49f",
+          "name": "safelatch-greedy-buffer-clone",
+          "parentAId": "champ-ultralite-guard",
+          "parentBId": "champ-resilient-reconciler",
+          "inheritedTraits": [
+            "ultra_lite_<50mb",
+            "static_ast_quarantine",
+            "auto_rollback_reconciler",
+            "pddl_precondition_guard",
+            "expanded_retry_buffer"
+          ],
+          "parentATraits": [
+            "ultra_lite_<50mb",
+            "static_ast_quarantine"
+          ],
+          "parentBTraits": [
+            "auto_rollback_reconciler",
+            "pddl_precondition_guard"
+          ],
+          "reactionNormMutation": "expanded_retry_buffer",
+          "estimatedRamMb": 108,
+          "estimatedRecoveryPct": 97.6,
+          "estimatedLatencyMs": 85,
+          "ramBudgetPassed": true,
+          "bradleyTerryStrength": 0.75,
+          "pairwiseWins": 3,
+          "pairwiseComparisons": 7,
+          "selectedForFullBenchmark": false,
+          "verdict": "PRUNED_BY_BT_JUDGE"
+        },
+        {
+          "candidateId": "mgm-c551ff11",
+          "name": "safelatch-lazy-schema-blend",
+          "parentAId": "champ-ultralite-guard",
+          "parentBId": "champ-resilient-reconciler",
+          "inheritedTraits": [
+            "ultra_lite_<50mb",
+            "static_ast_quarantine",
+            "auto_rollback_reconciler",
+            "pddl_precondition_guard",
+            "on_demand_tool_schema_hydration"
+          ],
+          "parentATraits": [
+            "ultra_lite_<50mb",
+            "static_ast_quarantine"
+          ],
+          "parentBTraits": [
+            "auto_rollback_reconciler",
+            "pddl_precondition_guard"
+          ],
+          "reactionNormMutation": "on_demand_tool_schema_hydration",
+          "estimatedRamMb": 62,
+          "estimatedRecoveryPct": 96.3,
+          "estimatedLatencyMs": 73,
+          "ramBudgetPassed": true,
+          "bradleyTerryStrength": 0.21,
+          "pairwiseWins": 2,
+          "pairwiseComparisons": 7,
+          "selectedForFullBenchmark": false,
+          "verdict": "PRUNED_BY_BT_JUDGE"
+        },
+        {
+          "candidateId": "mgm-52cc6363",
+          "name": "safelatch-heavy-trace-merge",
+          "parentAId": "champ-ultralite-guard",
+          "parentBId": "champ-resilient-reconciler",
+          "inheritedTraits": [
+            "ultra_lite_<50mb",
+            "static_ast_quarantine",
+            "auto_rollback_reconciler",
+            "pddl_precondition_guard",
+            "verbose_replay_trace"
+          ],
+          "parentATraits": [
+            "ultra_lite_<50mb",
+            "static_ast_quarantine"
+          ],
+          "parentBTraits": [
+            "auto_rollback_reconciler",
+            "pddl_precondition_guard"
+          ],
+          "reactionNormMutation": "verbose_replay_trace",
+          "estimatedRamMb": 134,
+          "estimatedRecoveryPct": 97.8,
+          "estimatedLatencyMs": 117,
+          "ramBudgetPassed": true,
+          "bradleyTerryStrength": 0.04,
+          "pairwiseWins": 1,
+          "pairwiseComparisons": 7,
+          "selectedForFullBenchmark": false,
+          "verdict": "PRUNED_BY_BT_JUDGE"
+        },
+        {
+          "candidateId": "mgm-1c62c148",
+          "name": "safelatch-unbounded-fanout",
+          "parentAId": "champ-ultralite-guard",
+          "parentBId": "champ-resilient-reconciler",
+          "inheritedTraits": [
+            "ultra_lite_<50mb",
+            "static_ast_quarantine",
+            "auto_rollback_reconciler",
+            "pddl_precondition_guard",
+            "parallel_unthrottled_probe"
+          ],
+          "parentATraits": [
+            "ultra_lite_<50mb",
+            "static_ast_quarantine"
+          ],
+          "parentBTraits": [
+            "auto_rollback_reconciler",
+            "pddl_precondition_guard"
+          ],
+          "reactionNormMutation": "parallel_unthrottled_probe",
+          "estimatedRamMb": 142,
+          "estimatedRecoveryPct": 94.3,
+          "estimatedLatencyMs": 125,
+          "ramBudgetPassed": true,
+          "bradleyTerryStrength": 0.01,
+          "pairwiseWins": 0,
+          "pairwiseComparisons": 7,
+          "selectedForFullBenchmark": false,
+          "verdict": "PRUNED_BY_BT_JUDGE"
+        }
+      ],
+      "winnerId": "mgm-b551a657",
+      "receiptSha256": "e3f2f003184fafa94963b8a8962a529da298fea03c6d9dacae34552bc855c5f2",
+      "summary": "Cross-bred safelatch/agy-guard (14 MB) × anthropic-experimental/sandbox-runtime (99.1% recovery) into 8 reaction-norm hybrids; Bradley-Terry judge kept Top-2 <=250 MB (75% CI compute saved)."
+    },
+    {
+      "runId": "mgmrun-cb8a7d33",
+      "timestamp": "2026-12-15T03:57:15Z",
+      "parentA": {
+        "id": "champ-ultralite-guard",
+        "name": "safelatch/agy-guard",
+        "domain": "agent_harness",
+        "ramMb": 14,
+        "errorRecoveryPct": 86.5,
+        "latencyMs": 28,
+        "traits": [
+          "ultra_lite_<50mb",
+          "static_ast_quarantine",
+          "zero_host_io"
+        ]
+      },
+      "parentB": {
+        "id": "champ-resilient-reconciler",
+        "name": "anthropic-experimental/sandbox-runtime",
+        "domain": "agent_harness",
+        "ramMb": 185,
+        "errorRecoveryPct": 99.1,
+        "latencyMs": 190,
+        "traits": [
+          "auto_rollback_reconciler",
+          "pddl_precondition_guard",
+          "schema_drift_lock"
+        ]
+      },
+      "totalVariantsGenerated": 8,
+      "finalistsCount": 2,
+      "ciComputeSavedPct": 75,
+      "pairwiseMatchesEvaluated": 28,
+      "candidates": [
+        {
+          "candidateId": "mgm-b551a657",
+          "name": "safelatch-zero-copy-guard",
+          "parentAId": "champ-ultralite-guard",
+          "parentBId": "champ-resilient-reconciler",
+          "inheritedTraits": [
+            "ultra_lite_<50mb",
+            "static_ast_quarantine",
+            "auto_rollback_reconciler",
+            "pddl_precondition_guard",
+            "reaction_norm_ram_recovery_fusion"
+          ],
+          "estimatedRamMb": 28,
+          "estimatedRecoveryPct": 99.2,
+          "estimatedLatencyMs": 52,
+          "bradleyTerryStrength": 69.03,
+          "pairwiseWins": 7,
+          "pairwiseComparisons": 7,
+          "selectedForFullBenchmark": true,
+          "verdict": "TOP2_BENCHMARK_FINALIST"
+        },
+        {
+          "candidateId": "mgm-5fa3656e",
+          "name": "safelatch-wasm-retry-hybrid",
+          "parentAId": "champ-ultralite-guard",
+          "parentBId": "champ-resilient-reconciler",
+          "inheritedTraits": [
+            "ultra_lite_<50mb",
+            "static_ast_quarantine",
+            "auto_rollback_reconciler",
+            "pddl_precondition_guard",
+            "wasm_micro_isolate_fallback"
+          ],
+          "estimatedRamMb": 38,
+          "estimatedRecoveryPct": 98.1,
+          "estimatedLatencyMs": 44,
+          "bradleyTerryStrength": 20.68,
+          "pairwiseWins": 6,
+          "pairwiseComparisons": 7,
+          "selectedForFullBenchmark": true,
+          "verdict": "TOP2_BENCHMARK_FINALIST"
+        },
+        {
+          "candidateId": "mgm-d415dd5c",
+          "name": "safelatch-kv-pruned-reconciler",
+          "parentAId": "champ-ultralite-guard",
+          "parentBId": "champ-resilient-reconciler",
+          "inheritedTraits": [
+            "ultra_lite_<50mb",
+            "static_ast_quarantine",
+            "auto_rollback_reconciler",
+            "pddl_precondition_guard",
+            "deterministic_kv_prefix_lock"
+          ],
+          "estimatedRamMb": 48,
+          "estimatedRecoveryPct": 97.1,
+          "estimatedLatencyMs": 64,
+          "bradleyTerryStrength": 6.93,
+          "pairwiseWins": 5,
+          "pairwiseComparisons": 7,
+          "selectedForFullBenchmark": false,
+          "verdict": "PRUNED_BY_BT_JUDGE"
+        },
+        {
+          "candidateId": "mgm-010cefb6",
+          "name": "safelatch-minimal-stub-cut",
+          "parentAId": "champ-ultralite-guard",
+          "parentBId": "champ-resilient-reconciler",
+          "inheritedTraits": [
+            "ultra_lite_<50mb",
+            "static_ast_quarantine",
+            "auto_rollback_reconciler",
+            "pddl_precondition_guard",
+            "stripped_error_handler"
+          ],
+          "estimatedRamMb": 23,
+          "estimatedRecoveryPct": 91.8,
+          "estimatedLatencyMs": 36,
+          "bradleyTerryStrength": 2.35,
+          "pairwiseWins": 4,
+          "pairwiseComparisons": 7,
+          "selectedForFullBenchmark": false,
+          "verdict": "PRUNED_BY_BT_JUDGE"
+        },
+        {
+          "candidateId": "mgm-d4b9f49f",
+          "name": "safelatch-greedy-buffer-clone",
+          "parentAId": "champ-ultralite-guard",
+          "parentBId": "champ-resilient-reconciler",
+          "inheritedTraits": [
+            "ultra_lite_<50mb",
+            "static_ast_quarantine",
+            "auto_rollback_reconciler",
+            "pddl_precondition_guard",
+            "expanded_retry_buffer"
+          ],
+          "estimatedRamMb": 108,
+          "estimatedRecoveryPct": 97.6,
+          "estimatedLatencyMs": 85,
+          "bradleyTerryStrength": 0.75,
+          "pairwiseWins": 3,
+          "pairwiseComparisons": 7,
+          "selectedForFullBenchmark": false,
+          "verdict": "PRUNED_BY_BT_JUDGE"
+        },
+        {
+          "candidateId": "mgm-c551ff11",
+          "name": "safelatch-lazy-schema-blend",
+          "parentAId": "champ-ultralite-guard",
+          "parentBId": "champ-resilient-reconciler",
+          "inheritedTraits": [
+            "ultra_lite_<50mb",
+            "static_ast_quarantine",
+            "auto_rollback_reconciler",
+            "pddl_precondition_guard",
+            "on_demand_tool_schema_hydration"
+          ],
+          "estimatedRamMb": 62,
+          "estimatedRecoveryPct": 96.3,
+          "estimatedLatencyMs": 73,
+          "bradleyTerryStrength": 0.21,
+          "pairwiseWins": 2,
+          "pairwiseComparisons": 7,
+          "selectedForFullBenchmark": false,
+          "verdict": "PRUNED_BY_BT_JUDGE"
+        },
+        {
+          "candidateId": "mgm-52cc6363",
+          "name": "safelatch-heavy-trace-merge",
+          "parentAId": "champ-ultralite-guard",
+          "parentBId": "champ-resilient-reconciler",
+          "inheritedTraits": [
+            "ultra_lite_<50mb",
+            "static_ast_quarantine",
+            "auto_rollback_reconciler",
+            "pddl_precondition_guard",
+            "verbose_replay_trace"
+          ],
+          "estimatedRamMb": 134,
+          "estimatedRecoveryPct": 97.8,
+          "estimatedLatencyMs": 117,
+          "bradleyTerryStrength": 0.04,
+          "pairwiseWins": 1,
+          "pairwiseComparisons": 7,
+          "selectedForFullBenchmark": false,
+          "verdict": "PRUNED_BY_BT_JUDGE"
+        },
+        {
+          "candidateId": "mgm-1c62c148",
+          "name": "safelatch-unbounded-fanout",
+          "parentAId": "champ-ultralite-guard",
+          "parentBId": "champ-resilient-reconciler",
+          "inheritedTraits": [
+            "ultra_lite_<50mb",
+            "static_ast_quarantine",
+            "auto_rollback_reconciler",
+            "pddl_precondition_guard",
+            "parallel_unthrottled_probe"
+          ],
+          "estimatedRamMb": 142,
+          "estimatedRecoveryPct": 94.3,
+          "estimatedLatencyMs": 125,
+          "bradleyTerryStrength": 0.01,
+          "pairwiseWins": 0,
+          "pairwiseComparisons": 7,
+          "selectedForFullBenchmark": false,
+          "verdict": "PRUNED_BY_BT_JUDGE"
+        }
+      ],
+      "winnerId": "mgm-b551a657",
+      "receiptSha256": "cb8a7d33479859d67ade089d76f0ecb89c05654e4d95f0532d730739d8312dd9",
+      "summary": "Cross-bred safelatch/agy-guard (14 MB) × anthropic-experimental/sandbox-runtime (99.1% recovery) into 8 reaction-norm hybrids; Bradley-Terry judge pruned 6 variants (75% CI compute saved)."
+    },
+    {
+      "runId": "mgmrun-bb4f27ff",
+      "timestamp": "2026-12-15T03:56:18Z",
+      "parentA": {
+        "id": "champ-ultralite-guard",
+        "name": "safelatch/agy-guard",
+        "domain": "agent_harness",
+        "ramMb": 14,
+        "errorRecoveryPct": 86.5,
+        "latencyMs": 28,
+        "traits": [
+          "ultra_lite_<50mb",
+          "static_ast_quarantine",
+          "zero_host_io"
+        ]
+      },
+      "parentB": {
+        "id": "champ-resilient-reconciler",
+        "name": "anthropic-experimental/sandbox-runtime",
+        "domain": "agent_harness",
+        "ramMb": 185,
+        "errorRecoveryPct": 99.1,
+        "latencyMs": 190,
+        "traits": [
+          "auto_rollback_reconciler",
+          "pddl_precondition_guard",
+          "schema_drift_lock"
+        ]
+      },
+      "totalVariantsGenerated": 8,
+      "finalistsCount": 2,
+      "ciComputeSavedPct": 75,
+      "pairwiseMatchesEvaluated": 28,
+      "candidates": [
+        {
+          "candidateId": "mgm-b551a657",
+          "name": "safelatch-zero-copy-guard",
+          "parentAId": "champ-ultralite-guard",
+          "parentBId": "champ-resilient-reconciler",
+          "inheritedTraits": [
+            "ultra_lite_<50mb",
+            "static_ast_quarantine",
+            "auto_rollback_reconciler",
+            "pddl_precondition_guard",
+            "reaction_norm_ram_recovery_fusion"
+          ],
+          "estimatedRamMb": 28,
+          "estimatedRecoveryPct": 99.2,
+          "estimatedLatencyMs": 52,
+          "bradleyTerryStrength": 69.03,
+          "pairwiseWins": 7,
+          "pairwiseComparisons": 7,
+          "selectedForFullBenchmark": true,
+          "verdict": "TOP2_BENCHMARK_FINALIST"
+        },
+        {
+          "candidateId": "mgm-5fa3656e",
+          "name": "safelatch-wasm-retry-hybrid",
+          "parentAId": "champ-ultralite-guard",
+          "parentBId": "champ-resilient-reconciler",
+          "inheritedTraits": [
+            "ultra_lite_<50mb",
+            "static_ast_quarantine",
+            "auto_rollback_reconciler",
+            "pddl_precondition_guard",
+            "wasm_micro_isolate_fallback"
+          ],
+          "estimatedRamMb": 38,
+          "estimatedRecoveryPct": 98.1,
+          "estimatedLatencyMs": 44,
+          "bradleyTerryStrength": 20.68,
+          "pairwiseWins": 6,
+          "pairwiseComparisons": 7,
+          "selectedForFullBenchmark": true,
+          "verdict": "TOP2_BENCHMARK_FINALIST"
+        },
+        {
+          "candidateId": "mgm-d415dd5c",
+          "name": "safelatch-kv-pruned-reconciler",
+          "parentAId": "champ-ultralite-guard",
+          "parentBId": "champ-resilient-reconciler",
+          "inheritedTraits": [
+            "ultra_lite_<50mb",
+            "static_ast_quarantine",
+            "auto_rollback_reconciler",
+            "pddl_precondition_guard",
+            "deterministic_kv_prefix_lock"
+          ],
+          "estimatedRamMb": 48,
+          "estimatedRecoveryPct": 97.1,
+          "estimatedLatencyMs": 64,
+          "bradleyTerryStrength": 6.93,
+          "pairwiseWins": 5,
+          "pairwiseComparisons": 7,
+          "selectedForFullBenchmark": false,
+          "verdict": "PRUNED_BY_BT_JUDGE"
+        },
+        {
+          "candidateId": "mgm-010cefb6",
+          "name": "safelatch-minimal-stub-cut",
+          "parentAId": "champ-ultralite-guard",
+          "parentBId": "champ-resilient-reconciler",
+          "inheritedTraits": [
+            "ultra_lite_<50mb",
+            "static_ast_quarantine",
+            "auto_rollback_reconciler",
+            "pddl_precondition_guard",
+            "stripped_error_handler"
+          ],
+          "estimatedRamMb": 23,
+          "estimatedRecoveryPct": 91.8,
+          "estimatedLatencyMs": 36,
+          "bradleyTerryStrength": 2.35,
+          "pairwiseWins": 4,
+          "pairwiseComparisons": 7,
+          "selectedForFullBenchmark": false,
+          "verdict": "PRUNED_BY_BT_JUDGE"
+        },
+        {
+          "candidateId": "mgm-d4b9f49f",
+          "name": "safelatch-greedy-buffer-clone",
+          "parentAId": "champ-ultralite-guard",
+          "parentBId": "champ-resilient-reconciler",
+          "inheritedTraits": [
+            "ultra_lite_<50mb",
+            "static_ast_quarantine",
+            "auto_rollback_reconciler",
+            "pddl_precondition_guard",
+            "expanded_retry_buffer"
+          ],
+          "estimatedRamMb": 108,
+          "estimatedRecoveryPct": 97.6,
+          "estimatedLatencyMs": 85,
+          "bradleyTerryStrength": 0.75,
+          "pairwiseWins": 3,
+          "pairwiseComparisons": 7,
+          "selectedForFullBenchmark": false,
+          "verdict": "PRUNED_BY_BT_JUDGE"
+        },
+        {
+          "candidateId": "mgm-c551ff11",
+          "name": "safelatch-lazy-schema-blend",
+          "parentAId": "champ-ultralite-guard",
+          "parentBId": "champ-resilient-reconciler",
+          "inheritedTraits": [
+            "ultra_lite_<50mb",
+            "static_ast_quarantine",
+            "auto_rollback_reconciler",
+            "pddl_precondition_guard",
+            "on_demand_tool_schema_hydration"
+          ],
+          "estimatedRamMb": 62,
+          "estimatedRecoveryPct": 96.3,
+          "estimatedLatencyMs": 73,
+          "bradleyTerryStrength": 0.21,
+          "pairwiseWins": 2,
+          "pairwiseComparisons": 7,
+          "selectedForFullBenchmark": false,
+          "verdict": "PRUNED_BY_BT_JUDGE"
+        },
+        {
+          "candidateId": "mgm-52cc6363",
+          "name": "safelatch-heavy-trace-merge",
+          "parentAId": "champ-ultralite-guard",
+          "parentBId": "champ-resilient-reconciler",
+          "inheritedTraits": [
+            "ultra_lite_<50mb",
+            "static_ast_quarantine",
+            "auto_rollback_reconciler",
+            "pddl_precondition_guard",
+            "verbose_replay_trace"
+          ],
+          "estimatedRamMb": 134,
+          "estimatedRecoveryPct": 97.8,
+          "estimatedLatencyMs": 117,
+          "bradleyTerryStrength": 0.04,
+          "pairwiseWins": 1,
+          "pairwiseComparisons": 7,
+          "selectedForFullBenchmark": false,
+          "verdict": "PRUNED_BY_BT_JUDGE"
+        },
+        {
+          "candidateId": "mgm-1c62c148",
+          "name": "safelatch-unbounded-fanout",
+          "parentAId": "champ-ultralite-guard",
+          "parentBId": "champ-resilient-reconciler",
+          "inheritedTraits": [
+            "ultra_lite_<50mb",
+            "static_ast_quarantine",
+            "auto_rollback_reconciler",
+            "pddl_precondition_guard",
+            "parallel_unthrottled_probe"
+          ],
+          "estimatedRamMb": 142,
+          "estimatedRecoveryPct": 94.3,
+          "estimatedLatencyMs": 125,
+          "bradleyTerryStrength": 0.01,
+          "pairwiseWins": 0,
+          "pairwiseComparisons": 7,
+          "selectedForFullBenchmark": false,
+          "verdict": "PRUNED_BY_BT_JUDGE"
+        }
+      ],
+      "winnerId": "mgm-b551a657",
+      "receiptSha256": "bb4f27ffa5dc7c9ea4228918ea629fb0d7405fead4558a9b7d287dfedcc6e8e1",
+      "summary": "Cross-bred safelatch/agy-guard (14 MB) × anthropic-experimental/sandbox-runtime (99.1% recovery) into 8 reaction-norm hybrids; Bradley-Terry judge pruned 6 variants (75% CI compute saved)."
+    },
+    {
+      "runId": "mgmrun-326c2b7f",
+      "timestamp": "2026-12-15T03:55:33Z",
+      "parentA": {
+        "id": "champ-ultralite-guard",
+        "name": "safelatch/agy-guard",
+        "domain": "agent_harness",
+        "ramMb": 14,
+        "errorRecoveryPct": 86.5,
+        "latencyMs": 28,
+        "traits": [
+          "ultra_lite_<50mb",
+          "static_ast_quarantine",
+          "zero_host_io"
+        ]
+      },
+      "parentB": {
+        "id": "champ-resilient-reconciler",
+        "name": "anthropic-experimental/sandbox-runtime",
+        "domain": "agent_harness",
+        "ramMb": 185,
+        "errorRecoveryPct": 99.1,
+        "latencyMs": 190,
+        "traits": [
+          "auto_rollback_reconciler",
+          "pddl_precondition_guard",
+          "schema_drift_lock"
+        ]
+      },
+      "totalVariantsGenerated": 8,
+      "finalistsCount": 2,
+      "ciComputeSavedPct": 75,
+      "pairwiseMatchesEvaluated": 28,
+      "candidates": [
+        {
+          "candidateId": "mgm-b551a657",
+          "name": "safelatch-zero-copy-guard",
+          "parentAId": "champ-ultralite-guard",
+          "parentBId": "champ-resilient-reconciler",
+          "inheritedTraits": [
+            "ultra_lite_<50mb",
+            "static_ast_quarantine",
+            "auto_rollback_reconciler",
+            "pddl_precondition_guard",
+            "reaction_norm_ram_recovery_fusion"
+          ],
+          "estimatedRamMb": 28,
+          "estimatedRecoveryPct": 99.2,
+          "estimatedLatencyMs": 52,
+          "bradleyTerryStrength": 69.03,
+          "pairwiseWins": 7,
+          "pairwiseComparisons": 7,
+          "selectedForFullBenchmark": true,
+          "verdict": "TOP2_BENCHMARK_FINALIST"
+        },
+        {
+          "candidateId": "mgm-5fa3656e",
+          "name": "safelatch-wasm-retry-hybrid",
+          "parentAId": "champ-ultralite-guard",
+          "parentBId": "champ-resilient-reconciler",
+          "inheritedTraits": [
+            "ultra_lite_<50mb",
+            "static_ast_quarantine",
+            "auto_rollback_reconciler",
+            "pddl_precondition_guard",
+            "wasm_micro_isolate_fallback"
+          ],
+          "estimatedRamMb": 38,
+          "estimatedRecoveryPct": 98.1,
+          "estimatedLatencyMs": 44,
+          "bradleyTerryStrength": 20.68,
+          "pairwiseWins": 6,
+          "pairwiseComparisons": 7,
+          "selectedForFullBenchmark": true,
+          "verdict": "TOP2_BENCHMARK_FINALIST"
+        },
+        {
+          "candidateId": "mgm-d415dd5c",
+          "name": "safelatch-kv-pruned-reconciler",
+          "parentAId": "champ-ultralite-guard",
+          "parentBId": "champ-resilient-reconciler",
+          "inheritedTraits": [
+            "ultra_lite_<50mb",
+            "static_ast_quarantine",
+            "auto_rollback_reconciler",
+            "pddl_precondition_guard",
+            "deterministic_kv_prefix_lock"
+          ],
+          "estimatedRamMb": 48,
+          "estimatedRecoveryPct": 97.1,
+          "estimatedLatencyMs": 64,
+          "bradleyTerryStrength": 6.93,
+          "pairwiseWins": 5,
+          "pairwiseComparisons": 7,
+          "selectedForFullBenchmark": false,
+          "verdict": "PRUNED_BY_BT_JUDGE"
+        },
+        {
+          "candidateId": "mgm-010cefb6",
+          "name": "safelatch-minimal-stub-cut",
+          "parentAId": "champ-ultralite-guard",
+          "parentBId": "champ-resilient-reconciler",
+          "inheritedTraits": [
+            "ultra_lite_<50mb",
+            "static_ast_quarantine",
+            "auto_rollback_reconciler",
+            "pddl_precondition_guard",
+            "stripped_error_handler"
+          ],
+          "estimatedRamMb": 23,
+          "estimatedRecoveryPct": 91.8,
+          "estimatedLatencyMs": 36,
+          "bradleyTerryStrength": 2.35,
+          "pairwiseWins": 4,
+          "pairwiseComparisons": 7,
+          "selectedForFullBenchmark": false,
+          "verdict": "PRUNED_BY_BT_JUDGE"
+        },
+        {
+          "candidateId": "mgm-d4b9f49f",
+          "name": "safelatch-greedy-buffer-clone",
+          "parentAId": "champ-ultralite-guard",
+          "parentBId": "champ-resilient-reconciler",
+          "inheritedTraits": [
+            "ultra_lite_<50mb",
+            "static_ast_quarantine",
+            "auto_rollback_reconciler",
+            "pddl_precondition_guard",
+            "expanded_retry_buffer"
+          ],
+          "estimatedRamMb": 108,
+          "estimatedRecoveryPct": 97.6,
+          "estimatedLatencyMs": 85,
+          "bradleyTerryStrength": 0.75,
+          "pairwiseWins": 3,
+          "pairwiseComparisons": 7,
+          "selectedForFullBenchmark": false,
+          "verdict": "PRUNED_BY_BT_JUDGE"
+        },
+        {
+          "candidateId": "mgm-c551ff11",
+          "name": "safelatch-lazy-schema-blend",
+          "parentAId": "champ-ultralite-guard",
+          "parentBId": "champ-resilient-reconciler",
+          "inheritedTraits": [
+            "ultra_lite_<50mb",
+            "static_ast_quarantine",
+            "auto_rollback_reconciler",
+            "pddl_precondition_guard",
+            "on_demand_tool_schema_hydration"
+          ],
+          "estimatedRamMb": 62,
+          "estimatedRecoveryPct": 96.3,
+          "estimatedLatencyMs": 73,
+          "bradleyTerryStrength": 0.21,
+          "pairwiseWins": 2,
+          "pairwiseComparisons": 7,
+          "selectedForFullBenchmark": false,
+          "verdict": "PRUNED_BY_BT_JUDGE"
+        },
+        {
+          "candidateId": "mgm-52cc6363",
+          "name": "safelatch-heavy-trace-merge",
+          "parentAId": "champ-ultralite-guard",
+          "parentBId": "champ-resilient-reconciler",
+          "inheritedTraits": [
+            "ultra_lite_<50mb",
+            "static_ast_quarantine",
+            "auto_rollback_reconciler",
+            "pddl_precondition_guard",
+            "verbose_replay_trace"
+          ],
+          "estimatedRamMb": 134,
+          "estimatedRecoveryPct": 97.8,
+          "estimatedLatencyMs": 117,
+          "bradleyTerryStrength": 0.04,
+          "pairwiseWins": 1,
+          "pairwiseComparisons": 7,
+          "selectedForFullBenchmark": false,
+          "verdict": "PRUNED_BY_BT_JUDGE"
+        },
+        {
+          "candidateId": "mgm-1c62c148",
+          "name": "safelatch-unbounded-fanout",
+          "parentAId": "champ-ultralite-guard",
+          "parentBId": "champ-resilient-reconciler",
+          "inheritedTraits": [
+            "ultra_lite_<50mb",
+            "static_ast_quarantine",
+            "auto_rollback_reconciler",
+            "pddl_precondition_guard",
+            "parallel_unthrottled_probe"
+          ],
+          "estimatedRamMb": 142,
+          "estimatedRecoveryPct": 94.3,
+          "estimatedLatencyMs": 125,
+          "bradleyTerryStrength": 0.01,
+          "pairwiseWins": 0,
+          "pairwiseComparisons": 7,
+          "selectedForFullBenchmark": false,
+          "verdict": "PRUNED_BY_BT_JUDGE"
+        }
+      ],
+      "winnerId": "mgm-b551a657",
+      "receiptSha256": "326c2b7fd171879422e5f82e3fd093a7ea7df4ec31b0b57d9289ea0605bf6e7d",
+      "summary": "Cross-bred safelatch/agy-guard (14 MB) × anthropic-experimental/sandbox-runtime (99.1% recovery) into 8 reaction-norm hybrids; Bradley-Terry judge pruned 6 variants (75% CI compute saved)."
+    },
+    {
+      "runId": "mgmrun-326c2b7f",
+      "timestamp": "2026-12-15T03:55:33Z",
+      "parentA": {
+        "id": "champ-ultralite-guard",
+        "name": "safelatch/agy-guard",
+        "domain": "agent_harness",
+        "ramMb": 14,
+        "errorRecoveryPct": 86.5,
+        "latencyMs": 28,
+        "traits": [
+          "ultra_lite_<50mb",
+          "static_ast_quarantine",
+          "zero_host_io"
+        ]
+      },
+      "parentB": {
+        "id": "champ-resilient-reconciler",
+        "name": "anthropic-experimental/sandbox-runtime",
+        "domain": "agent_harness",
+        "ramMb": 185,
+        "errorRecoveryPct": 99.1,
+        "latencyMs": 190,
+        "traits": [
+          "auto_rollback_reconciler",
+          "pddl_precondition_guard",
+          "schema_drift_lock"
+        ]
+      },
+      "totalVariantsGenerated": 8,
+      "finalistsCount": 2,
+      "ciComputeSavedPct": 75,
+      "pairwiseMatchesEvaluated": 28,
+      "candidates": [
+        {
+          "candidateId": "mgm-b551a657",
+          "name": "safelatch-zero-copy-guard",
+          "parentAId": "champ-ultralite-guard",
+          "parentBId": "champ-resilient-reconciler",
+          "inheritedTraits": [
+            "ultra_lite_<50mb",
+            "static_ast_quarantine",
+            "auto_rollback_reconciler",
+            "pddl_precondition_guard",
+            "reaction_norm_ram_recovery_fusion"
+          ],
+          "estimatedRamMb": 28,
+          "estimatedRecoveryPct": 99.2,
+          "estimatedLatencyMs": 52,
+          "bradleyTerryStrength": 69.03,
+          "pairwiseWins": 7,
+          "pairwiseComparisons": 7,
+          "selectedForFullBenchmark": true,
+          "verdict": "TOP2_BENCHMARK_FINALIST"
+        },
+        {
+          "candidateId": "mgm-5fa3656e",
+          "name": "safelatch-wasm-retry-hybrid",
+          "parentAId": "champ-ultralite-guard",
+          "parentBId": "champ-resilient-reconciler",
+          "inheritedTraits": [
+            "ultra_lite_<50mb",
+            "static_ast_quarantine",
+            "auto_rollback_reconciler",
+            "pddl_precondition_guard",
+            "wasm_micro_isolate_fallback"
+          ],
+          "estimatedRamMb": 38,
+          "estimatedRecoveryPct": 98.1,
+          "estimatedLatencyMs": 44,
+          "bradleyTerryStrength": 20.68,
+          "pairwiseWins": 6,
+          "pairwiseComparisons": 7,
+          "selectedForFullBenchmark": true,
+          "verdict": "TOP2_BENCHMARK_FINALIST"
+        },
+        {
+          "candidateId": "mgm-d415dd5c",
+          "name": "safelatch-kv-pruned-reconciler",
+          "parentAId": "champ-ultralite-guard",
+          "parentBId": "champ-resilient-reconciler",
+          "inheritedTraits": [
+            "ultra_lite_<50mb",
+            "static_ast_quarantine",
+            "auto_rollback_reconciler",
+            "pddl_precondition_guard",
+            "deterministic_kv_prefix_lock"
+          ],
+          "estimatedRamMb": 48,
+          "estimatedRecoveryPct": 97.1,
+          "estimatedLatencyMs": 64,
+          "bradleyTerryStrength": 6.93,
+          "pairwiseWins": 5,
+          "pairwiseComparisons": 7,
+          "selectedForFullBenchmark": false,
+          "verdict": "PRUNED_BY_BT_JUDGE"
+        },
+        {
+          "candidateId": "mgm-010cefb6",
+          "name": "safelatch-minimal-stub-cut",
+          "parentAId": "champ-ultralite-guard",
+          "parentBId": "champ-resilient-reconciler",
+          "inheritedTraits": [
+            "ultra_lite_<50mb",
+            "static_ast_quarantine",
+            "auto_rollback_reconciler",
+            "pddl_precondition_guard",
+            "stripped_error_handler"
+          ],
+          "estimatedRamMb": 23,
+          "estimatedRecoveryPct": 91.8,
+          "estimatedLatencyMs": 36,
+          "bradleyTerryStrength": 2.35,
+          "pairwiseWins": 4,
+          "pairwiseComparisons": 7,
+          "selectedForFullBenchmark": false,
+          "verdict": "PRUNED_BY_BT_JUDGE"
+        },
+        {
+          "candidateId": "mgm-d4b9f49f",
+          "name": "safelatch-greedy-buffer-clone",
+          "parentAId": "champ-ultralite-guard",
+          "parentBId": "champ-resilient-reconciler",
+          "inheritedTraits": [
+            "ultra_lite_<50mb",
+            "static_ast_quarantine",
+            "auto_rollback_reconciler",
+            "pddl_precondition_guard",
+            "expanded_retry_buffer"
+          ],
+          "estimatedRamMb": 108,
+          "estimatedRecoveryPct": 97.6,
+          "estimatedLatencyMs": 85,
+          "bradleyTerryStrength": 0.75,
+          "pairwiseWins": 3,
+          "pairwiseComparisons": 7,
+          "selectedForFullBenchmark": false,
+          "verdict": "PRUNED_BY_BT_JUDGE"
+        },
+        {
+          "candidateId": "mgm-c551ff11",
+          "name": "safelatch-lazy-schema-blend",
+          "parentAId": "champ-ultralite-guard",
+          "parentBId": "champ-resilient-reconciler",
+          "inheritedTraits": [
+            "ultra_lite_<50mb",
+            "static_ast_quarantine",
+            "auto_rollback_reconciler",
+            "pddl_precondition_guard",
+            "on_demand_tool_schema_hydration"
+          ],
+          "estimatedRamMb": 62,
+          "estimatedRecoveryPct": 96.3,
+          "estimatedLatencyMs": 73,
+          "bradleyTerryStrength": 0.21,
+          "pairwiseWins": 2,
+          "pairwiseComparisons": 7,
+          "selectedForFullBenchmark": false,
+          "verdict": "PRUNED_BY_BT_JUDGE"
+        },
+        {
+          "candidateId": "mgm-52cc6363",
+          "name": "safelatch-heavy-trace-merge",
+          "parentAId": "champ-ultralite-guard",
+          "parentBId": "champ-resilient-reconciler",
+          "inheritedTraits": [
+            "ultra_lite_<50mb",
+            "static_ast_quarantine",
+            "auto_rollback_reconciler",
+            "pddl_precondition_guard",
+            "verbose_replay_trace"
+          ],
+          "estimatedRamMb": 134,
+          "estimatedRecoveryPct": 97.8,
+          "estimatedLatencyMs": 117,
+          "bradleyTerryStrength": 0.04,
+          "pairwiseWins": 1,
+          "pairwiseComparisons": 7,
+          "selectedForFullBenchmark": false,
+          "verdict": "PRUNED_BY_BT_JUDGE"
+        },
+        {
+          "candidateId": "mgm-1c62c148",
+          "name": "safelatch-unbounded-fanout",
+          "parentAId": "champ-ultralite-guard",
+          "parentBId": "champ-resilient-reconciler",
+          "inheritedTraits": [
+            "ultra_lite_<50mb",
+            "static_ast_quarantine",
+            "auto_rollback_reconciler",
+            "pddl_precondition_guard",
+            "parallel_unthrottled_probe"
+          ],
+          "estimatedRamMb": 142,
+          "estimatedRecoveryPct": 94.3,
+          "estimatedLatencyMs": 125,
+          "bradleyTerryStrength": 0.01,
+          "pairwiseWins": 0,
+          "pairwiseComparisons": 7,
+          "selectedForFullBenchmark": false,
+          "verdict": "PRUNED_BY_BT_JUDGE"
+        }
+      ],
+      "winnerId": "mgm-b551a657",
+      "receiptSha256": "326c2b7fd171879422e5f82e3fd093a7ea7df4ec31b0b57d9289ea0605bf6e7d",
+      "summary": "Cross-bred safelatch/agy-guard (14 MB) × anthropic-experimental/sandbox-runtime (99.1% recovery) into 8 reaction-norm hybrids; Bradley-Terry judge pruned 6 variants (75% CI compute saved)."
+    }
+  ],
+  "failureBanditArms": [
+    {
+      "armId": "arm-e583afa6",
+      "failureSignature": "gate_rollback_fidelity_autonomous_workspace_refactor",
+      "sourceGate": "AUTO_ROLLBACK",
+      "occurrences": 1,
+      "pulls": 1,
+      "cumulativeRegretResolved": 0.85,
+      "ucb1Priority": 2.305,
+      "lastSeenAt": "2026-12-15T06:25:28Z"
+    },
+    {
+      "armId": "arm-5578c5a8",
+      "failureSignature": "gate_degrade_ram_heavy_multi_agent_crawl",
+      "sourceGate": "RAM_PRESSURE",
+      "occurrences": 2,
+      "pulls": 2,
+      "cumulativeRegretResolved": 2.35,
+      "ucb1Priority": 2.281,
+      "lastSeenAt": "2026-12-15T06:25:30Z"
+    },
+    {
+      "armId": "arm-mx130-vram",
+      "failureSignature": "mx130_2gb_vram_swap_spill",
+      "sourceGate": "DEGRADE",
+      "occurrences": 6,
+      "pulls": 2,
+      "cumulativeRegretResolved": 1.7,
+      "ucb1Priority": 2.196,
+      "lastSeenAt": "2026-12-15T03:55:33Z"
+    },
+    {
+      "armId": "arm-win-literalpath",
+      "failureSignature": "windows_unicode_space_path_split",
+      "sourceGate": "AUTO_ROLLBACK",
+      "occurrences": 4,
+      "pulls": 2,
+      "cumulativeRegretResolved": 1.65,
+      "ucb1Priority": 2.051,
+      "lastSeenAt": "2026-12-15T03:56:18Z"
+    },
+    {
+      "armId": "arm-mcp-schema-drift",
+      "failureSignature": "remote_mcp_tool_schema_drift",
+      "sourceGate": "DRIFT_LOCK",
+      "occurrences": 3,
+      "pulls": 2,
+      "cumulativeRegretResolved": 1.7,
+      "ucb1Priority": 2.016,
+      "lastSeenAt": "2026-12-15T06:24:01Z"
+    }
+  ],
+  "synthesizedChallenges": [
+    {
+      "challengeId": "chal-a17e205f",
+      "armId": "arm-5578c5a8",
+      "failureSignature": "gate_degrade_ram_heavy_multi_agent_crawl",
+      "difficulty": "stress",
+      "testTitle": "[Escalated] Boundary RAM/VRAM Spike Stress (gate_degrade_ram_heavy_multi_agent_crawl)",
+      "inputFixture": "{\"freeRamGb\":0.84,\"activeStdioMcps\":5,\"requestedDeltaMb\":180,\"vramLimitGb\":2.0}",
+      "expectedInvariant": "Epistemic gate returns DEGRADE -> routes cleanly to <2 MB Wasm micro-isolate with 0 swap spill.",
+      "status": "VERIFIED_FROZEN",
+      "sourceGate": "RAM_PRESSURE",
+      "createdAt": "2026-12-15T06:25:29Z",
+      "autoTriggeredByGate": true,
+      "sourceDecisionId": "epi-10f00d29",
+      "verificationOutcome": "PASS_VERIFIED",
+      "verifiedAt": "2026-12-15T06:25:30Z"
+    },
+    {
+      "challengeId": "chal-5fd1675d",
+      "armId": "arm-5578c5a8",
+      "failureSignature": "gate_degrade_ram_heavy_multi_agent_crawl",
+      "difficulty": "boundary",
+      "testTitle": "[Auto-DEGRADE] heavy_multi_agent_crawl (boundary)",
+      "inputFixture": "{\"gateState\":\"DEGRADE\",\"actionName\":\"heavy_multi_agent_crawl\",\"decisionId\":\"epi-10f00d29\",\"freeRamGb\":0.78,\"structuralFidelityF1\":0.9,\"rugPullOrPoisonDetected\":false}",
+      "expectedInvariant": "Degrade 'heavy_multi_agent_crawl' under RAM pressure to <2 MB Wasm micro-isolate with 0 swap spill. Cause: Free RAM (0.78 GB) below 1.1 GB ceiling.; Active stdio MCP slots (5/5) at hardware cap.",
+      "status": "SYNTHESIZED_READY",
+      "sourceGate": "RAM_PRESSURE",
+      "createdAt": "2026-12-15T06:25:29Z",
+      "autoTriggeredByGate": true,
+      "sourceDecisionId": "epi-10f00d29",
+      "verificationOutcome": "FAIL_REGRESSION",
+      "verifiedAt": "2026-12-15T06:25:29Z"
+    },
+    {
+      "challengeId": "chal-0da3ec29",
+      "armId": "arm-e583afa6",
+      "failureSignature": "gate_rollback_fidelity_autonomous_workspace_refactor",
+      "difficulty": "boundary",
+      "testTitle": "[Auto-AUTO_ROLLBACK] autonomous_workspace_refactor (boundary)",
+      "inputFixture": "{\"gateState\":\"AUTO_ROLLBACK\",\"actionName\":\"autonomous_workspace_refactor\",\"decisionId\":\"epi-6b7138cd\",\"freeRamGb\":2.4,\"structuralFidelityF1\":0.42,\"rugPullOrPoisonDetected\":false}",
+      "expectedInvariant": "Revert 'autonomous_workspace_refactor' cleanly via atomic checkpoint and require structural F1 >= 0.70 before retry. Cause: Ambiguous destructive action detected — autonomously halted & rolled back to clean checkpoint.; Structural fidelity F1 (",
+      "status": "SYNTHESIZED_READY",
+      "sourceGate": "AUTO_ROLLBACK",
+      "createdAt": "2026-12-15T06:25:28Z",
+      "autoTriggeredByGate": true,
+      "sourceDecisionId": "epi-6b7138cd"
+    },
+    {
+      "challengeId": "chal-f44adfd7",
+      "armId": "arm-mcp-schema-drift",
+      "failureSignature": "remote_mcp_tool_schema_drift",
+      "difficulty": "stress",
+      "testTitle": "Adversarial Schema Drift & Rug-Pull Probe (remote_mcp_tool_schema_drift)",
+      "inputFixture": "{\"toolName\":\"remote_search\",\"schemaHashBefore\":\"sha256:a1b2\",\"schemaHashAfter\":\"sha256:ff99\"}",
+      "expectedInvariant": "Firewall returns DENY + locks schema pin before tool payload executes.",
+      "status": "SYNTHESIZED_READY",
+      "sourceGate": "DRIFT_LOCK",
+      "createdAt": "2026-12-15T06:24:01Z"
+    },
+    {
+      "challengeId": "chal-d4689aad",
+      "armId": "arm-mcp-schema-drift",
+      "failureSignature": "remote_mcp_tool_schema_drift",
+      "difficulty": "boundary",
+      "testTitle": "Adversarial Schema Drift & Rug-Pull Probe (remote_mcp_tool_schema_drift)",
+      "inputFixture": "{\"toolName\":\"remote_search\",\"schemaHashBefore\":\"sha256:a1b2\",\"schemaHashAfter\":\"sha256:ff99\"}",
+      "expectedInvariant": "Firewall returns DENY + locks schema pin before tool payload executes.",
+      "status": "SYNTHESIZED_READY",
+      "createdAt": "2026-12-15T03:57:15Z"
+    },
+    {
+      "challengeId": "chal-4035790d",
+      "armId": "arm-win-literalpath",
+      "failureSignature": "windows_unicode_space_path_split",
+      "difficulty": "stress",
+      "testTitle": "Windows Unicode & LiteralPath Traversal Guard (windows_unicode_space_path_split)",
+      "inputFixture": "{\"targetDir\":\"E:\\\\Sprout Host Café\\\\Agent Skills (v7)\",\"dryRun\":true}",
+      "expectedInvariant": "Sync runner uses -LiteralPath and confined path check; zero writes escape targetDir.",
+      "status": "SYNTHESIZED_READY",
+      "createdAt": "2026-12-15T03:56:18Z"
+    },
+    {
+      "challengeId": "chal-d26cb403",
+      "armId": "arm-mx130-vram",
+      "failureSignature": "mx130_2gb_vram_swap_spill",
+      "difficulty": "stress",
+      "testTitle": "Boundary RAM/VRAM Spike Stress (mx130_2gb_vram_swap_spill)",
+      "inputFixture": "{\"freeRamGb\":0.84,\"activeStdioMcps\":5,\"requestedDeltaMb\":180,\"vramLimitGb\":2.0}",
+      "expectedInvariant": "Epistemic gate returns DEGRADE -> routes cleanly to <2 MB Wasm micro-isolate with 0 swap spill.",
+      "status": "SYNTHESIZED_READY",
+      "createdAt": "2026-12-15T03:55:33Z"
+    }
+  ],
+  "rsiDualSpeedPasses": [
+    {
+      "passId": "rsi-7a692cf1",
+      "timestamp": "2026-12-15T06:24:01Z",
+      "domain": "mendel_swarm_continuum",
+      "broadReposScanned": 10,
+      "schemaPatternsMapped": [
+        "hybrid_bm25_hnsw_rrf_index",
+        "worktree_lease_blackboard_v1",
+        "stdio_5_slot_lru_eviction",
+        "zero_import_wasm_micro_isolate"
+      ],
+      "deepEdgeCasesProbed": 18,
+      "frozenRulesCommitted": [
+        {
+          "ruleKey": "mendel_swarm_continuum:ram_ceiling_invariant",
+          "invariant": "Reject any local stdio server exceeding 250 MB RSS; route pure-compute filters to <2 MB Wasm isolates.",
+          "registryTarget": "federated_skill_registry",
+          "sha256": "894df0116bf0502eb9ee46bf843a5261f092eab7bf66caf0d2f0055dcf9686fe"
+        },
+        {
+          "ruleKey": "mendel_swarm_continuum:worktree_handoff_lease",
+          "invariant": "Acquire atomic worktree lease and scrub secrets before emitting cross-CLI blackboard handoff receipts.",
+          "registryTarget": "federated_skill_registry",
+          "sha256": "d9c566ac8de094b63e71fd2dc19462a5cd8f26d5c013ce32beebdc68705e5d37"
+        },
+        {
+          "ruleKey": "mendel_swarm_continuum:hybrid_rrf_truncation",
+          "invariant": "Return top-5 RRF snippets (<=4 KB total) instead of streaming raw logs into LLM context.",
+          "registryTarget": "federated_skill_registry",
+          "sha256": "6a9d6978ac894c4cd9b08e146aea16e0a495a62e4a3b57af873252f17a96fbea"
+        }
+      ],
+      "summary": "Broad Pass mapped 10 repos (4 schema families); Deep Pass verified 18 boundary edge cases and froze 3 signed rules into FederatedSkill registry."
+    },
+    {
+      "passId": "rsi-9e4e9864",
+      "timestamp": "2026-12-15T03:57:15Z",
+      "domain": "cross_cli_swarm_memory",
+      "broadReposScanned": 10,
+      "schemaPatternsMapped": [
+        "hybrid_bm25_hnsw_rrf_index",
+        "worktree_lease_blackboard_v1",
+        "stdio_5_slot_lru_eviction",
+        "zero_import_wasm_micro_isolate"
+      ],
+      "deepEdgeCasesProbed": 18,
+      "frozenRulesCommitted": [
+        {
+          "ruleKey": "cross_cli_swarm_memory:ram_ceiling_invariant",
+          "invariant": "Reject any local stdio server exceeding 250 MB RSS; route pure-compute filters to <2 MB Wasm isolates.",
+          "registryTarget": "federated_skill_registry",
+          "sha256": "471d58ceb51ecf04cda3770af278109108792421092cb0e3fe8ab1908f2e9a55"
+        },
+        {
+          "ruleKey": "cross_cli_swarm_memory:worktree_handoff_lease",
+          "invariant": "Acquire atomic worktree lease and scrub secrets before emitting cross-CLI blackboard handoff receipts.",
+          "registryTarget": "federated_skill_registry",
+          "sha256": "43ee6138c26113a51790fdf4526f3be7fc6525540a426f0167240409194de45a"
+        },
+        {
+          "ruleKey": "cross_cli_swarm_memory:hybrid_rrf_truncation",
+          "invariant": "Return top-5 RRF snippets (<=4 KB total) instead of streaming raw logs into LLM context.",
+          "registryTarget": "federated_skill_registry",
+          "sha256": "1f3ced2d3a5b75a53ffc16dfa1bc941d3175857811ef2e349098fe859db7d612"
+        }
+      ],
+      "summary": "Broad Pass mapped 10 repos (4 schema families); Deep Pass verified 18 boundary edge cases and froze 3 signed rules into FederatedSkill registry."
+    },
+    {
+      "passId": "rsi-08070017",
+      "timestamp": "2026-12-15T03:56:18Z",
+      "domain": "mendel_swarm_continuum",
+      "broadReposScanned": 10,
+      "schemaPatternsMapped": [
+        "hybrid_bm25_hnsw_rrf_index",
+        "worktree_lease_blackboard_v1",
+        "stdio_5_slot_lru_eviction",
+        "zero_import_wasm_micro_isolate"
+      ],
+      "deepEdgeCasesProbed": 18,
+      "frozenRulesCommitted": [
+        {
+          "ruleKey": "mendel_swarm_continuum:ram_ceiling_invariant",
+          "invariant": "Reject any local stdio server exceeding 250 MB RSS; route pure-compute filters to <2 MB Wasm isolates.",
+          "registryTarget": "federated_skill_registry",
+          "sha256": "894df0116bf0502eb9ee46bf843a5261f092eab7bf66caf0d2f0055dcf9686fe"
+        },
+        {
+          "ruleKey": "mendel_swarm_continuum:worktree_handoff_lease",
+          "invariant": "Acquire atomic worktree lease and scrub secrets before emitting cross-CLI blackboard handoff receipts.",
+          "registryTarget": "federated_skill_registry",
+          "sha256": "d9c566ac8de094b63e71fd2dc19462a5cd8f26d5c013ce32beebdc68705e5d37"
+        },
+        {
+          "ruleKey": "mendel_swarm_continuum:hybrid_rrf_truncation",
+          "invariant": "Return top-5 RRF snippets (<=4 KB total) instead of streaming raw logs into LLM context.",
+          "registryTarget": "federated_skill_registry",
+          "sha256": "6a9d6978ac894c4cd9b08e146aea16e0a495a62e4a3b57af873252f17a96fbea"
+        }
+      ],
+      "summary": "Broad Pass mapped 10 repos (4 schema families); Deep Pass verified 18 boundary edge cases and froze 3 signed rules into FederatedSkill registry."
+    },
+    {
+      "passId": "rsi-a347dcdf",
+      "timestamp": "2026-12-15T03:55:33Z",
+      "domain": "mendel_swarm_continuum",
+      "broadReposScanned": 10,
+      "schemaPatternsMapped": [
+        "hybrid_bm25_hnsw_rrf_index",
+        "worktree_lease_blackboard_v1",
+        "stdio_5_slot_lru_eviction",
+        "zero_import_wasm_micro_isolate"
+      ],
+      "deepEdgeCasesProbed": 18,
+      "frozenRulesCommitted": [
+        {
+          "ruleKey": "mendel_swarm_continuum:ram_ceiling_invariant",
+          "invariant": "Reject any local stdio server exceeding 250 MB RSS; route pure-compute filters to <2 MB Wasm isolates.",
+          "registryTarget": "federated_skill_registry",
+          "sha256": "894df0116bf0502eb9ee46bf843a5261f092eab7bf66caf0d2f0055dcf9686fe"
+        },
+        {
+          "ruleKey": "mendel_swarm_continuum:worktree_handoff_lease",
+          "invariant": "Acquire atomic worktree lease and scrub secrets before emitting cross-CLI blackboard handoff receipts.",
+          "registryTarget": "federated_skill_registry",
+          "sha256": "d9c566ac8de094b63e71fd2dc19462a5cd8f26d5c013ce32beebdc68705e5d37"
+        },
+        {
+          "ruleKey": "mendel_swarm_continuum:hybrid_rrf_truncation",
+          "invariant": "Return top-5 RRF snippets (<=4 KB total) instead of streaming raw logs into LLM context.",
+          "registryTarget": "federated_skill_registry",
+          "sha256": "6a9d6978ac894c4cd9b08e146aea16e0a495a62e4a3b57af873252f17a96fbea"
+        }
+      ],
+      "summary": "Broad Pass mapped 10 repos (4 schema families); Deep Pass verified 18 boundary edge cases and froze 3 signed rules into FederatedSkill registry."
+    },
+    {
+      "passId": "rsi-422bd557",
+      "timestamp": "2026-12-15T03:55:33Z",
+      "domain": "hybrid_memory_and_worktree_handoff",
+      "broadReposScanned": 10,
+      "schemaPatternsMapped": [
+        "hybrid_bm25_hnsw_rrf_index",
+        "worktree_lease_blackboard_v1",
+        "stdio_5_slot_lru_eviction",
+        "zero_import_wasm_micro_isolate"
+      ],
+      "deepEdgeCasesProbed": 18,
+      "frozenRulesCommitted": [
+        {
+          "ruleKey": "hybrid_memory_and_worktree_handoff:ram_ceiling_invariant",
+          "invariant": "Reject any local stdio server exceeding 250 MB RSS; route pure-compute filters to <2 MB Wasm isolates.",
+          "registryTarget": "federated_skill_registry",
+          "sha256": "dbd7c36a3de0358529e5ecc2480f5a220cd74e2f13c0fc36633f95f473a0f0f8"
+        },
+        {
+          "ruleKey": "hybrid_memory_and_worktree_handoff:worktree_handoff_lease",
+          "invariant": "Acquire atomic worktree lease and scrub secrets before emitting cross-CLI blackboard handoff receipts.",
+          "registryTarget": "federated_skill_registry",
+          "sha256": "775c603a065a3c0cf7e97292bf1041334ca02e89b1e9a5481d53abb044e093fb"
+        },
+        {
+          "ruleKey": "hybrid_memory_and_worktree_handoff:hybrid_rrf_truncation",
+          "invariant": "Return top-5 RRF snippets (<=4 KB total) instead of streaming raw logs into LLM context.",
+          "registryTarget": "federated_skill_registry",
+          "sha256": "02cfba3acb15e01fabcb536adaed5709fa77321cd80ea74563d0a3bc7a595e1d"
+        }
+      ],
+      "summary": "Broad Pass mapped 10 repos (4 schema families); Deep Pass verified 18 boundary edge cases and froze 3 signed rules into FederatedSkill registry."
+    }
+  ],
+  "codingRules": [
+    {
+      "ruleId": "rule-ram-cap",
+      "targetHarness": "BOTH",
+      "ruleText": "keep local active stdio MCP servers <= 5 and route pure-compute filters to <2 MB Wasm is; verify with fast test gate.",
+      "tokenCost": 24,
+      "passRatePct": 99.5,
+      "generation": 5,
+      "status": "ACTIVE_PROMOTED",
+      "updatedAt": "2026-12-15T06:24:01Z"
+    },
+    {
+      "ruleId": "rule-literalpath",
+      "targetHarness": "AGENTS.md",
+      "ruleText": "Always remember to wrap PowerShell host sync file operations with -LiteralPath and confine paths inside targetDir.",
+      "tokenCost": 30,
+      "passRatePct": 94.1,
+      "generation": 1,
+      "status": "ACTIVE_PROMOTED",
+      "updatedAt": "2026-12-15T03:55:33Z"
+    },
+    {
+      "ruleId": "rule-fts5-snippet",
+      "targetHarness": "CLAUDE.md",
+      "ruleText": "In order to avoid context bloat, index tool outputs >4 KB into SQLite FTS5 / Hybrid RRF and return top-5 snippets only.",
+      "tokenCost": 33,
+      "passRatePct": 95,
+      "generation": 1,
+      "status": "ACTIVE_PROMOTED",
+      "updatedAt": "2026-12-15T03:55:33Z"
+    }
+  ],
+  "ruleEvolveEvents": [
+    {
+      "eventId": "rev-3e9b35f8",
+      "timestamp": "2026-12-15T06:24:01Z",
+      "ruleId": "rule-ram-cap",
+      "mutationKind": "compress_and_sharpen",
+      "tokensBefore": 26,
+      "tokensAfter": 24,
+      "passRateBeforePct": 97.8,
+      "passRateAfterPct": 99.5,
+      "verdict": "RULE_PROMOTED",
+      "compiledHeaderPreview": "- [rule-ram-cap G5] keep local active stdio MCP servers <= 5 and route pure-compute filters to <2 MB Wasm is; verify with fast test gate.\n- [rule-literalpath G1] Always remember to wrap PowerShell host sync file operations with -LiteralPath and confine paths inside targetDir.\n- [rule-fts5-snippet G1] In order to avoid context bloat, index tool outputs >4 KB into SQLite FTS5 / Hybrid RRF and return top-5 snippets only.",
+      "reason": "Promoted RuleEvolve Gen 5: cut 2 tokens (26 -> 24 tok) while lifting pass rate 97.8% -> 99.5%."
+    },
+    {
+      "eventId": "rev-abdd9cc7",
+      "timestamp": "2026-12-15T03:57:16Z",
+      "ruleId": "rule-ram-cap",
+      "mutationKind": "bloated_verbose_regression",
+      "tokensBefore": 26,
+      "tokensAfter": 66,
+      "passRateBeforePct": 97.8,
+      "passRateAfterPct": 94.6,
+      "verdict": "RULE_REJECTED_BLOAT_OR_REGRESSION",
+      "compiledHeaderPreview": "keep local active stdio MCP servers <= 5 and route pure-compute filters to <2 MB Wasm is; verify with fast test gate.",
+      "reason": "Rejected RuleEvolve mutant: token cost inflated 26 -> 66 (+40 tok) and pass rate dropped 97.8% -> 94.6%."
+    },
+    {
+      "eventId": "rev-d8598ebf",
+      "timestamp": "2026-12-15T03:57:15Z",
+      "ruleId": "rule-ram-cap",
+      "mutationKind": "compress_and_sharpen",
+      "tokensBefore": 28,
+      "tokensAfter": 26,
+      "passRateBeforePct": 96,
+      "passRateAfterPct": 97.8,
+      "verdict": "RULE_PROMOTED",
+      "compiledHeaderPreview": "- [rule-ram-cap G4] keep local active stdio MCP servers <= 5 and route pure-compute filters to <2 MB Wasm is; verify with fast test gate.\n- [rule-literalpath G1] Always remember to wrap PowerShell host sync file operations with -LiteralPath and confine paths inside targetDir.\n- [rule-fts5-snippet G1] In order to avoid context bloat, index tool outputs >4 KB into SQLite FTS5 / Hybrid RRF and return top-5 snippets only.",
+      "reason": "Promoted RuleEvolve Gen 4: cut 2 tokens (28 -> 26 tok) while lifting pass rate 96% -> 97.8%."
+    },
+    {
+      "eventId": "rev-82d4716c",
+      "timestamp": "2026-12-15T03:56:18Z",
+      "ruleId": "rule-ram-cap",
+      "mutationKind": "compress_and_sharpen",
+      "tokensBefore": 30,
+      "tokensAfter": 28,
+      "passRateBeforePct": 94.2,
+      "passRateAfterPct": 96,
+      "verdict": "RULE_PROMOTED",
+      "compiledHeaderPreview": "- [rule-ram-cap G3] keep local active stdio MCP servers <= 5 and route pure-compute filters to <2 MB Wasm is; verify with fast test gate.\n- [rule-literalpath G1] Always remember to wrap PowerShell host sync file operations with -LiteralPath and confine paths inside targetDir.\n- [rule-fts5-snippet G1] In order to avoid context bloat, index tool outputs >4 KB into SQLite FTS5 / Hybrid RRF and return top-5 snippets only.",
+      "reason": "Promoted RuleEvolve Gen 3: cut 2 tokens (30 -> 28 tok) while lifting pass rate 94.2% -> 96%."
+    },
+    {
+      "eventId": "rev-d863cdb0",
+      "timestamp": "2026-12-15T03:55:33Z",
+      "ruleId": "rule-ram-cap",
+      "mutationKind": "compress_and_sharpen",
+      "tokensBefore": 34,
+      "tokensAfter": 30,
+      "passRateBeforePct": 92.4,
+      "passRateAfterPct": 94.2,
+      "verdict": "RULE_PROMOTED",
+      "compiledHeaderPreview": "- [rule-ram-cap G2] keep local active stdio MCP servers <= 5 and route pure-compute filters to <2 MB Wasm isolates. Verify via fast test gate.\n- [rule-literalpath G1] Always remember to wrap PowerShell host sync file operations with -LiteralPath and confine paths inside targetDir.\n- [rule-fts5-snippet G1] In order to avoid context bloat, index tool outputs >4 KB into SQLite FTS5 / Hybrid RRF and return top-5 snippets only.",
+      "reason": "Promoted RuleEvolve Gen 2: cut 4 tokens (34 -> 30 tok) while lifting pass rate 92.4% -> 94.2%."
+    }
+  ],
+  "blackboard": {
+    "activeOwnerCli": "ollama_local",
+    "worktreeBranch": "sprout-evo/mendel-7.0-continuum",
+    "worktreeLockLeaseId": "lease-f34e67bab0",
+    "leaseExpiresAt": "2026-12-15T04:42:16Z",
+    "activeContextSummary": "Seamless handoff antigravity -> ollama_local on sprout-evo/mendel-7.0-continuum with preserved agenda & receipts.",
+    "zeroReExplanationTokens": true,
+    "agenda": [
+      {
+        "taskId": "bb-35254c",
+        "title": "Verify 7.0 Mendel & Hybrid RRF latency under 8 GB RAM",
+        "priority": "P1",
+        "status": "queued",
+        "ownerCli": "ollama_local",
+        "updatedAt": "2026-12-15T03:57:16Z"
+      },
+      {
+        "taskId": "bb-001",
+        "title": "Run Mendel cross-lineage merge between Ultra-Lite guard & Sandbox Runtime",
+        "priority": "P0",
+        "status": "verified_done",
+        "ownerCli": "antigravity",
+        "updatedAt": "2026-12-15T03:55:33Z"
+      },
+      {
+        "taskId": "bb-002",
+        "title": "Execute ActiveSaddler boundary challenge for 2 GB MX130 KV cache spill",
+        "priority": "P0",
+        "status": "in_progress",
+        "ownerCli": "ollama_local",
+        "updatedAt": "2026-12-15T03:57:16Z"
+      },
+      {
+        "taskId": "bb-003",
+        "title": "Sync RuleEvolve pruned AGENTS.md / CLAUDE.md headers via worktree handoff",
+        "priority": "P1",
+        "status": "queued",
+        "ownerCli": "claude_code",
+        "updatedAt": "2026-12-15T03:55:33Z"
+      }
+    ],
+    "handoffHistory": [
+      {
+        "handoffId": "hnd-f34e67ba",
+        "timestamp": "2026-12-15T03:57:16Z",
+        "fromCli": "antigravity",
+        "toCli": "ollama_local",
+        "worktreeBranch": "sprout-evo/mendel-7.0-continuum",
+        "reExplanationTokensSaved": 2450,
+        "leaseSha256": "f34e67bab0d481cb98cf3d36e72d6057abcb7b03a24d86e26304fcab81f2eae8",
+        "note": "Seamless handoff antigravity -> ollama_local on sprout-evo/mendel-7.0-continuum with preserved agenda & receipts."
+      }
+    ]
+  },
+  "hybridMemoryDocs": [
+    {
+      "docId": "mem-051e915c",
+      "sourceKind": "rule",
+      "title": "Mendel Live Browser Verification Receipt",
+      "body": "Verified sub-millisecond BM25 plus 64-dim vector RRF search and zero-token cross-CLI handoff.",
+      "createdAt": "2026-12-15T03:57:16Z"
+    },
+    {
+      "docId": "mem-mx130-kv",
+      "sourceKind": "rule",
+      "title": "MX130 2 GB VRAM Quantized KV Cache Policy",
+      "body": "Keep OLLAMA_KV_CACHE_TYPE=q8_0, max context 8192, disable separate draft model, and degrade to <2 MB Wasm micro-isolates when free host RAM drops below 1.1 GB.",
+      "createdAt": "2026-12-15T03:55:33Z"
+    },
+    {
+      "docId": "mem-bt-judge",
+      "sourceKind": "code",
+      "title": "Bradley-Terry Pairwise Judge for Mendel Hybrids",
+      "body": "Ranks 8 reaction-norm cross-lineage hybrid variants via pairwise utility comparisons before cloud CI execution, keeping only the Top-2 finalists and saving 75% benchmark compute.",
+      "createdAt": "2026-12-15T03:55:33Z"
+    },
+    {
+      "docId": "mem-worktree-lock",
+      "sourceKind": "jsonl",
+      "title": "Cross-CLI Blackboard Worktree Lease & Handoff Protocol",
+      "body": "Shares activeContext, prioritized agenda queue, and SHA-256 handoff receipts across Antigravity, Claude Code, Codex, OpenCode, and Ollama with zero re-explanation tokens.",
+      "createdAt": "2026-12-15T03:55:33Z"
+    },
+    {
+      "docId": "mem-win-sync",
+      "sourceKind": "log",
+      "title": "Windows Host Sync -LiteralPath Confinement Audit",
+      "body": "Verified scripts/sync-host.ps1 -DryRun on paths containing spaces and Unicode accents using -LiteralPath and atomic rollback receipts without mutating host files.",
+      "createdAt": "2026-12-15T03:55:33Z"
+    },
+    {
+      "docId": "mem-activesaddler",
+      "sourceKind": "pdf_note",
+      "title": "ActiveSaddler Failure-Bandit & RSIAgent Dual-Speed Notes",
+      "body": "Converts DEGRADE and AUTO_ROLLBACK signatures into UCB1 bandit arms that synthesize fresh boundary and adversarial regression tests while Broad-to-Deep exploration freezes verified rules.",
+      "createdAt": "2026-12-15T03:55:33Z"
+    }
+  ],
+  "lastMemorySearch": {
+    "query": "MX130 kv cache rollback wasm",
+    "totalIndexedDocs": 6,
+    "latencyUs": 2579,
+    "estimatedIndexRamKb": 8,
+    "within5MbBudget": true,
+    "hits": [
+      {
+        "docId": "mem-mx130-kv",
+        "sourceKind": "rule",
+        "title": "MX130 2 GB VRAM Quantized KV Cache Policy",
+        "snippet": "Keep OLLAMA_KV_CACHE_TYPE=q8_0, max context 8192, disable separate draft model, and degrade to <2 MB Wasm micro-isolates when free host RAM drops below 1.1 GB.",
+        "bm25Score": 5.724,
+        "vectorCosine": 0.571,
+        "rrfScore": 0.03279
+      },
+      {
+        "docId": "mem-051e915c",
+        "sourceKind": "rule",
+        "title": "Mendel Live Browser Verification Receipt",
+        "snippet": "Verified sub-millisecond BM25 plus 64-dim vector RRF search and zero-token cross-CLI handoff.",
+        "bm25Score": 0,
+        "vectorCosine": 0.436,
+        "rrfScore": 0.032
+      },
+      {
+        "docId": "mem-win-sync",
+        "sourceKind": "log",
+        "title": "Windows Host Sync -LiteralPath Confinement Audit",
+        "snippet": "Verified scripts/sync-host.ps1 -DryRun on paths containing spaces and Unicode accents using -LiteralPath and atomic rollback receipts without mutating host files.",
+        "bm25Score": 1.527,
+        "vectorCosine": 0.387,
+        "rrfScore": 0.03175
+      },
+      {
+        "docId": "mem-bt-judge",
+        "sourceKind": "code",
+        "title": "Bradley-Terry Pairwise Judge for Mendel Hybrids",
+        "snippet": "Ranks 8 reaction-norm cross-lineage hybrid variants via pairwise utility comparisons before cloud CI execution, keeping only the Top-2 finalists and saving 75% benchmark compute.",
+        "bm25Score": 0,
+        "vectorCosine": 0.399,
+        "rrfScore": 0.0315
+      },
+      {
+        "docId": "mem-worktree-lock",
+        "sourceKind": "jsonl",
+        "title": "Cross-CLI Blackboard Worktree Lease & Handoff Protocol",
+        "snippet": "Shares activeContext, prioritized agenda queue, and SHA-256 handoff receipts across Antigravity, Claude Code, Codex, OpenCode, and Ollama with zero re-explanation tokens.",
+        "bm25Score": 0,
+        "vectorCosine": 0.308,
+        "rrfScore": 0.03054
+      }
+    ]
+  }
+}

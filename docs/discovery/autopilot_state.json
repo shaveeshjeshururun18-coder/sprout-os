@@ -8,30 +8,12 @@
   "running": false,
   "consecutiveFailures": 0,
   "backoffUntil": null,
-  "lastTickAt": "2026-12-14T18:18:42Z",
-  "nextTickAt": "2026-12-14T18:21:42Z",
+  "lastTickAt": "2026-12-15T06:24:17Z",
+  "nextTickAt": "2026-12-15T06:27:17Z",
   "boomCompletedAt": null,
   "boomTotalJobs": 31,
-  "boomCompletedJobs": 16,
+  "boomCompletedJobs": 18,
   "initialBoomQueue": [
-    {
-      "id": "boom-cat-20",
-      "kind": "reverify_existing_catalogue",
-      "label": "Re-verify pre-existing Catalogue repos (21-30) via ETag",
-      "params": {
-        "catalogueOffset": 20,
-        "catalogueLimit": 10
-      }
-    },
-    {
-      "id": "boom-cat-30",
-      "kind": "reverify_existing_catalogue",
-      "label": "Re-verify pre-existing Catalogue repos (31-40) via ETag",
-      "params": {
-        "catalogueOffset": 30,
-        "catalogueLimit": 10
-      }
-    },
     {
       "id": "boom-cat-40",
       "kind": "reverify_existing_catalogue",
@@ -162,18 +144,60 @@
     "interactive:boom-gem-token-savers-context",
     "interactive:boom-gem-browser-automation-workflows",
     "interactive:boom-cat-0",
-    "interactive:boom-cat-10"
+    "interactive:boom-cat-10",
+    "interactive:boom-cat-20",
+    "interactive:boom-cat-30"
   ],
   "lastCheckpoint": null,
   "totals": {
-    "ticksRun": 18,
-    "reposSaved": 375,
+    "ticksRun": 20,
+    "reposSaved": 395,
     "videosArchived": 271,
     "watchlistAdded": 41,
     "grafted": 17,
-    "etag304Hits": 20
+    "etag304Hits": 29
   },
   "history": [
+    {
+      "tickId": "tick-1797315852442",
+      "startedAt": "2026-12-15T06:24:12Z",
+      "finishedAt": "2026-12-15T06:24:17Z",
+      "durationMs": 5551,
+      "phase": "INITIAL_BOOM",
+      "jobId": "boom-cat-30",
+      "jobKind": "reverify_existing_catalogue",
+      "jobLabel": "Re-verify pre-existing Catalogue repos (31-40) via ETag",
+      "source": "scheduled",
+      "idempotencyKey": "interactive:boom-cat-30",
+      "forcedOverride": false,
+      "status": "ok",
+      "summary": "Re-verified 10/10 pre-existing Catalogue repos (3 ETag 304 zero-quota cache hits).",
+      "reposSaved": 10,
+      "videosArchived": 0,
+      "watchlistAdded": 0,
+      "grafted": 0,
+      "etag304Hits": 3
+    },
+    {
+      "tickId": "tick-1797315612394",
+      "startedAt": "2026-12-15T06:20:12Z",
+      "finishedAt": "2026-12-15T06:20:17Z",
+      "durationMs": 4951,
+      "phase": "INITIAL_BOOM",
+      "jobId": "boom-cat-20",
+      "jobKind": "reverify_existing_catalogue",
+      "jobLabel": "Re-verify pre-existing Catalogue repos (21-30) via ETag",
+      "source": "scheduled",
+      "idempotencyKey": "interactive:boom-cat-20",
+      "forcedOverride": false,
+      "status": "ok",
+      "summary": "Re-verified 10/10 pre-existing Catalogue repos (6 ETag 304 zero-quota cache hits).",
+      "reposSaved": 10,
+      "videosArchived": 0,
+      "watchlistAdded": 0,
+      "grafted": 0,
+      "etag304Hits": 6
+    },
     {
       "tickId": "tick-1797272317187",
       "startedAt": "2026-12-14T18:18:37Z",

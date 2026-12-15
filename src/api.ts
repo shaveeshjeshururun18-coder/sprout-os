@@ -172,6 +172,31 @@ import type {
   WorldForesightPrediction,
   WorldMismatchRevisionResult,
 } from './lib/veritasWorldEngine';
+import type {
+  CrossCliHandoffReceipt,
+  FailureBanditArm,
+  HybridMemoryDocument,
+  HybridMemorySearchResult,
+  LineageParent,
+  MendelHybridizationResult,
+  MendelSwarmState,
+  RsiDualSpeedPassResult,
+  RuleEvolveEvent,
+  SupportedCliAgent,
+  SynthesizedCurriculumChallenge,
+} from './lib/mendelSwarmEngine';
+import type {
+  A2aAgentCardDocument,
+  A2aPeerTaskRecord,
+  AegisCollectiveState,
+  BiTemporalIngestResult,
+  BiTemporalQueryResult,
+  InTotoProvenanceEnvelope,
+  InTotoVerificationReport,
+  SlsaVerificationTier,
+  TestTimeComputeDecision,
+  WasiCompositionResult,
+} from './lib/aegisCollectiveEngine';
 
 export type OtelTracerSnapshot = ReturnType<SproutOtelTracer['getSnapshot']>;
 export type {
@@ -2096,14 +2121,253 @@ export const api = {
     }),
 
   evaluateVeritasEpistemicGate: (payload?: { scenario?: 'allow' | 'degrade' | 'deny' | 'auto_rollback' }) =>
-    requestJson<{ decision: EpistemicGateDecision; overview: VeritasOverviewResponse }>(
-      '/api/veritas/epistemic/evaluate',
+    requestJson<{
+      decision: EpistemicGateDecision;
+      activeSaddlerTrigger?: {
+        triggered: boolean;
+        armId: string;
+        failureSignature: string;
+        ucb1Priority: number;
+        challengeId: string;
+        testTitle: string;
+        difficulty: string;
+        createdNewArm: boolean;
+        summary: string;
+      } | null;
+      overview: VeritasOverviewResponse;
+    }>('/api/veritas/epistemic/evaluate', {
+      method: 'POST',
+      body: JSON.stringify(payload ?? {}),
+    }),
+
+  // Sprout-OS 7.0 — Mendel & Swarm Continuum
+  getMendelOverview: () => requestJson<MendelOverviewResponse>('/api/mendel/overview'),
+
+  runMendelHybridize: (payload?: {
+    parentAId?: string;
+    parentBId?: string;
+    variantCount?: number;
+    topKFinalists?: number;
+    ramBudgetMb?: number;
+  }) =>
+    requestJson<{ ok: boolean; run: MendelHybridizationResult; overview: MendelOverviewResponse }>(
+      '/api/mendel/hybridize',
+      {
+        method: 'POST',
+        body: JSON.stringify(payload ?? {}),
+      },
+    ),
+
+  synthesizeMendelChallenge: (payload?: { armId?: string }) =>
+    requestJson<{
+      ok: boolean;
+      selectedArm: FailureBanditArm;
+      challenge: SynthesizedCurriculumChallenge;
+      overview: MendelOverviewResponse;
+    }>('/api/mendel/curriculum/synthesize', {
+      method: 'POST',
+      body: JSON.stringify(payload ?? {}),
+    }),
+
+  triggerMendelSafetyRollback: (payload?: {
+    scenario?: 'auto_rollback' | 'degrade' | 'deny';
+    actionName?: string;
+  }) =>
+    requestJson<{
+      ok: boolean;
+      decision: EpistemicGateDecision;
+      selectedArm: FailureBanditArm;
+      challenge: SynthesizedCurriculumChallenge;
+      createdNewArm: boolean;
+      summary: string;
+      overview: MendelOverviewResponse;
+    }>('/api/mendel/curriculum/rollback-trigger', {
+      method: 'POST',
+      body: JSON.stringify(payload ?? {}),
+    }),
+
+  verifyMendelChallenge: (payload: { challengeId: string; passed: boolean; measuredRamMb?: number }) =>
+    requestJson<{
+      ok: boolean;
+      challenge: SynthesizedCurriculumChallenge;
+      arm: FailureBanditArm;
+      escalatedChallenge: SynthesizedCurriculumChallenge | null;
+      summary: string;
+      overview: MendelOverviewResponse;
+    }>('/api/mendel/curriculum/verify', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+
+  runMendelDualSpeedExplore: (payload?: { domain?: string }) =>
+    requestJson<{ ok: boolean; pass: RsiDualSpeedPassResult; overview: MendelOverviewResponse }>(
+      '/api/mendel/curriculum/explore',
+      {
+        method: 'POST',
+        body: JSON.stringify(payload ?? {}),
+      },
+    ),
+
+  evolveMendelRule: (payload?: { ruleId?: string; simulateBloatedRegression?: boolean }) =>
+    requestJson<{ ok: boolean; event: RuleEvolveEvent; overview: MendelOverviewResponse }>(
+      '/api/mendel/rules/evolve',
+      {
+        method: 'POST',
+        body: JSON.stringify(payload ?? {}),
+      },
+    ),
+
+  handoffMendelBlackboard: (payload: {
+    toCli: SupportedCliAgent;
+    worktreeBranch?: string;
+    contextNote?: string;
+    newAgendaTitle?: string;
+    newAgendaPriority?: 'P0' | 'P1' | 'P2';
+  }) =>
+    requestJson<{ ok: boolean; receipt: CrossCliHandoffReceipt; overview: MendelOverviewResponse }>(
+      '/api/mendel/blackboard/handoff',
+      {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      },
+    ),
+
+  searchMendelHybridMemory: (payload: { query: string; limit?: number }) =>
+    requestJson<{ ok: boolean; result: HybridMemorySearchResult; overview: MendelOverviewResponse }>(
+      '/api/mendel/memory/search',
+      {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      },
+    ),
+
+  indexMendelHybridMemory: (payload: {
+    sourceKind: HybridMemoryDocument['sourceKind'];
+    title: string;
+    body: string;
+  }) =>
+    requestJson<{ ok: boolean; doc: HybridMemoryDocument; overview: MendelOverviewResponse }>(
+      '/api/mendel/memory/index',
+      {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      },
+    ),
+
+  // Sprout-OS 8.0 — Aegis & Temporal Collective
+  getAegisOverview: () =>
+    requestJson<AegisOverviewResponse>('/api/aegis/overview'),
+
+  ingestAegisTemporalFact: (payload: {
+    subject: string;
+    predicate: string;
+    objectValue: string;
+    sourceRef?: string;
+    eventTime?: string;
+    confidence?: number;
+  }) =>
+    requestJson<{ ok: boolean; ingest: BiTemporalIngestResult; overview: AegisOverviewResponse }>(
+      '/api/aegis/temporal/ingest',
+      {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      },
+    ),
+
+  queryAegisTemporalGraph: (payload: {
+    query: string;
+    asOfEventTime?: string | null;
+    includeHistorical?: boolean;
+    limit?: number;
+  }) =>
+    requestJson<{ ok: boolean; result: BiTemporalQueryResult; overview: AegisOverviewResponse }>(
+      '/api/aegis/temporal/query',
+      {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      },
+    ),
+
+  mintAegisProvenance: (payload?: {
+    skillName?: string;
+    artifactContent?: string;
+    sourceRepo?: string;
+    verificationTier?: SlsaVerificationTier;
+    testsPassed?: number;
+    testsTotal?: number;
+    maxRamMbMeasured?: number;
+  }) =>
+    requestJson<{
+      ok: boolean;
+      envelope: InTotoProvenanceEnvelope;
+      report: InTotoVerificationReport;
+      overview: AegisOverviewResponse;
+    }>('/api/aegis/provenance/mint', {
+      method: 'POST',
+      body: JSON.stringify(payload ?? {}),
+    }),
+
+  verifyAegisProvenance: (payload?: {
+    envelopeId?: string;
+    simulateTamper?: boolean;
+    maxAllowedRamMb?: number;
+  }) =>
+    requestJson<{
+      ok: boolean;
+      simulatedTamper: boolean;
+      report: InTotoVerificationReport;
+      overview: AegisOverviewResponse;
+    }>('/api/aegis/provenance/verify', {
+      method: 'POST',
+      body: JSON.stringify(payload ?? {}),
+    }),
+
+  delegateAegisA2aTask: (payload: {
+    direction?: 'inbound_peer_to_sprout' | 'outbound_sprout_to_peer';
+    peerAgentName: string;
+    peerEndpointUrl: string;
+    skillId?: string;
+    promptSummary: string;
+    localFreeRamGb?: number;
+  }) =>
+    requestJson<{ ok: boolean; task: A2aPeerTaskRecord; overview: AegisOverviewResponse }>(
+      '/api/aegis/a2a/delegate',
+      {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      },
+    ),
+
+  routeAegisTestTimeCompute: (payload: {
+    query: string;
+    uncertaintyScore?: number;
+    touchedSystemsCount?: number;
+    cachedSkillAvailable?: boolean;
+  }) =>
+    requestJson<{ ok: boolean; decision: TestTimeComputeDecision; overview: AegisOverviewResponse }>(
+      '/api/aegis/compute/route',
+      {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      },
+    ),
+
+  composeAegisWasiPipeline: (payload?: { componentIds?: string[] }) =>
+    requestJson<{ ok: boolean; result: WasiCompositionResult; overview: AegisOverviewResponse }>(
+      '/api/aegis/wasi/compose',
       {
         method: 'POST',
         body: JSON.stringify(payload ?? {}),
       },
     ),
 };
+
+export interface AegisOverviewResponse {
+  ok: boolean;
+  generatedAt: string;
+  agentCard: A2aAgentCardDocument;
+  state: AegisCollectiveState;
+}
 
 export interface OmniMeshOverviewResponse {
   ok: boolean;
@@ -2117,6 +2381,13 @@ export interface VeritasOverviewResponse {
   ok: boolean;
   generatedAt: string;
   state: VeritasWorldState;
+}
+
+export interface MendelOverviewResponse {
+  ok: boolean;
+  generatedAt: string;
+  state: MendelSwarmState;
+  lineagePool?: LineageParent[];
 }
 
 export interface GenesisOverviewResponse {

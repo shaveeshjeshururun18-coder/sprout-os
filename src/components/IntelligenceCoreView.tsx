@@ -10,10 +10,12 @@ import {
   ExternalLink,
   FlaskConical,
   GitCompare,
+  GitMerge,
   Globe,
   Layers,
   RefreshCw,
   Search,
+  Shield,
   ShieldAlert,
   ShieldCheck,
   X,
@@ -34,6 +36,8 @@ import { FrontierShieldPanel } from './FrontierShieldPanel';
 import { IntelligenceUpgradePanel } from './IntelligenceUpgradePanel';
 import { OmniMeshPanel } from './OmniMeshPanel';
 import { VeritasWorldPanel } from './VeritasWorldPanel';
+import { MendelSwarmPanel } from './MendelSwarmPanel';
+import { AegisCollectivePanel } from './AegisCollectivePanel';
 
 interface IntelligenceCoreViewProps {
   onRefreshOverview: () => Promise<void>;
@@ -46,6 +50,8 @@ type SubTab =
   | 'genesis'
   | 'mesh'
   | 'veritas'
+  | 'mendel'
+  | 'aegis'
   | 'evolution'
   | 'blueprint'
   | 'graph'
@@ -309,6 +315,8 @@ export function IntelligenceCoreView({ onRefreshOverview }: IntelligenceCoreView
               { id: 'genesis', label: 'Genesis (4.0)', icon: Dna },
               { id: 'mesh', label: 'Omni Mesh (5.0)', icon: Globe },
               { id: 'veritas', label: 'Veritas (6.0)', icon: Compass },
+              { id: 'mendel', label: 'Mendel (7.0)', icon: GitMerge },
+              { id: 'aegis', label: 'Aegis (8.0)', icon: Shield },
               { id: 'evolution', label: 'Evolution & Proposals', icon: GitCompare },
               { id: 'blueprint', label: 'Blueprint & Lab', icon: ShieldCheck },
               { id: 'graph', label: 'Knowledge Graph', icon: Layers },
@@ -986,6 +994,12 @@ export function IntelligenceCoreView({ onRefreshOverview }: IntelligenceCoreView
 
       {/* TAB 11: SPROUT-OS 6.0 VERITAS & WORLD-MODEL ENGINE */}
       {subTab === 'veritas' && <VeritasWorldPanel />}
+
+      {/* TAB 12: SPROUT-OS 7.0 MENDEL & SWARM CONTINUUM */}
+      {subTab === 'mendel' && <MendelSwarmPanel />}
+
+      {/* TAB 13: SPROUT-OS 8.0 AEGIS & TEMPORAL COLLECTIVE */}
+      {subTab === 'aegis' && <AegisCollectivePanel />}
     </div>
   );
 }

@@ -1,0 +1,678 @@
+{
+  "schema_version": 1,
+  "updatedAt": "2026-12-15T06:51:01Z",
+  "temporalEdges": [
+    {
+      "edgeId": "bte-a83a3840",
+      "subject": "mcp_transport",
+      "predicate": "recommended_spec",
+      "objectValue": "Streamable HTTP v2 + Zero-Copy WASI Tool Frames (MCP 2026-12-15); supersedes 2026-07 draft.",
+      "sourceRef": "aegis_mission_control",
+      "eventTime": "2026-12-15T00:00:00Z",
+      "ingestionTime": "2026-12-15T06:40:48Z",
+      "invalidatedAt": null,
+      "supersededByEdgeId": null,
+      "confidence": 0.96
+    },
+    {
+      "edgeId": "bte-mcp-2026",
+      "subject": "mcp_transport",
+      "predicate": "recommended_spec",
+      "objectValue": "Streamable HTTP + stateless Mcp-Method header (MCP 2026-07-28); replaces legacy SSE polling.",
+      "sourceRef": "modelcontextprotocol/specification",
+      "eventTime": "2026-07-28T00:00:00Z",
+      "ingestionTime": "2026-12-15T06:39:16Z",
+      "invalidatedAt": "2026-12-15T00:00:00Z",
+      "supersededByEdgeId": "bte-a83a3840",
+      "confidence": 0.98
+    },
+    {
+      "edgeId": "bte-mcp-2024",
+      "subject": "mcp_transport",
+      "predicate": "recommended_spec",
+      "objectValue": "Legacy dual-channel HTTP+SSE endpoint (2024-11-05 draft).",
+      "sourceRef": "archive/mcp-2024",
+      "eventTime": "2024-11-05T00:00:00Z",
+      "ingestionTime": "2025-02-10T00:00:00Z",
+      "invalidatedAt": "2026-07-28T00:00:00Z",
+      "supersededByEdgeId": "bte-mcp-2026",
+      "confidence": 0.91
+    },
+    {
+      "edgeId": "bte-mx130-kv",
+      "subject": "mx130_2gb_vram",
+      "predicate": "kv_cache_policy",
+      "objectValue": "Enforce OLLAMA_KV_CACHE_TYPE=q8_0, ctx<=8192, 0 separate draft model, Wasm degrade <1.1 GB RAM.",
+      "sourceRef": "ggml-org/llama.cpp",
+      "eventTime": "2026-10-12T00:00:00Z",
+      "ingestionTime": "2026-12-15T06:39:16Z",
+      "invalidatedAt": null,
+      "supersededByEdgeId": null,
+      "confidence": 0.97
+    },
+    {
+      "edgeId": "bte-a2a-card",
+      "subject": "a2a_interoperability",
+      "predicate": "discovery_endpoint",
+      "objectValue": "Publish /.well-known/agent.json alongside /.well-known/mcp-server-card.json for peer delegation.",
+      "sourceRef": "google-a2a/A2A",
+      "eventTime": "2026-11-20T00:00:00Z",
+      "ingestionTime": "2026-12-15T06:39:16Z",
+      "invalidatedAt": null,
+      "supersededByEdgeId": null,
+      "confidence": 0.96
+    }
+  ],
+  "lastTemporalQuery": {
+    "query": "mcp transport",
+    "asOfEventTime": "2025-06-01T00:00:00Z",
+    "includeHistorical": false,
+    "totalEdgesStored": 5,
+    "activeCurrentEdges": 3,
+    "supersededEdgesCount": 2,
+    "latencyUs": 265,
+    "estimatedGraphRamKb": 4,
+    "within3MbBudget": true,
+    "hits": [
+      {
+        "edge": {
+          "edgeId": "bte-mcp-2024",
+          "subject": "mcp_transport",
+          "predicate": "recommended_spec",
+          "objectValue": "Legacy dual-channel HTTP+SSE endpoint (2024-11-05 draft).",
+          "sourceRef": "archive/mcp-2024",
+          "eventTime": "2024-11-05T00:00:00Z",
+          "ingestionTime": "2025-02-10T00:00:00Z",
+          "invalidatedAt": "2026-07-28T00:00:00Z",
+          "supersededByEdgeId": "bte-mcp-2026",
+          "confidence": 0.91
+        },
+        "relevanceScore": 2.73,
+        "temporalStatus": "HISTORICAL_AS_OF"
+      }
+    ]
+  },
+  "provenanceEnvelopes": [
+    {
+      "envelopeId": "slsa-fad79b37",
+      "_type": "https://in-toto.io/Statement/v1",
+      "predicateType": "https://slsa.dev/provenance/v1",
+      "subject": [
+        {
+          "name": "aegis-bitemporal-guard",
+          "digest": {
+            "sha256": "fad79b37c96c90e70b013774e3eb2a49485d1b91e92f5967a2c6f439d91f0499"
+          }
+        }
+      ],
+      "predicate": {
+        "buildDefinition": {
+          "buildType": "https://sprout-os.local/skill-build/v8",
+          "externalParameters": {
+            "sourceRepo": "shaveeshjeshururun18-coder/sprout-os",
+            "commitSha": "150dfec7f848",
+            "sandboxDigestSha256": "015b56fd3a14a49f878d558ee0356c6b4b345ac112e39451e7030c698839da81"
+          }
+        },
+        "runDetails": {
+          "builder": {
+            "id": "https://github.com/actions/runner/ubuntu-latest",
+            "slsaLevel": "SLSA_BUILD_L3"
+          },
+          "metadata": {
+            "invocationId": "inv-5e6b49690a",
+            "startedOn": "2026-12-15T06:40:48Z",
+            "finishedOn": "2026-12-15T06:40:48Z",
+            "sproutVerificationTier": "PROOF_CERTIFIED",
+            "testsPassed": 48,
+            "testsTotal": 48,
+            "maxRamMbMeasured": 22
+          }
+        }
+      },
+      "envelopeDigestSha256": "25f4dafe699de88469c71864f27000d1570c1e9794acef0d1cc63c812fad291f"
+    },
+    {
+      "envelopeId": "slsa-bfc9f30b",
+      "_type": "https://in-toto.io/Statement/v1",
+      "predicateType": "https://slsa.dev/provenance/v1",
+      "subject": [
+        {
+          "name": "safelatch-zero-copy-guard",
+          "digest": {
+            "sha256": "bfc9f30b8497baed7c31425c64e433524bf7e1640f6fcd9c3782761a950e5a45"
+          }
+        }
+      ],
+      "predicate": {
+        "buildDefinition": {
+          "buildType": "https://sprout-os.local/skill-build/v8",
+          "externalParameters": {
+            "sourceRepo": "shaveeshjeshururun18-coder/sprout-os",
+            "commitSha": "d8e401e845d9",
+            "sandboxDigestSha256": "1ebf9db476042dec002fee96566b3fddfecf01e817d7827173e36ae2890d9186"
+          }
+        },
+        "runDetails": {
+          "builder": {
+            "id": "https://github.com/actions/runner/ubuntu-latest",
+            "slsaLevel": "SLSA_BUILD_L3"
+          },
+          "metadata": {
+            "invocationId": "inv-bfafa08452",
+            "startedOn": "2026-12-15T06:39:16Z",
+            "finishedOn": "2026-12-15T06:39:16Z",
+            "sproutVerificationTier": "PROOF_CERTIFIED",
+            "testsPassed": 162,
+            "testsTotal": 162,
+            "maxRamMbMeasured": 28
+          }
+        }
+      },
+      "envelopeDigestSha256": "bd4caaf1a13fea81a1e6e1e5562962e3e6e21a683e19c4a5c7b9e2cab4de12c5"
+    },
+    {
+      "envelopeId": "slsa-10edd334",
+      "_type": "https://in-toto.io/Statement/v1",
+      "predicateType": "https://slsa.dev/provenance/v1",
+      "subject": [
+        {
+          "name": "bitemporal-graphiti-indexer",
+          "digest": {
+            "sha256": "10edd33475d0fbdbd3c58b9b6b41ec2b2bea1016ebba5e9a363bf3197af82d90"
+          }
+        }
+      ],
+      "predicate": {
+        "buildDefinition": {
+          "buildType": "https://sprout-os.local/skill-build/v8",
+          "externalParameters": {
+            "sourceRepo": "shaveeshjeshururun18-coder/sprout-os",
+            "commitSha": "d165544ceb72",
+            "sandboxDigestSha256": "33f4d2c018b07766d1038bd2bb8b5c2b685bf913e52663a419f90855eaa45631"
+          }
+        },
+        "runDetails": {
+          "builder": {
+            "id": "https://github.com/actions/runner/ubuntu-latest",
+            "slsaLevel": "SLSA_BUILD_L2"
+          },
+          "metadata": {
+            "invocationId": "inv-64a3d1a9b4",
+            "startedOn": "2026-12-15T06:39:16Z",
+            "finishedOn": "2026-12-15T06:39:16Z",
+            "sproutVerificationTier": "PROPERTY_CHECKED",
+            "testsPassed": 24,
+            "testsTotal": 24,
+            "maxRamMbMeasured": 18
+          }
+        }
+      },
+      "envelopeDigestSha256": "a191d489d635bbac2ec87a5e2068580526520e478f153962f0c40acf4f0185b4"
+    }
+  ],
+  "lastProvenanceCheck": {
+    "envelopeId": "slsa-fad79b37",
+    "subjectName": "aegis-bitemporal-guard",
+    "verdict": "VERIFIED_TRUSTED",
+    "verificationTier": "PROOF_CERTIFIED",
+    "latencyUs": 341,
+    "checks": [
+      {
+        "check": "in-toto_v1_slsa_schema",
+        "passed": true,
+        "detail": "Valid in-toto v1 Statement + SLSA v1 predicate"
+      },
+      {
+        "check": "canonical_envelope_digest",
+        "passed": true,
+        "detail": "Canonical SHA-256 verified (25f4dafe699d)"
+      },
+      {
+        "check": "subject_artifact_binding",
+        "passed": true,
+        "detail": "Subject sha256:fad79b37c96c matches"
+      },
+      {
+        "check": "test_gate_and_ram_ceiling",
+        "passed": true,
+        "detail": "48/48 tests · 22 MB <= 250 MB"
+      }
+    ],
+    "summary": "Zero-Trust Import Gate PASSED 'aegis-bitemporal-guard' (PROOF_CERTIFIED, SLSA_BUILD_L3) in 341 µs."
+  },
+  "a2aTasks": [
+    {
+      "taskId": "a2a-5046f230",
+      "direction": "outbound_sprout_to_peer",
+      "peerAgentName": "lean4-cloud-prover.a2a",
+      "peerEndpointUrl": "https://prover.sprout-mesh.example/a2a/rpc",
+      "skillId": "formal_equivalence_verify",
+      "promptSummary": "Offload Lean 4 equivalence proof for hybrid skill while 8 GB laptop keeps <1.5 GB RAM free.",
+      "status": "completed",
+      "offloadedBecauseLocalRamTight": true,
+      "artifactReceiptSha256": "5046f230ccbc0f0672066ed4d8a9970731e52e7bb80007523b0e500cbac358d6",
+      "createdAt": "2026-12-15T06:40:49Z",
+      "updatedAt": "2026-12-15T06:40:49Z"
+    },
+    {
+      "taskId": "a2a-b43582c7",
+      "direction": "inbound_peer_to_sprout",
+      "peerAgentName": "claude-code-peer",
+      "peerEndpointUrl": "https://inbound.a2a.client/rpc",
+      "skillId": "temporal_capability_research",
+      "promptSummary": "Query 2026 MCP transport truth",
+      "status": "completed",
+      "offloadedBecauseLocalRamTight": false,
+      "artifactReceiptSha256": "b43582c70827c8ddf88a6fc627ab0a45f76903ab28a45f5acf4f2a52041b913d",
+      "createdAt": "2026-12-15T06:40:42Z",
+      "updatedAt": "2026-12-15T06:40:42Z"
+    },
+    {
+      "taskId": "a2a-0ca43047",
+      "direction": "outbound_sprout_to_peer",
+      "peerAgentName": "lean4-cloud-prover.a2a",
+      "peerEndpointUrl": "https://prover.sprout-mesh.example/a2a/rpc",
+      "skillId": "formal_equivalence_verify",
+      "promptSummary": "Verify Lean 4 equivalence theorem for Mendel hybrid safelatch-zero-copy-guard while local 8 GB laptop stays idle.",
+      "status": "completed",
+      "offloadedBecauseLocalRamTight": true,
+      "artifactReceiptSha256": "0ca43047b5196ce521586967f5c2c1d0e0d88b3f31a6e212821a249f51019679",
+      "createdAt": "2026-12-15T06:39:16Z",
+      "updatedAt": "2026-12-15T06:39:16Z"
+    }
+  ],
+  "testTimeDecisions": [
+    {
+      "decisionId": "ttc-adc1b2a0",
+      "timestamp": "2026-12-15T06:51:01Z",
+      "query": "Formal distributed Lean 4 migration across 4 subsystems",
+      "difficultyScore": 99,
+      "routePath": "DEEP_BEST_OF_N_PRM",
+      "candidatesEvaluated": 4,
+      "estimatedLatencyMs": 840,
+      "localComputeSavedPct": 38,
+      "winningCandidateId": "ttc-pddl-verified",
+      "winningPrmScore": 0.95,
+      "traces": [
+        {
+          "candidateId": "ttc-pddl-verified",
+          "strategy": "Symbolic PDDL Preconditions + WorldEvolver Foresight + Wasm Sandbox",
+          "steps": [
+            {
+              "step": "Check bi-temporal graph current truth (exclude invalidated facts)",
+              "prmReward": 0.96,
+              "symbolicCheckPassed": true
+            },
+            {
+              "step": "Verify PDDL preconditions & <=250 MB RAM invariant",
+              "prmReward": 0.95,
+              "symbolicCheckPassed": true
+            },
+            {
+              "step": "Simulate post-state via WorldEvolver (>=80% conf) & sign in-toto receipt",
+              "prmReward": 0.94,
+              "symbolicCheckPassed": true
+            }
+          ],
+          "aggregatePrmScore": 0.95,
+          "selected": true
+        },
+        {
+          "candidateId": "ttc-hybrid-fallback",
+          "strategy": "Hybrid BM25+Vector Retrieval + Property Boundary Check",
+          "steps": [
+            {
+              "step": "Retrieve top-5 hybrid snippets (<4 KB)",
+              "prmReward": 0.89,
+              "symbolicCheckPassed": true
+            },
+            {
+              "step": "Run property boundary assertions without full formal proof",
+              "prmReward": 0.82,
+              "symbolicCheckPassed": true
+            },
+            {
+              "step": "Defer heavy verification to remote A2A peer",
+              "prmReward": 0.79,
+              "symbolicCheckPassed": true
+            }
+          ],
+          "aggregatePrmScore": 0.83,
+          "selected": false
+        },
+        {
+          "candidateId": "ttc-greedy-unverified",
+          "strategy": "Direct Single-Shot Mutation (Pruned by PRM)",
+          "steps": [
+            {
+              "step": "Skip bi-temporal invalidation check",
+              "prmReward": 0.34,
+              "symbolicCheckPassed": false
+            },
+            {
+              "step": "Apply unverified rewrite directly",
+              "prmReward": 0.18,
+              "symbolicCheckPassed": false
+            }
+          ],
+          "aggregatePrmScore": 0.26,
+          "selected": false
+        },
+        {
+          "candidateId": "ttc-heavy-local-spawn",
+          "strategy": "Spawn Uncapped Local Subprocess Fanout (Pruned by PRM)",
+          "steps": [
+            {
+              "step": "Estimate RAM footprint (exceeds 250 MB laptop ceiling)",
+              "prmReward": 0.12,
+              "symbolicCheckPassed": false
+            }
+          ],
+          "aggregatePrmScore": 0.12,
+          "selected": false
+        }
+      ],
+      "summary": "Hard query (difficulty=99/100) routed to DEEP_BEST_OF_N_PRM (N=4): PRM verifier selected 'ttc-pddl-verified' (reward=0.95) and pruned failing branches."
+    },
+    {
+      "decisionId": "ttc-7ad1be92",
+      "timestamp": "2026-12-15T06:51:01Z",
+      "query": "Check cached MX130 flag",
+      "difficultyScore": 5,
+      "routePath": "FAST_SINGLE_PASS",
+      "candidatesEvaluated": 1,
+      "estimatedLatencyMs": 115,
+      "localComputeSavedPct": 82,
+      "winningCandidateId": "ttc-fast-cache",
+      "winningPrmScore": 0.94,
+      "traces": [
+        {
+          "candidateId": "ttc-fast-cache",
+          "strategy": "Deterministic Fast Path (Cached MAP-Elites Skill / Zero-LLM Lookup)",
+          "steps": [
+            {
+              "step": "Match cached capability & current bi-temporal edge (<200 ms)",
+              "prmReward": 0.94,
+              "symbolicCheckPassed": true
+            }
+          ],
+          "aggregatePrmScore": 0.94,
+          "selected": true
+        }
+      ],
+      "summary": "Easy query (difficulty=5/100) routed to FAST_SINGLE_PASS (~115 ms, 82% local compute saved via cached single-pass verification)."
+    },
+    {
+      "decisionId": "ttc-745ed520",
+      "timestamp": "2026-12-15T06:40:49Z",
+      "query": "Formal distributed Lean 4 consensus migration across 4 subsystems",
+      "difficultyScore": 99,
+      "routePath": "DEEP_BEST_OF_N_PRM",
+      "candidatesEvaluated": 4,
+      "estimatedLatencyMs": 840,
+      "localComputeSavedPct": 38,
+      "winningCandidateId": "ttc-pddl-verified",
+      "winningPrmScore": 0.95,
+      "traces": [
+        {
+          "candidateId": "ttc-pddl-verified",
+          "strategy": "Symbolic PDDL Preconditions + WorldEvolver Foresight + Wasm Sandbox",
+          "steps": [
+            {
+              "step": "Check bi-temporal graph current truth (exclude invalidated facts)",
+              "prmReward": 0.96,
+              "symbolicCheckPassed": true
+            },
+            {
+              "step": "Verify PDDL preconditions & <=250 MB RAM invariant",
+              "prmReward": 0.95,
+              "symbolicCheckPassed": true
+            },
+            {
+              "step": "Simulate post-state via WorldEvolver (>=80% conf) & sign in-toto receipt",
+              "prmReward": 0.94,
+              "symbolicCheckPassed": true
+            }
+          ],
+          "aggregatePrmScore": 0.95,
+          "selected": true
+        },
+        {
+          "candidateId": "ttc-hybrid-fallback",
+          "strategy": "Hybrid BM25+Vector Retrieval + Property Boundary Check",
+          "steps": [
+            {
+              "step": "Retrieve top-5 hybrid snippets (<4 KB)",
+              "prmReward": 0.89,
+              "symbolicCheckPassed": true
+            },
+            {
+              "step": "Run property boundary assertions without full formal proof",
+              "prmReward": 0.82,
+              "symbolicCheckPassed": true
+            },
+            {
+              "step": "Defer heavy verification to remote A2A peer",
+              "prmReward": 0.79,
+              "symbolicCheckPassed": true
+            }
+          ],
+          "aggregatePrmScore": 0.83,
+          "selected": false
+        },
+        {
+          "candidateId": "ttc-greedy-unverified",
+          "strategy": "Direct Single-Shot Mutation (Pruned by PRM)",
+          "steps": [
+            {
+              "step": "Skip bi-temporal invalidation check",
+              "prmReward": 0.34,
+              "symbolicCheckPassed": false
+            },
+            {
+              "step": "Apply unverified rewrite directly",
+              "prmReward": 0.18,
+              "symbolicCheckPassed": false
+            }
+          ],
+          "aggregatePrmScore": 0.26,
+          "selected": false
+        },
+        {
+          "candidateId": "ttc-heavy-local-spawn",
+          "strategy": "Spawn Uncapped Local Subprocess Fanout (Pruned by PRM)",
+          "steps": [
+            {
+              "step": "Estimate RAM footprint (exceeds 250 MB laptop ceiling)",
+              "prmReward": 0.12,
+              "symbolicCheckPassed": false
+            }
+          ],
+          "aggregatePrmScore": 0.12,
+          "selected": false
+        }
+      ],
+      "summary": "Hard query (difficulty=99/100) routed to DEEP_BEST_OF_N_PRM (N=4): PRM verifier selected 'ttc-pddl-verified' (reward=0.95) and pruned failing branches."
+    },
+    {
+      "decisionId": "ttc-3f77296c",
+      "timestamp": "2026-12-15T06:40:49Z",
+      "query": "Look up cached MX130 q8_0 KV cache flag",
+      "difficultyScore": 5,
+      "routePath": "FAST_SINGLE_PASS",
+      "candidatesEvaluated": 1,
+      "estimatedLatencyMs": 115,
+      "localComputeSavedPct": 82,
+      "winningCandidateId": "ttc-fast-cache",
+      "winningPrmScore": 0.94,
+      "traces": [
+        {
+          "candidateId": "ttc-fast-cache",
+          "strategy": "Deterministic Fast Path (Cached MAP-Elites Skill / Zero-LLM Lookup)",
+          "steps": [
+            {
+              "step": "Match cached capability & current bi-temporal edge (<200 ms)",
+              "prmReward": 0.94,
+              "symbolicCheckPassed": true
+            }
+          ],
+          "aggregatePrmScore": 0.94,
+          "selected": true
+        }
+      ],
+      "summary": "Easy query (difficulty=5/100) routed to FAST_SINGLE_PASS (~115 ms, 82% local compute saved via cached single-pass verification)."
+    },
+    {
+      "decisionId": "ttc-597d5659",
+      "timestamp": "2026-12-15T06:39:16Z",
+      "query": "Verify cross-system Lean 4 formal migration with bi-temporal contradiction audit",
+      "difficultyScore": 99,
+      "routePath": "DEEP_BEST_OF_N_PRM",
+      "candidatesEvaluated": 4,
+      "estimatedLatencyMs": 840,
+      "localComputeSavedPct": 38,
+      "winningCandidateId": "ttc-pddl-verified",
+      "winningPrmScore": 0.95,
+      "traces": [
+        {
+          "candidateId": "ttc-pddl-verified",
+          "strategy": "Symbolic PDDL Preconditions + WorldEvolver Foresight + Wasm Sandbox",
+          "steps": [
+            {
+              "step": "Check bi-temporal graph current truth (exclude invalidated facts)",
+              "prmReward": 0.96,
+              "symbolicCheckPassed": true
+            },
+            {
+              "step": "Verify PDDL preconditions & <=250 MB RAM invariant",
+              "prmReward": 0.95,
+              "symbolicCheckPassed": true
+            },
+            {
+              "step": "Simulate post-state via WorldEvolver (>=80% conf) & sign in-toto receipt",
+              "prmReward": 0.94,
+              "symbolicCheckPassed": true
+            }
+          ],
+          "aggregatePrmScore": 0.95,
+          "selected": true
+        },
+        {
+          "candidateId": "ttc-hybrid-fallback",
+          "strategy": "Hybrid BM25+Vector Retrieval + Property Boundary Check",
+          "steps": [
+            {
+              "step": "Retrieve top-5 hybrid snippets (<4 KB)",
+              "prmReward": 0.89,
+              "symbolicCheckPassed": true
+            },
+            {
+              "step": "Run property boundary assertions without full formal proof",
+              "prmReward": 0.82,
+              "symbolicCheckPassed": true
+            },
+            {
+              "step": "Defer heavy verification to remote A2A peer",
+              "prmReward": 0.79,
+              "symbolicCheckPassed": true
+            }
+          ],
+          "aggregatePrmScore": 0.83,
+          "selected": false
+        },
+        {
+          "candidateId": "ttc-greedy-unverified",
+          "strategy": "Direct Single-Shot Mutation (Pruned by PRM)",
+          "steps": [
+            {
+              "step": "Skip bi-temporal invalidation check",
+              "prmReward": 0.34,
+              "symbolicCheckPassed": false
+            },
+            {
+              "step": "Apply unverified rewrite directly",
+              "prmReward": 0.18,
+              "symbolicCheckPassed": false
+            }
+          ],
+          "aggregatePrmScore": 0.26,
+          "selected": false
+        },
+        {
+          "candidateId": "ttc-heavy-local-spawn",
+          "strategy": "Spawn Uncapped Local Subprocess Fanout (Pruned by PRM)",
+          "steps": [
+            {
+              "step": "Estimate RAM footprint (exceeds 250 MB laptop ceiling)",
+              "prmReward": 0.12,
+              "symbolicCheckPassed": false
+            }
+          ],
+          "aggregatePrmScore": 0.12,
+          "selected": false
+        }
+      ],
+      "summary": "Hard query (difficulty=99/100) routed to DEEP_BEST_OF_N_PRM (N=4): PRM verifier selected 'ttc-pddl-verified' (reward=0.95) and pruned failing branches."
+    }
+  ],
+  "wasiComponents": [
+    {
+      "componentId": "wit-sanitize",
+      "witPackage": "sprout:filter/secret-scrub@0.8.0",
+      "language": "Rust",
+      "importsInterface": "sprout:io/raw-stream",
+      "exportsInterface": "sprout:io/clean-text",
+      "ramFootprintKb": 640,
+      "sha256": "4a7f2b8190e1c4d35f6a7b8c9d0e1f2a3b4c5d6e7f8091a2b3c4d5e6f708192a",
+      "status": "ACTIVE_HOT_SWAPPABLE"
+    },
+    {
+      "componentId": "wit-temporal-index",
+      "witPackage": "sprout:memory/bitemporal-edge@0.8.0",
+      "language": "C++",
+      "importsInterface": "sprout:io/clean-text",
+      "exportsInterface": "sprout:graph/temporal-delta",
+      "ramFootprintKb": 920,
+      "sha256": "8c1e3a5b7d9f0123456789abcdef0123456789abcdef0123456789abcdef0123",
+      "status": "ACTIVE_HOT_SWAPPABLE"
+    },
+    {
+      "componentId": "wit-slsa-attest",
+      "witPackage": "sprout:security/in-toto-sign@0.8.0",
+      "language": "Rust",
+      "importsInterface": "sprout:graph/temporal-delta",
+      "exportsInterface": "sprout:security/slsa-envelope",
+      "ramFootprintKb": 780,
+      "sha256": "1f2e3d4c5b6a798807162534435261708998a7b6c5d4e3f20110293847566574",
+      "status": "ACTIVE_HOT_SWAPPABLE"
+    },
+    {
+      "componentId": "wit-prm-scorer-py",
+      "witPackage": "sprout:compute/prm-verifier@0.8.0",
+      "language": "Python",
+      "importsInterface": "sprout:compute/candidate-trace",
+      "exportsInterface": "sprout:compute/reward-score",
+      "ramFootprintKb": 1420,
+      "sha256": "9b8a7c6d5e4f30211203f4e5d6c7b8a90123456789abcdef9876543210fedcba",
+      "status": "STANDBY"
+    }
+  ],
+  "lastWasiComposition": {
+    "compositionId": "wasi-11aa9b6e",
+    "timestamp": "2026-12-15T06:40:49Z",
+    "pipeline": [
+      "sprout:filter/secret-scrub@0.8.0 (Rust)",
+      "sprout:memory/bitemporal-edge@0.8.0 (C++)",
+      "sprout:security/in-toto-sign@0.8.0 (Rust)"
+    ],
+    "contractValid": true,
+    "totalRamKb": 2340,
+    "within2MbPerComponent": true,
+    "childOsProcessesSpawned": 0,
+    "serializationOverheadBytes": 0,
+    "latencyUs": 23,
+    "verdict": "COMPOSED_ZERO_COPY_OK",
+    "summary": "Composed 3 typed WASI WIT components (2340 KB total, 0 OS child processes, 0 B JSON serialization overhead) in 23 µs."
+  }
+}

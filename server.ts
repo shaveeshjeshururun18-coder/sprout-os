@@ -105,6 +105,8 @@ import { registerFrontierRoutes } from './src/routes/frontierRoutes.ts';
 import { registerGenesisRoutes } from './src/routes/genesisRoutes.ts';
 import { registerOmniMeshRoutes } from './src/routes/omniMeshRoutes.ts';
 import { registerVeritasWorldRoutes } from './src/routes/veritasWorldRoutes.ts';
+import { registerMendelSwarmRoutes } from './src/routes/mendelSwarmRoutes.ts';
+import { registerAegisCollectiveRoutes } from './src/routes/aegisCollectiveRoutes.ts';
 import { SqliteEtagCache, type GithubCacheRecord } from './src/lib/etagCache.ts';
 import {
   applyTasteExclusionsToQuery,
@@ -9737,6 +9739,8 @@ async function startServer() {
   // Modular domain router: Sprout-OS 5.0 Universal Meta-Intelligence Mesh & Federated MCP Card
   registerOmniMeshRoutes(app, { rootDir: __dirname, discoveryDir: DISCOVERY_DIR });
   registerVeritasWorldRoutes(app, { rootDir: __dirname, discoveryDir: DISCOVERY_DIR });
+  registerMendelSwarmRoutes(app, { rootDir: __dirname, discoveryDir: DISCOVERY_DIR });
+  registerAegisCollectiveRoutes(app, { rootDir: __dirname, discoveryDir: DISCOVERY_DIR });
 
   const isProd = process.env.NODE_ENV === 'production';
   if (!isProd) {

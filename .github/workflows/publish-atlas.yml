@@ -1,0 +1,65 @@
+name: Publish Sprout-OS Capability Atlas ($0 GitHub Pages)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/discovery/**'
+      - 'src/lib/capabilityAtlasGenerator.ts'
+      - 'scripts/build-capability-atlas.ts'
+      - '.github/workflows/publish-atlas.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build-atlas:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository (read-only)
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+
+      - name: Install dependencies (frozen lockfile)
+        run: bun install --frozen-lockfile
+
+      - name: Build static Capability Atlas + .well-known cards (zero external CDNs)
+        run: |
+          REPO_NAME="${GITHUB_REPOSITORY#*/}"
+          PAGES_BASE_URL="https://${GITHUB_REPOSITORY_OWNER}.github.io/${REPO_NAME}"
+          npx tsx scripts/build-capability-atlas.ts --out-dir=atlas-dist --base-url="${PAGES_BASE_URL}"
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: atlas-dist
+
+  deploy-atlas:
+    needs: build-atlas
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy Capability Atlas to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
