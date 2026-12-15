@@ -440,8 +440,15 @@ def _search_firehose_local(
     limit: int = 5,
     max_rows_scan: int = 25000,
     ranker: Any = None,
+    name_only: bool = False,
 ) -> list[dict]:
-    """Zero-network scan over mirrored box1 hot_candidates + local gzipped shards."""
+    """Zero-network scan over mirrored box1 hot_candidates + local gzipped shards.
+
+    With name_only=True a row is considered only when a keyword appears in the
+    repo NAME. sprout_evolve uses this: matching on the description as well let
+    unrelated repos through (an MCP browser server matched the gap
+    "branch protection" because its description said "anti-bot protection").
+    """
     if not keywords:
         return []
     matches: list[tuple[int, dict]] = []
@@ -456,13 +463,15 @@ def _search_firehose_local(
         name = str(row.get("name") or cid)
         if _HEAVY_HINT_RE.search(f"{name} {desc}"):
             return
+        name_hits = _kw_hits(keywords, name.lower())
+        if name_only and name_hits == 0:
+            return
         hay = f"{cid} {name} {desc} {row.get('category', '')}".lower()
         hit_n = _kw_hits(keywords, hay)
         if hit_n == 0:
             return
         seen.add(cid)
         score = int(row.get("score") or 0)
-        name_hits = _kw_hits(keywords, name.lower())
         entry = {
             "canonical_id": cid,
             "name": name,
@@ -873,6 +882,8 @@ def tool_evolve(args: dict[str, Any]) -> dict:
     Promotion is license-gated: a candidate is only written to the catalogue when
     its SPDX id resolves to a permissive license (see _PERMISSIVE_SPDX). Unknown,
     copyleft and unresolvable licenses are blocked and reported, never promoted.
+    Relevance is name-gated: a gap only matches a repo whose NAME contains one of
+    the gap keywords, so description-only coincidences cannot promote.
     """
     max_prom = max(1, min(int(args.get("max_promotions") or 10), 40))
     dry_run = bool(args.get("dry_run", False))
@@ -917,9 +928,12 @@ def tool_evolve(args: dict[str, Any]) -> dict:
         kws = _extract_keywords(gkey, max_terms=6)
         if not kws:
             continue
+        # name_only=True: a gap matches only a repo whose NAME contains a gap
+        # keyword. Description-only matches promoted unrelated repos before
+        # (mcpbrowser matched the gap "branch protection" via "anti-bot protection").
         # limit=8 (was 5): the license gate below rejects candidates, so we need
         # a slightly wider shortlist for a gap to still resolve.
-        candidates = _search_firehose_local(kws, limit=8, ranker=_rank_firehose_v2)
+        candidates = _search_firehose_local(kws, limit=8, ranker=_rank_firehose_v2, name_only=True)
         matched_any = False
         for c in candidates:
             cid = c["canonical_id"]
@@ -1208,7 +1222,7 @@ TOOLS = [
     },
     {
         "name": "sprout_evolve",
-        "description": "Run one safe closed-loop self-improvement cycle: demotes failing/lagging tools, fills pending capability gaps from local firehose shards (0-64 MB, anti-hype), batch-promotes winners into catalogue.json, and writes a SHA-256 receipt. Promotion is license-gated: only permissive SPDX ids (MIT, Apache-2.0, BSD-2/3-Clause, ISC, 0BSD, Unlicense, CC0-1.0) are promoted; unknown/copyleft/unresolvable licenses are blocked and reported.",
+        "description": "Run one safe closed-loop self-improvement cycle: demotes failing/lagging tools, fills pending capability gaps from local firehose shards (0-64 MB, anti-hype), batch-promotes winners into catalogue.json, and writes a SHA-256 receipt. Promotion is license-gated: only permissive SPDX ids (MIT, Apache-2.0, BSD-2/3-Clause, ISC, 0BSD, Unlicense, CC0-1.0) are promoted; unknown/copyleft/unresolvable licenses are blocked and reported. Relevance is name-gated: a gap only matches a repo whose name contains a gap keyword.",
         "inputSchema": {
             "type": "object",
             "properties": {
