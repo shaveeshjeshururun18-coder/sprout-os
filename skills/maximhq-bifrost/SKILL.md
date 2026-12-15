@@ -1,6 +1,6 @@
 ---
 name: sprout/maximhq-bifrost
-description: Quarantined capability pending human diff review (https://github.com/maximhq/bifrost).
+description: "Quarantined capability pending human diff review (https://github.com/maximhq/bifrost)."
 ---
 
 # maximhq/bifrost

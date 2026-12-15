@@ -1,6 +1,6 @@
 ---
 name: sprout/toolprint-drift-lock
-description: Deterministic MCP tool schema and skill bundle SHA-256 fingerprinting via pinned toolprint@0.4.1.
+description: "Deterministic MCP tool schema and skill bundle SHA-256 fingerprinting via pinned toolprint@0.4.1."
 source: https://github.com/jestatsio/toolprint
 pinned_package: "toolprint@0.4.1"
 ---

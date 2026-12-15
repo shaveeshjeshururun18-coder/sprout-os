@@ -1,6 +1,6 @@
 ---
 name: sprout/cisco-ai-defense-skill-scanner
-description: Quarantined capability pending human diff review (https://github.com/cisco-ai-defense/skill-scanner).
+description: "Quarantined capability pending human diff review (https://github.com/cisco-ai-defense/skill-scanner)."
 ---
 
 # cisco-ai-defense/skill-scanner

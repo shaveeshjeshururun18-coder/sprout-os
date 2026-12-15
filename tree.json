@@ -1,23 +1,23 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-15T07:58:35Z",
+  "updated_at": "2026-12-15T09:27:15Z",
   "env": {
     "total_ram_gb": 7.88,
-    "free_ram_gb": 1.68,
+    "free_ram_gb": 1.6,
     "vram_gb": 2.0,
     "gpu_name": "NVIDIA GeForce MX130",
     "cpu_arch": "AMD64",
     "ram_source": "measured",
     "vram_source": "measured",
-    "disk_e_free_gb": 119.9,
-    "active_mcps_count": 5,
+    "disk_e_free_gb": 20.5,
+    "active_mcps_count": 6,
     "installed_plugins_count": 23,
-    "installed_skills_count": 300
+    "installed_skills_count": 364
   },
   "counts": {
-    "ALREADY_LIVE": 43,
-    "AUTO_GRAFT": 49,
-    "STAGE_ON_DEMAND": 337,
+    "ALREADY_LIVE": 85,
+    "AUTO_GRAFT": 26,
+    "STAGE_ON_DEMAND": 341,
     "SKIP_OVERLAP": 3,
     "REJECT_HW_OR_RISK": 49
   },
@@ -82,6 +82,25 @@
       "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
       "action_hint": "Active",
       "graft": null
+    },
+    {
+      "canonical_id": "github.com/hashgraph-online/hol-guard",
+      "name": "hashgraph-online/hol-guard",
+      "url": "https://github.com/hashgraph-online/hol-guard",
+      "branch": "docs_web",
+      "integration_type": "skill",
+      "ram_footprint_mb": 0,
+      "total_score": 96,
+      "license": "Apache-2.0",
+      "verdict": "ALREADY_LIVE",
+      "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
+      "action_hint": "Active",
+      "graft": {
+        "kind": "cli_wrapper",
+        "slug": "hol-guard",
+        "repo_url": "https://github.com/hashgraph-online/hol-guard",
+        "skill_md": "---\nname: sprout/hol-guard\ndescription: Guarded zero-RAM skill reference for hashgraph-online/hol-guard.\n---\n\n# hashgraph-online/hol-guard\n\nSource: https://github.com/hashgraph-online/hol-guard\nCommit: unpinned\nLicense: Apache-2.0\n"
+      }
     },
     {
       "canonical_id": "github.com/jestatsio/toolprint",
@@ -173,6 +192,25 @@
       "graft": null
     },
     {
+      "canonical_id": "github.com/juliusbrussee/caveman",
+      "name": "JuliusBrussee/caveman",
+      "url": "https://github.com/JuliusBrussee/caveman",
+      "branch": "agent_harness",
+      "integration_type": "cli_wrapper",
+      "ram_footprint_mb": 0,
+      "total_score": 95,
+      "license": "Apache-2.0",
+      "verdict": "ALREADY_LIVE",
+      "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
+      "action_hint": "Active",
+      "graft": {
+        "kind": "cli_wrapper",
+        "slug": "caveman",
+        "repo_url": "https://github.com/JuliusBrussee/caveman",
+        "skill_md": "---\nname: sprout/caveman\ndescription: Guarded zero-RAM skill reference for JuliusBrussee/caveman.\n---\n\n# JuliusBrussee/caveman\n\nSource: https://github.com/JuliusBrussee/caveman\nCommit: unpinned\nLicense: Apache-2.0\n"
+      }
+    },
+    {
       "canonical_id": "github.com/modelcontextprotocol/python-sdk",
       "name": "modelcontextprotocol/python-sdk",
       "url": "https://github.com/modelcontextprotocol/python-sdk",
@@ -187,20 +225,22 @@
       "graft": null
     },
     {
-      "canonical_id": "local/ollama-e-drive-and-router",
-      "name": "Ollama -> Unified Router (:8090) + E:/OllamaModels",
-      "url": "http://127.0.0.1:8090",
-      "branch": "models_router",
-      "integration_type": "router_backend",
+      "canonical_id": "github.com/mroops0111/openapi-mcp-gateway",
+      "name": "mroops0111/openapi-mcp-gateway",
+      "url": "https://github.com/mroops0111/openapi-mcp-gateway",
+      "branch": "docs_web",
+      "integration_type": "cli_wrapper",
       "ram_footprint_mb": 0,
       "total_score": 95,
-      "license": "local",
+      "license": "MIT",
       "verdict": "ALREADY_LIVE",
       "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
       "action_hint": "Active",
       "graft": {
-        "kind": "ollama_dir",
-        "path": "E:/OllamaModels"
+        "kind": "cli_wrapper",
+        "slug": "openapi-mcp-gateway",
+        "repo_url": "https://github.com/mroops0111/openapi-mcp-gateway",
+        "skill_md": "---\nname: sprout/openapi-mcp-gateway\ndescription: Guarded zero-RAM skill reference for mroops0111/openapi-mcp-gateway.\n---\n\n# mroops0111/openapi-mcp-gateway\n\nSource: https://github.com/mroops0111/openapi-mcp-gateway\nCommit: unpinned\nLicense: MIT\n"
       }
     },
     {
@@ -216,6 +256,44 @@
       "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
       "action_hint": "Active",
       "graft": null
+    },
+    {
+      "canonical_id": "github.com/cobusgreyling/loop-engineering",
+      "name": "cobusgreyling/loop-engineering",
+      "url": "https://github.com/cobusgreyling/loop-engineering",
+      "branch": "docs_web",
+      "integration_type": "cli_wrapper",
+      "ram_footprint_mb": 0,
+      "total_score": 94,
+      "license": "MIT",
+      "verdict": "ALREADY_LIVE",
+      "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
+      "action_hint": "Active",
+      "graft": {
+        "kind": "cli_wrapper",
+        "slug": "loop-engineering",
+        "repo_url": "https://github.com/cobusgreyling/loop-engineering",
+        "skill_md": "---\nname: sprout/loop-engineering\ndescription: Guarded zero-RAM skill reference for cobusgreyling/loop-engineering.\n---\n\n# cobusgreyling/loop-engineering\n\nSource: https://github.com/cobusgreyling/loop-engineering\nCommit: unpinned\nLicense: MIT\n"
+      }
+    },
+    {
+      "canonical_id": "github.com/decolua/9router",
+      "name": "decolua/9router",
+      "url": "https://github.com/decolua/9router",
+      "branch": "models_router",
+      "integration_type": "cli_wrapper",
+      "ram_footprint_mb": 0,
+      "total_score": 94,
+      "license": "MIT",
+      "verdict": "ALREADY_LIVE",
+      "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
+      "action_hint": "Active",
+      "graft": {
+        "kind": "cli_wrapper",
+        "slug": "9router",
+        "repo_url": "https://github.com/decolua/9router",
+        "skill_md": "---\nname: sprout/9router\ndescription: Guarded zero-RAM skill reference for decolua/9router.\n---\n\n# decolua/9router\n\nSource: https://github.com/decolua/9router\nCommit: unpinned\nLicense: MIT\n"
+      }
     },
     {
       "canonical_id": "github.com/graphify-labs/graphify",
@@ -237,6 +315,77 @@
       }
     },
     {
+      "canonical_id": "github.com/nejib1/free-llm",
+      "name": "nejib1/Free-LLM",
+      "url": "https://github.com/nejib1/Free-LLM",
+      "branch": "models_router",
+      "integration_type": "skill",
+      "ram_footprint_mb": 0,
+      "total_score": 94,
+      "license": "MIT",
+      "verdict": "ALREADY_LIVE",
+      "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
+      "action_hint": "Active",
+      "graft": {
+        "kind": "cli_wrapper",
+        "slug": "free-llm",
+        "repo_url": "https://github.com/nejib1/Free-LLM",
+        "skill_md": "---\nname: sprout/free-llm\ndescription: Guarded zero-RAM skill reference for nejib1/Free-LLM.\n---\n\n# nejib1/Free-LLM\n\nSource: https://github.com/nejib1/Free-LLM\nCommit: unpinned\nLicense: MIT\n"
+      }
+    },
+    {
+      "canonical_id": "local/ollama-engine",
+      "name": "Ollama Local Models (qwen3.5:0.8b, phi4-mini, gemma4:e2b)",
+      "url": "http://127.0.0.1:11434",
+      "branch": "models_router",
+      "integration_type": "local_model",
+      "ram_footprint_mb": 2500,
+      "total_score": 94,
+      "license": "Apache-2.0",
+      "verdict": "ALREADY_LIVE",
+      "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
+      "action_hint": "Active",
+      "graft": null
+    },
+    {
+      "canonical_id": "github.com/sickn33/agentic-awesome-skills",
+      "name": "sickn33/agentic-awesome-skills",
+      "url": "https://github.com/sickn33/agentic-awesome-skills",
+      "branch": "docs_web",
+      "integration_type": "skill",
+      "ram_footprint_mb": 0,
+      "total_score": 94,
+      "license": "MIT",
+      "verdict": "ALREADY_LIVE",
+      "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
+      "action_hint": "Active",
+      "graft": {
+        "kind": "cli_wrapper",
+        "slug": "agentic-awesome-skills",
+        "repo_url": "https://github.com/sickn33/agentic-awesome-skills",
+        "skill_md": "---\nname: sprout/agentic-awesome-skills\ndescription: Guarded zero-RAM skill reference for sickn33/agentic-awesome-skills.\n---\n\n# sickn33/agentic-awesome-skills\n\nSource: https://github.com/sickn33/agentic-awesome-skills\nCommit: unpinned\nLicense: MIT\n"
+      }
+    },
+    {
+      "canonical_id": "github.com/allenjoseph05/pithio",
+      "name": "allenjoseph05/pithio",
+      "url": "https://github.com/allenjoseph05/pithio",
+      "branch": "docs_web",
+      "integration_type": "cli_wrapper",
+      "ram_footprint_mb": 0,
+      "total_score": 93,
+      "license": "Apache-2.0",
+      "verdict": "ALREADY_LIVE",
+      "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
+      "action_hint": "Active",
+      "graft": {
+        "kind": "cli_wrapper",
+        "slug": "pithio",
+        "repo_url": "https://github.com/allenjoseph05/pithio",
+        "skill_md": "---\nname: sprout/pithio\ndescription: Guarded zero-RAM skill reference for allenjoseph05/pithio.\n---\n\n# allenjoseph05/pithio\n\nSource: https://github.com/allenjoseph05/pithio\nCommit: unpinned\nLicense: Apache-2.0\n"
+      }
+    },
+    {
       "canonical_id": "github.com/coleam00/archon",
       "name": "coleam00/Archon",
       "url": "https://github.com/coleam00/Archon",
@@ -253,6 +402,25 @@
         "slug": "archon",
         "repo_url": "https://github.com/coleam00/Archon",
         "skill_md": "---\nname: sprout/archon\ndescription: Guarded zero-RAM skill reference for coleam00/Archon.\n---\n\n# coleam00/Archon\n\nSource: https://github.com/coleam00/Archon\nCommit: unpinned\nLicense: MIT\n"
+      }
+    },
+    {
+      "canonical_id": "github.com/dietrichgebert/ponytail",
+      "name": "DietrichGebert/ponytail",
+      "url": "https://github.com/DietrichGebert/ponytail",
+      "branch": "agent_harness",
+      "integration_type": "skill",
+      "ram_footprint_mb": 0,
+      "total_score": 93,
+      "license": "MIT",
+      "verdict": "ALREADY_LIVE",
+      "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
+      "action_hint": "Active",
+      "graft": {
+        "kind": "cli_wrapper",
+        "slug": "ponytail",
+        "repo_url": "https://github.com/DietrichGebert/ponytail",
+        "skill_md": "---\nname: sprout/ponytail\ndescription: Guarded zero-RAM skill reference for DietrichGebert/ponytail.\n---\n\n# DietrichGebert/ponytail\n\nSource: https://github.com/DietrichGebert/ponytail\nCommit: unpinned\nLicense: MIT\n"
       }
     },
     {
@@ -294,6 +462,63 @@
       }
     },
     {
+      "canonical_id": "github.com/mrexodia/ida-pro-mcp",
+      "name": "mrexodia/ida-pro-mcp",
+      "url": "https://github.com/mrexodia/ida-pro-mcp",
+      "branch": "docs_web",
+      "integration_type": "cli_wrapper",
+      "ram_footprint_mb": 0,
+      "total_score": 93,
+      "license": "MIT",
+      "verdict": "ALREADY_LIVE",
+      "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
+      "action_hint": "Active",
+      "graft": {
+        "kind": "cli_wrapper",
+        "slug": "ida-pro-mcp",
+        "repo_url": "https://github.com/mrexodia/ida-pro-mcp",
+        "skill_md": "---\nname: sprout/ida-pro-mcp\ndescription: Guarded zero-RAM skill reference for mrexodia/ida-pro-mcp.\n---\n\n# mrexodia/ida-pro-mcp\n\nSource: https://github.com/mrexodia/ida-pro-mcp\nCommit: unpinned\nLicense: MIT\n"
+      }
+    },
+    {
+      "canonical_id": "github.com/shirenchuang/agentbro",
+      "name": "shirenchuang/agentbro",
+      "url": "https://github.com/shirenchuang/agentbro",
+      "branch": "docs_web",
+      "integration_type": "skill",
+      "ram_footprint_mb": 0,
+      "total_score": 93,
+      "license": "Apache-2.0",
+      "verdict": "ALREADY_LIVE",
+      "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
+      "action_hint": "Active",
+      "graft": {
+        "kind": "cli_wrapper",
+        "slug": "agentbro",
+        "repo_url": "https://github.com/shirenchuang/agentbro",
+        "skill_md": "---\nname: sprout/agentbro\ndescription: Guarded zero-RAM skill reference for shirenchuang/agentbro.\n---\n\n# shirenchuang/agentbro\n\nSource: https://github.com/shirenchuang/agentbro\nCommit: unpinned\nLicense: Apache-2.0\n"
+      }
+    },
+    {
+      "canonical_id": "github.com/zseven-w/openpencil",
+      "name": "ZSeven-W/openpencil",
+      "url": "https://github.com/ZSeven-W/openpencil",
+      "branch": "docs_web",
+      "integration_type": "skill",
+      "ram_footprint_mb": 0,
+      "total_score": 93,
+      "license": "MIT",
+      "verdict": "ALREADY_LIVE",
+      "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
+      "action_hint": "Active",
+      "graft": {
+        "kind": "cli_wrapper",
+        "slug": "openpencil",
+        "repo_url": "https://github.com/ZSeven-W/openpencil",
+        "skill_md": "---\nname: sprout/openpencil\ndescription: Guarded zero-RAM skill reference for ZSeven-W/openpencil.\n---\n\n# ZSeven-W/openpencil\n\nSource: https://github.com/ZSeven-W/openpencil\nCommit: unpinned\nLicense: MIT\n"
+      }
+    },
+    {
       "canonical_id": "github.com/1jehuang/jcode",
       "name": "1jehuang/jcode",
       "url": "https://github.com/1jehuang/jcode",
@@ -313,6 +538,82 @@
       }
     },
     {
+      "canonical_id": "github.com/alibaba/zvec",
+      "name": "alibaba/zvec",
+      "url": "https://github.com/alibaba/zvec",
+      "branch": "code_intel",
+      "integration_type": "skill",
+      "ram_footprint_mb": 0,
+      "total_score": 92,
+      "license": "Apache-2.0",
+      "verdict": "ALREADY_LIVE",
+      "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
+      "action_hint": "Active",
+      "graft": {
+        "kind": "cli_wrapper",
+        "slug": "zvec",
+        "repo_url": "https://github.com/alibaba/zvec",
+        "skill_md": "---\nname: sprout/zvec\ndescription: Guarded zero-RAM skill reference for alibaba/zvec.\n---\n\n# alibaba/zvec\n\nSource: https://github.com/alibaba/zvec\nCommit: unpinned\nLicense: Apache-2.0\n"
+      }
+    },
+    {
+      "canonical_id": "github.com/avaiga/taipy",
+      "name": "Avaiga/taipy",
+      "url": "https://github.com/Avaiga/taipy",
+      "branch": "agent_harness",
+      "integration_type": "cli_wrapper",
+      "ram_footprint_mb": 0,
+      "total_score": 92,
+      "license": "Apache-2.0",
+      "verdict": "ALREADY_LIVE",
+      "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
+      "action_hint": "Active",
+      "graft": {
+        "kind": "cli_wrapper",
+        "slug": "taipy",
+        "repo_url": "https://github.com/Avaiga/taipy",
+        "skill_md": "---\nname: sprout/taipy\ndescription: Guarded zero-RAM skill reference for Avaiga/taipy.\n---\n\n# Avaiga/taipy\n\nSource: https://github.com/Avaiga/taipy\nCommit: unpinned\nLicense: Apache-2.0\n"
+      }
+    },
+    {
+      "canonical_id": "github.com/citrolabs/ego-lite",
+      "name": "citrolabs/ego-lite",
+      "url": "https://github.com/citrolabs/ego-lite",
+      "branch": "automation_workflows",
+      "integration_type": "skill",
+      "ram_footprint_mb": 0,
+      "total_score": 92,
+      "license": "MIT",
+      "verdict": "ALREADY_LIVE",
+      "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
+      "action_hint": "Active",
+      "graft": {
+        "kind": "cli_wrapper",
+        "slug": "ego-lite",
+        "repo_url": "https://github.com/citrolabs/ego-lite",
+        "skill_md": "---\nname: sprout/ego-lite\ndescription: Guarded zero-RAM skill reference for citrolabs/ego-lite.\n---\n\n# citrolabs/ego-lite\n\nSource: https://github.com/citrolabs/ego-lite\nCommit: unpinned\nLicense: MIT\n"
+      }
+    },
+    {
+      "canonical_id": "github.com/gmickel/gno",
+      "name": "gmickel/gno",
+      "url": "https://github.com/gmickel/gno",
+      "branch": "docs_web",
+      "integration_type": "cli_wrapper",
+      "ram_footprint_mb": 0,
+      "total_score": 92,
+      "license": "MIT",
+      "verdict": "ALREADY_LIVE",
+      "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
+      "action_hint": "Active",
+      "graft": {
+        "kind": "cli_wrapper",
+        "slug": "gno",
+        "repo_url": "https://github.com/gmickel/gno",
+        "skill_md": "---\nname: sprout/gno\ndescription: Guarded zero-RAM skill reference for gmickel/gno.\n---\n\n# gmickel/gno\n\nSource: https://github.com/gmickel/gno\nCommit: unpinned\nLicense: MIT\n"
+      }
+    },
+    {
       "canonical_id": "plugin/modern-web-guidance",
       "name": "Google modern-web-guidance",
       "url": "https://github.com/nicholasgriffintn/modern-web-guidance",
@@ -325,6 +626,25 @@
       "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
       "action_hint": "Active",
       "graft": null
+    },
+    {
+      "canonical_id": "github.com/httpie/cli",
+      "name": "httpie/cli",
+      "url": "https://github.com/httpie/cli",
+      "branch": "automation_workflows",
+      "integration_type": "cli_wrapper",
+      "ram_footprint_mb": 0,
+      "total_score": 92,
+      "license": "BSD-3-Clause",
+      "verdict": "ALREADY_LIVE",
+      "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
+      "action_hint": "Active",
+      "graft": {
+        "kind": "cli_wrapper",
+        "slug": "cli",
+        "repo_url": "https://github.com/httpie/cli",
+        "skill_md": "---\nname: sprout/cli\ndescription: Guarded zero-RAM skill reference for httpie/cli.\n---\n\n# httpie/cli\n\nSource: https://github.com/httpie/cli\nCommit: unpinned\nLicense: BSD-3-Clause\n"
+      }
     },
     {
       "canonical_id": "github.com/jeecgboot/jeecgboot",
@@ -374,6 +694,25 @@
       "graft": null
     },
     {
+      "canonical_id": "github.com/backnotprop/plannotator",
+      "name": "backnotprop/plannotator",
+      "url": "https://github.com/backnotprop/plannotator",
+      "branch": "agent_harness",
+      "integration_type": "skill",
+      "ram_footprint_mb": 0,
+      "total_score": 91,
+      "license": "Apache-2.0",
+      "verdict": "ALREADY_LIVE",
+      "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
+      "action_hint": "Active",
+      "graft": {
+        "kind": "cli_wrapper",
+        "slug": "plannotator",
+        "repo_url": "https://github.com/backnotprop/plannotator",
+        "skill_md": "---\nname: sprout/plannotator\ndescription: Guarded zero-RAM skill reference for backnotprop/plannotator.\n---\n\n# backnotprop/plannotator\n\nSource: https://github.com/backnotprop/plannotator\nCommit: unpinned\nLicense: Apache-2.0\n"
+      }
+    },
+    {
       "canonical_id": "github.com/domush/antigravity-plugin-context-mode",
       "name": "Domush/antigravity-plugin-context-mode",
       "url": "https://github.com/Domush/antigravity-plugin-context-mode",
@@ -390,6 +729,25 @@
         "slug": "antigravity-plugin-context-mode",
         "repo_url": "https://github.com/Domush/antigravity-plugin-context-mode",
         "skill_md": "---\nname: sprout/antigravity-plugin-context-mode\ndescription: Guarded zero-RAM skill reference for Domush/antigravity-plugin-context-mode.\n---\n\n# Domush/antigravity-plugin-context-mode\n\nSource: https://github.com/Domush/antigravity-plugin-context-mode\nCommit: unpinned\nLicense: MIT\n"
+      }
+    },
+    {
+      "canonical_id": "github.com/httpie/http-prompt",
+      "name": "httpie/http-prompt",
+      "url": "https://github.com/httpie/http-prompt",
+      "branch": "automation_workflows",
+      "integration_type": "cli_wrapper",
+      "ram_footprint_mb": 0,
+      "total_score": 91,
+      "license": "MIT",
+      "verdict": "ALREADY_LIVE",
+      "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
+      "action_hint": "Active",
+      "graft": {
+        "kind": "cli_wrapper",
+        "slug": "http-prompt",
+        "repo_url": "https://github.com/httpie/http-prompt",
+        "skill_md": "---\nname: sprout/http-prompt\ndescription: Guarded zero-RAM skill reference for httpie/http-prompt.\n---\n\n# httpie/http-prompt\n\nSource: https://github.com/httpie/http-prompt\nCommit: unpinned\nLicense: MIT\n"
       }
     },
     {
@@ -463,6 +821,44 @@
       }
     },
     {
+      "canonical_id": "github.com/nexu-io/openmotion",
+      "name": "nexu-io/openmotion",
+      "url": "https://github.com/nexu-io/openmotion",
+      "branch": "docs_web",
+      "integration_type": "skill",
+      "ram_footprint_mb": 0,
+      "total_score": 90,
+      "license": "Apache-2.0",
+      "verdict": "ALREADY_LIVE",
+      "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
+      "action_hint": "Active",
+      "graft": {
+        "kind": "cli_wrapper",
+        "slug": "openmotion",
+        "repo_url": "https://github.com/nexu-io/openmotion",
+        "skill_md": "---\nname: sprout/openmotion\ndescription: Guarded zero-RAM skill reference for nexu-io/openmotion.\n---\n\n# nexu-io/openmotion\n\nSource: https://github.com/nexu-io/openmotion\nCommit: unpinned\nLicense: Apache-2.0\n"
+      }
+    },
+    {
+      "canonical_id": "github.com/nvlabs/nanolize",
+      "name": "NVlabs/nanolize",
+      "url": "https://github.com/NVlabs/nanolize",
+      "branch": "docs_web",
+      "integration_type": "cli_wrapper",
+      "ram_footprint_mb": 0,
+      "total_score": 90,
+      "license": "Apache-2.0",
+      "verdict": "ALREADY_LIVE",
+      "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
+      "action_hint": "Active",
+      "graft": {
+        "kind": "cli_wrapper",
+        "slug": "nanolize",
+        "repo_url": "https://github.com/NVlabs/nanolize",
+        "skill_md": "---\nname: sprout/nanolize\ndescription: Guarded zero-RAM skill reference for NVlabs/nanolize.\n---\n\n# NVlabs/nanolize\n\nSource: https://github.com/NVlabs/nanolize\nCommit: unpinned\nLicense: Apache-2.0\n"
+      }
+    },
+    {
       "canonical_id": "plugin/nightshift",
       "name": "orwa-mahmoud/nightshift",
       "url": "https://github.com/orwa-mahmoud/nightshift",
@@ -475,6 +871,25 @@
       "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
       "action_hint": "Active",
       "graft": null
+    },
+    {
+      "canonical_id": "github.com/elementalsouls/claude-bughunter",
+      "name": "elementalsouls/Claude-BugHunter",
+      "url": "https://github.com/elementalsouls/Claude-BugHunter",
+      "branch": "agent_harness",
+      "integration_type": "skill",
+      "ram_footprint_mb": 0,
+      "total_score": 89,
+      "license": "MIT",
+      "verdict": "ALREADY_LIVE",
+      "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
+      "action_hint": "Active",
+      "graft": {
+        "kind": "cli_wrapper",
+        "slug": "claude-bughunter",
+        "repo_url": "https://github.com/elementalsouls/Claude-BugHunter",
+        "skill_md": "---\nname: sprout/claude-bughunter\ndescription: Guarded zero-RAM skill reference for elementalsouls/Claude-BugHunter.\n---\n\n# elementalsouls/Claude-BugHunter\n\nSource: https://github.com/elementalsouls/Claude-BugHunter\nCommit: unpinned\nLicense: MIT\n"
+      }
     },
     {
       "canonical_id": "github.com/kepano/defuddle",
@@ -496,6 +911,44 @@
       }
     },
     {
+      "canonical_id": "github.com/obra/superpowers",
+      "name": "obra/superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "branch": "agent_harness",
+      "integration_type": "skill",
+      "ram_footprint_mb": 0,
+      "total_score": 89,
+      "license": "MIT",
+      "verdict": "ALREADY_LIVE",
+      "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
+      "action_hint": "Active",
+      "graft": {
+        "kind": "cli_wrapper",
+        "slug": "superpowers",
+        "repo_url": "https://github.com/obra/superpowers",
+        "skill_md": "---\nname: sprout/superpowers\ndescription: Guarded zero-RAM skill reference for obra/superpowers.\n---\n\n# obra/superpowers\n\nSource: https://github.com/obra/superpowers\nCommit: unpinned\nLicense: MIT\n"
+      }
+    },
+    {
+      "canonical_id": "github.com/wheresryan22/anatomy",
+      "name": "wheresryan22/anatomy",
+      "url": "https://github.com/wheresryan22/anatomy",
+      "branch": "ui_frontend",
+      "integration_type": "skill",
+      "ram_footprint_mb": 0,
+      "total_score": 89,
+      "license": "MIT",
+      "verdict": "ALREADY_LIVE",
+      "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
+      "action_hint": "Active",
+      "graft": {
+        "kind": "cli_wrapper",
+        "slug": "anatomy",
+        "repo_url": "https://github.com/wheresryan22/anatomy",
+        "skill_md": "---\nname: sprout/anatomy\ndescription: Guarded zero-RAM skill reference for wheresryan22/anatomy.\n---\n\n# wheresryan22/anatomy\n\nSource: https://github.com/wheresryan22/anatomy\nCommit: unpinned\nLicense: MIT\n"
+      }
+    },
+    {
       "canonical_id": "mcp/21st",
       "name": "21st.dev Magic Remote MCP",
       "url": "https://21st.dev/api/mcp",
@@ -510,6 +963,44 @@
       "graft": {
         "kind": "remote_mcp",
         "mcp_name": "21st"
+      }
+    },
+    {
+      "canonical_id": "github.com/cline/cline",
+      "name": "cline/cline",
+      "url": "https://github.com/cline/cline",
+      "branch": "automation_workflows",
+      "integration_type": "cli_wrapper",
+      "ram_footprint_mb": 0,
+      "total_score": 88,
+      "license": "Apache-2.0",
+      "verdict": "ALREADY_LIVE",
+      "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
+      "action_hint": "Active",
+      "graft": {
+        "kind": "cli_wrapper",
+        "slug": "cline",
+        "repo_url": "https://github.com/cline/cline",
+        "skill_md": "---\nname: sprout/cline\ndescription: Guarded zero-RAM skill reference for cline/cline.\n---\n\n# cline/cline\n\nSource: https://github.com/cline/cline\nCommit: unpinned\nLicense: Apache-2.0\n"
+      }
+    },
+    {
+      "canonical_id": "github.com/darrenburns/posting",
+      "name": "darrenburns/posting",
+      "url": "https://github.com/darrenburns/posting",
+      "branch": "automation_workflows",
+      "integration_type": "cli_wrapper",
+      "ram_footprint_mb": 0,
+      "total_score": 88,
+      "license": "Apache-2.0",
+      "verdict": "ALREADY_LIVE",
+      "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
+      "action_hint": "Active",
+      "graft": {
+        "kind": "cli_wrapper",
+        "slug": "posting",
+        "repo_url": "https://github.com/darrenburns/posting",
+        "skill_md": "---\nname: sprout/posting\ndescription: Guarded zero-RAM skill reference for darrenburns/posting.\n---\n\n# darrenburns/posting\n\nSource: https://github.com/darrenburns/posting\nCommit: unpinned\nLicense: Apache-2.0\n"
       }
     },
     {
@@ -529,6 +1020,158 @@
         "slug": "durable-pi",
         "repo_url": "https://github.com/disler/durable-pi",
         "skill_md": "---\nname: sprout/durable-pi\ndescription: Guarded zero-RAM skill reference for disler/durable-pi.\n---\n\n# disler/durable-pi\n\nSource: https://github.com/disler/durable-pi\nCommit: unpinned\nLicense: MIT\n"
+      }
+    },
+    {
+      "canonical_id": "github.com/leonxlnx/taste-skill",
+      "name": "Leonxlnx/taste-skill",
+      "url": "https://github.com/Leonxlnx/taste-skill",
+      "branch": "automation_workflows",
+      "integration_type": "skill",
+      "ram_footprint_mb": 0,
+      "total_score": 88,
+      "license": "MIT",
+      "verdict": "ALREADY_LIVE",
+      "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
+      "action_hint": "Active",
+      "graft": {
+        "kind": "cli_wrapper",
+        "slug": "taste-skill",
+        "repo_url": "https://github.com/Leonxlnx/taste-skill",
+        "skill_md": "---\nname: sprout/taste-skill\ndescription: Guarded zero-RAM skill reference for Leonxlnx/taste-skill.\n---\n\n# Leonxlnx/taste-skill\n\nSource: https://github.com/Leonxlnx/taste-skill\nCommit: unpinned\nLicense: MIT\n"
+      }
+    },
+    {
+      "canonical_id": "github.com/erkamyaman/sleepytoken",
+      "name": "erkamyaman/sleepytoken",
+      "url": "https://github.com/erkamyaman/sleepytoken",
+      "branch": "automation_workflows",
+      "integration_type": "cli_wrapper",
+      "ram_footprint_mb": 0,
+      "total_score": 87,
+      "license": "MIT",
+      "verdict": "ALREADY_LIVE",
+      "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
+      "action_hint": "Active",
+      "graft": {
+        "kind": "cli_wrapper",
+        "slug": "sleepytoken",
+        "repo_url": "https://github.com/erkamyaman/sleepytoken",
+        "skill_md": "---\nname: sprout/sleepytoken\ndescription: Guarded zero-RAM skill reference for erkamyaman/sleepytoken.\n---\n\n# erkamyaman/sleepytoken\n\nSource: https://github.com/erkamyaman/sleepytoken\nCommit: unpinned\nLicense: MIT\n"
+      }
+    },
+    {
+      "canonical_id": "github.com/google/artemis",
+      "name": "google/artemis",
+      "url": "https://github.com/google/artemis",
+      "branch": "code_intel",
+      "integration_type": "cli_wrapper",
+      "ram_footprint_mb": 0,
+      "total_score": 87,
+      "license": "Apache-2.0",
+      "verdict": "ALREADY_LIVE",
+      "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
+      "action_hint": "Active",
+      "graft": {
+        "kind": "cli_wrapper",
+        "slug": "artemis",
+        "repo_url": "https://github.com/google/artemis",
+        "skill_md": "---\nname: sprout/artemis\ndescription: Guarded zero-RAM skill reference for google/artemis.\n---\n\n# google/artemis\n\nSource: https://github.com/google/artemis\nCommit: unpinned\nLicense: Apache-2.0\n"
+      }
+    },
+    {
+      "canonical_id": "github.com/graphed-inc/marketing-skills",
+      "name": "graphed-inc/marketing-skills",
+      "url": "https://github.com/graphed-inc/marketing-skills",
+      "branch": "agent_harness",
+      "integration_type": "skill",
+      "ram_footprint_mb": 0,
+      "total_score": 87,
+      "license": "MIT",
+      "verdict": "ALREADY_LIVE",
+      "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
+      "action_hint": "Active",
+      "graft": {
+        "kind": "cli_wrapper",
+        "slug": "marketing-skills",
+        "repo_url": "https://github.com/graphed-inc/marketing-skills",
+        "skill_md": "---\nname: sprout/marketing-skills\ndescription: Guarded zero-RAM skill reference for graphed-inc/marketing-skills.\n---\n\n# graphed-inc/marketing-skills\n\nSource: https://github.com/graphed-inc/marketing-skills\nCommit: unpinned\nLicense: MIT\n"
+      }
+    },
+    {
+      "canonical_id": "github.com/humansignal/adala",
+      "name": "HumanSignal/Adala",
+      "url": "https://github.com/HumanSignal/Adala",
+      "branch": "agent_harness",
+      "integration_type": "cli_wrapper",
+      "ram_footprint_mb": 0,
+      "total_score": 87,
+      "license": "Apache-2.0",
+      "verdict": "ALREADY_LIVE",
+      "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
+      "action_hint": "Active",
+      "graft": {
+        "kind": "cli_wrapper",
+        "slug": "adala",
+        "repo_url": "https://github.com/HumanSignal/Adala",
+        "skill_md": "---\nname: sprout/adala\ndescription: Guarded zero-RAM skill reference for HumanSignal/Adala.\n---\n\n# HumanSignal/Adala\n\nSource: https://github.com/HumanSignal/Adala\nCommit: unpinned\nLicense: Apache-2.0\n"
+      }
+    },
+    {
+      "canonical_id": "github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "name": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "branch": "agent_harness",
+      "integration_type": "skill",
+      "ram_footprint_mb": 0,
+      "total_score": 87,
+      "license": "MIT",
+      "verdict": "ALREADY_LIVE",
+      "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
+      "action_hint": "Active",
+      "graft": {
+        "kind": "cli_wrapper",
+        "slug": "ui-ux-pro-max-skill",
+        "repo_url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+        "skill_md": "---\nname: sprout/ui-ux-pro-max-skill\ndescription: Guarded zero-RAM skill reference for nextlevelbuilder/ui-ux-pro-max-skill.\n---\n\n# nextlevelbuilder/ui-ux-pro-max-skill\n\nSource: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill\nCommit: unpinned\nLicense: MIT\n"
+      }
+    },
+    {
+      "canonical_id": "github.com/oraios/serena",
+      "name": "oraios/serena",
+      "url": "https://github.com/oraios/serena",
+      "branch": "docs_web",
+      "integration_type": "cli_wrapper",
+      "ram_footprint_mb": 0,
+      "total_score": 87,
+      "license": "no license identified",
+      "verdict": "ALREADY_LIVE",
+      "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
+      "action_hint": "Active",
+      "graft": {
+        "kind": "cli_wrapper",
+        "slug": "serena",
+        "repo_url": "https://github.com/oraios/serena",
+        "skill_md": "---\nname: sprout/serena\ndescription: Guarded zero-RAM skill reference for oraios/serena.\n---\n\n# oraios/serena\n\nSource: https://github.com/oraios/serena\nCommit: unpinned\nLicense: no license identified\n"
+      }
+    },
+    {
+      "canonical_id": "github.com/prefecthq/prefect",
+      "name": "PrefectHQ/prefect",
+      "url": "https://github.com/PrefectHQ/prefect",
+      "branch": "code_intel",
+      "integration_type": "cli_wrapper",
+      "ram_footprint_mb": 0,
+      "total_score": 87,
+      "license": "Apache-2.0",
+      "verdict": "ALREADY_LIVE",
+      "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
+      "action_hint": "Active",
+      "graft": {
+        "kind": "cli_wrapper",
+        "slug": "prefect",
+        "repo_url": "https://github.com/PrefectHQ/prefect",
+        "skill_md": "---\nname: sprout/prefect\ndescription: Guarded zero-RAM skill reference for PrefectHQ/prefect.\n---\n\n# PrefectHQ/prefect\n\nSource: https://github.com/PrefectHQ/prefect\nCommit: unpinned\nLicense: Apache-2.0\n"
       }
     },
     {
@@ -589,6 +1232,25 @@
       }
     },
     {
+      "canonical_id": "github.com/mvanhorn/last30days-skill",
+      "name": "mvanhorn/last30days-skill",
+      "url": "https://github.com/mvanhorn/last30days-skill",
+      "branch": "agent_harness",
+      "integration_type": "skill",
+      "ram_footprint_mb": 0,
+      "total_score": 86,
+      "license": "MIT",
+      "verdict": "ALREADY_LIVE",
+      "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
+      "action_hint": "Active",
+      "graft": {
+        "kind": "cli_wrapper",
+        "slug": "last30days-skill",
+        "repo_url": "https://github.com/mvanhorn/last30days-skill",
+        "skill_md": "---\nname: sprout/last30days-skill\ndescription: Guarded zero-RAM skill reference for mvanhorn/last30days-skill.\n---\n\n# mvanhorn/last30days-skill\n\nSource: https://github.com/mvanhorn/last30days-skill\nCommit: unpinned\nLicense: MIT\n"
+      }
+    },
+    {
       "canonical_id": "github.com/cloudflare/security-audit-skill",
       "name": "cloudflare/security-audit-skill",
       "url": "https://github.com/cloudflare/security-audit-skill",
@@ -605,6 +1267,44 @@
         "slug": "security-audit-skill",
         "repo_url": "https://github.com/cloudflare/security-audit-skill",
         "skill_md": "---\nname: sprout/security-audit-skill\ndescription: Guarded zero-RAM skill reference for cloudflare/security-audit-skill.\n---\n\n# cloudflare/security-audit-skill\n\nSource: https://github.com/cloudflare/security-audit-skill\nCommit: unpinned\nLicense: MIT\n"
+      }
+    },
+    {
+      "canonical_id": "github.com/hkuds/cli-anything",
+      "name": "HKUDS/CLI-Anything",
+      "url": "https://github.com/HKUDS/CLI-Anything",
+      "branch": "automation_workflows",
+      "integration_type": "skill",
+      "ram_footprint_mb": 0,
+      "total_score": 85,
+      "license": "Apache-2.0",
+      "verdict": "ALREADY_LIVE",
+      "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
+      "action_hint": "Active",
+      "graft": {
+        "kind": "cli_wrapper",
+        "slug": "cli-anything",
+        "repo_url": "https://github.com/HKUDS/CLI-Anything",
+        "skill_md": "---\nname: sprout/cli-anything\ndescription: Guarded zero-RAM skill reference for HKUDS/CLI-Anything.\n---\n\n# HKUDS/CLI-Anything\n\nSource: https://github.com/HKUDS/CLI-Anything\nCommit: unpinned\nLicense: Apache-2.0\n"
+      }
+    },
+    {
+      "canonical_id": "github.com/home-assistant/core",
+      "name": "home-assistant/core",
+      "url": "https://github.com/home-assistant/core",
+      "branch": "agent_harness",
+      "integration_type": "cli_wrapper",
+      "ram_footprint_mb": 0,
+      "total_score": 85,
+      "license": "Apache-2.0",
+      "verdict": "ALREADY_LIVE",
+      "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
+      "action_hint": "Active",
+      "graft": {
+        "kind": "cli_wrapper",
+        "slug": "core",
+        "repo_url": "https://github.com/home-assistant/core",
+        "skill_md": "---\nname: sprout/core\ndescription: Guarded zero-RAM skill reference for home-assistant/core.\n---\n\n# home-assistant/core\n\nSource: https://github.com/home-assistant/core\nCommit: unpinned\nLicense: Apache-2.0\n"
       }
     },
     {
@@ -627,6 +1327,25 @@
       }
     },
     {
+      "canonical_id": "github.com/scrapy/scrapy",
+      "name": "scrapy/scrapy",
+      "url": "https://github.com/scrapy/scrapy",
+      "branch": "agent_harness",
+      "integration_type": "cli_wrapper",
+      "ram_footprint_mb": 0,
+      "total_score": 85,
+      "license": "BSD-3-Clause",
+      "verdict": "ALREADY_LIVE",
+      "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
+      "action_hint": "Active",
+      "graft": {
+        "kind": "cli_wrapper",
+        "slug": "scrapy",
+        "repo_url": "https://github.com/scrapy/scrapy",
+        "skill_md": "---\nname: sprout/scrapy\ndescription: Guarded zero-RAM skill reference for scrapy/scrapy.\n---\n\n# scrapy/scrapy\n\nSource: https://github.com/scrapy/scrapy\nCommit: unpinned\nLicense: BSD-3-Clause\n"
+      }
+    },
+    {
       "canonical_id": "github.com/dannymac180/skills",
       "name": "DannyMac180/skills",
       "url": "https://github.com/DannyMac180/skills",
@@ -643,6 +1362,63 @@
         "slug": "skills",
         "repo_url": "https://github.com/DannyMac180/skills",
         "skill_md": "---\nname: sprout/skills\ndescription: Guarded zero-RAM skill reference for DannyMac180/skills.\n---\n\n# DannyMac180/skills\n\nSource: https://github.com/DannyMac180/skills\nCommit: unpinned\nLicense: MIT\n"
+      }
+    },
+    {
+      "canonical_id": "github.com/tw93/waza",
+      "name": "tw93/Waza",
+      "url": "https://github.com/tw93/Waza",
+      "branch": "agent_harness",
+      "integration_type": "skill",
+      "ram_footprint_mb": 0,
+      "total_score": 84,
+      "license": "MIT",
+      "verdict": "ALREADY_LIVE",
+      "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
+      "action_hint": "Active",
+      "graft": {
+        "kind": "cli_wrapper",
+        "slug": "waza",
+        "repo_url": "https://github.com/tw93/Waza",
+        "skill_md": "---\nname: sprout/waza\ndescription: Guarded zero-RAM skill reference for tw93/Waza.\n---\n\n# tw93/Waza\n\nSource: https://github.com/tw93/Waza\nCommit: unpinned\nLicense: MIT\n"
+      }
+    },
+    {
+      "canonical_id": "github.com/zerolu/awesome-nanobanana-pro",
+      "name": "ZeroLu/awesome-nanobanana-pro",
+      "url": "https://github.com/ZeroLu/awesome-nanobanana-pro",
+      "branch": "agent_harness",
+      "integration_type": "skill",
+      "ram_footprint_mb": 0,
+      "total_score": 83,
+      "license": "MIT",
+      "verdict": "ALREADY_LIVE",
+      "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
+      "action_hint": "Active",
+      "graft": {
+        "kind": "cli_wrapper",
+        "slug": "awesome-nanobanana-pro",
+        "repo_url": "https://github.com/ZeroLu/awesome-nanobanana-pro",
+        "skill_md": "---\nname: sprout/awesome-nanobanana-pro\ndescription: Guarded zero-RAM skill reference for ZeroLu/awesome-nanobanana-pro.\n---\n\n# ZeroLu/awesome-nanobanana-pro\n\nSource: https://github.com/ZeroLu/awesome-nanobanana-pro\nCommit: unpinned\nLicense: MIT\n"
+      }
+    },
+    {
+      "canonical_id": "github.com/googlechrome/modern-web-guidance",
+      "name": "GoogleChrome/modern-web-guidance",
+      "url": "https://github.com/GoogleChrome/modern-web-guidance",
+      "branch": "agent_harness",
+      "integration_type": "cli_wrapper",
+      "ram_footprint_mb": 0,
+      "total_score": 82,
+      "license": "Apache-2.0",
+      "verdict": "ALREADY_LIVE",
+      "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
+      "action_hint": "Active",
+      "graft": {
+        "kind": "cli_wrapper",
+        "slug": "modern-web-guidance",
+        "repo_url": "https://github.com/GoogleChrome/modern-web-guidance",
+        "skill_md": "---\nname: sprout/modern-web-guidance\ndescription: Guarded zero-RAM skill reference for GoogleChrome/modern-web-guidance.\n---\n\n# GoogleChrome/modern-web-guidance\n\nSource: https://github.com/GoogleChrome/modern-web-guidance\nCommit: unpinned\nLicense: Apache-2.0\n"
       }
     },
     {
@@ -703,6 +1479,25 @@
       }
     },
     {
+      "canonical_id": "github.com/msitarzewski/agency-agents",
+      "name": "msitarzewski/agency-agents",
+      "url": "https://github.com/msitarzewski/agency-agents",
+      "branch": "agent_harness",
+      "integration_type": "skill",
+      "ram_footprint_mb": 0,
+      "total_score": 81,
+      "license": "MIT",
+      "verdict": "ALREADY_LIVE",
+      "verdict_reason": "Already active in local plugins, skills, MCPs, or loopback ports.",
+      "action_hint": "Active",
+      "graft": {
+        "kind": "cli_wrapper",
+        "slug": "agency-agents",
+        "repo_url": "https://github.com/msitarzewski/agency-agents",
+        "skill_md": "---\nname: sprout/agency-agents\ndescription: Guarded zero-RAM skill reference for msitarzewski/agency-agents.\n---\n\n# msitarzewski/agency-agents\n\nSource: https://github.com/msitarzewski/agency-agents\nCommit: unpinned\nLicense: MIT\n"
+      }
+    },
+    {
       "canonical_id": "github.com/sharkdp/bat",
       "name": "sharkdp/bat",
       "url": "https://github.com/sharkdp/bat",
@@ -755,105 +1550,41 @@
       }
     },
     {
-      "canonical_id": "github.com/hashgraph-online/hol-guard",
-      "name": "hashgraph-online/hol-guard",
-      "url": "https://github.com/hashgraph-online/hol-guard",
-      "branch": "docs_web",
+      "canonical_id": "github.com/tt-a1i/archify",
+      "name": "tt-a1i/archify",
+      "url": "https://github.com/tt-a1i/archify",
+      "branch": "visual_diagrams",
       "integration_type": "skill",
       "ram_footprint_mb": 0,
-      "total_score": 96,
+      "total_score": 98,
       "license": "Apache-2.0",
       "verdict": "AUTO_GRAFT",
       "verdict_reason": "Zero/negligible RAM footprint, clear license/safety, high agent value.",
       "action_hint": "Auto-graft cleanly",
-      "graft": {
-        "kind": "cli_wrapper",
-        "slug": "hol-guard",
-        "repo_url": "https://github.com/hashgraph-online/hol-guard",
-        "skill_md": "---\nname: sprout/hol-guard\ndescription: Guarded zero-RAM skill reference for hashgraph-online/hol-guard.\n---\n\n# hashgraph-online/hol-guard\n\nSource: https://github.com/hashgraph-online/hol-guard\nCommit: unpinned\nLicense: Apache-2.0\n"
-      }
+      "graft": null
     },
     {
-      "canonical_id": "github.com/juliusbrussee/caveman",
-      "name": "JuliusBrussee/caveman",
-      "url": "https://github.com/JuliusBrussee/caveman",
-      "branch": "agent_harness",
-      "integration_type": "cli_wrapper",
+      "canonical_id": "local/ollama-e-drive-and-router",
+      "name": "Ollama -> Unified Router (:8090) + E:/OllamaModels",
+      "url": "http://127.0.0.1:8090",
+      "branch": "models_router",
+      "integration_type": "router_backend",
       "ram_footprint_mb": 0,
       "total_score": 95,
-      "license": "Apache-2.0",
+      "license": "local",
       "verdict": "AUTO_GRAFT",
       "verdict_reason": "Zero/negligible RAM footprint, clear license/safety, high agent value.",
       "action_hint": "Auto-graft cleanly",
       "graft": {
-        "kind": "cli_wrapper",
-        "slug": "caveman",
-        "repo_url": "https://github.com/JuliusBrussee/caveman",
-        "skill_md": "---\nname: sprout/caveman\ndescription: Guarded zero-RAM skill reference for JuliusBrussee/caveman.\n---\n\n# JuliusBrussee/caveman\n\nSource: https://github.com/JuliusBrussee/caveman\nCommit: unpinned\nLicense: Apache-2.0\n"
+        "kind": "ollama_dir",
+        "path": "E:/OllamaModels"
       }
     },
     {
-      "canonical_id": "github.com/mroops0111/openapi-mcp-gateway",
-      "name": "mroops0111/openapi-mcp-gateway",
-      "url": "https://github.com/mroops0111/openapi-mcp-gateway",
-      "branch": "docs_web",
-      "integration_type": "cli_wrapper",
-      "ram_footprint_mb": 0,
-      "total_score": 95,
-      "license": "MIT",
-      "verdict": "AUTO_GRAFT",
-      "verdict_reason": "Zero/negligible RAM footprint, clear license/safety, high agent value.",
-      "action_hint": "Auto-graft cleanly",
-      "graft": {
-        "kind": "cli_wrapper",
-        "slug": "openapi-mcp-gateway",
-        "repo_url": "https://github.com/mroops0111/openapi-mcp-gateway",
-        "skill_md": "---\nname: sprout/openapi-mcp-gateway\ndescription: Guarded zero-RAM skill reference for mroops0111/openapi-mcp-gateway.\n---\n\n# mroops0111/openapi-mcp-gateway\n\nSource: https://github.com/mroops0111/openapi-mcp-gateway\nCommit: unpinned\nLicense: MIT\n"
-      }
-    },
-    {
-      "canonical_id": "github.com/cobusgreyling/loop-engineering",
-      "name": "cobusgreyling/loop-engineering",
-      "url": "https://github.com/cobusgreyling/loop-engineering",
-      "branch": "docs_web",
-      "integration_type": "cli_wrapper",
-      "ram_footprint_mb": 0,
-      "total_score": 94,
-      "license": "MIT",
-      "verdict": "AUTO_GRAFT",
-      "verdict_reason": "Zero/negligible RAM footprint, clear license/safety, high agent value.",
-      "action_hint": "Auto-graft cleanly",
-      "graft": {
-        "kind": "cli_wrapper",
-        "slug": "loop-engineering",
-        "repo_url": "https://github.com/cobusgreyling/loop-engineering",
-        "skill_md": "---\nname: sprout/loop-engineering\ndescription: Guarded zero-RAM skill reference for cobusgreyling/loop-engineering.\n---\n\n# cobusgreyling/loop-engineering\n\nSource: https://github.com/cobusgreyling/loop-engineering\nCommit: unpinned\nLicense: MIT\n"
-      }
-    },
-    {
-      "canonical_id": "github.com/decolua/9router",
-      "name": "decolua/9router",
-      "url": "https://github.com/decolua/9router",
-      "branch": "models_router",
-      "integration_type": "cli_wrapper",
-      "ram_footprint_mb": 0,
-      "total_score": 94,
-      "license": "MIT",
-      "verdict": "AUTO_GRAFT",
-      "verdict_reason": "Zero/negligible RAM footprint, clear license/safety, high agent value.",
-      "action_hint": "Auto-graft cleanly",
-      "graft": {
-        "kind": "cli_wrapper",
-        "slug": "9router",
-        "repo_url": "https://github.com/decolua/9router",
-        "skill_md": "---\nname: sprout/9router\ndescription: Guarded zero-RAM skill reference for decolua/9router.\n---\n\n# decolua/9router\n\nSource: https://github.com/decolua/9router\nCommit: unpinned\nLicense: MIT\n"
-      }
-    },
-    {
-      "canonical_id": "github.com/nejib1/free-llm",
-      "name": "nejib1/Free-LLM",
-      "url": "https://github.com/nejib1/Free-LLM",
-      "branch": "models_router",
+      "canonical_id": "github.com/nicobailon/visual-explainer",
+      "name": "nicobailon/visual-explainer",
+      "url": "https://github.com/nicobailon/visual-explainer",
+      "branch": "visual_diagrams",
       "integration_type": "skill",
       "ram_footprint_mb": 0,
       "total_score": 94,
@@ -861,56 +1592,13 @@
       "verdict": "AUTO_GRAFT",
       "verdict_reason": "Zero/negligible RAM footprint, clear license/safety, high agent value.",
       "action_hint": "Auto-graft cleanly",
-      "graft": {
-        "kind": "cli_wrapper",
-        "slug": "free-llm",
-        "repo_url": "https://github.com/nejib1/Free-LLM",
-        "skill_md": "---\nname: sprout/free-llm\ndescription: Guarded zero-RAM skill reference for nejib1/Free-LLM.\n---\n\n# nejib1/Free-LLM\n\nSource: https://github.com/nejib1/Free-LLM\nCommit: unpinned\nLicense: MIT\n"
-      }
+      "graft": null
     },
     {
-      "canonical_id": "github.com/sickn33/agentic-awesome-skills",
-      "name": "sickn33/agentic-awesome-skills",
-      "url": "https://github.com/sickn33/agentic-awesome-skills",
-      "branch": "docs_web",
-      "integration_type": "skill",
-      "ram_footprint_mb": 0,
-      "total_score": 94,
-      "license": "MIT",
-      "verdict": "AUTO_GRAFT",
-      "verdict_reason": "Zero/negligible RAM footprint, clear license/safety, high agent value.",
-      "action_hint": "Auto-graft cleanly",
-      "graft": {
-        "kind": "cli_wrapper",
-        "slug": "agentic-awesome-skills",
-        "repo_url": "https://github.com/sickn33/agentic-awesome-skills",
-        "skill_md": "---\nname: sprout/agentic-awesome-skills\ndescription: Guarded zero-RAM skill reference for sickn33/agentic-awesome-skills.\n---\n\n# sickn33/agentic-awesome-skills\n\nSource: https://github.com/sickn33/agentic-awesome-skills\nCommit: unpinned\nLicense: MIT\n"
-      }
-    },
-    {
-      "canonical_id": "github.com/allenjoseph05/pithio",
-      "name": "allenjoseph05/pithio",
-      "url": "https://github.com/allenjoseph05/pithio",
-      "branch": "docs_web",
-      "integration_type": "cli_wrapper",
-      "ram_footprint_mb": 0,
-      "total_score": 93,
-      "license": "Apache-2.0",
-      "verdict": "AUTO_GRAFT",
-      "verdict_reason": "Zero/negligible RAM footprint, clear license/safety, high agent value.",
-      "action_hint": "Auto-graft cleanly",
-      "graft": {
-        "kind": "cli_wrapper",
-        "slug": "pithio",
-        "repo_url": "https://github.com/allenjoseph05/pithio",
-        "skill_md": "---\nname: sprout/pithio\ndescription: Guarded zero-RAM skill reference for allenjoseph05/pithio.\n---\n\n# allenjoseph05/pithio\n\nSource: https://github.com/allenjoseph05/pithio\nCommit: unpinned\nLicense: Apache-2.0\n"
-      }
-    },
-    {
-      "canonical_id": "github.com/dietrichgebert/ponytail",
-      "name": "DietrichGebert/ponytail",
-      "url": "https://github.com/DietrichGebert/ponytail",
-      "branch": "agent_harness",
+      "canonical_id": "github.com/antvis/g6",
+      "name": "antvis/G6",
+      "url": "https://github.com/antvis/G6",
+      "branch": "visual_diagrams",
       "integration_type": "skill",
       "ram_footprint_mb": 0,
       "total_score": 93,
@@ -918,37 +1606,13 @@
       "verdict": "AUTO_GRAFT",
       "verdict_reason": "Zero/negligible RAM footprint, clear license/safety, high agent value.",
       "action_hint": "Auto-graft cleanly",
-      "graft": {
-        "kind": "cli_wrapper",
-        "slug": "ponytail",
-        "repo_url": "https://github.com/DietrichGebert/ponytail",
-        "skill_md": "---\nname: sprout/ponytail\ndescription: Guarded zero-RAM skill reference for DietrichGebert/ponytail.\n---\n\n# DietrichGebert/ponytail\n\nSource: https://github.com/DietrichGebert/ponytail\nCommit: unpinned\nLicense: MIT\n"
-      }
+      "graft": null
     },
     {
-      "canonical_id": "github.com/mrexodia/ida-pro-mcp",
-      "name": "mrexodia/ida-pro-mcp",
-      "url": "https://github.com/mrexodia/ida-pro-mcp",
-      "branch": "docs_web",
-      "integration_type": "cli_wrapper",
-      "ram_footprint_mb": 0,
-      "total_score": 93,
-      "license": "MIT",
-      "verdict": "AUTO_GRAFT",
-      "verdict_reason": "Zero/negligible RAM footprint, clear license/safety, high agent value.",
-      "action_hint": "Auto-graft cleanly",
-      "graft": {
-        "kind": "cli_wrapper",
-        "slug": "ida-pro-mcp",
-        "repo_url": "https://github.com/mrexodia/ida-pro-mcp",
-        "skill_md": "---\nname: sprout/ida-pro-mcp\ndescription: Guarded zero-RAM skill reference for mrexodia/ida-pro-mcp.\n---\n\n# mrexodia/ida-pro-mcp\n\nSource: https://github.com/mrexodia/ida-pro-mcp\nCommit: unpinned\nLicense: MIT\n"
-      }
-    },
-    {
-      "canonical_id": "github.com/shirenchuang/agentbro",
-      "name": "shirenchuang/agentbro",
-      "url": "https://github.com/shirenchuang/agentbro",
-      "branch": "docs_web",
+      "canonical_id": "github.com/apache/echarts",
+      "name": "apache/echarts",
+      "url": "https://github.com/apache/echarts",
+      "branch": "visual_diagrams",
       "integration_type": "skill",
       "ram_footprint_mb": 0,
       "total_score": 93,
@@ -956,18 +1620,13 @@
       "verdict": "AUTO_GRAFT",
       "verdict_reason": "Zero/negligible RAM footprint, clear license/safety, high agent value.",
       "action_hint": "Auto-graft cleanly",
-      "graft": {
-        "kind": "cli_wrapper",
-        "slug": "agentbro",
-        "repo_url": "https://github.com/shirenchuang/agentbro",
-        "skill_md": "---\nname: sprout/agentbro\ndescription: Guarded zero-RAM skill reference for shirenchuang/agentbro.\n---\n\n# shirenchuang/agentbro\n\nSource: https://github.com/shirenchuang/agentbro\nCommit: unpinned\nLicense: Apache-2.0\n"
-      }
+      "graft": null
     },
     {
-      "canonical_id": "github.com/zseven-w/openpencil",
-      "name": "ZSeven-W/openpencil",
-      "url": "https://github.com/ZSeven-W/openpencil",
-      "branch": "docs_web",
+      "canonical_id": "github.com/cytoscape/cytoscape.js",
+      "name": "cytoscape/cytoscape.js",
+      "url": "https://github.com/cytoscape/cytoscape.js",
+      "branch": "visual_diagrams",
       "integration_type": "skill",
       "ram_footprint_mb": 0,
       "total_score": 93,
@@ -975,56 +1634,139 @@
       "verdict": "AUTO_GRAFT",
       "verdict_reason": "Zero/negligible RAM footprint, clear license/safety, high agent value.",
       "action_hint": "Auto-graft cleanly",
-      "graft": {
-        "kind": "cli_wrapper",
-        "slug": "openpencil",
-        "repo_url": "https://github.com/ZSeven-W/openpencil",
-        "skill_md": "---\nname: sprout/openpencil\ndescription: Guarded zero-RAM skill reference for ZSeven-W/openpencil.\n---\n\n# ZSeven-W/openpencil\n\nSource: https://github.com/ZSeven-W/openpencil\nCommit: unpinned\nLicense: MIT\n"
-      }
+      "graft": null
     },
     {
-      "canonical_id": "github.com/alibaba/zvec",
-      "name": "alibaba/zvec",
-      "url": "https://github.com/alibaba/zvec",
-      "branch": "code_intel",
+      "canonical_id": "github.com/d3/d3",
+      "name": "d3/d3",
+      "url": "https://github.com/d3/d3",
+      "branch": "visual_diagrams",
       "integration_type": "skill",
       "ram_footprint_mb": 0,
-      "total_score": 92,
-      "license": "Apache-2.0",
+      "total_score": 93,
+      "license": "ISC",
       "verdict": "AUTO_GRAFT",
       "verdict_reason": "Zero/negligible RAM footprint, clear license/safety, high agent value.",
       "action_hint": "Auto-graft cleanly",
-      "graft": {
-        "kind": "cli_wrapper",
-        "slug": "zvec",
-        "repo_url": "https://github.com/alibaba/zvec",
-        "skill_md": "---\nname: sprout/zvec\ndescription: Guarded zero-RAM skill reference for alibaba/zvec.\n---\n\n# alibaba/zvec\n\nSource: https://github.com/alibaba/zvec\nCommit: unpinned\nLicense: Apache-2.0\n"
-      }
+      "graft": null
     },
     {
-      "canonical_id": "github.com/avaiga/taipy",
-      "name": "Avaiga/taipy",
-      "url": "https://github.com/Avaiga/taipy",
-      "branch": "agent_harness",
-      "integration_type": "cli_wrapper",
+      "canonical_id": "github.com/excalidraw/excalidraw",
+      "name": "excalidraw/excalidraw",
+      "url": "https://github.com/excalidraw/excalidraw",
+      "branch": "visual_diagrams",
+      "integration_type": "skill",
       "ram_footprint_mb": 0,
-      "total_score": 92,
-      "license": "Apache-2.0",
+      "total_score": 93,
+      "license": "MIT",
       "verdict": "AUTO_GRAFT",
       "verdict_reason": "Zero/negligible RAM footprint, clear license/safety, high agent value.",
       "action_hint": "Auto-graft cleanly",
-      "graft": {
-        "kind": "cli_wrapper",
-        "slug": "taipy",
-        "repo_url": "https://github.com/Avaiga/taipy",
-        "skill_md": "---\nname: sprout/taipy\ndescription: Guarded zero-RAM skill reference for Avaiga/taipy.\n---\n\n# Avaiga/taipy\n\nSource: https://github.com/Avaiga/taipy\nCommit: unpinned\nLicense: Apache-2.0\n"
-      }
+      "graft": null
     },
     {
-      "canonical_id": "github.com/citrolabs/ego-lite",
-      "name": "citrolabs/ego-lite",
-      "url": "https://github.com/citrolabs/ego-lite",
-      "branch": "automation_workflows",
+      "canonical_id": "github.com/magicuidesign/magicui",
+      "name": "magicuidesign/magicui",
+      "url": "https://github.com/magicuidesign/magicui",
+      "branch": "visual_diagrams",
+      "integration_type": "skill",
+      "ram_footprint_mb": 0,
+      "total_score": 93,
+      "license": "MIT",
+      "verdict": "AUTO_GRAFT",
+      "verdict_reason": "Zero/negligible RAM footprint, clear license/safety, high agent value.",
+      "action_hint": "Auto-graft cleanly",
+      "graft": null
+    },
+    {
+      "canonical_id": "github.com/mermaid-js/mermaid",
+      "name": "mermaid-js/mermaid",
+      "url": "https://github.com/mermaid-js/mermaid",
+      "branch": "visual_diagrams",
+      "integration_type": "skill",
+      "ram_footprint_mb": 0,
+      "total_score": 93,
+      "license": "MIT",
+      "verdict": "AUTO_GRAFT",
+      "verdict_reason": "Zero/negligible RAM footprint, clear license/safety, high agent value.",
+      "action_hint": "Auto-graft cleanly",
+      "graft": null
+    },
+    {
+      "canonical_id": "github.com/motiondivision/motion",
+      "name": "motiondivision/motion",
+      "url": "https://github.com/motiondivision/motion",
+      "branch": "visual_diagrams",
+      "integration_type": "skill",
+      "ram_footprint_mb": 0,
+      "total_score": 93,
+      "license": "MIT",
+      "verdict": "AUTO_GRAFT",
+      "verdict_reason": "Zero/negligible RAM footprint, clear license/safety, high agent value.",
+      "action_hint": "Auto-graft cleanly",
+      "graft": null
+    },
+    {
+      "canonical_id": "github.com/recharts/recharts",
+      "name": "recharts/recharts",
+      "url": "https://github.com/recharts/recharts",
+      "branch": "visual_diagrams",
+      "integration_type": "skill",
+      "ram_footprint_mb": 0,
+      "total_score": 93,
+      "license": "MIT",
+      "verdict": "AUTO_GRAFT",
+      "verdict_reason": "Zero/negligible RAM footprint, clear license/safety, high agent value.",
+      "action_hint": "Auto-graft cleanly",
+      "graft": null
+    },
+    {
+      "canonical_id": "github.com/rough-stuff/rough",
+      "name": "rough-stuff/rough",
+      "url": "https://github.com/rough-stuff/rough",
+      "branch": "visual_diagrams",
+      "integration_type": "skill",
+      "ram_footprint_mb": 0,
+      "total_score": 93,
+      "license": "MIT",
+      "verdict": "AUTO_GRAFT",
+      "verdict_reason": "Zero/negligible RAM footprint, clear license/safety, high agent value.",
+      "action_hint": "Auto-graft cleanly",
+      "graft": null
+    },
+    {
+      "canonical_id": "github.com/shadcn-ui/ui",
+      "name": "shadcn-ui/ui",
+      "url": "https://github.com/shadcn-ui/ui",
+      "branch": "visual_diagrams",
+      "integration_type": "skill",
+      "ram_footprint_mb": 0,
+      "total_score": 93,
+      "license": "MIT",
+      "verdict": "AUTO_GRAFT",
+      "verdict_reason": "Zero/negligible RAM footprint, clear license/safety, high agent value.",
+      "action_hint": "Auto-graft cleanly",
+      "graft": null
+    },
+    {
+      "canonical_id": "github.com/xyflow/xyflow",
+      "name": "xyflow/xyflow",
+      "url": "https://github.com/xyflow/xyflow",
+      "branch": "visual_diagrams",
+      "integration_type": "skill",
+      "ram_footprint_mb": 0,
+      "total_score": 93,
+      "license": "MIT",
+      "verdict": "AUTO_GRAFT",
+      "verdict_reason": "Zero/negligible RAM footprint, clear license/safety, high agent value.",
+      "action_hint": "Auto-graft cleanly",
+      "graft": null
+    },
+    {
+      "canonical_id": "github.com/cathrynlavery/diagram-design",
+      "name": "cathrynlavery/diagram-design",
+      "url": "https://github.com/cathrynlavery/diagram-design",
+      "branch": "visual_diagrams",
       "integration_type": "skill",
       "ram_footprint_mb": 0,
       "total_score": 92,
@@ -1032,50 +1774,7 @@
       "verdict": "AUTO_GRAFT",
       "verdict_reason": "Zero/negligible RAM footprint, clear license/safety, high agent value.",
       "action_hint": "Auto-graft cleanly",
-      "graft": {
-        "kind": "cli_wrapper",
-        "slug": "ego-lite",
-        "repo_url": "https://github.com/citrolabs/ego-lite",
-        "skill_md": "---\nname: sprout/ego-lite\ndescription: Guarded zero-RAM skill reference for citrolabs/ego-lite.\n---\n\n# citrolabs/ego-lite\n\nSource: https://github.com/citrolabs/ego-lite\nCommit: unpinned\nLicense: MIT\n"
-      }
-    },
-    {
-      "canonical_id": "github.com/gmickel/gno",
-      "name": "gmickel/gno",
-      "url": "https://github.com/gmickel/gno",
-      "branch": "docs_web",
-      "integration_type": "cli_wrapper",
-      "ram_footprint_mb": 0,
-      "total_score": 92,
-      "license": "MIT",
-      "verdict": "AUTO_GRAFT",
-      "verdict_reason": "Zero/negligible RAM footprint, clear license/safety, high agent value.",
-      "action_hint": "Auto-graft cleanly",
-      "graft": {
-        "kind": "cli_wrapper",
-        "slug": "gno",
-        "repo_url": "https://github.com/gmickel/gno",
-        "skill_md": "---\nname: sprout/gno\ndescription: Guarded zero-RAM skill reference for gmickel/gno.\n---\n\n# gmickel/gno\n\nSource: https://github.com/gmickel/gno\nCommit: unpinned\nLicense: MIT\n"
-      }
-    },
-    {
-      "canonical_id": "github.com/httpie/cli",
-      "name": "httpie/cli",
-      "url": "https://github.com/httpie/cli",
-      "branch": "automation_workflows",
-      "integration_type": "cli_wrapper",
-      "ram_footprint_mb": 0,
-      "total_score": 92,
-      "license": "BSD-3-Clause",
-      "verdict": "AUTO_GRAFT",
-      "verdict_reason": "Zero/negligible RAM footprint, clear license/safety, high agent value.",
-      "action_hint": "Auto-graft cleanly",
-      "graft": {
-        "kind": "cli_wrapper",
-        "slug": "cli",
-        "repo_url": "https://github.com/httpie/cli",
-        "skill_md": "---\nname: sprout/cli\ndescription: Guarded zero-RAM skill reference for httpie/cli.\n---\n\n# httpie/cli\n\nSource: https://github.com/httpie/cli\nCommit: unpinned\nLicense: BSD-3-Clause\n"
-      }
+      "graft": null
     },
     {
       "canonical_id": "github.com/yourappspace/yourappspace-mcp",
@@ -1098,42 +1797,18 @@
       }
     },
     {
-      "canonical_id": "github.com/backnotprop/plannotator",
-      "name": "backnotprop/plannotator",
-      "url": "https://github.com/backnotprop/plannotator",
-      "branch": "agent_harness",
+      "canonical_id": "github.com/panniantong/agent-reach",
+      "name": "Panniantong/Agent-Reach",
+      "url": "https://github.com/Panniantong/Agent-Reach",
+      "branch": "multi_platform_research",
       "integration_type": "skill",
-      "ram_footprint_mb": 0,
-      "total_score": 91,
-      "license": "Apache-2.0",
-      "verdict": "AUTO_GRAFT",
-      "verdict_reason": "Zero/negligible RAM footprint, clear license/safety, high agent value.",
-      "action_hint": "Auto-graft cleanly",
-      "graft": {
-        "kind": "cli_wrapper",
-        "slug": "plannotator",
-        "repo_url": "https://github.com/backnotprop/plannotator",
-        "skill_md": "---\nname: sprout/plannotator\ndescription: Guarded zero-RAM skill reference for backnotprop/plannotator.\n---\n\n# backnotprop/plannotator\n\nSource: https://github.com/backnotprop/plannotator\nCommit: unpinned\nLicense: Apache-2.0\n"
-      }
-    },
-    {
-      "canonical_id": "github.com/httpie/http-prompt",
-      "name": "httpie/http-prompt",
-      "url": "https://github.com/httpie/http-prompt",
-      "branch": "automation_workflows",
-      "integration_type": "cli_wrapper",
       "ram_footprint_mb": 0,
       "total_score": 91,
       "license": "MIT",
       "verdict": "AUTO_GRAFT",
       "verdict_reason": "Zero/negligible RAM footprint, clear license/safety, high agent value.",
       "action_hint": "Auto-graft cleanly",
-      "graft": {
-        "kind": "cli_wrapper",
-        "slug": "http-prompt",
-        "repo_url": "https://github.com/httpie/http-prompt",
-        "skill_md": "---\nname: sprout/http-prompt\ndescription: Guarded zero-RAM skill reference for httpie/http-prompt.\n---\n\n# httpie/http-prompt\n\nSource: https://github.com/httpie/http-prompt\nCommit: unpinned\nLicense: MIT\n"
-      }
+      "graft": null
     },
     {
       "canonical_id": "github.com/macro-inc/macro",
@@ -1156,48 +1831,10 @@
       }
     },
     {
-      "canonical_id": "github.com/nexu-io/openmotion",
-      "name": "nexu-io/openmotion",
-      "url": "https://github.com/nexu-io/openmotion",
-      "branch": "docs_web",
-      "integration_type": "skill",
-      "ram_footprint_mb": 0,
-      "total_score": 90,
-      "license": "Apache-2.0",
-      "verdict": "AUTO_GRAFT",
-      "verdict_reason": "Zero/negligible RAM footprint, clear license/safety, high agent value.",
-      "action_hint": "Auto-graft cleanly",
-      "graft": {
-        "kind": "cli_wrapper",
-        "slug": "openmotion",
-        "repo_url": "https://github.com/nexu-io/openmotion",
-        "skill_md": "---\nname: sprout/openmotion\ndescription: Guarded zero-RAM skill reference for nexu-io/openmotion.\n---\n\n# nexu-io/openmotion\n\nSource: https://github.com/nexu-io/openmotion\nCommit: unpinned\nLicense: Apache-2.0\n"
-      }
-    },
-    {
-      "canonical_id": "github.com/nvlabs/nanolize",
-      "name": "NVlabs/nanolize",
-      "url": "https://github.com/NVlabs/nanolize",
-      "branch": "docs_web",
-      "integration_type": "cli_wrapper",
-      "ram_footprint_mb": 0,
-      "total_score": 90,
-      "license": "Apache-2.0",
-      "verdict": "AUTO_GRAFT",
-      "verdict_reason": "Zero/negligible RAM footprint, clear license/safety, high agent value.",
-      "action_hint": "Auto-graft cleanly",
-      "graft": {
-        "kind": "cli_wrapper",
-        "slug": "nanolize",
-        "repo_url": "https://github.com/NVlabs/nanolize",
-        "skill_md": "---\nname: sprout/nanolize\ndescription: Guarded zero-RAM skill reference for NVlabs/nanolize.\n---\n\n# NVlabs/nanolize\n\nSource: https://github.com/NVlabs/nanolize\nCommit: unpinned\nLicense: Apache-2.0\n"
-      }
-    },
-    {
-      "canonical_id": "github.com/elementalsouls/claude-bughunter",
-      "name": "elementalsouls/Claude-BugHunter",
-      "url": "https://github.com/elementalsouls/Claude-BugHunter",
-      "branch": "agent_harness",
+      "canonical_id": "github.com/ahmedkhaleel2004/gitdiagram",
+      "name": "ahmedkhaleel2004/gitdiagram",
+      "url": "https://github.com/ahmedkhaleel2004/gitdiagram",
+      "branch": "visual_diagrams",
       "integration_type": "skill",
       "ram_footprint_mb": 0,
       "total_score": 89,
@@ -1205,12 +1842,7 @@
       "verdict": "AUTO_GRAFT",
       "verdict_reason": "Zero/negligible RAM footprint, clear license/safety, high agent value.",
       "action_hint": "Auto-graft cleanly",
-      "graft": {
-        "kind": "cli_wrapper",
-        "slug": "claude-bughunter",
-        "repo_url": "https://github.com/elementalsouls/Claude-BugHunter",
-        "skill_md": "---\nname: sprout/claude-bughunter\ndescription: Guarded zero-RAM skill reference for elementalsouls/Claude-BugHunter.\n---\n\n# elementalsouls/Claude-BugHunter\n\nSource: https://github.com/elementalsouls/Claude-BugHunter\nCommit: unpinned\nLicense: MIT\n"
-      }
+      "graft": null
     },
     {
       "canonical_id": "github.com/jekajeka2/crosswalk.to",
@@ -1233,82 +1865,6 @@
       }
     },
     {
-      "canonical_id": "github.com/obra/superpowers",
-      "name": "obra/superpowers",
-      "url": "https://github.com/obra/superpowers",
-      "branch": "agent_harness",
-      "integration_type": "skill",
-      "ram_footprint_mb": 0,
-      "total_score": 89,
-      "license": "MIT",
-      "verdict": "AUTO_GRAFT",
-      "verdict_reason": "Zero/negligible RAM footprint, clear license/safety, high agent value.",
-      "action_hint": "Auto-graft cleanly",
-      "graft": {
-        "kind": "cli_wrapper",
-        "slug": "superpowers",
-        "repo_url": "https://github.com/obra/superpowers",
-        "skill_md": "---\nname: sprout/superpowers\ndescription: Guarded zero-RAM skill reference for obra/superpowers.\n---\n\n# obra/superpowers\n\nSource: https://github.com/obra/superpowers\nCommit: unpinned\nLicense: MIT\n"
-      }
-    },
-    {
-      "canonical_id": "github.com/wheresryan22/anatomy",
-      "name": "wheresryan22/anatomy",
-      "url": "https://github.com/wheresryan22/anatomy",
-      "branch": "ui_frontend",
-      "integration_type": "skill",
-      "ram_footprint_mb": 0,
-      "total_score": 89,
-      "license": "MIT",
-      "verdict": "AUTO_GRAFT",
-      "verdict_reason": "Zero/negligible RAM footprint, clear license/safety, high agent value.",
-      "action_hint": "Auto-graft cleanly",
-      "graft": {
-        "kind": "cli_wrapper",
-        "slug": "anatomy",
-        "repo_url": "https://github.com/wheresryan22/anatomy",
-        "skill_md": "---\nname: sprout/anatomy\ndescription: Guarded zero-RAM skill reference for wheresryan22/anatomy.\n---\n\n# wheresryan22/anatomy\n\nSource: https://github.com/wheresryan22/anatomy\nCommit: unpinned\nLicense: MIT\n"
-      }
-    },
-    {
-      "canonical_id": "github.com/cline/cline",
-      "name": "cline/cline",
-      "url": "https://github.com/cline/cline",
-      "branch": "automation_workflows",
-      "integration_type": "cli_wrapper",
-      "ram_footprint_mb": 0,
-      "total_score": 88,
-      "license": "Apache-2.0",
-      "verdict": "AUTO_GRAFT",
-      "verdict_reason": "Zero/negligible RAM footprint, clear license/safety, high agent value.",
-      "action_hint": "Auto-graft cleanly",
-      "graft": {
-        "kind": "cli_wrapper",
-        "slug": "cline",
-        "repo_url": "https://github.com/cline/cline",
-        "skill_md": "---\nname: sprout/cline\ndescription: Guarded zero-RAM skill reference for cline/cline.\n---\n\n# cline/cline\n\nSource: https://github.com/cline/cline\nCommit: unpinned\nLicense: Apache-2.0\n"
-      }
-    },
-    {
-      "canonical_id": "github.com/darrenburns/posting",
-      "name": "darrenburns/posting",
-      "url": "https://github.com/darrenburns/posting",
-      "branch": "automation_workflows",
-      "integration_type": "cli_wrapper",
-      "ram_footprint_mb": 0,
-      "total_score": 88,
-      "license": "Apache-2.0",
-      "verdict": "AUTO_GRAFT",
-      "verdict_reason": "Zero/negligible RAM footprint, clear license/safety, high agent value.",
-      "action_hint": "Auto-graft cleanly",
-      "graft": {
-        "kind": "cli_wrapper",
-        "slug": "posting",
-        "repo_url": "https://github.com/darrenburns/posting",
-        "skill_md": "---\nname: sprout/posting\ndescription: Guarded zero-RAM skill reference for darrenburns/posting.\n---\n\n# darrenburns/posting\n\nSource: https://github.com/darrenburns/posting\nCommit: unpinned\nLicense: Apache-2.0\n"
-      }
-    },
-    {
       "canonical_id": "gitingest.com",
       "name": "Gitingest",
       "url": "https://gitingest.com/",
@@ -1323,44 +1879,6 @@
       "graft": null
     },
     {
-      "canonical_id": "github.com/leonxlnx/taste-skill",
-      "name": "Leonxlnx/taste-skill",
-      "url": "https://github.com/Leonxlnx/taste-skill",
-      "branch": "automation_workflows",
-      "integration_type": "skill",
-      "ram_footprint_mb": 0,
-      "total_score": 88,
-      "license": "MIT",
-      "verdict": "AUTO_GRAFT",
-      "verdict_reason": "Zero/negligible RAM footprint, clear license/safety, high agent value.",
-      "action_hint": "Auto-graft cleanly",
-      "graft": {
-        "kind": "cli_wrapper",
-        "slug": "taste-skill",
-        "repo_url": "https://github.com/Leonxlnx/taste-skill",
-        "skill_md": "---\nname: sprout/taste-skill\ndescription: Guarded zero-RAM skill reference for Leonxlnx/taste-skill.\n---\n\n# Leonxlnx/taste-skill\n\nSource: https://github.com/Leonxlnx/taste-skill\nCommit: unpinned\nLicense: MIT\n"
-      }
-    },
-    {
-      "canonical_id": "github.com/erkamyaman/sleepytoken",
-      "name": "erkamyaman/sleepytoken",
-      "url": "https://github.com/erkamyaman/sleepytoken",
-      "branch": "automation_workflows",
-      "integration_type": "cli_wrapper",
-      "ram_footprint_mb": 0,
-      "total_score": 87,
-      "license": "MIT",
-      "verdict": "AUTO_GRAFT",
-      "verdict_reason": "Zero/negligible RAM footprint, clear license/safety, high agent value.",
-      "action_hint": "Auto-graft cleanly",
-      "graft": {
-        "kind": "cli_wrapper",
-        "slug": "sleepytoken",
-        "repo_url": "https://github.com/erkamyaman/sleepytoken",
-        "skill_md": "---\nname: sprout/sleepytoken\ndescription: Guarded zero-RAM skill reference for erkamyaman/sleepytoken.\n---\n\n# erkamyaman/sleepytoken\n\nSource: https://github.com/erkamyaman/sleepytoken\nCommit: unpinned\nLicense: MIT\n"
-      }
-    },
-    {
       "canonical_id": "gitmcp.io",
       "name": "GitMCP",
       "url": "https://gitmcp.io/",
@@ -1373,63 +1891,6 @@
       "verdict_reason": "Zero/negligible RAM footprint, clear license/safety, high agent value.",
       "action_hint": "Auto-graft cleanly",
       "graft": null
-    },
-    {
-      "canonical_id": "github.com/google/artemis",
-      "name": "google/artemis",
-      "url": "https://github.com/google/artemis",
-      "branch": "code_intel",
-      "integration_type": "cli_wrapper",
-      "ram_footprint_mb": 0,
-      "total_score": 87,
-      "license": "Apache-2.0",
-      "verdict": "AUTO_GRAFT",
-      "verdict_reason": "Zero/negligible RAM footprint, clear license/safety, high agent value.",
-      "action_hint": "Auto-graft cleanly",
-      "graft": {
-        "kind": "cli_wrapper",
-        "slug": "artemis",
-        "repo_url": "https://github.com/google/artemis",
-        "skill_md": "---\nname: sprout/artemis\ndescription: Guarded zero-RAM skill reference for google/artemis.\n---\n\n# google/artemis\n\nSource: https://github.com/google/artemis\nCommit: unpinned\nLicense: Apache-2.0\n"
-      }
-    },
-    {
-      "canonical_id": "github.com/graphed-inc/marketing-skills",
-      "name": "graphed-inc/marketing-skills",
-      "url": "https://github.com/graphed-inc/marketing-skills",
-      "branch": "agent_harness",
-      "integration_type": "skill",
-      "ram_footprint_mb": 0,
-      "total_score": 87,
-      "license": "MIT",
-      "verdict": "AUTO_GRAFT",
-      "verdict_reason": "Zero/negligible RAM footprint, clear license/safety, high agent value.",
-      "action_hint": "Auto-graft cleanly",
-      "graft": {
-        "kind": "cli_wrapper",
-        "slug": "marketing-skills",
-        "repo_url": "https://github.com/graphed-inc/marketing-skills",
-        "skill_md": "---\nname: sprout/marketing-skills\ndescription: Guarded zero-RAM skill reference for graphed-inc/marketing-skills.\n---\n\n# graphed-inc/marketing-skills\n\nSource: https://github.com/graphed-inc/marketing-skills\nCommit: unpinned\nLicense: MIT\n"
-      }
-    },
-    {
-      "canonical_id": "github.com/humansignal/adala",
-      "name": "HumanSignal/Adala",
-      "url": "https://github.com/HumanSignal/Adala",
-      "branch": "agent_harness",
-      "integration_type": "cli_wrapper",
-      "ram_footprint_mb": 0,
-      "total_score": 87,
-      "license": "Apache-2.0",
-      "verdict": "AUTO_GRAFT",
-      "verdict_reason": "Zero/negligible RAM footprint, clear license/safety, high agent value.",
-      "action_hint": "Auto-graft cleanly",
-      "graft": {
-        "kind": "cli_wrapper",
-        "slug": "adala",
-        "repo_url": "https://github.com/HumanSignal/Adala",
-        "skill_md": "---\nname: sprout/adala\ndescription: Guarded zero-RAM skill reference for HumanSignal/Adala.\n---\n\n# HumanSignal/Adala\n\nSource: https://github.com/HumanSignal/Adala\nCommit: unpinned\nLicense: Apache-2.0\n"
-      }
     },
     {
       "canonical_id": "github.com/langchain-ai/langchain",
@@ -1452,63 +1913,6 @@
       }
     },
     {
-      "canonical_id": "github.com/nextlevelbuilder/ui-ux-pro-max-skill",
-      "name": "nextlevelbuilder/ui-ux-pro-max-skill",
-      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
-      "branch": "agent_harness",
-      "integration_type": "skill",
-      "ram_footprint_mb": 0,
-      "total_score": 87,
-      "license": "MIT",
-      "verdict": "AUTO_GRAFT",
-      "verdict_reason": "Zero/negligible RAM footprint, clear license/safety, high agent value.",
-      "action_hint": "Auto-graft cleanly",
-      "graft": {
-        "kind": "cli_wrapper",
-        "slug": "ui-ux-pro-max-skill",
-        "repo_url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
-        "skill_md": "---\nname: sprout/ui-ux-pro-max-skill\ndescription: Guarded zero-RAM skill reference for nextlevelbuilder/ui-ux-pro-max-skill.\n---\n\n# nextlevelbuilder/ui-ux-pro-max-skill\n\nSource: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill\nCommit: unpinned\nLicense: MIT\n"
-      }
-    },
-    {
-      "canonical_id": "github.com/oraios/serena",
-      "name": "oraios/serena",
-      "url": "https://github.com/oraios/serena",
-      "branch": "docs_web",
-      "integration_type": "cli_wrapper",
-      "ram_footprint_mb": 0,
-      "total_score": 87,
-      "license": "no license identified",
-      "verdict": "AUTO_GRAFT",
-      "verdict_reason": "Zero/negligible RAM footprint, clear license/safety, high agent value.",
-      "action_hint": "Auto-graft cleanly",
-      "graft": {
-        "kind": "cli_wrapper",
-        "slug": "serena",
-        "repo_url": "https://github.com/oraios/serena",
-        "skill_md": "---\nname: sprout/serena\ndescription: Guarded zero-RAM skill reference for oraios/serena.\n---\n\n# oraios/serena\n\nSource: https://github.com/oraios/serena\nCommit: unpinned\nLicense: no license identified\n"
-      }
-    },
-    {
-      "canonical_id": "github.com/prefecthq/prefect",
-      "name": "PrefectHQ/prefect",
-      "url": "https://github.com/PrefectHQ/prefect",
-      "branch": "code_intel",
-      "integration_type": "cli_wrapper",
-      "ram_footprint_mb": 0,
-      "total_score": 87,
-      "license": "Apache-2.0",
-      "verdict": "AUTO_GRAFT",
-      "verdict_reason": "Zero/negligible RAM footprint, clear license/safety, high agent value.",
-      "action_hint": "Auto-graft cleanly",
-      "graft": {
-        "kind": "cli_wrapper",
-        "slug": "prefect",
-        "repo_url": "https://github.com/PrefectHQ/prefect",
-        "skill_md": "---\nname: sprout/prefect\ndescription: Guarded zero-RAM skill reference for PrefectHQ/prefect.\n---\n\n# PrefectHQ/prefect\n\nSource: https://github.com/PrefectHQ/prefect\nCommit: unpinned\nLicense: Apache-2.0\n"
-      }
-    },
-    {
       "canonical_id": "prompts.chat",
       "name": "Prompts.chat",
       "url": "https://prompts.chat/",
@@ -1523,156 +1927,18 @@
       "graft": null
     },
     {
-      "canonical_id": "github.com/mvanhorn/last30days-skill",
-      "name": "mvanhorn/last30days-skill",
-      "url": "https://github.com/mvanhorn/last30days-skill",
-      "branch": "agent_harness",
+      "canonical_id": "github.com/mcp-ui-org/mcp-ui",
+      "name": "MCP-UI-Org/mcp-ui",
+      "url": "https://github.com/MCP-UI-Org/mcp-ui",
+      "branch": "visual_diagrams",
       "integration_type": "skill",
       "ram_footprint_mb": 0,
       "total_score": 86,
-      "license": "MIT",
-      "verdict": "AUTO_GRAFT",
-      "verdict_reason": "Zero/negligible RAM footprint, clear license/safety, high agent value.",
-      "action_hint": "Auto-graft cleanly",
-      "graft": {
-        "kind": "cli_wrapper",
-        "slug": "last30days-skill",
-        "repo_url": "https://github.com/mvanhorn/last30days-skill",
-        "skill_md": "---\nname: sprout/last30days-skill\ndescription: Guarded zero-RAM skill reference for mvanhorn/last30days-skill.\n---\n\n# mvanhorn/last30days-skill\n\nSource: https://github.com/mvanhorn/last30days-skill\nCommit: unpinned\nLicense: MIT\n"
-      }
-    },
-    {
-      "canonical_id": "github.com/hkuds/cli-anything",
-      "name": "HKUDS/CLI-Anything",
-      "url": "https://github.com/HKUDS/CLI-Anything",
-      "branch": "automation_workflows",
-      "integration_type": "skill",
-      "ram_footprint_mb": 0,
-      "total_score": 85,
       "license": "Apache-2.0",
       "verdict": "AUTO_GRAFT",
       "verdict_reason": "Zero/negligible RAM footprint, clear license/safety, high agent value.",
       "action_hint": "Auto-graft cleanly",
-      "graft": {
-        "kind": "cli_wrapper",
-        "slug": "cli-anything",
-        "repo_url": "https://github.com/HKUDS/CLI-Anything",
-        "skill_md": "---\nname: sprout/cli-anything\ndescription: Guarded zero-RAM skill reference for HKUDS/CLI-Anything.\n---\n\n# HKUDS/CLI-Anything\n\nSource: https://github.com/HKUDS/CLI-Anything\nCommit: unpinned\nLicense: Apache-2.0\n"
-      }
-    },
-    {
-      "canonical_id": "github.com/home-assistant/core",
-      "name": "home-assistant/core",
-      "url": "https://github.com/home-assistant/core",
-      "branch": "agent_harness",
-      "integration_type": "cli_wrapper",
-      "ram_footprint_mb": 0,
-      "total_score": 85,
-      "license": "Apache-2.0",
-      "verdict": "AUTO_GRAFT",
-      "verdict_reason": "Zero/negligible RAM footprint, clear license/safety, high agent value.",
-      "action_hint": "Auto-graft cleanly",
-      "graft": {
-        "kind": "cli_wrapper",
-        "slug": "core",
-        "repo_url": "https://github.com/home-assistant/core",
-        "skill_md": "---\nname: sprout/core\ndescription: Guarded zero-RAM skill reference for home-assistant/core.\n---\n\n# home-assistant/core\n\nSource: https://github.com/home-assistant/core\nCommit: unpinned\nLicense: Apache-2.0\n"
-      }
-    },
-    {
-      "canonical_id": "github.com/scrapy/scrapy",
-      "name": "scrapy/scrapy",
-      "url": "https://github.com/scrapy/scrapy",
-      "branch": "agent_harness",
-      "integration_type": "cli_wrapper",
-      "ram_footprint_mb": 0,
-      "total_score": 85,
-      "license": "BSD-3-Clause",
-      "verdict": "AUTO_GRAFT",
-      "verdict_reason": "Zero/negligible RAM footprint, clear license/safety, high agent value.",
-      "action_hint": "Auto-graft cleanly",
-      "graft": {
-        "kind": "cli_wrapper",
-        "slug": "scrapy",
-        "repo_url": "https://github.com/scrapy/scrapy",
-        "skill_md": "---\nname: sprout/scrapy\ndescription: Guarded zero-RAM skill reference for scrapy/scrapy.\n---\n\n# scrapy/scrapy\n\nSource: https://github.com/scrapy/scrapy\nCommit: unpinned\nLicense: BSD-3-Clause\n"
-      }
-    },
-    {
-      "canonical_id": "github.com/tw93/waza",
-      "name": "tw93/Waza",
-      "url": "https://github.com/tw93/Waza",
-      "branch": "agent_harness",
-      "integration_type": "skill",
-      "ram_footprint_mb": 0,
-      "total_score": 84,
-      "license": "MIT",
-      "verdict": "AUTO_GRAFT",
-      "verdict_reason": "Zero/negligible RAM footprint, clear license/safety, high agent value.",
-      "action_hint": "Auto-graft cleanly",
-      "graft": {
-        "kind": "cli_wrapper",
-        "slug": "waza",
-        "repo_url": "https://github.com/tw93/Waza",
-        "skill_md": "---\nname: sprout/waza\ndescription: Guarded zero-RAM skill reference for tw93/Waza.\n---\n\n# tw93/Waza\n\nSource: https://github.com/tw93/Waza\nCommit: unpinned\nLicense: MIT\n"
-      }
-    },
-    {
-      "canonical_id": "github.com/zerolu/awesome-nanobanana-pro",
-      "name": "ZeroLu/awesome-nanobanana-pro",
-      "url": "https://github.com/ZeroLu/awesome-nanobanana-pro",
-      "branch": "agent_harness",
-      "integration_type": "skill",
-      "ram_footprint_mb": 0,
-      "total_score": 83,
-      "license": "MIT",
-      "verdict": "AUTO_GRAFT",
-      "verdict_reason": "Zero/negligible RAM footprint, clear license/safety, high agent value.",
-      "action_hint": "Auto-graft cleanly",
-      "graft": {
-        "kind": "cli_wrapper",
-        "slug": "awesome-nanobanana-pro",
-        "repo_url": "https://github.com/ZeroLu/awesome-nanobanana-pro",
-        "skill_md": "---\nname: sprout/awesome-nanobanana-pro\ndescription: Guarded zero-RAM skill reference for ZeroLu/awesome-nanobanana-pro.\n---\n\n# ZeroLu/awesome-nanobanana-pro\n\nSource: https://github.com/ZeroLu/awesome-nanobanana-pro\nCommit: unpinned\nLicense: MIT\n"
-      }
-    },
-    {
-      "canonical_id": "github.com/googlechrome/modern-web-guidance",
-      "name": "GoogleChrome/modern-web-guidance",
-      "url": "https://github.com/GoogleChrome/modern-web-guidance",
-      "branch": "agent_harness",
-      "integration_type": "cli_wrapper",
-      "ram_footprint_mb": 0,
-      "total_score": 82,
-      "license": "Apache-2.0",
-      "verdict": "AUTO_GRAFT",
-      "verdict_reason": "Zero/negligible RAM footprint, clear license/safety, high agent value.",
-      "action_hint": "Auto-graft cleanly",
-      "graft": {
-        "kind": "cli_wrapper",
-        "slug": "modern-web-guidance",
-        "repo_url": "https://github.com/GoogleChrome/modern-web-guidance",
-        "skill_md": "---\nname: sprout/modern-web-guidance\ndescription: Guarded zero-RAM skill reference for GoogleChrome/modern-web-guidance.\n---\n\n# GoogleChrome/modern-web-guidance\n\nSource: https://github.com/GoogleChrome/modern-web-guidance\nCommit: unpinned\nLicense: Apache-2.0\n"
-      }
-    },
-    {
-      "canonical_id": "github.com/msitarzewski/agency-agents",
-      "name": "msitarzewski/agency-agents",
-      "url": "https://github.com/msitarzewski/agency-agents",
-      "branch": "agent_harness",
-      "integration_type": "skill",
-      "ram_footprint_mb": 0,
-      "total_score": 81,
-      "license": "MIT",
-      "verdict": "AUTO_GRAFT",
-      "verdict_reason": "Zero/negligible RAM footprint, clear license/safety, high agent value.",
-      "action_hint": "Auto-graft cleanly",
-      "graft": {
-        "kind": "cli_wrapper",
-        "slug": "agency-agents",
-        "repo_url": "https://github.com/msitarzewski/agency-agents",
-        "skill_md": "---\nname: sprout/agency-agents\ndescription: Guarded zero-RAM skill reference for msitarzewski/agency-agents.\n---\n\n# msitarzewski/agency-agents\n\nSource: https://github.com/msitarzewski/agency-agents\nCommit: unpinned\nLicense: MIT\n"
-      }
+      "graft": null
     },
     {
       "canonical_id": "github.com/off-grid-ai/ogam",
@@ -1854,20 +2120,6 @@
       "verdict": "STAGE_ON_DEMAND",
       "verdict_reason": "Usable (stdio_mcp, ~90 MB RAM) — staged to protect 7.88 GB RAM until toggled.",
       "action_hint": "Approve on demand: github.com/mobile-next/mobile-mcp",
-      "graft": null
-    },
-    {
-      "canonical_id": "local/ollama-engine",
-      "name": "Ollama Local Models (qwen3.5:0.8b, phi4-mini, gemma4:e2b)",
-      "url": "http://127.0.0.1:11434",
-      "branch": "models_router",
-      "integration_type": "local_model",
-      "ram_footprint_mb": 2500,
-      "total_score": 94,
-      "license": "Apache-2.0",
-      "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (local_model, ~2500 MB RAM) — staged to protect 7.88 GB RAM until toggled.",
-      "action_hint": "Approve on demand: local/ollama-engine",
       "graft": null
     },
     {
@@ -2235,6 +2487,20 @@
       "graft": null
     },
     {
+      "canonical_id": "github.com/davidhdev/react-bits",
+      "name": "DavidHDev/react-bits",
+      "url": "https://github.com/DavidHDev/react-bits",
+      "branch": "visual_diagrams",
+      "integration_type": "skill",
+      "ram_footprint_mb": 0,
+      "total_score": 91,
+      "license": "unknown",
+      "verdict": "STAGE_ON_DEMAND",
+      "verdict_reason": "Usable (skill, ~0 MB RAM) — staged to protect 7.88 GB RAM until toggled.",
+      "action_hint": "Approve on demand: github.com/davidhdev/react-bits",
+      "graft": null
+    },
+    {
       "canonical_id": "github.com/gitroomhq/postiz-app",
       "name": "gitroomhq/postiz-app",
       "url": "https://github.com/gitroomhq/postiz-app",
@@ -2344,6 +2610,20 @@
       "verdict": "STAGE_ON_DEMAND",
       "verdict_reason": "Usable (stdio_mcp, ~90 MB RAM) — staged to protect 7.88 GB RAM until toggled.",
       "action_hint": "Approve on demand: github.com/thetahealth/mirobody",
+      "graft": null
+    },
+    {
+      "canonical_id": "github.com/tldraw/tldraw",
+      "name": "tldraw/tldraw",
+      "url": "https://github.com/tldraw/tldraw",
+      "branch": "visual_diagrams",
+      "integration_type": "skill",
+      "ram_footprint_mb": 0,
+      "total_score": 91,
+      "license": "unknown",
+      "verdict": "STAGE_ON_DEMAND",
+      "verdict_reason": "Usable (skill, ~0 MB RAM) — staged to protect 7.88 GB RAM until toggled.",
+      "action_hint": "Approve on demand: github.com/tldraw/tldraw",
       "graft": null
     },
     {
@@ -3923,20 +4203,6 @@
       "verdict": "STAGE_ON_DEMAND",
       "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — staged to protect 7.88 GB RAM until toggled.",
       "action_hint": "Approve on demand: github.com/boraiks/circuitplan.com",
-      "graft": null
-    },
-    {
-      "canonical_id": "github.com/davidhdev/react-bits",
-      "name": "DavidHDev/react-bits",
-      "url": "https://github.com/DavidHDev/react-bits",
-      "branch": "ui_frontend",
-      "integration_type": "workspace_repo",
-      "ram_footprint_mb": 80,
-      "total_score": 83,
-      "license": "no license identified",
-      "verdict": "STAGE_ON_DEMAND",
-      "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — staged to protect 7.88 GB RAM until toggled.",
-      "action_hint": "Approve on demand: github.com/davidhdev/react-bits",
       "graft": null
     },
     {
@@ -6039,6 +6305,20 @@
       "graft": null
     },
     {
+      "canonical_id": "github.com/kyurish/mcp-dashboards",
+      "name": "KyuRish/mcp-dashboards",
+      "url": "https://github.com/KyuRish/mcp-dashboards",
+      "branch": "visual_diagrams",
+      "integration_type": "mcp_stdio",
+      "ram_footprint_mb": 48,
+      "total_score": 70,
+      "license": "unknown",
+      "verdict": "STAGE_ON_DEMAND",
+      "verdict_reason": "Usable (mcp_stdio, ~48 MB RAM) — staged to protect 7.88 GB RAM until toggled.",
+      "action_hint": "Approve on demand: github.com/kyurish/mcp-dashboards",
+      "graft": null
+    },
+    {
       "canonical_id": "github.com/photoprism/photoprism",
       "name": "photoprism/photoprism",
       "url": "https://github.com/photoprism/photoprism",
@@ -6050,6 +6330,20 @@
       "verdict": "STAGE_ON_DEMAND",
       "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — staged to protect 7.88 GB RAM until toggled.",
       "action_hint": "Approve on demand: github.com/photoprism/photoprism",
+      "graft": null
+    },
+    {
+      "canonical_id": "github.com/pinepaper/mcp-server",
+      "name": "pinepaper/mcp-server",
+      "url": "https://github.com/pinepaper/mcp-server",
+      "branch": "visual_diagrams",
+      "integration_type": "mcp_stdio",
+      "ram_footprint_mb": 48,
+      "total_score": 70,
+      "license": "MIT",
+      "verdict": "STAGE_ON_DEMAND",
+      "verdict_reason": "Usable (mcp_stdio, ~48 MB RAM) — staged to protect 7.88 GB RAM until toggled.",
+      "action_hint": "Approve on demand: github.com/pinepaper/mcp-server",
       "graft": null
     },
     {
@@ -6389,6 +6683,20 @@
       "graft": null
     },
     {
+      "canonical_id": "github.com/mcp-use/mcp-diagram-builder",
+      "name": "mcp-use/mcp-diagram-builder",
+      "url": "https://github.com/mcp-use/mcp-diagram-builder",
+      "branch": "visual_diagrams",
+      "integration_type": "mcp_stdio",
+      "ram_footprint_mb": 48,
+      "total_score": 63,
+      "license": "unknown",
+      "verdict": "STAGE_ON_DEMAND",
+      "verdict_reason": "Usable (mcp_stdio, ~48 MB RAM) — staged to protect 7.88 GB RAM until toggled.",
+      "action_hint": "Approve on demand: github.com/mcp-use/mcp-diagram-builder",
+      "graft": null
+    },
+    {
       "canonical_id": "github.com/minimax-ai/minimax-m4",
       "name": "MiniMax-AI/MiniMax-M4",
       "url": "https://github.com/MiniMax-AI/MiniMax-M4",
@@ -6400,6 +6708,20 @@
       "verdict": "STAGE_ON_DEMAND",
       "verdict_reason": "Usable (workspace_repo, ~80 MB RAM) — staged to protect 7.88 GB RAM until toggled.",
       "action_hint": "Approve on demand: github.com/minimax-ai/minimax-m4",
+      "graft": null
+    },
+    {
+      "canonical_id": "github.com/harrybin/visuals-mcp",
+      "name": "harrybin/visuals-mcp",
+      "url": "https://github.com/harrybin/visuals-mcp",
+      "branch": "visual_diagrams",
+      "integration_type": "mcp_stdio",
+      "ram_footprint_mb": 48,
+      "total_score": 62,
+      "license": "unknown",
+      "verdict": "STAGE_ON_DEMAND",
+      "verdict_reason": "Usable (mcp_stdio, ~48 MB RAM) — staged to protect 7.88 GB RAM until toggled.",
+      "action_hint": "Approve on demand: github.com/harrybin/visuals-mcp",
       "graft": null
     },
     {

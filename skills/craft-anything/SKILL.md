@@ -1,6 +1,6 @@
 ---
 name: sprout/craft-anything
-description: Point it at a target, say what you want, and it studies the original with real inspection tools,
+description: "Study how any app, website, or game works with real inspection tools and rebuild your own in Rust (early alpha)."
 ---
 
 # storytold/craft-anything

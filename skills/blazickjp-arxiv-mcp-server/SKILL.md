@@ -1,6 +1,6 @@
 ---
 name: sprout/blazickjp-arxiv-mcp-server
-description: Quarantined capability pending human diff review (https://github.com/blazickjp/arxiv-mcp-server).
+description: "Quarantined capability pending human diff review (https://github.com/blazickjp/arxiv-mcp-server)."
 ---
 
 # blazickjp/arxiv-mcp-server

@@ -1,6 +1,6 @@
 ---
 name: sprout/sandbox-runtime-srt
-description: OS-level confinement wrapper using pinned @anthropic-ai/sandbox-runtime (srt) to isolate stdio MCP servers with zero idle RAM.
+description: "OS-level confinement wrapper using pinned @anthropic-ai/sandbox-runtime (srt) to isolate stdio MCP servers with zero idle RAM."
 source: https://github.com/anthropic-experimental/sandbox-runtime
 pinned_package: "@anthropic-ai/sandbox-runtime@0.0.83"
 ---

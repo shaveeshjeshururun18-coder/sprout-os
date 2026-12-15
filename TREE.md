@@ -1,104 +1,123 @@
 # Antigravity + Mega Agent — Self-Growing Capability Tree
 
-- **Updated:** `2026-12-15T07:58:35Z`
-- **Host Budget:** `7.88 GB` RAM (`1.68 GB` free · `measured`) | `NVIDIA GeForce MX130 2.0 GB VRAM (measured)` | `Disk` `119.9 GB` free | `CPU` `AMD64`
-- **Counts:** Live `43` | Auto-Graft `49` | Staged `337` | Overlap `3` | Rejected `49`
+- **Updated:** `2026-12-15T09:27:15Z`
+- **Host Budget:** `7.88 GB` RAM (`1.6 GB` free · `measured`) | `NVIDIA GeForce MX130 2.0 GB VRAM (measured)` | `Disk` `20.5 GB` free | `CPU` `AMD64`
+- **Counts:** Live `85` | Auto-Graft `26` | Staged `341` | Overlap `3` | Rejected `49`
 
 ## ALREADY_LIVE (Running Today)
 - **maximhq/bifrost** (`docs_web` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
 - **affaan-m/agentshield** (`docs_web` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
 - **anthropic-experimental/sandbox-runtime** (`agent_harness` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
 - **cisco-ai-defense/skill-scanner** (`docs_web` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **hashgraph-online/hol-guard** (`docs_web` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
 - **jestatsio/toolprint** (`agent_harness` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
 - **safelatch (agy-guard)** (`agent_harness` · `plugin` · `30 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
 - **safishamsi/graphify** (`code_intel` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
 - **agy-memory + context-dock + agent-dock + mission-control** (`code_intel` · `plugin` · `60 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
 - **blazickjp/arxiv-mcp-server** (`docs_web` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
 - **Instabox Cloud Cluster (box1..box16 + cluster_swarm.py)** (`cloud_swarm` · `gateway` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **JuliusBrussee/caveman** (`agent_harness` · `cli_wrapper` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
 - **modelcontextprotocol/python-sdk** (`docs_web` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
-- **Ollama -> Unified Router (:8090) + E:/OllamaModels** (`models_router` · `router_backend` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **mroops0111/openapi-mcp-gateway** (`docs_web` · `cli_wrapper` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
 - **smart-mcp-proxy/mcpproxy-go** (`models_router` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **cobusgreyling/loop-engineering** (`docs_web` · `cli_wrapper` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **decolua/9router** (`models_router` · `cli_wrapper` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
 - **Graphify-Labs/graphify** (`docs_web` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **nejib1/Free-LLM** (`models_router` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **Ollama Local Models (qwen3.5:0.8b, phi4-mini, gemma4:e2b)** (`models_router` · `local_model` · `2500 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **sickn33/agentic-awesome-skills** (`docs_web` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **allenjoseph05/pithio** (`docs_web` · `cli_wrapper` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
 - **coleam00/Archon** (`automation_workflows` · `cli_wrapper` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **DietrichGebert/ponytail** (`agent_harness` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
 - **fengshao1227/ccg-workflow** (`automation_workflows` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
 - **hoppscotch/hoppscotch** (`automation_workflows` · `cli_wrapper` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **mrexodia/ida-pro-mcp** (`docs_web` · `cli_wrapper` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **shirenchuang/agentbro** (`docs_web` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **ZSeven-W/openpencil** (`docs_web` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
 - **1jehuang/jcode** (`docs_web` · `cli_wrapper` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **alibaba/zvec** (`code_intel` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **Avaiga/taipy** (`agent_harness` · `cli_wrapper` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **citrolabs/ego-lite** (`automation_workflows` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **gmickel/gno** (`docs_web` · `cli_wrapper` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
 - **Google modern-web-guidance** (`ui_frontend` · `plugin` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **httpie/cli** (`automation_workflows` · `cli_wrapper` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
 - **jeecgboot/JeecgBoot** (`docs_web` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
 - **PrefectHQ/fastmcp** (`agent_harness` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
 - **PrismorSec/prismor** (`docs_web` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **backnotprop/plannotator** (`agent_harness` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
 - **Domush/antigravity-plugin-context-mode** (`code_intel` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **httpie/http-prompt** (`automation_workflows` · `cli_wrapper` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
 - **INK-Q/agy-fast** (`docs_web` · `cli_wrapper` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
 - **kodelyx/free-gemini-api (:8001)** (`models_router` · `gateway` · `45 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
 - **agent-sh/agnix** (`docs_web` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
 - **API Anything (CLI)** (`docs_web` · `cli_wrapper` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **nexu-io/openmotion** (`docs_web` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **NVlabs/nanolize** (`docs_web` · `cli_wrapper` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
 - **orwa-mahmoud/nightshift** (`agent_harness` · `plugin` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **elementalsouls/Claude-BugHunter** (`agent_harness` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
 - **kepano/defuddle** (`automation_workflows` · `cli_wrapper` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **obra/superpowers** (`agent_harness` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **wheresryan22/anatomy** (`ui_frontend` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
 - **21st.dev Magic Remote MCP** (`ui_frontend` · `remote_mcp` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **cline/cline** (`automation_workflows` · `cli_wrapper` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **darrenburns/posting** (`automation_workflows` · `cli_wrapper` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
 - **disler/durable-pi** (`agent_harness` · `cli_wrapper` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **Leonxlnx/taste-skill** (`automation_workflows` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **erkamyaman/sleepytoken** (`automation_workflows` · `cli_wrapper` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **google/artemis** (`code_intel` · `cli_wrapper` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **graphed-inc/marketing-skills** (`agent_harness` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **HumanSignal/Adala** (`agent_harness` · `cli_wrapper` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **nextlevelbuilder/ui-ux-pro-max-skill** (`agent_harness` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **oraios/serena** (`docs_web` · `cli_wrapper` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **PrefectHQ/prefect** (`code_intel` · `cli_wrapper` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
 - **coleam00/skills** (`agent_harness` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
 - **disler/ten-levels-of-jev** (`agent_harness` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
 - **mattpocock/skills** (`agent_harness` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **mvanhorn/last30days-skill** (`agent_harness` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
 - **cloudflare/security-audit-skill** (`agent_harness` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **HKUDS/CLI-Anything** (`automation_workflows` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **home-assistant/core** (`agent_harness` · `cli_wrapper` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
 - **obsidianmd/obsidian-skills** (`automation_workflows` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **scrapy/scrapy** (`agent_harness` · `cli_wrapper` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
 - **DannyMac180/skills** (`agent_harness` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **tw93/Waza** (`agent_harness` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **ZeroLu/awesome-nanobanana-pro** (`agent_harness` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **GoogleChrome/modern-web-guidance** (`agent_harness` · `cli_wrapper` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
 - **Jakeschincariol/instagram-agent-skill** (`code_intel` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
 - **Stirling-Tools/Stirling-PDF** (`docs_web` · `cli_wrapper` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
 - **dynamous-community/archon-software-factory** (`agent_harness` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
+- **msitarzewski/agency-agents** (`agent_harness` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
 - **sharkdp/bat** (`automation_workflows` · `cli_wrapper` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
 - **WhiteBr1ck/agy-powertools** (`agent_harness` · `workspace_repo` · `80 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
 - **anthropics/skills** (`agent_harness` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
 
 ## AUTO_GRAFT (Zero-Bloat Auto-Integration Ready)
-- **hashgraph-online/hol-guard** (`docs_web` · `skill` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
-- **JuliusBrussee/caveman** (`agent_harness` · `cli_wrapper` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
-- **mroops0111/openapi-mcp-gateway** (`docs_web` · `cli_wrapper` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
-- **cobusgreyling/loop-engineering** (`docs_web` · `cli_wrapper` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
-- **decolua/9router** (`models_router` · `cli_wrapper` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
-- **nejib1/Free-LLM** (`models_router` · `skill` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
-- **sickn33/agentic-awesome-skills** (`docs_web` · `skill` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
-- **allenjoseph05/pithio** (`docs_web` · `cli_wrapper` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
-- **DietrichGebert/ponytail** (`agent_harness` · `skill` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
-- **mrexodia/ida-pro-mcp** (`docs_web` · `cli_wrapper` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
-- **shirenchuang/agentbro** (`docs_web` · `skill` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
-- **ZSeven-W/openpencil** (`docs_web` · `skill` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
-- **alibaba/zvec** (`code_intel` · `skill` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
-- **Avaiga/taipy** (`agent_harness` · `cli_wrapper` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
-- **citrolabs/ego-lite** (`automation_workflows` · `skill` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
-- **gmickel/gno** (`docs_web` · `cli_wrapper` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
-- **httpie/cli** (`automation_workflows` · `cli_wrapper` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
+- **tt-a1i/archify** (`visual_diagrams` · `skill` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
+- **Ollama -> Unified Router (:8090) + E:/OllamaModels** (`models_router` · `router_backend` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
+- **nicobailon/visual-explainer** (`visual_diagrams` · `skill` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
+- **antvis/G6** (`visual_diagrams` · `skill` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
+- **apache/echarts** (`visual_diagrams` · `skill` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
+- **cytoscape/cytoscape.js** (`visual_diagrams` · `skill` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
+- **d3/d3** (`visual_diagrams` · `skill` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
+- **excalidraw/excalidraw** (`visual_diagrams` · `skill` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
+- **magicuidesign/magicui** (`visual_diagrams` · `skill` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
+- **mermaid-js/mermaid** (`visual_diagrams` · `skill` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
+- **motiondivision/motion** (`visual_diagrams` · `skill` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
+- **recharts/recharts** (`visual_diagrams` · `skill` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
+- **rough-stuff/rough** (`visual_diagrams` · `skill` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
+- **shadcn-ui/ui** (`visual_diagrams` · `skill` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
+- **xyflow/xyflow** (`visual_diagrams` · `skill` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
+- **cathrynlavery/diagram-design** (`visual_diagrams` · `skill` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
 - **yourappspace/yourappspace-mcp** (`docs_web` · `remote_mcp` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
-- **backnotprop/plannotator** (`agent_harness` · `skill` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
-- **httpie/http-prompt** (`automation_workflows` · `cli_wrapper` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
+- **Panniantong/Agent-Reach** (`multi_platform_research` · `skill` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
 - **macro-inc/macro** (`docs_web` · `remote_mcp` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
-- **nexu-io/openmotion** (`docs_web` · `skill` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
-- **NVlabs/nanolize** (`docs_web` · `cli_wrapper` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
-- **elementalsouls/Claude-BugHunter** (`agent_harness` · `skill` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
+- **ahmedkhaleel2004/gitdiagram** (`visual_diagrams` · `skill` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
 - **jekajeka2/crosswalk.to** (`docs_web` · `remote_mcp` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
-- **obra/superpowers** (`agent_harness` · `skill` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
-- **wheresryan22/anatomy** (`ui_frontend` · `skill` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
-- **cline/cline** (`automation_workflows` · `cli_wrapper` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
-- **darrenburns/posting** (`automation_workflows` · `cli_wrapper` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
 - **Gitingest** (`code_intelligence` · `skill` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
-- **Leonxlnx/taste-skill** (`automation_workflows` · `skill` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
-- **erkamyaman/sleepytoken** (`automation_workflows` · `cli_wrapper` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
 - **GitMCP** (`code_intelligence` · `remote_mcp` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
-- **google/artemis** (`code_intel` · `cli_wrapper` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
-- **graphed-inc/marketing-skills** (`agent_harness` · `skill` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
-- **HumanSignal/Adala** (`agent_harness` · `cli_wrapper` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
 - **langchain-ai/langchain** (`code_intel` · `remote_mcp` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
-- **nextlevelbuilder/ui-ux-pro-max-skill** (`agent_harness` · `skill` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
-- **oraios/serena** (`docs_web` · `cli_wrapper` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
-- **PrefectHQ/prefect** (`code_intel` · `cli_wrapper` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
 - **Prompts.chat** (`prompt_library` · `remote_mcp` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
-- **mvanhorn/last30days-skill** (`agent_harness` · `skill` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
-- **HKUDS/CLI-Anything** (`automation_workflows` · `skill` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
-- **home-assistant/core** (`agent_harness` · `cli_wrapper` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
-- **scrapy/scrapy** (`agent_harness` · `cli_wrapper` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
-- **tw93/Waza** (`agent_harness` · `skill` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
-- **ZeroLu/awesome-nanobanana-pro** (`agent_harness` · `skill` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
-- **GoogleChrome/modern-web-guidance** (`agent_harness` · `cli_wrapper` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
-- **msitarzewski/agency-agents** (`agent_harness` · `skill` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
+- **MCP-UI-Org/mcp-ui** (`visual_diagrams` · `skill` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
 
 ## STAGE_ON_DEMAND (Usable — Toggle On Demand)
 - **off-grid-ai/OGAM** (`models_router` · `stdio_mcp` · `90 MB`) — Usable (stdio_mcp, ~90 MB RAM) — staged to protect 7.88 GB RAM until toggled.
@@ -114,7 +133,6 @@
 - **Hugging Face** (`ai_hubs` · `api` · `0 MB`) — Usable (api, ~0 MB RAM) — staged to protect 7.88 GB RAM until toggled.
 - **IBM/mcp-context-forge** (`docs_web` · `workspace_repo` · `320 MB`) — Usable (workspace_repo, ~320 MB RAM) — staged to protect 7.88 GB RAM until toggled.
 - **mobile-next/mobile-mcp** (`docs_web` · `stdio_mcp` · `90 MB`) — Usable (stdio_mcp, ~90 MB RAM) — staged to protect 7.88 GB RAM until toggled.
-- **Ollama Local Models (qwen3.5:0.8b, phi4-mini, gemma4:e2b)** (`models_router` · `local_model` · `2500 MB`) — Usable (local_model, ~2500 MB RAM) — staged to protect 7.88 GB RAM until toggled.
 - **Aletheore/Aletheore** (`docs_web` · `stdio_mcp` · `90 MB`) — Usable (stdio_mcp, ~90 MB RAM) — staged to protect 7.88 GB RAM until toggled.
 - **ClickHouse/loom** (`docs_web` · `workspace_repo` · `900 MB`) — Usable (workspace_repo, ~900 MB RAM) — staged to protect 7.88 GB RAM until toggled.
 - **Cotal-AI/Cotal** (`docs_web` · `stdio_mcp` · `90 MB`) — Usable (stdio_mcp, ~90 MB RAM) — staged to protect 7.88 GB RAM until toggled.
@@ -141,6 +159,7 @@
 - **zhouxiaoka/autoclip** (`docs_web` · `stdio_mcp` · `90 MB`) — Usable (stdio_mcp, ~90 MB RAM) — staged to protect 7.88 GB RAM until toggled.
 - **activepieces/activepieces** (`docs_web` · `stdio_mcp` · `90 MB`) — Usable (stdio_mcp, ~90 MB RAM) — staged to protect 7.88 GB RAM until toggled.
 - **cheahjs/free-llm-api-resources** (`llm_routing` · `skill` · `0 MB`) — Usable (skill, ~0 MB RAM) — staged to protect 7.88 GB RAM until toggled.
+- **DavidHDev/react-bits** (`visual_diagrams` · `skill` · `0 MB`) — Usable (skill, ~0 MB RAM) — staged to protect 7.88 GB RAM until toggled.
 - **gitroomhq/postiz-app** (`docs_web` · `workspace_repo` · `900 MB`) — Usable (workspace_repo, ~900 MB RAM) — staged to protect 7.88 GB RAM until toggled.
 - **JuneLeGency/ai-elements-kotlin** (`docs_web` · `workspace_repo` · `80 MB`) — Usable (workspace_repo, ~80 MB RAM) — staged to protect 7.88 GB RAM until toggled.
 - **kubeai-project/kubeai** (`models_router` · `workspace_repo` · `80 MB`) — Usable (workspace_repo, ~80 MB RAM) — staged to protect 7.88 GB RAM until toggled.
@@ -149,6 +168,7 @@
 - **ollama/ollama** (`models_router` · `workspace_repo` · `80 MB`) — Usable (workspace_repo, ~80 MB RAM) — staged to protect 7.88 GB RAM until toggled.
 - **pingcap/tidb** (`code_intel` · `workspace_repo` · `80 MB`) — Usable (workspace_repo, ~80 MB RAM) — staged to protect 7.88 GB RAM until toggled.
 - **thetahealth/mirobody** (`docs_web` · `stdio_mcp` · `90 MB`) — Usable (stdio_mcp, ~90 MB RAM) — staged to protect 7.88 GB RAM until toggled.
+- **tldraw/tldraw** (`visual_diagrams` · `skill` · `0 MB`) — Usable (skill, ~0 MB RAM) — staged to protect 7.88 GB RAM until toggled.
 - **unslothai/unsloth** (`models_router` · `local_model` · `2400 MB`) — Usable (local_model, ~2400 MB RAM) — staged to protect 7.88 GB RAM until toggled.
 - **upstash/context7** (`docs_web` · `stdio_mcp` · `90 MB`) — Usable (stdio_mcp, ~90 MB RAM) — staged to protect 7.88 GB RAM until toggled.
 - **vercel-labs/agent-desktop** (`computer_use` · `cli` · `32 MB`) — Usable (cli, ~32 MB RAM) — staged to protect 7.88 GB RAM until toggled.
@@ -260,7 +280,6 @@
 - **Sourcegraph Code Search** (`code_intelligence` · `api` · `0 MB`) — Usable (api, ~0 MB RAM) — staged to protect 7.88 GB RAM until toggled.
 - **VoltAgent/awesome-design-md** (`ui_frontend` · `workspace_repo` · `80 MB`) — Usable (workspace_repo, ~80 MB RAM) — staged to protect 7.88 GB RAM until toggled.
 - **boraiks/circuitplan.com** (`docs_web` · `workspace_repo` · `80 MB`) — Usable (workspace_repo, ~80 MB RAM) — staged to protect 7.88 GB RAM until toggled.
-- **DavidHDev/react-bits** (`ui_frontend` · `workspace_repo` · `80 MB`) — Usable (workspace_repo, ~80 MB RAM) — staged to protect 7.88 GB RAM until toggled.
 - **go-gitea/gitea** (`agent_harness` · `workspace_repo` · `280 MB`) — Usable (workspace_repo, ~280 MB RAM) — staged to protect 7.88 GB RAM until toggled.
 - **Goblinmine/homelab-diagram** (`automation_workflows` · `workspace_repo` · `80 MB`) — Usable (workspace_repo, ~80 MB RAM) — staged to protect 7.88 GB RAM until toggled.
 - **HKUDS/ViMax** (`docs_web` · `workspace_repo` · `2400 MB`) — Usable (workspace_repo, ~2400 MB RAM) — staged to protect 7.88 GB RAM until toggled.
@@ -408,7 +427,9 @@
 - **BigCode The Stack v2** (`datasets` · `dataset` · `0 MB`) — Usable (dataset, ~0 MB RAM) — staged to protect 7.88 GB RAM until toggled.
 - **disler/fusion-harness** (`agent_harness` · `workspace_repo` · `80 MB`) — Usable (workspace_repo, ~80 MB RAM) — staged to protect 7.88 GB RAM until toggled.
 - **facebookresearch/loopmap** (`agent_harness` · `workspace_repo` · `3072 MB`) — Usable (workspace_repo, ~3072 MB RAM) — staged to protect 7.88 GB RAM until toggled.
+- **KyuRish/mcp-dashboards** (`visual_diagrams` · `mcp_stdio` · `48 MB`) — Usable (mcp_stdio, ~48 MB RAM) — staged to protect 7.88 GB RAM until toggled.
 - **photoprism/photoprism** (`agent_harness` · `workspace_repo` · `80 MB`) — Usable (workspace_repo, ~80 MB RAM) — staged to protect 7.88 GB RAM until toggled.
+- **pinepaper/mcp-server** (`visual_diagrams` · `mcp_stdio` · `48 MB`) — Usable (mcp_stdio, ~48 MB RAM) — staged to protect 7.88 GB RAM until toggled.
 - **vayun-mathur/Modern-Apps** (`agent_harness` · `workspace_repo` · `80 MB`) — Usable (workspace_repo, ~80 MB RAM) — staged to protect 7.88 GB RAM until toggled.
 - **aveniridm/envion** (`agent_harness` · `workspace_repo` · `80 MB`) — Usable (workspace_repo, ~80 MB RAM) — staged to protect 7.88 GB RAM until toggled.
 - **Covex-Code/covex-neuron** (`agent_harness` · `workspace_repo` · `4800 MB`) — Usable (workspace_repo, ~4800 MB RAM) — staged to protect 7.88 GB RAM until toggled.
@@ -433,7 +454,9 @@
 - **L3R-AI/l3r-mcp** (`docs_web` · `workspace_repo` · `80 MB`) — Usable (workspace_repo, ~80 MB RAM) — staged to protect 7.88 GB RAM until toggled.
 - **openai/math** (`agent_harness` · `workspace_repo` · `80 MB`) — Usable (workspace_repo, ~80 MB RAM) — staged to protect 7.88 GB RAM until toggled.
 - **robbietilton/Compositor** (`agent_harness` · `workspace_repo` · `80 MB`) — Usable (workspace_repo, ~80 MB RAM) — staged to protect 7.88 GB RAM until toggled.
+- **mcp-use/mcp-diagram-builder** (`visual_diagrams` · `mcp_stdio` · `48 MB`) — Usable (mcp_stdio, ~48 MB RAM) — staged to protect 7.88 GB RAM until toggled.
 - **MiniMax-AI/MiniMax-M4** (`agent_harness` · `workspace_repo` · `80 MB`) — Usable (workspace_repo, ~80 MB RAM) — staged to protect 7.88 GB RAM until toggled.
+- **harrybin/visuals-mcp** (`visual_diagrams` · `mcp_stdio` · `48 MB`) — Usable (mcp_stdio, ~48 MB RAM) — staged to protect 7.88 GB RAM until toggled.
 - **sergioalmela/underrated-github-gems** (`agent_harness` · `workspace_repo` · `80 MB`) — Usable (workspace_repo, ~80 MB RAM) — staged to protect 7.88 GB RAM until toggled.
 - **Bitbucket** (`git_hosting` · `platform` · `0 MB`) — Usable (platform, ~0 MB RAM) — staged to protect 7.88 GB RAM until toggled.
 - **SourceForge** (`git_hosting` · `platform` · `0 MB`) — Usable (platform, ~0 MB RAM) — staged to protect 7.88 GB RAM until toggled.

@@ -1,6 +1,6 @@
 ---
 name: sprout/smart-mcp-proxy-mcpproxy-go
-description: Quarantined capability pending human diff review (https://github.com/smart-mcp-proxy/mcpproxy-go).
+description: "Quarantined capability pending human diff review (https://github.com/smart-mcp-proxy/mcpproxy-go)."
 ---
 
 # smart-mcp-proxy/mcpproxy-go

@@ -1,6 +1,6 @@
 ---
 name: sprout/prefecthq-fastmcp
-description: Quarantined capability pending human diff review (https://github.com/prefecthq/fastmcp).
+description: "Quarantined capability pending human diff review (https://github.com/prefecthq/fastmcp)."
 ---
 
 # prefecthq/fastmcp
