@@ -1,0 +1,224 @@
+{
+  "timestamp": "2026-12-15T09:48:29.636186+00:00",
+  "created": [
+    {
+      "slug": "g6",
+      "name": "antvis/G6",
+      "sha256": "bc7f81252c52e80f"
+    },
+    {
+      "slug": "echarts",
+      "name": "apache/echarts",
+      "sha256": "e86dd77489fa8d47"
+    },
+    {
+      "slug": "cytoscape-js",
+      "name": "cytoscape/cytoscape.js",
+      "sha256": "df336ba296612e80"
+    },
+    {
+      "slug": "d3",
+      "name": "d3/d3",
+      "sha256": "62de9d5473e71454"
+    },
+    {
+      "slug": "excalidraw",
+      "name": "excalidraw/excalidraw",
+      "sha256": "99e9dcd76ec943a6"
+    },
+    {
+      "slug": "magicui",
+      "name": "magicuidesign/magicui",
+      "sha256": "fc377b81f35eaa4a"
+    },
+    {
+      "slug": "mermaid",
+      "name": "mermaid-js/mermaid",
+      "sha256": "d32467c71aa41856"
+    },
+    {
+      "slug": "motion",
+      "name": "motiondivision/motion",
+      "sha256": "f9ae9bc4169fc5c0"
+    },
+    {
+      "slug": "recharts",
+      "name": "recharts/recharts",
+      "sha256": "583e0031e51bfa07"
+    },
+    {
+      "slug": "rough",
+      "name": "rough-stuff/rough",
+      "sha256": "655a33f39a3d4e2b"
+    },
+    {
+      "slug": "ui",
+      "name": "shadcn-ui/ui",
+      "sha256": "bfce8c350633d368"
+    },
+    {
+      "slug": "xyflow",
+      "name": "xyflow/xyflow",
+      "sha256": "733db7ca3001bd7e"
+    },
+    {
+      "slug": "a2a",
+      "name": "a2aproject/A2A",
+      "sha256": "2455445aa802587b"
+    },
+    {
+      "slug": "atomic-agent",
+      "name": "AtomicBot-ai/atomic-agent",
+      "sha256": "d901a674dce5fec6"
+    },
+    {
+      "slug": "casdoor",
+      "name": "casdoor/casdoor",
+      "sha256": "d1083a740d4146fe"
+    },
+    {
+      "slug": "codewhale",
+      "name": "codewhale-hq/Codewhale",
+      "sha256": "2fc61dfead73d9e4"
+    },
+    {
+      "slug": "composio",
+      "name": "ComposioHQ/composio",
+      "sha256": "2e90c0115aaa0e68"
+    },
+    {
+      "slug": "claude-code-templates",
+      "name": "davila7/claude-code-templates",
+      "sha256": "d1aa5f5718fd49b4"
+    },
+    {
+      "slug": "deepseek-harness",
+      "name": "deepseek-ai/deepseek-harness",
+      "sha256": "2fa113e2091f0ce4"
+    },
+    {
+      "slug": "llama-cpp",
+      "name": "ggerganov/llama.cpp",
+      "sha256": "7c484690eae0972c"
+    },
+    {
+      "slug": "gemini-cli",
+      "name": "google-gemini/gemini-cli",
+      "sha256": "71bf210c35a07f80"
+    },
+    {
+      "slug": "hindsight",
+      "name": "hindsightai/hindsight",
+      "sha256": "ea540326a72bde48"
+    },
+    {
+      "slug": "ifixai",
+      "name": "ifixai-ai/iFixAi",
+      "sha256": "6cb75329f6193e72"
+    },
+    {
+      "slug": "ik-llama-cpp",
+      "name": "ikawrakow/ik_llama.cpp",
+      "sha256": "51548ca25c770970"
+    },
+    {
+      "slug": "local-deep-research",
+      "name": "LearningCircuit/local-deep-research",
+      "sha256": "8e1978a524e351e2"
+    },
+    {
+      "slug": "mcp-use",
+      "name": "mcp-use/mcp-use",
+      "sha256": "be17519c563149f8"
+    },
+    {
+      "slug": "mem0",
+      "name": "mem0ai/mem0",
+      "sha256": "200bbcb88784baf2"
+    },
+    {
+      "slug": "shimmy",
+      "name": "Michael-A-Kuykendall/shimmy",
+      "sha256": "a167087273f69172"
+    },
+    {
+      "slug": "bitnet",
+      "name": "microsoft/BitNet",
+      "sha256": "90cfb9f1d58bd168"
+    },
+    {
+      "slug": "claude-code-local",
+      "name": "nicedreamzapp/claude-code-local",
+      "sha256": "6f1737d762fedf3e"
+    },
+    {
+      "slug": "omnigent",
+      "name": "omnigent-ai/omnigent",
+      "sha256": "64c5e6c05daddeef"
+    },
+    {
+      "slug": "opensandbox",
+      "name": "opensandbox-group/OpenSandbox",
+      "sha256": "420433eb40b230f7"
+    },
+    {
+      "slug": "gateway",
+      "name": "Portkey-AI/gateway",
+      "sha256": "4fc4e1e15c8210d1"
+    },
+    {
+      "slug": "wasmer",
+      "name": "wasmerio/wasmer",
+      "sha256": "7d1d8974a7d315c4"
+    },
+    {
+      "slug": "agents",
+      "name": "wshobson/agents",
+      "sha256": "4b580089585d63a8"
+    },
+    {
+      "slug": "cowagent",
+      "name": "zhayujie/CowAgent",
+      "sha256": "6a8b2adf8f003024"
+    }
+  ],
+  "synced_to_antigravity": [
+    "g6",
+    "echarts",
+    "cytoscape-js",
+    "d3",
+    "excalidraw",
+    "magicui",
+    "mermaid",
+    "motion",
+    "recharts",
+    "rough",
+    "ui",
+    "xyflow",
+    "a2a",
+    "atomic-agent",
+    "casdoor",
+    "codewhale",
+    "composio",
+    "claude-code-templates",
+    "deepseek-harness",
+    "llama-cpp",
+    "gemini-cli",
+    "hindsight",
+    "ifixai",
+    "ik-llama-cpp",
+    "local-deep-research",
+    "mcp-use",
+    "mem0",
+    "shimmy",
+    "bitnet",
+    "claude-code-local",
+    "omnigent",
+    "opensandbox",
+    "gateway",
+    "wasmer",
+    "agents",
+    "cowagent"
+  ],
+  "rejected": []
+}

@@ -1,8 +1,8 @@
 # Antigravity + Mega Agent — Self-Growing Capability Tree
 
-- **Updated:** `2026-12-15T09:27:15Z`
-- **Host Budget:** `7.88 GB` RAM (`1.6 GB` free · `measured`) | `NVIDIA GeForce MX130 2.0 GB VRAM (measured)` | `Disk` `20.5 GB` free | `CPU` `AMD64`
-- **Counts:** Live `85` | Auto-Graft `26` | Staged `341` | Overlap `3` | Rejected `49`
+- **Updated:** `2026-12-15T09:48:30Z`
+- **Host Budget:** `7.88 GB` RAM (`0.95 GB` free · `measured`) | `NVIDIA GeForce MX130 2.0 GB VRAM (measured)` | `Disk` `19.9 GB` free | `CPU` `AMD64`
+- **Counts:** Live `85` | Auto-Graft `50` | Staged `355` | Overlap `3` | Rejected `49`
 
 ## ALREADY_LIVE (Running Today)
 - **maximhq/bifrost** (`docs_web` · `skill` · `0 MB`) — Already active in local plugins, skills, MCPs, or loopback ports.
@@ -111,8 +111,32 @@
 - **yourappspace/yourappspace-mcp** (`docs_web` · `remote_mcp` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
 - **Panniantong/Agent-Reach** (`multi_platform_research` · `skill` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
 - **macro-inc/macro** (`docs_web` · `remote_mcp` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
+- **a2aproject/A2A** (`protocols` · `skill` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
 - **ahmedkhaleel2004/gitdiagram** (`visual_diagrams` · `skill` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
+- **AtomicBot-ai/atomic-agent** (`local_inference` · `skill` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
+- **casdoor/casdoor** (`iam_gateway` · `skill` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
+- **codewhale-hq/Codewhale** (`coding_agents` · `cli_wrapper` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
+- **ComposioHQ/composio** (`toolkits` · `skill` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
+- **davila7/claude-code-templates** (`agent_registry` · `cli_wrapper` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
+- **deepseek-ai/deepseek-harness** (`agent_harness` · `skill` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
+- **ggerganov/llama.cpp** (`local_inference` · `cli_wrapper` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
+- **google-gemini/gemini-cli** (`coding_agents` · `cli_wrapper` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
+- **hindsightai/hindsight** (`agent_memory` · `skill` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
+- **ifixai-ai/iFixAi** (`auditing` · `skill` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
+- **ikawrakow/ik_llama.cpp** (`local_inference` · `cli_wrapper` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
 - **jekajeka2/crosswalk.to** (`docs_web` · `remote_mcp` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
+- **LearningCircuit/local-deep-research** (`deep_research` · `skill` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
+- **mcp-use/mcp-use** (`mcp_framework` · `skill` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
+- **mem0ai/mem0** (`agent_memory` · `skill` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
+- **Michael-A-Kuykendall/shimmy** (`local_inference` · `cli_wrapper` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
+- **microsoft/BitNet** (`local_inference` · `cli_wrapper` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
+- **nicedreamzapp/claude-code-local** (`coding_agents` · `skill` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
+- **omnigent-ai/omnigent** (`meta_harness` · `skill` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
+- **opensandbox-group/OpenSandbox** (`sandboxes` · `skill` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
+- **Portkey-AI/gateway** (`llm_routing` · `skill` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
+- **wasmerio/wasmer** (`wasm_sandbox` · `cli_wrapper` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
+- **wshobson/agents** (`agent_plugins` · `skill` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
+- **zhayujie/CowAgent** (`agent_harness` · `skill` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
 - **Gitingest** (`code_intelligence` · `skill` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
 - **GitMCP** (`code_intelligence` · `remote_mcp` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
 - **langchain-ai/langchain** (`code_intel` · `remote_mcp` · `0 MB`) — Zero/negligible RAM footprint, clear license/safety, high agent value.
@@ -195,6 +219,7 @@
 - **artcc/openclient-llm** (`docs_web` · `stdio_mcp` · `90 MB`) — Usable (stdio_mcp, ~90 MB RAM) — staged to protect 7.88 GB RAM until toggled.
 - **context7 MCP (On-Demand Preset: ui-21st)** (`code_intel` · `stdio_mcp` · `110 MB`) — Usable (stdio_mcp, ~110 MB RAM) — staged to protect 7.88 GB RAM until toggled.
 - **deepset-ai/haystack** (`docs_web` · `workspace_repo` · `2400 MB`) — Usable (workspace_repo, ~2400 MB RAM) — staged to protect 7.88 GB RAM until toggled.
+- **DeusData/codebase-memory-mcp** (`code_intelligence` · `mcp_stdio` · `48 MB`) — Usable (mcp_stdio, ~48 MB RAM) — staged to protect 7.88 GB RAM until toggled.
 - **eduwxyz/tucano** (`docs_web` · `workspace_repo` · `450 MB`) — Usable (workspace_repo, ~450 MB RAM) — staged to protect 7.88 GB RAM until toggled.
 - **hproxy-com/free-proxy-list** (`docs_web` · `stdio_mcp` · `90 MB`) — Usable (stdio_mcp, ~90 MB RAM) — staged to protect 7.88 GB RAM until toggled.
 - **huggingface/diffusers** (`docs_web` · `workspace_repo` · `2400 MB`) — Usable (workspace_repo, ~2400 MB RAM) — staged to protect 7.88 GB RAM until toggled.
@@ -227,14 +252,26 @@
 - **tangency-labs/fieldcraft** (`docs_web` · `workspace_repo` · `80 MB`) — Usable (workspace_repo, ~80 MB RAM) — staged to protect 7.88 GB RAM until toggled.
 - **thesysdev/openui** (`agent_harness` · `workspace_repo` · `80 MB`) — Usable (workspace_repo, ~80 MB RAM) — staged to protect 7.88 GB RAM until toggled.
 - **wrong-nebula/forma** (`docs_web` · `skill` · `0 MB`) — Usable (skill, ~0 MB RAM) — staged to protect 7.88 GB RAM until toggled.
+- **666ghj/MiroFish** (`swarm_intelligence` · `skill` · `0 MB`) — Usable (skill, ~0 MB RAM) — staged to protect 7.88 GB RAM until toggled.
 - **Aider-AI/aider** (`automation_workflows` · `workspace_repo` · `280 MB`) — Usable (workspace_repo, ~280 MB RAM) — staged to protect 7.88 GB RAM until toggled.
+- **BerriAI/litellm** (`llm_routing` · `skill` · `0 MB`) — Usable (skill, ~0 MB RAM) — staged to protect 7.88 GB RAM until toggled.
 - **debpalash/VoiceStudio** (`docs_web` · `workspace_repo` · `4800 MB`) — Usable (workspace_repo, ~4800 MB RAM) — staged to protect 7.88 GB RAM until toggled.
 - **future-agi/omega** (`docs_web` · `workspace_repo` · `80 MB`) — Usable (workspace_repo, ~80 MB RAM) — staged to protect 7.88 GB RAM until toggled.
 - **goadesign/goa** (`automation_workflows` · `workspace_repo` · `80 MB`) — Usable (workspace_repo, ~80 MB RAM) — staged to protect 7.88 GB RAM until toggled.
 - **khoj-ai/khoj** (`code_intel` · `workspace_repo` · `2400 MB`) — Usable (workspace_repo, ~2400 MB RAM) — staged to protect 7.88 GB RAM until toggled.
+- **koda-ai-studio/agent-bom** (`supply_chain` · `skill` · `0 MB`) — Usable (skill, ~0 MB RAM) — staged to protect 7.88 GB RAM until toggled.
+- **langfuse/langfuse** (`observability` · `skill` · `0 MB`) — Usable (skill, ~0 MB RAM) — staged to protect 7.88 GB RAM until toggled.
+- **llmsecurity/awesome-agent-skills-security** (`security_lists` · `skill` · `0 MB`) — Usable (skill, ~0 MB RAM) — staged to protect 7.88 GB RAM until toggled.
+- **mksglu/context-mode** (`context_compression` · `skill` · `0 MB`) — Usable (skill, ~0 MB RAM) — staged to protect 7.88 GB RAM until toggled.
 - **mnfst/awesome-free-llm-apis** (`llm_routing` · `skill` · `0 MB`) — Usable (skill, ~0 MB RAM) — staged to protect 7.88 GB RAM until toggled.
+- **punkpeye/awesome-mcp-servers** (`mcp_directory` · `skill` · `0 MB`) — Usable (skill, ~0 MB RAM) — staged to protect 7.88 GB RAM until toggled.
+- **restyler/awesome-sandbox** (`sandboxes` · `skill` · `0 MB`) — Usable (skill, ~0 MB RAM) — staged to protect 7.88 GB RAM until toggled.
 - **RuFlow Swarm MCP (On-Demand Preset: swarm-ruflo)** (`cloud_swarm` · `stdio_mcp` · `160 MB`) — Usable (stdio_mcp, ~160 MB RAM) — staged to protect 7.88 GB RAM until toggled.
+- **sansan0/TrendRadar** (`trend_radar` · `skill` · `0 MB`) — Usable (skill, ~0 MB RAM) — staged to protect 7.88 GB RAM until toggled.
+- **TencentCloud/CubeSandbox** (`sandboxes` · `skill` · `0 MB`) — Usable (skill, ~0 MB RAM) — staged to protect 7.88 GB RAM until toggled.
+- **ukgovernmentbeis/inspect_evals** (`evals` · `skill` · `0 MB`) — Usable (skill, ~0 MB RAM) — staged to protect 7.88 GB RAM until toggled.
 - **vercel-labs/agent-browser** (`automation_workflows` · `workspace_repo` · `900 MB`) — Usable (workspace_repo, ~900 MB RAM) — staged to protect 7.88 GB RAM until toggled.
+- **volcengine/OpenViking** (`context_db` · `skill` · `0 MB`) — Usable (skill, ~0 MB RAM) — staged to protect 7.88 GB RAM until toggled.
 - **yushui2022/Moltskin-Browser** (`docs_web` · `workspace_repo` · `320 MB`) — Usable (workspace_repo, ~320 MB RAM) — staged to protect 7.88 GB RAM until toggled.
 - **ChromeDevTools/chrome-devtools-mcp** (`docs_web` · `workspace_repo` · `320 MB`) — Usable (workspace_repo, ~320 MB RAM) — staged to protect 7.88 GB RAM until toggled.
 - **codepawl/crucible** (`docs_web` · `workspace_repo` · `280 MB`) — Usable (workspace_repo, ~280 MB RAM) — staged to protect 7.88 GB RAM until toggled.
@@ -272,6 +309,7 @@
 - **ethanplusai/sellbird** (`agent_harness` · `workspace_repo` · `280 MB`) — Usable (workspace_repo, ~280 MB RAM) — staged to protect 7.88 GB RAM until toggled.
 - **Grep by Vercel** (`code_intelligence` · `skill` · `0 MB`) — Usable (skill, ~0 MB RAM) — staged to protect 7.88 GB RAM until toggled.
 - **Helldez/BigMoeOnEdge** (`models_router` · `local_model` · `2400 MB`) — Usable (local_model, ~2400 MB RAM) — staged to protect 7.88 GB RAM until toggled.
+- **kvcache-ai/ktransformers** (`local_inference` · `heavy_runtime` · `2048 MB`) — Usable (heavy_runtime, ~2048 MB RAM) — staged to protect 7.88 GB RAM until toggled.
 - **louislam/uptime-kuma** (`agent_harness` · `workspace_repo` · `900 MB`) — Usable (workspace_repo, ~900 MB RAM) — staged to protect 7.88 GB RAM until toggled.
 - **lyogavin/airllm** (`models_router` · `workspace_repo` · `2200 MB`) — Usable (workspace_repo, ~2200 MB RAM) — staged to protect 7.88 GB RAM until toggled.
 - **nickclyde/duckduckgo-mcp-server** (`docs_web` · `stdio_mcp` · `90 MB`) — Usable (stdio_mcp, ~90 MB RAM) — staged to protect 7.88 GB RAM until toggled.
