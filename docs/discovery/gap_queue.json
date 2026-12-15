@@ -1,5 +1,36 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-15T07:59:07.036643+00:00",
-  "gaps": {}
+  "updated_at": "2026-12-15T11:33:36.597266+00:00",
+  "gaps": {
+    "agentlens": {
+      "query": "agentlens",
+      "count": 1,
+      "first_seen": "2026-12-15T10:54:00.152186+00:00",
+      "status": "pending",
+      "reasons": [
+        "zero_matches_in_search"
+      ],
+      "last_seen": "2026-12-15T10:54:00.152186+00:00"
+    },
+    "firehose": {
+      "query": "firehose",
+      "count": 1,
+      "first_seen": "2026-12-15T10:54:00.252745+00:00",
+      "status": "pending",
+      "reasons": [
+        "zero_matches_in_search"
+      ],
+      "last_seen": "2026-12-15T10:54:00.252745+00:00"
+    },
+    "branch protection": {
+      "query": "branch protection",
+      "count": 1,
+      "first_seen": "2026-12-15T10:54:00.286147+00:00",
+      "status": "pending",
+      "reasons": [
+        "zero_matches_in_search"
+      ],
+      "last_seen": "2026-12-15T10:54:00.286147+00:00"
+    }
+  }
 }

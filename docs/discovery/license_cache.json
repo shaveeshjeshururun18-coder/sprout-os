@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "entries": {
+    "agentkitai/agentlens": {
+      "spdx": "mit",
+      "reason": "github_api",
+      "checked_at": "2026-12-15T10:54:22.535301+00:00"
+    },
+    "cherchyk/mcpbrowser": {
+      "spdx": "mit",
+      "reason": "github_api",
+      "checked_at": "2026-12-15T10:54:23.660364+00:00"
+    }
+  },
+  "updated_at": "2026-12-15T10:54:21.129772+00:00"
+}

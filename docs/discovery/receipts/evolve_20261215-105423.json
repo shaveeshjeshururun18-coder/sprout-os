@@ -1,0 +1,80 @@
+{
+  "timestamp": "2026-12-15T10:54:21.129772+00:00",
+  "ranker": "firehose_v2",
+  "license_policy": [
+    "0bsd",
+    "apache-2.0",
+    "bsd-2-clause",
+    "bsd-3-clause",
+    "cc0-1.0",
+    "isc",
+    "mit",
+    "unlicense"
+  ],
+  "license_lookups_used": 2,
+  "license_cache_hits": 0,
+  "demoted_tools": [],
+  "gaps_resolved": [
+    "agentlens",
+    "branch protection"
+  ],
+  "promoted": [
+    {
+      "canonical_id": "github.com/agentkitai/agentlens",
+      "gap": "agentlens",
+      "ram_mb": 48,
+      "score": 74,
+      "license": "mit",
+      "license_source": "github_api",
+      "rank": 89
+    },
+    {
+      "canonical_id": "github.com/cherchyk/mcpbrowser",
+      "gap": "branch protection",
+      "ram_mb": 48,
+      "score": 74,
+      "license": "mit",
+      "license_source": "github_api",
+      "rank": 76
+    }
+  ],
+  "blocked_by_license": [
+    {
+      "canonical_id": "1vcian.me/forwardtree",
+      "gap": "branch protection",
+      "spdx": "unknown",
+      "reason": "not_a_github_repo",
+      "source": "none"
+    },
+    {
+      "canonical_id": "huggingface.co/datasets/referencesource/respirator-assigned-protection-factors",
+      "gap": "branch protection",
+      "spdx": "unknown",
+      "reason": "not_a_github_repo",
+      "source": "none"
+    },
+    {
+      "canonical_id": "huggingface.co/datasets/referencesource/osha-fall-protection-trigger-height-by-standard",
+      "gap": "branch protection",
+      "spdx": "unknown",
+      "reason": "not_a_github_repo",
+      "source": "none"
+    },
+    {
+      "canonical_id": "huggingface.co/datasets/referencesource/medical-debt-collection-protections-by-state",
+      "gap": "branch protection",
+      "spdx": "unknown",
+      "reason": "not_a_github_repo",
+      "source": "none"
+    },
+    {
+      "canonical_id": "huggingface.co/datasets/referencesource/gift-card-consumer-protections-by-state",
+      "gap": "branch protection",
+      "spdx": "unknown",
+      "reason": "not_a_github_repo",
+      "source": "none"
+    }
+  ],
+  "blocked_by_license_count": 5,
+  "receipt_sha256": "a604613d9f52418859ff5c2b9174cbcb84cce0c4c3bef5feac323ab01837bbaf"
+}
