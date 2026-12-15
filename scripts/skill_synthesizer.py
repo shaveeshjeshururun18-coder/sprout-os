@@ -64,10 +64,11 @@ def fetch_github_readme(repo_url: str) -> tuple[str, str]:
 
 
 def _sanitize_line(text: str, max_len: int = 180) -> str:
-    # Strip HTML tags, shell pipes, command substitutions, and potential injection phrases
+    # Strip HTML tags, markdown bold/italic markers, shell pipes, and potential injection phrases
     s = re.sub(r"<[^>]+>", " ", text)
     s = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", s)
     s = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", s)
+    s = re.sub(r"[*_]{1,3}", "", s)
     s = re.sub(r"[\r\n\t`$|;<>]", " ", s)
     s = re.sub(r"\b(curl|wget|iex|invoke-expression|chmod\s+\+x|sudo|rm\s+-rf)\b", "[redacted-cmd]", s, flags=re.I)
     s = re.sub(r"\b(ignore previous instructions|system prompt|override instructions)\b", "[filtered]", s, flags=re.I)
@@ -97,9 +98,9 @@ def extract_readme_digest(readme_md: str) -> dict:
             if len(b) >= 12 and not b.startswith("http"):
                 bullets.append(b)
             continue
-        if not line.startswith(("![", "[![", "<", "|")) and len(paragraphs) < 3:
+        if not line.startswith(("![", "[![", "<", "|", "http://", "https://")) and len(paragraphs) < 3:
             p = _sanitize_line(line, 220)
-            if len(p) >= 28:
+            if len(p) >= 28 and "user-attachments/assets/" not in p:
                 paragraphs.append(p)
     return {
         "summary": paragraphs[0] if paragraphs else "",
@@ -135,7 +136,7 @@ def synthesize_skill(repo_url: str, slug: str = "", sync_host: bool = False, dry
     lines = [
         "---",
         f"name: sprout/{slug}",
-        f"description: {desc_text}",
+        f"description: {json.dumps(desc_text, ensure_ascii=False)}",
         "---",
         "",
         f"# {name}",

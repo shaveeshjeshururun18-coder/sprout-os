@@ -1,6 +1,6 @@
 ---
 name: sprout/jina-reader-markdown
-description: Fetch JS-rendered web pages and documentation as clean Markdown using https://r.jina.ai/ with zero API key.
+description: "Fetch JS-rendered web pages and documentation as clean Markdown using https://r.jina.ai/ with zero API key."
 ---
 
 # Jina Reader (Zero-Key Markdown Extractor)

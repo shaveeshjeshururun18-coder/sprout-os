@@ -13,6 +13,7 @@ from __future__ import annotations
 import importlib.util
 import json
 import re
+import sqlite3
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -24,6 +25,7 @@ CATALOGUE_PATH = DISCOVERY_DIR / "catalogue.json"
 TREE_PATH = DISCOVERY_DIR / "tree.json"
 GAP_QUEUE_PATH = DISCOVERY_DIR / "gap_queue.json"
 USAGE_LEDGER_PATH = DISCOVERY_DIR / "usage_ledger.json"
+FTS_DB_PATH = DISCOVERY_DIR / "exports" / "sprout_catalog.sqlite"
 SKILLS_DIR = DISCOVERY_DIR / "skills"
 LINK_ROUTER_PATH = SPROUT_DIR / "scripts" / "link-router.py"
 OMNI_HARVESTER_PATH = SPROUT_DIR / "scripts" / "omni_harvester.py"
@@ -32,7 +34,7 @@ DEEP_DISCOVERY_PATH = SPROUT_DIR / "scripts" / "deep_discovery_engine.py"
 MEGA_SYNC_PATH = Path(r"D:\chikkom\scripts\mega_sync.py")
 
 PROTOCOL_VERSION = "2024-11-05"
-SERVER_INFO = {"name": "sprout-os", "version": "3.0.0"}
+SERVER_INFO = {"name": "sprout-os", "version": "3.1.0"}
 
 _SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9._-]{0,80}$", re.IGNORECASE)
 
@@ -113,11 +115,78 @@ def _merged_projects() -> list[dict]:
     return rows
 
 
+def _search_via_fts(query: str, category: str, verdict: str, limit: int) -> dict | None:
+    if not FTS_DB_PATH.is_file() or not query:
+        return None
+    safe_terms = [re.sub(r"[^a-z0-9_.-]", "", t) for t in re.split(r"\s+", query.lower()) if t]
+    safe_terms = [t for t in safe_terms if t]
+    if not safe_terms:
+        return None
+    fts_expr = " AND ".join(f'"{t}"*' for t in safe_terms)
+    try:
+        conn = sqlite3.connect(str(FTS_DB_PATH))
+        conn.row_factory = sqlite3.Row
+        try:
+            total = conn.execute("SELECT COUNT(*) FROM projects").fetchone()[0]
+            sql = (
+                "SELECT p.canonical_id, p.name, p.url, p.category, p.branch, p.score, "
+                "p.verdict, p.ram_footprint_mb, p.license "
+                "FROM projects_fts f JOIN projects p ON f.canonical_id = p.canonical_id "
+                "WHERE projects_fts MATCH ?"
+            )
+            params: list[Any] = [fts_expr]
+            if category:
+                sql += " AND (LOWER(p.category) LIKE ? OR LOWER(p.branch) LIKE ?)"
+                params.extend([f"%{category}%", f"%{category}%"])
+            if verdict:
+                sql += " AND LOWER(p.verdict) LIKE ?"
+                params.append(f"%{verdict}%")
+            sql += " ORDER BY bm25(projects_fts), p.score DESC LIMIT ?"
+            params.append(limit)
+            rows = conn.execute(sql, params).fetchall()
+            if not rows:
+                return None  # Let JSON OR-fallback handle fuzzy/partial matches
+            matches = [
+                {
+                    "canonical_id": r["canonical_id"],
+                    "name": r["name"],
+                    "url": r["url"],
+                    "category": r["category"],
+                    "score": r["score"],
+                    "verdict": r["verdict"],
+                    "verdict_reason": "",
+                    "ram_footprint_mb": r["ram_footprint_mb"],
+                    "license": r["license"],
+                    "integration_path": "",
+                }
+                for r in rows
+            ]
+            return {
+                "engine": "sqlite_fts5",
+                "total_catalogue": int(total),
+                "matched_count": len(matches),
+                "returned": len(matches),
+                "gap_logged": False,
+                "results": matches,
+            }
+        finally:
+            conn.close()
+    except Exception:
+        return None
+
+
 def tool_search_repos(args: dict[str, Any]) -> dict:
     query = str(args.get("query") or "").strip().lower()
     category = str(args.get("category") or "").strip().lower()
     verdict = str(args.get("verdict") or "").strip().lower()
     limit = max(1, min(int(args.get("limit") or 15), 50))
+    use_json_only = bool(args.get("force_json", False))
+
+    if not use_json_only:
+        fts_res = _search_via_fts(query, category, verdict, limit)
+        if fts_res is not None:
+            return fts_res
+
     terms = [t for t in re.split(r"\s+", query) if t]
 
     projects = _merged_projects()

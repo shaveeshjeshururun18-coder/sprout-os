@@ -37,7 +37,7 @@ def build_twin_command(cid: str, integration_type: str) -> str:
     )
 
 
-def certify_badges(limit: int = 500) -> dict:
+def certify_badges(limit: int = 10000) -> dict:
     nodes = _load_nodes()
     badges: dict[str, dict] = {}
     counts: dict[str, int] = {}

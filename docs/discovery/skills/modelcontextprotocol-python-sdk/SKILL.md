@@ -1,6 +1,6 @@
 ---
 name: sprout/modelcontextprotocol-python-sdk
-description: Quarantined capability pending human diff review (https://github.com/modelcontextprotocol/python-sdk).
+description: "Quarantined capability pending human diff review (https://github.com/modelcontextprotocol/python-sdk)."
 ---
 
 # modelcontextprotocol/python-sdk

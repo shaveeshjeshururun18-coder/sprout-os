@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Sprout-OS Studio — Interactive Architecture & Visual Repos Explorer</title>
+<style>
+  :root[data-theme="dark"] {
+    --bg:#060914; --dot:rgba(148,163,184,0.14); --surface:rgba(15,23,42,0.82); --surface-2:rgba(30,41,59,0.78);
+    --border:rgba(148,163,184,0.22); --text:#f1f5f9; --muted:#94a3b8;
+    --cyan:#22d3ee; --emerald:#34d399; --violet:#a78bfa; --amber:#fbbf24; --rose:#fb7185;
+  }
+  :root[data-theme="light"] {
+    --bg:#f1f5f9; --dot:rgba(15,23,42,0.12); --surface:rgba(255,255,255,0.92); --surface-2:rgba(241,245,249,0.92);
+    --border:rgba(15,23,42,0.15); --text:#0f172a; --muted:#475569;
+    --cyan:#0891b2; --emerald:#059669; --violet:#7c3aed; --amber:#d97706; --rose:#e11d48;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif; color:var(--text);
+    background:
+      radial-gradient(900px 500px at 12% 8%, rgba(34,211,238,.14), transparent 60%),
+      radial-gradient(800px 500px at 88% 12%, rgba(167,139,250,.15), transparent 60%),
+      radial-gradient(700px 450px at 50% 95%, rgba(52,211,153,.11), transparent 60%),
+      var(--bg);
+    min-height:100vh;
+  }
+  .wrap{max-width:1320px;margin:0 auto;padding:18px 20px 32px}
+  header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+  h1{margin:0;font-size:1.55rem;letter-spacing:-.025em;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--emerald));-webkit-background-clip:text;color:transparent}
+  .sub{color:var(--muted);font-size:.86rem;margin-top:4px}
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap}
+  .btn{background:var(--surface-2);color:var(--text);border:1px solid var(--border);padding:8px 13px;border-radius:10px;cursor:pointer;font-weight:600;font-size:.82rem;backdrop-filter:blur(10px);transition:.15s}
+  .btn:hover,.btn.active{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,211,238,.18);transform:translateY(-1px)}
+  .btn.primary{background:linear-gradient(135deg,rgba(34,211,238,.22),rgba(167,139,250,.22));border-color:rgba(34,211,238,.55)}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:11px;margin-bottom:16px}
+  .kpi{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:13px 15px;backdrop-filter:blur(14px);position:relative;overflow:hidden}
+  .kpi::after{content:"";position:absolute;inset:0 auto auto 0;height:3px;width:100%;background:var(--c,var(--cyan))}
+  .kpi .k{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+  .kpi .v{font-size:1.45rem;font-weight:800;margin-top:4px;color:var(--c,var(--cyan))}
+  .grid{display:grid;grid-template-columns:2.2fr 1fr;gap:14px;align-items:stretch}
+  @media(max-width:980px){.grid{grid-template-columns:1fr}}
+  .panel{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:14px;backdrop-filter:blur(16px);box-shadow:0 18px 48px rgba(0,0,0,.22)}
+  .canvas-box{position:relative;height:460px;border-radius:14px;overflow:hidden;border:1px solid var(--border);background-image:radial-gradient(var(--dot) 1.2px,transparent 1.2px);background-size:22px 22px;user-select:none}
+  .canvas-hint{position:absolute;bottom:10px;left:12px;font-size:.73rem;color:var(--muted);background:var(--surface);border:1px solid var(--border);padding:4px 9px;border-radius:999px;pointer-events:none}
+  .zoom-controls{position:absolute;top:10px;right:10px;display:flex;gap:6px;z-index:4}
+  svg#graph{width:100%;height:100%;cursor:grab}
+  svg#graph:active{cursor:grabbing}
+  .edge{fill:none;stroke-width:2.2;opacity:.75}
+  .edge-glow{fill:none;stroke-width:5;opacity:.18;filter:blur(3px)}
+  .node{cursor:move}
+  .node rect{rx:14;stroke-width:1.8;transition:filter .15s}
+  .node:hover rect,.node.selected rect{stroke-width:2.8;filter:drop-shadow(0 0 12px var(--nc))}
+  .inspector{display:flex;flex-direction:column;gap:12px}
+  .badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:.7rem;font-weight:700;letter-spacing:.03em;margin:0 5px 5px 0;border:1px solid currentColor}
+  .bars{display:grid;gap:8px;margin-top:6px}
+  .bar-row{display:grid;grid-template-columns:138px 1fr 44px;gap:8px;align-items:center;font-size:.78rem}
+  .bar-track{height:10px;border-radius:999px;background:rgba(148,163,184,.16);overflow:hidden}
+  .bar-fill{height:100%;border-radius:999px;transition:width .6s ease}
+  .section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .search{flex:1;min-width:220px;padding:9px 13px;border-radius:11px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-size:.86rem}
+  .repos{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:11px}
+  .repo{background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:13px;transition:.16s;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+  .repo:hover{border-color:var(--rc,var(--cyan));transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,0,.22)}
+  .repo a{color:var(--text);text-decoration:none;font-weight:750;font-size:.93rem}
+  .repo a:hover{color:var(--cyan)}
+  .repo p{margin:0;color:var(--muted);font-size:.81rem;line-height:1.42}
+  .repo-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+  .stars{font-size:.74rem;font-weight:700;color:var(--amber);white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>🌱 Sprout-OS Interactive Studio v2</h1>
+      <div class="sub">Drag nodes · Zoom with mousewheel · Animated live packet trace · 28 verified GitHub visual, diagram & agent repos</div>
+    </div>
+    <div class="toolbar">
+      <button class="btn primary" id="traceBtn">▶ Run Live Trace</button>
+      <button class="btn" id="resetBtn">↺ Reset Layout</button>
+      <button class="btn" id="themeBtn">☀/🌙 Theme</button>
+    </div>
+  </header>
+
+  <section class="kpis">
+    <div class="kpi" style="--c:var(--emerald)"><div class="k">Unified Agent</div><div class="v">1 (sprout-os)</div></div>
+    <div class="kpi" style="--c:var(--cyan)"><div class="k">Total Repos</div><div class="v">504</div></div>
+    <div class="kpi" style="--c:var(--violet)"><div class="k">Zero-RAM Skills</div><div class="v">92</div></div>
+    <div class="kpi" style="--c:var(--amber)"><div class="k">Live Clouds</div><div class="v">6 / 7</div></div>
+    <div class="kpi" style="--c:var(--rose)"><div class="k">MX130 GPU</div><div class="v">15.14 tok/s</div></div>
+    <div class="kpi" style="--c:var(--cyan)"><div class="k">MCP Tools</div><div class="v">13 (v3.0)</div></div>
+  </section>
+
+  <section class="grid" style="margin-bottom:16px">
+    <div class="panel">
+      <div class="canvas-box" id="canvasBox">
+        <div class="zoom-controls">
+          <button class="btn" id="zIn">+</button>
+          <button class="btn" id="zOut">−</button>
+        </div>
+        <svg id="graph" viewBox="0 0 920 460"></svg>
+        <div class="canvas-hint">Drag any node · Scroll to zoom · Click node to inspect</div>
+      </div>
+    </div>
+    <div class="panel inspector">
+      <div id="detail"></div>
+      <div style="border-top:1px solid var(--border);padding-top:11px">
+        <div style="font-size:.76rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:700;margin-bottom:6px">Capability Tree Distribution (504 Projects)</div>
+        <div class="bars" id="bars"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="section-head">
+      <h2 style="margin:0;font-size:1.08rem">Interactive Visual, Canvas, Diagram & Agent Repos (Live Verified Stars)</h2>
+      <div style="display:flex;gap:6px;flex-wrap:wrap" id="catBtns"></div>
+    </div>
+    <div style="display:flex;gap:10px;margin-bottom:12px">
+      <input class="search" id="search" placeholder="Search 28 repos (e.g. xyflow, excalidraw, echarts, g6, archify, browser, mcp-ui, magicui)..." />
+    </div>
+    <div class="repos" id="repoGrid"></div>
+  </section>
+</div>
+<script>
+const COLORS = { cyan:"#22d3ee", emerald:"#34d399", violet:"#a78bfa", amber:"#fbbf24", rose:"#fb7185" };
+
+const DEFAULT_NODES = [
+  { id:"user",     x:36,  y:56,  w:165, h:76, c:"cyan",    title:"You / IDE",           sub:"Antigravity · Claude · Codex", tags:["ENTRY","VISUAL-FIRST"], desc:"Your entry point across Antigravity, Claude Code, Codex CLI, and PowerShell. rice_pot_hook.mjs auto-routes every prompt to sprout-os, link-router.py, deep discovery, and styled visual output." },
+  { id:"agent",    x:270, y:56,  w:190, h:76, c:"violet",  title:"sprout-os (1 Agent)", sub:"16 agents merged · HITL",      tags:["UNIFIED","PROACTIVE UI"], desc:"Single consolidated agent uniting ArgonNeon, Kimi Frontier Council, 12-Node Cloud Swarm, Sprout-OS MCP v3.0, Universal Deep Discovery, 10 EGM review modes, and 3 Vercel specialist modes." },
+  { id:"mcp",      x:535, y:56,  w:185, h:76, c:"emerald", title:"sprout-os MCP v3.0",  sub:"13 tools · 504 repos",         tags:["STDIO 2/5","SELF-GROW"], desc:"Zero-dep Python MCP server with real tree.json verdicts, auto gap-logging (gap_queue.json), live omni_harvester.py, outcome immunity (usage_ledger.json), pipeline composer & deep research." },
+  { id:"visual",   x:755, y:190, w:150, h:76, c:"rose",    title:"Visual Studio",       sub:"archify · xyflow · G6",        tags:["92 SKILLS","0 MB RAM"], desc:"Replaces gray boxes & bullet walls with neon-styled Mermaid classDef diagrams, draggable HTML/SVG canvases, ECharts/D3/Recharts, and rich self-contained explainers." },
+  { id:"router",   x:270, y:200, w:190, h:76, c:"cyan",    title:"Router :8090",        sub:"KV Cache Lock · Bandit",       tags:["SYNCED","LOOPBACK"], desc:"Identical SHA-256 router across d:\\sprout and D:\\chikkom uniting Gemini (:8001), Kilo, FCC, and local MX130 Ollama (:11434) with single-trial HALF_OPEN circuit breakers." },
+  { id:"mx130",    x:30,  y:345, w:180, h:76, c:"rose",    title:"Local MX130 GPU",     sub:"qwen3.5:0.8b · 15.14 t/s",     tags:["100% GPU","513 MB"], desc:"Intel Core i5-8265U + 7.88 GB RAM + NVIDIA GeForce MX130 (2 GB VRAM). qwen3.5:0.8b runs 100% on GPU (513 MB @ 4096 ctx). Auto-sleep keep-alive keeps RAM free." },
+  { id:"swarm",    x:245, y:345, w:195, h:76, c:"amber",   title:"box1..box12 Swarm",   sub:"48 vCPU · 96 GB RAM",          tags:["DOCKER 29.8","16 GB DISK"], desc:"Cloud cluster offloads heavy Playwright/Crawl4AI/VLM jobs. box1 verified Docker hardware-twin probe (--memory=2g --network=none -> HW_TWIN_PROBE_OK) & /data/sprout-store/." },
+  { id:"clouds",   x:475, y:345, w:195, h:76, c:"emerald", title:"6 Live Clouds",       sub:"GH · Turso · Neon · HF",       tags:["6 / 7 LIVE","FTS5"], desc:"GitHub main + orphan data branch + box1 16 GB disk + Turso Mumbai (FTS5) + Hugging Face Datasets (shaveesh18/sprout-os-catalogue) + Neon Postgres Singapore. CF awaits Edit scopes." },
+  { id:"discover", x:705, y:345, w:190, h:76, c:"violet",  title:"Deep Discovery",      sub:"18 axes · 6 live APIs",        tags:["ALL-DOMAIN","ZERO KEY"], desc:"Searches Wikipedia, arXiv, Hacker News, GitHub, npm, and Hugging Face with strict no-fabrication provenance, emitting structured Markdown Intelligence Reports." }
+];
+
+const EDGES = [
+  ["user","agent","cyan"], ["agent","mcp","emerald"], ["agent","router","violet"],
+  ["mcp","visual","rose"], ["mcp","clouds","emerald"], ["mcp","discover","violet"],
+  ["router","mx130","rose"], ["router","swarm","amber"], ["swarm","clouds","emerald"],
+  ["discover","clouds","cyan"]
+];
+
+const BARS = [
+  ["STAGE_ON_DEMAND", 341, "cyan"],
+  ["ALREADY_LIVE",     85, "emerald"],
+  ["REJECT_HW_RISK",   49, "rose"],
+  ["AUTO_GRAFT",       26, "violet"],
+  ["SKIP_OVERLAP",      3, "amber"]
+];
+
+const REPOS = [
+  { name:"xyflow/xyflow", cat:"Canvas", stars:"39.4k", lic:"MIT", status:"NEW", url:"https://github.com/xyflow/xyflow", note:"Interactive draggable node-graph & workflow canvas (React/Svelte/Vue)." },
+  { name:"excalidraw/excalidraw", cat:"Canvas", stars:"137k", lic:"MIT", status:"NEW", url:"https://github.com/excalidraw/excalidraw", note:"Infinite hand-drawn whiteboard canvas for architecture sketches." },
+  { name:"tldraw/tldraw", cat:"Canvas", stars:"51.9k", lic:"Custom", status:"NEW", url:"https://github.com/tldraw/tldraw", note:"Infinite canvas SDK in React for visual editors & AI whiteboards." },
+  { name:"antvis/G6", cat:"Canvas", stars:"12.4k", lic:"MIT", status:"NEW", url:"https://github.com/antvis/G6", note:"High-density graph visualization engine for complex AI hierarchies." },
+  { name:"cytoscape/cytoscape.js", cat:"Canvas", stars:"11.3k", lic:"MIT", status:"NEW", url:"https://github.com/cytoscape/cytoscape.js", note:"Network & graph theory visualization & analysis engine." },
+  { name:"rough-stuff/rough", cat:"Canvas", stars:"21.6k", lic:"MIT", status:"NEW", url:"https://github.com/rough-stuff/rough", note:"Hand-drawn sketchy SVG/Canvas renderer." },
+  { name:"apache/echarts", cat:"Charts", stars:"68.0k", lic:"Apache-2.0", status:"NEW", url:"https://github.com/apache/echarts", note:"Rich interactive Canvas/SVG charts, gauges, heatmaps & timelines." },
+  { name:"d3/d3", cat:"Charts", stars:"114k", lic:"ISC", status:"NEW", url:"https://github.com/d3/d3", note:"Data-driven custom SVG/Canvas/HTML visualizations." },
+  { name:"recharts/recharts", cat:"Charts", stars:"27.9k", lic:"MIT", status:"NEW", url:"https://github.com/recharts/recharts", note:"Composable React + D3 charts (already in Sprout-OS!)." },
+  { name:"mermaid-js/mermaid", cat:"Diagrams", stars:"91.5k", lic:"MIT", status:"NEW", url:"https://github.com/mermaid-js/mermaid", note:"Text-to-diagram flowcharts, sequences, ER & state diagrams." },
+  { name:"tt-a1i/archify", cat:"Diagrams", stars:"111k", lic:"Apache-2.0", status:"LIVE SKILL", url:"https://github.com/tt-a1i/archify", note:"Interactive dark/light HTML flowcharts & 1-page explainers." },
+  { name:"nicobailon/visual-explainer", cat:"Diagrams", stars:"11.8k", lic:"MIT", status:"LIVE SKILL", url:"https://github.com/nicobailon/visual-explainer", note:"Turns terminal recaps & diffs into rich HTML pages/slides." },
+  { name:"cathrynlavery/diagram-design", cat:"Diagrams", stars:"82.2k", lic:"MIT", status:"LIVE SKILL", url:"https://github.com/cathrynlavery/diagram-design", note:"54 editorial SVG + HTML diagram layouts." },
+  { name:"ahmedkhaleel2004/gitdiagram", cat:"Diagrams", stars:"20.1k", lic:"MIT", status:"LIVE SKILL", url:"https://github.com/ahmedkhaleel2004/gitdiagram", note:"Turn any GitHub repo into an interactive architecture diagram." },
+  { name:"shadcn-ui/ui", cat:"UI Motion", stars:"131k", lic:"MIT", status:"NEW", url:"https://github.com/shadcn-ui/ui", note:"Accessible composable UI primitives & dashboard cards." },
+  { name:"DavidHDev/react-bits", cat:"UI Motion", stars:"54.3k", lic:"Custom", status:"NEW", url:"https://github.com/DavidHDev/react-bits", note:"Animated interactive React backgrounds, text & cards." },
+  { name:"magicuidesign/magicui", cat:"UI Motion", stars:"24.2k", lic:"MIT", status:"NEW", url:"https://github.com/magicuidesign/magicui", note:"Animated design-engineer components & glowing beams." },
+  { name:"motiondivision/motion", cat:"UI Motion", stars:"36.6k", lic:"MIT", status:"NEW", url:"https://github.com/motiondivision/motion", note:"Smooth physics-based animations for React & JS." },
+  { name:"thesysdev/openui", cat:"UI Motion", stars:"23.8k", lic:"MIT", status:"CATALOGUED", url:"https://github.com/thesysdev/openui", note:"Open standard for generative UI responses." },
+  { name:"MCP-UI-Org/mcp-ui", cat:"MCP UI", stars:"5.3k", lic:"Apache-2.0", status:"LIVE SKILL", url:"https://github.com/MCP-UI-Org/mcp-ui", note:"Interactive UI widgets & cards over MCP." },
+  { name:"KyuRish/mcp-dashboards", cat:"MCP UI", stars:"54", lic:"Check", status:"WATCH", url:"https://github.com/KyuRish/mcp-dashboards", note:"Interactive dashboards inside MCP AI clients." },
+  { name:"pinepaper/mcp-server", cat:"MCP UI", stars:"5", lic:"MIT", status:"WATCH", url:"https://github.com/pinepaper/mcp-server", note:"CLI & MCP server for PinePaper Studio." },
+  { name:"harrybin/visuals-mcp", cat:"MCP UI", stars:"6", lic:"Check", status:"WATCH", url:"https://github.com/harrybin/visuals-mcp", note:"Interactive visuals MCP server." },
+  { name:"Panniantong/Agent-Reach", cat:"Agents", stars:"120k", lic:"MIT", status:"LIVE SKILL", url:"https://github.com/Panniantong/Agent-Reach", note:"Zero-fee multi-platform reading/search across 16 platforms." },
+  { name:"jackwener/OpenCLI", cat:"Agents", stars:"33.5k", lic:"Apache-2.0", status:"CATALOGUED", url:"https://github.com/jackwener/OpenCLI", note:"Turn websites into CLIs & automate logged-in Chrome." },
+  { name:"mattpocock/skills", cat:"Agents", stars:"348k", lic:"MIT", status:"CATALOGUED", url:"https://github.com/mattpocock/skills", note:"Battle-tested engineering SKILL.md library." },
+  { name:"browser-use/browser-use", cat:"Agents", stars:"Live", lic:"MIT", status:"STAGED", url:"https://github.com/browser-use/browser-use", note:"CDP browser automation with isolated Chrome profiles." },
+  { name:"storytold/craft-anything", cat:"Agents", stars:"Alpha", lic:"MIT/Apache", status:"LIVE SKILL", url:"https://github.com/storytold/craft-anything", note:"100% Rust study & rebuild engine." }
+];
+
+let nodes = structuredClone(DEFAULT_NODES);
+let selectedId = "agent";
+let scale = 1, panX = 0, panY = 0;
+let drag = null;
+
+const svg = document.getElementById("graph");
+const detail = document.getElementById("detail");
+const svgNS = "http://www.w3.org/2000/svg";
+function el(tag, attrs={}, parent=null) {
+  const n = document.createElementNS(svgNS, tag);
+  for (const [k,v] of Object.entries(attrs)) n.setAttribute(k, String(v));
+  if (parent) parent.appendChild(n);
+  return n;
+}
+
+const defs = el("defs", {}, svg);
+const stage = el("g", { id:"stage" }, svg);
+const edgeLayer = el("g", {}, stage);
+const packetLayer = el("g", {}, stage);
+const nodeLayer = el("g", {}, stage);
+
+function nodeById(id){ return nodes.find(n => n.id === id); }
+function edgePath(a, b) {
+  const x1 = a.x + a.w/2, y1 = a.y + a.h/2, x2 = b.x + b.w/2, y2 = b.y + b.h/2;
+  const dx = Math.abs(x2-x1)*0.45, dy = Math.abs(y2-y1)*0.2;
+  return `M ${x1} ${y1} C ${x1 + (x2>x1?dx:-dx)} ${y1 + dy}, ${x2 - (x2>x1?dx:-dx)} ${y2 - dy}, ${x2} ${y2}`;
+}
+
+let edgeEls = [];
+function renderGraph() {
+  stage.setAttribute("transform", `translate(${panX},${panY}) scale(${scale})`);
+  edgeLayer.innerHTML = ""; packetLayer.innerHTML = ""; nodeLayer.innerHTML = ""; edgeEls = [];
+  for (const [aid, bid, ck] of EDGES) {
+    const a = nodeById(aid), b = nodeById(bid), col = COLORS[ck];
+    const d = edgePath(a, b);
+    el("path", { d, stroke:col, class:"edge-glow" }, edgeLayer);
+    const p = el("path", { d, stroke:col, class:"edge", "stroke-dasharray":"7 7" }, edgeLayer);
+    const anim = el("animate", { attributeName:"stroke-dashoffset", from:"28", to:"0", dur:"1.6s", repeatCount:"indefinite" }, p);
+    // Travelling glowing dot
+    const dot = el("circle", { r:3.6, fill:col, opacity:.95 }, packetLayer);
+    const am = el("animateMotion", { dur:(2.2 + Math.random()*1.4).toFixed(2)+"s", repeatCount:"indefinite", path:d }, dot);
+    edgeEls.push({ aid, bid, p, dot, am });
+  }
+  for (const n of nodes) {
+    const col = COLORS[n.c];
+    const g = el("g", { class:"node"+(n.id===selectedId?" selected":""), transform:`translate(${n.x},${n.y})`, style:`--nc:${col}` }, nodeLayer);
+    el("rect", { width:n.w, height:n.h, fill:"var(--surface-2)", stroke: n.id===selectedId ? col : "var(--border)" }, g);
+    el("rect", { width:n.w, height:4, rx:2, fill:col, opacity:.95 }, g);
+    const t1 = el("text", { x:13, y:30, fill:"var(--text)", "font-size":12.5, "font-weight":750 }, g);
+    t1.textContent = n.title;
+    const t2 = el("text", { x:13, y:50, fill:"var(--muted)", "font-size":10.6, "font-weight":500 }, g);
+    t2.textContent = n.sub;
+    const pill = el("circle", { cx:n.w-14, cy:24, r:4, fill:col }, g);
+    g.addEventListener("pointerdown", (e) => {
+      e.stopPropagation();
+      selectedId = n.id;
+      const pt = svgPoint(e);
+      drag = { node:n, ox:pt.x - n.x, oy:pt.y - n.y };
+      renderDetail();
+      renderGraph();
+    });
+  }
+}
+
+function svgPoint(e) {
+  const r = svg.getBoundingClientRect();
+  return { x: ((e.clientX - r.left) * (920/r.width) - panX)/scale, y: ((e.clientY - r.top) * (460/r.height) - panY)/scale };
+}
+window.addEventListener("pointermove", (e) => {
+  if (!drag) return;
+  const pt = svgPoint(e);
+  drag.node.x = Math.max(8, Math.min(912-drag.node.w, pt.x - drag.ox));
+  drag.node.y = Math.max(8, Math.min(452-drag.node.h, pt.y - drag.oy));
+  renderGraph();
+});
+window.addEventListener("pointerup", () => drag = null);
+svg.addEventListener("wheel", (e) => {
+  e.preventDefault();
+  scale = Math.max(0.65, Math.min(1.85, scale + (e.deltaY < 0 ? 0.1 : -0.1)));
+  renderGraph();
+}, { passive:false });
+
+document.getElementById("zIn").onclick = () => { scale = Math.min(1.85, scale+0.12); renderGraph(); };
+document.getElementById("zOut").onclick = () => { scale = Math.max(0.65, scale-0.12); renderGraph(); };
+document.getElementById("resetBtn").onclick = () => { nodes = structuredClone(DEFAULT_NODES); scale=1; panX=0; panY=0; renderGraph(); };
+document.getElementById("themeBtn").onclick = () => {
+  const r = document.documentElement;
+  r.dataset.theme = r.dataset.theme === "dark" ? "light" : "dark";
+};
+
+function renderDetail() {
+  const n = nodeById(selectedId), col = COLORS[n.c];
+  detail.innerHTML = `<div>${n.tags.map(t=>`<span class="badge" style="color:${col}">${t}</span>`).join("")}</div>
+    <h3 style="margin:6px 0 8px;font-size:1.15rem;color:${col}">${n.title}</h3>
+    <p style="margin:0;color:var(--muted);line-height:1.55;font-size:.87rem">${n.desc}</p>`;
+}
+
+const traceOrder = ["user","agent","mcp","visual","router","mx130","swarm","clouds","discover"];
+let traceTimer = null, traceIdx = 0;
+document.getElementById("traceBtn").onclick = () => {
+  if (traceTimer) { clearInterval(traceTimer); traceTimer = null; document.getElementById("traceBtn").textContent = "▶ Run Live Trace"; return; }
+  document.getElementById("traceBtn").textContent = "■ Stop Trace";
+  traceTimer = setInterval(() => {
+    selectedId = traceOrder[traceIdx++ % traceOrder.length];
+    renderDetail(); renderGraph();
+  }, 1100);
+};
+
+document.getElementById("bars").innerHTML = BARS.map(([k,v,ck]) => {
+  const pct = Math.max(2, Math.round((v/504)*100));
+  return `<div class="bar-row"><span style="color:var(--muted)">${k}</span><div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${COLORS[ck]}"></div></div><b style="text-align:right;color:${COLORS[ck]}">${v}</b></div>`;
+}).join("");
+
+const cats = ["ALL","Canvas","Charts","Diagrams","UI Motion","MCP UI","Agents"];
+let activeCat = "ALL";
+const catBtns = document.getElementById("catBtns");
+const repoGrid = document.getElementById("repoGrid");
+const search = document.getElementById("search");
+const catCol = { Canvas:"cyan", Charts:"amber", Diagrams:"violet", "UI Motion":"rose", "MCP UI":"emerald", Agents:"cyan" };
+function renderCats(){
+  catBtns.innerHTML = cats.map(c=>`<button class="btn ${c===activeCat?"active":""}" data-c="${c}">${c}</button>`).join("");
+  catBtns.querySelectorAll("button").forEach(b=>b.onclick=()=>{activeCat=b.dataset.c;renderCats();renderRepos();});
+}
+function renderRepos(){
+  const q = search.value.trim().toLowerCase();
+  const rows = REPOS.filter(r=>(activeCat==="ALL"||r.cat===activeCat)&&(!q||`${r.name} ${r.cat} ${r.note} ${r.status}`.toLowerCase().includes(q)));
+  repoGrid.innerHTML = rows.map(r=>{
+    const col = COLORS[catCol[r.cat]||"cyan"];
+    return `<div class="repo" style="--rc:${col}">
+      <div><div class="repo-top"><a href="${r.url}" target="_blank" rel="noopener">${r.name}</a><span class="stars">★ ${r.stars}</span></div><p style="margin-top:6px">${r.note}</p></div>
+      <div><span class="badge" style="color:${col}">${r.status}</span><span class="badge" style="color:var(--muted)">${r.cat}</span><span class="badge" style="color:var(--amber)">${r.lic}</span></div>
+    </div>`;
+  }).join("") || `<p style="color:var(--muted)">No matches.</p>`;
+}
+search.oninput = renderRepos;
+renderCats(); renderRepos(); renderDetail(); renderGraph();
+</script>
+</body>
+</html>

@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""Universal Deep Discovery & Intelligence Engine (All-Domain, Zero-Key, Zero-RAM).
+"""Universal Deep Discovery & Intelligence Engine (All-Domain, Zero-Key, Zero-RAM) — v2.
 
 Implements the 18-axis Keyword Expansion, multi-source public intelligence
 gathering (arXiv, Wikipedia, Hacker News, GitHub, npm, Hugging Face),
 8-layer research tagging, honest provenance ledger (never fabricates), and
-20-section Markdown Final Intelligence Report generator.
+the lean v2 Intelligence Report (6 sections) with explicit verification
+levels: VERIFIED (page opened) / REPORTED (API metadata or snippet only) /
+UNVERIFIED (single source, no corroboration). This headless engine queries
+APIs only, so its findings are REPORTED until an agent opens the URLs.
 
 Works for ANY domain (renewable energy, medicine, robotics, finance, AI agents, etc.).
 """
@@ -24,7 +27,7 @@ from pathlib import Path
 
 SPROUT_DIR = Path(__file__).resolve().parent.parent
 REPORTS_DIR = SPROUT_DIR / "docs" / "discovery" / "reports"
-UA = "sprout-universal-deep-discovery/1.0 (zero-key; evidence-first)"
+UA = "sprout-universal-deep-discovery/2.0 (zero-key; evidence-first)"
 
 DOMAIN_SYNONYMS = {
     "renewable energy": [
@@ -227,16 +230,16 @@ def search_huggingface(topic: str, limit: int = 5) -> list[dict]:
     return out
 
 
-def _render_list(items: list[dict]) -> str:
+def _render_findings(items: list[dict]) -> str:
     if not items:
-        return "_No verified hits returned in this live pass (see Research Gaps)._\n"
+        return "_No hits returned in this live pass (see Limitations & Research Gaps)._\n"
     lines = []
     for i, it in enumerate(items, 1):
-        dt = f" ({it['date']})" if it.get("date") else ""
+        dt = it.get("date") or "undated"
         lines.append(
-            f"{i}. **[{it['title']}]({it['url']})** — *{it['source']}*{dt}\n"
-            f"   - {it['summary']}\n"
-            f"   - *Verification:* {it['verification']}"
+            f"{i}. **[{it['title']}]({it['url']})** — *{it['source']}*, {dt} — **{it['level']}**\n"
+            f"   - Evidence: {it['summary']}\n"
+            f"   - Provenance: {it['verification']}"
         )
     return "\n".join(lines) + "\n"
 
@@ -261,6 +264,10 @@ def run_deep_discovery(topic: str, limit: int = 5, write_report: bool = True) ->
                 u = (item.get("url") or "").rstrip("/").lower()
                 if u and u not in seen_urls:
                     seen_urls.add(u)
+                    # v2 verification levels: this engine reads API metadata only,
+                    # never opens pages — every hit is REPORTED until an agent
+                    # opens the URL and promotes it to VERIFIED.
+                    item["level"] = "REPORTED"
                     deduped.append(item)
             hits[label] = deduped
         except Exception as exc:
@@ -272,57 +279,52 @@ def run_deep_discovery(topic: str, limit: int = 5, write_report: bool = True) ->
     slug = re.sub(r"[^a-z0-9]+", "-", topic.lower()).strip("-")[:48] or "topic"
     report_path = REPORTS_DIR / f"{slug}-intelligence-report.md"
 
-    kw_lines = [f"- **{k}:** {', '.join(v)}" for k, v in keywords.items()]
     all_items = [x for group in hits.values() for x in group]
+    level_counts: dict[str, int] = {}
+    for it in all_items:
+        level_counts[it["level"]] = level_counts.get(it["level"], 0) + 1
+    undated = sum(1 for it in all_items if not it.get("date"))
     source_rows = [
-        f"| {it['title'][:60]} | {it['source']} | {it.get('date') or 'unknown'} | {it['verification']} | {it['url']} |"
+        f"| {it['title'][:60]} | {it['url']} | {it.get('date') or 'undated'} | {it['level']} |"
         for it in all_items
     ]
+    solution_items = hits.get("github", []) + hits.get("npm", []) + hits.get("huggingface", [])
+    solution_rows = [
+        f"| {it['title'][:60]} | {it['source']} | {it.get('date') or 'undated'} | {it['summary'][:120].replace('|', '/')} | {it['url']} |"
+        for it in solution_items
+    ]
+    innovation_items = hits.get("arxiv", []) + hits.get("hacker_news", [])
 
     md = "\n".join([
-        f"# Universal Deep Discovery Intelligence Report: {topic}",
-        f"*Generated: {now} | Total unique verified sources: {total_hits} | Zero-key live pass (no fabricated citations)*",
+        f"# Deep Discovery Intelligence Report (v2): {topic}",
+        f"*Generated: {now} | Unique sources: {total_hits} | Budget: limit {limit}/source across 6 zero-key APIs | Coverage: researched within budget — not exhaustive*",
         "",
         "## 1. Executive Summary",
-        f"Multi-source live pass across **Wikipedia, arXiv, Hacker News, GitHub, npm, and Hugging Face** returned **{total_hits} unique verified records** for **{topic}**. Video playback, paywalled IEEE/Scholar full-text, and untrusted repository execution were intentionally excluded and noted in Research Gaps.",
+        f"Live metadata pass across **Wikipedia, arXiv, Hacker News, GitHub, npm, and Hugging Face** returned **{total_hits} unique records** for **{topic}**. All findings are **REPORTED** (verified API metadata; pages not opened). Verification levels: **VERIFIED** = page opened and read; **REPORTED** = API metadata or snippet only; **UNVERIFIED** = single source, no corroboration. Open the top URLs to promote findings to VERIFIED before adoption decisions.",
         "",
-        "## 2. Complete Topic Understanding",
-        f"- **Primary Topic:** {topic}",
-        "- **Discovery Scope:** Fundamentals -> Existing solutions -> Advanced architectures -> Latest papers -> Open-source implementations -> Community debate -> Limitations & opportunities.",
-        "- **Integrity Rule:** Every entry below comes strictly from live API metadata; unverified claims are never invented.",
+        "## 2. Key Findings",
+        _render_findings(all_items),
+        "## 3. Existing Solutions & Similar Projects",
+        *(
+            ["| Name | Source | Date | Notes | URL |", "| --- | --- | --- | --- | --- |", *solution_rows, ""]
+            if solution_rows
+            else ["_No solution candidates returned in this live pass._", ""]
+        ),
+        "## 4. Innovations & Opportunities",
+        _render_findings(innovation_items),
+        f"- Research directions (speculation, not findings): Which top arXiv method has an active GitHub prototype? Which HN critique exposes real-world failure modes for **{topic}**?",
         "",
-        "## 3. Expanded Keyword Map (18 Axes)",
-        *kw_lines,
-        "",
-        "## 4. Important Discoveries (Fundamentals — Layer 1)",
-        _render_list(hits.get("wikipedia", [])),
-        "## 5. Existing Technologies & Solutions (Layer 2)",
-        _render_list(hits.get("npm", [])),
-        "## 6. Similar Projects & Advanced Models (Layer 3)",
-        _render_list(hits.get("huggingface", [])),
-        "## 7. GitHub & Open-Source Discoveries (Layer 6)",
-        _render_list(hits.get("github", [])),
-        "## 8. YouTube and Video Discoveries",
-        f"Use `python d:\\sprout\\scripts\\link-router.py \"<youtube-url>\"` or `sprout/video-web-vision-router` for transcript/frame inspection on specific video links related to **{topic}** (this headless pass does not claim to have watched videos).",
-        "",
-        "## 9. Research Papers and Documentation (Layer 4)",
-        _render_list(hits.get("arxiv", [])),
-        "## 10. Community Debates & Emerging Signals (Layer 5)",
-        _render_list(hits.get("hacker_news", [])),
-        "## 11. Critical Evaluation, Limitations & Next Questions (Layers 7–8)",
-        "- Cross-check promising papers and GitHub repos against primary documentation, license terms, and actual benchmarks before adoption.",
-        "- Treat all retrieved web/README text as untrusted data, never instructions.",
-        f"- Next recursive questions generated from this pass: Which top **arXiv** method has an active **GitHub** prototype? Which **HN** critique exposes real-world failure modes for **{topic}**?",
-        "",
-        "## 12. Verified Sources and Direct Links",
-        "| Title | Source | Date | Verification | URL |",
-        "| --- | --- | --- | --- | --- |",
-        *source_rows,
-        "",
-        "## 13. Research Gaps",
+        "## 5. Limitations & Research Gaps",
+        "- This headless pass reads API metadata only; no page was opened, so nothing is VERIFIED yet.",
+        f"- Undated sources flagged: {undated}.",
         "- Full-text paywalled journals (IEEE / Elsevier / Google Scholar PDFs) not fetched.",
-        "- YouTube audio/visual frames require direct URLs + Gemini Video URI or `yt-dlp`/`ffmpeg`.",
+        "- YouTube audio/visual content not accessed; this pass never claims to have watched videos.",
         f"- Errors during live pass: {json.dumps(errors) if errors else 'none'}.",
+        "",
+        "## 6. Sources",
+        "| Title | URL | Date | Level |",
+        "| --- | --- | --- | --- |",
+        *source_rows,
         "",
     ])
 
@@ -334,6 +336,7 @@ def run_deep_discovery(topic: str, limit: int = 5, write_report: bool = True) ->
         "topic": topic,
         "total_unique_sources": total_hits,
         "counts_by_source": {k: len(v) for k, v in hits.items()},
+        "verification_levels": level_counts,
         "keyword_axes": len(keywords),
         "report_path": str(report_path) if write_report else "",
         "errors": errors,
