@@ -1,23 +1,23 @@
 {
-  "generated_at": "2026-12-15T10:11:53.391370+00:00",
-  "projects_count": 542,
+  "generated_at": "2026-12-19T16:37:28.976690+00:00",
+  "projects_count": 588,
   "skills_count": 142,
   "artifacts": {
     "catalogue.jsonl": {
-      "bytes": 409521,
-      "sha256": "ebe08c6e4ed7ff6c41691b53ea32a83033014610c38b36746a1036e61936314f"
+      "bytes": 438000,
+      "sha256": "97250bc31feb421c55c8251aac3b8a719686ec69b06306e1a40d1f85a10105b5"
     },
     "skills.jsonl": {
       "bytes": 126499,
       "sha256": "7b6bc4c1081f1a0daa5347f4163393c893a8db982a8424aab29a192bc236b486"
     },
     "sprout_catalog.sqlite": {
-      "bytes": 1155072,
-      "sha256": "8912102e34113db8cd508e39a7f9b76d7ff6dca809d6b773ca20776e73085281"
+      "bytes": 1212416,
+      "sha256": "76b4f79008d6556d6ec45d1c3a90379cdbd266f0d9466661b402be9798daeab5"
     },
     "sprout_discovery_snapshot.tar.gz": {
-      "bytes": 758498,
-      "sha256": "4eece62b109feaef7c95665a254c8e45f50e1123de0da94a6b6494b5c87ce0bf"
+      "bytes": 785949,
+      "sha256": "b342238ee45034857ab6f6ff8c36dfd00d065ba57d7037b9642d41334969a8fc"
     }
   }
 }
